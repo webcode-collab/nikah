@@ -1,4 +1,13 @@
 (function (global) {
+  const CATEGORY_PHOTOS = {
+    "Floral & Watercolor": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+    "Royal & Luxury": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
+    "Adat & Nusantara": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
+    "Botanical & Rustic": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80",
+    "Editorial & Minimal": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80",
+    "Modern & Glass": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80"
+  };
+
   const PALETTES = [
     { name: "Burgundy Rose", cat: "Floral & Watercolor", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#B76E79", text: "#2D141B" },
     { name: "Royal Midnight Gold", cat: "Royal & Luxury", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
@@ -33,7 +42,6 @@
     { label: "Bodoni & Source Serif", title: "Bodoni Moda", body: "Source Serif 4" }
   ];
 
-  // 12 Bentuk Sampul & Transisi Buka Berbeda
   const COVER_STYLES = [
     { id: "oval-monogram", label: "Oval Watercolor Monogram", exit: "slide-up" },
     { id: "royal-arch", label: "Gerbang Kubah Emas", exit: "zoom-blur" },
@@ -47,7 +55,6 @@
     { id: "envelope-seal", label: "Segel Amplop Klasik", exit: "book-flip" }
   ];
 
-  // 10 Geometri Bingkai Foto & Kartu
   const FRAME_SHAPES = [
     { id: "circle-halo", label: "Lingkaran Halo" },
     { id: "arch-dome", label: "Kubah Melengkung" },
@@ -61,7 +68,6 @@
     { id: "soft-squircle", label: "Squircle Modern" }
   ];
 
-  // 8 Ornamen SVG Pemisah Section & Sudut
   const ORNAMENTS = [
     { id: "floral-vine", label: "Sulur Bunga" },
     { id: "batik-kawung", label: "Ornamen Batik" },
@@ -73,10 +79,8 @@
     { id: "constellation", label: "Bintang Konstelasi" }
   ];
 
-  // 6 Jenis Partikel & Animasi
   const PARTICLES = ["petals", "sparkles", "bokeh", "leaves", "hearts", "diamonds"];
 
-  // 6 Variasi Susunan Urutan Section
   const SECTION_FLOWS = [
     ["hero", "quote", "couple", "story", "countdown", "events", "turut", "gallery", "video", "gift", "rsvp"],
     ["hero", "countdown", "couple", "events", "quote", "gallery", "story", "turut", "video", "gift", "rsvp"],
@@ -86,9 +90,8 @@
     ["hero", "couple", "quote", "countdown", "events", "gallery", "video", "story", "gift", "rsvp"]
   ];
 
-  const TOTAL_THEMES = 5000; // 5.000 kombinasi struktur & desain unik siap pilih
+  const TOTAL_THEMES = 5000;
 
-  // Hash deterministik agar setiap nomor tema #0001 s/d #5000 memiliki DNA struktur yang berbeda-beda secara merata
   function hashNum(n, seed) {
     let x = (n * 2654435761 + seed * 1013904223) >>> 0;
     x ^= x >>> 16;
@@ -108,7 +111,6 @@
     const flw = SECTION_FLOWS[hashNum(safeNum, 7) % SECTION_FLOWS.length];
     const coupleGrid = (hashNum(safeNum, 8) % 3 === 0) ? "side-by-side" : "stacked";
     const galleryMode = ["featured-top", "masonry", "grid-2", "editorial-strip"][hashNum(safeNum, 9) % 4];
-
     const numStr = String(safeNum).padStart(4, "0");
 
     return {
@@ -116,6 +118,7 @@
       number: safeNum,
       name: `${pal.name} #${numStr}`,
       category: pal.cat,
+      coverPhoto: CATEGORY_PHOTOS[pal.cat] || CATEGORY_PHOTOS["Floral & Watercolor"],
       cover: cov,
       frame: frm,
       ornament: orn,
@@ -124,17 +127,8 @@
       galleryMode: galleryMode,
       sectionsOrder: flw,
       dnaSummary: `${cov.label} • Frame ${frm.label} • ${orn.label}`,
-      colors: {
-        bg: pal.bg,
-        surface: pal.surface,
-        primary: pal.primary,
-        accent: pal.accent,
-        text: pal.text
-      },
-      fonts: {
-        title: fnt.title,
-        body: fnt.body
-      }
+      colors: { bg: pal.bg, surface: pal.surface, primary: pal.primary, accent: pal.accent, text: pal.text },
+      fonts: { title: fnt.title, body: fnt.body }
     };
   }
 
