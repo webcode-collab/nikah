@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Builder Undangan & Pencari Lagu YouTube</title>
+  <title>Builder Undangan Lengkap & Upload Foto</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,7 +14,7 @@
       padding: 24px 16px 80px;
     }
 
-    .container { max-width: 920px; margin: 0 auto; }
+    .container { max-width: 940px; margin: 0 auto; }
 
     .top-bar {
       display: flex;
@@ -25,7 +25,7 @@
       margin-bottom: 24px;
     }
 
-    .top-bar h1 { font-size: 1.5rem; }
+    .top-bar h1 { font-size: 1.45rem; }
     .btn-back {
       background: #1e293b;
       color: #eab308;
@@ -53,33 +53,96 @@
       padding-bottom: 10px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; }
 
-    .field input, .field textarea {
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="password"],
+    .field textarea {
       width: 100%;
       background: #0f172a;
       border: 1px solid #334155;
       color: #f8fafc;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-family: inherit;
     }
-
     .field input:focus, .field textarea:focus { outline: none; border-color: #eab308; }
+
+    /* Kotak Upload Foto */
+    .upload-card {
+      background: #0f172a;
+      border: 2px dashed #eab308;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .upload-preview {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+
+    .upload-label-btn {
+      display: block;
+      background: #eab308;
+      color: #0f172a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 8px;
+      transition: opacity 0.2s;
+    }
+    .upload-label-btn:hover { opacity: 0.9; }
+
+    .gallery-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .gallery-thumb-item {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #475569;
+    }
+    .gallery-thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-thumb-item button {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
     .search-row { display: flex; gap: 8px; }
     .search-row input { flex: 1; }
 
-    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .btn {
       padding: 11px 20px;
       border-radius: 10px;
@@ -89,7 +152,6 @@
       cursor: pointer;
       font-family: inherit;
     }
-
     .btn-primary { background: #eab308; color: #0f172a; }
     .btn-secondary { background: #334155; color: #f8fafc; }
     .btn-success { background: #16a34a; color: #fff; }
@@ -97,23 +159,19 @@
 
     .yt-results {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 12px;
       margin-top: 14px;
     }
-
     .yt-item {
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 12px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
-
-    .yt-item img { width: 100%; height: 125px; object-fit: cover; }
-    .yt-info { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .yt-title { font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; line-height: 1.35; }
+    .yt-item img { width: 100%; height: 120px; object-fit: cover; }
+    .yt-info { padding: 10px; }
+    .yt-title { font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; }
 
     .preset-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
     .chip {
@@ -134,7 +192,6 @@
       padding: 14px;
       margin-top: 14px;
       font-size: 0.85rem;
-      word-break: break-all;
     }
 
     .guest-row {
@@ -149,7 +206,6 @@
       border-radius: 10px;
       margin-top: 8px;
     }
-
     .guest-actions { display: flex; gap: 8px; }
     .btn-sm {
       padding: 6px 12px;
@@ -165,8 +221,8 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <h1>🛠️ Builder Undangan &amp; Lagu YouTube</h1>
-      <a href="katalog.html" class="btn-back">🎨 Buka Katalog 2.400 Template</a>
+      <h1>🛠️ Builder Undangan Lengkap &amp; Upload Foto</h1>
+      <a href="katalog.html" class="btn-back">🎨 Buka Katalog Template</a>
     </div>
 
     <!-- 1. Pengaturan URL & Template -->
@@ -174,29 +230,92 @@
       <h2>1. Pengaturan Link &amp; Pilihan Template</h2>
       <div class="grid-2">
         <div class="field">
-          <label>Slug URL Klien (huruf kecil tanpa spasi, misal: mamang-yuni)</label>
+          <label>Slug URL Klien (huruf kecil tanpa spasi)</label>
           <input type="text" id="slug" value="mamang-yuni" />
         </div>
         <div class="field">
           <label>ID Template Pilihan</label>
-          <input type="text" id="template_id" value="maroon-gold-floral-corner-0001" />
+          <input type="text" id="template_id" value="watercolor-monogram-burgundy-rose-0001" />
         </div>
       </div>
     </div>
 
-    <!-- 2. Pilih Musik Latar Langsung dari YouTube -->
+    <!-- 2. Upload Foto Utama & Galeri dari Perangkat -->
     <div class="card">
-      <h2>2. Pilih Musik Latar dari YouTube</h2>
+      <h2>2. Upload Foto Utama &amp; Galeri (Langsung dari HP / Laptop)</h2>
+
+      <div class="field">
+        <label>ImgBB API Key Gratis (Opsional — isi jika ingin foto di-upload ke server ImgBB agar link WA tetap pendek. Jika kosong, foto otomatis dikompresi browser)</label>
+        <input type="password" id="imgbb-api-key" placeholder="Dapatkan gratis di api.imgbb.com (tersimpan otomatis)" />
+      </div>
+
+      <div class="grid-3" style="margin-bottom:16px;">
+        <!-- Upload Foto Sampul -->
+        <div class="upload-card">
+          <label style="font-size:0.85rem; color:#eab308; font-weight:700; display:block; margin-bottom:8px;">1. Foto Sampul Utama</label>
+          <img id="prev_cover" class="upload-preview" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" />
+          <label class="upload-label-btn">
+            📤 Upload Foto Sampul
+            <input type="file" accept="image/*" style="display:none;" onchange="handleSingleUpload(this, 'photo_cover', 'prev_cover', 'status_cover')" />
+          </label>
+          <small id="status_cover" style="display:block; font-size:0.74rem; color:#94a3b8; margin-bottom:6px;">Klik tombol kuning untuk pilih file</small>
+          <input type="hidden" id="photo_cover" value="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" />
+        </div>
+
+        <!-- Upload Foto Mempelai Pria -->
+        <div class="upload-card">
+          <label style="font-size:0.85rem; color:#eab308; font-weight:700; display:block; margin-bottom:8px;">2. Foto Mempelai Pria</label>
+          <img id="prev_groom" class="upload-preview" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" />
+          <label class="upload-label-btn">
+            📤 Upload Foto Pria
+            <input type="file" accept="image/*" style="display:none;" onchange="handleSingleUpload(this, 'photo_groom', 'prev_groom', 'status_groom')" />
+          </label>
+          <small id="status_groom" style="display:block; font-size:0.74rem; color:#94a3b8; margin-bottom:6px;">Klik tombol kuning untuk pilih file</small>
+          <input type="hidden" id="photo_groom" value="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" />
+        </div>
+
+        <!-- Upload Foto Mempelai Wanita -->
+        <div class="upload-card">
+          <label style="font-size:0.85rem; color:#eab308; font-weight:700; display:block; margin-bottom:8px;">3. Foto Mempelai Wanita</label>
+          <img id="prev_bride" class="upload-preview" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" />
+          <label class="upload-label-btn">
+            📤 Upload Foto Wanita
+            <input type="file" accept="image/*" style="display:none;" onchange="handleSingleUpload(this, 'photo_bride', 'prev_bride', 'status_bride')" />
+          </label>
+          <small id="status_bride" style="display:block; font-size:0.74rem; color:#94a3b8; margin-bottom:6px;">Klik tombol kuning untuk pilih file</small>
+          <input type="hidden" id="photo_bride" value="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" />
+        </div>
+      </div>
+
+      <!-- Multi Upload Galeri -->
+      <div class="upload-card" style="text-align:left;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong style="color:#eab308; font-size:0.9rem;">4. Upload Banyak Foto Galeri Prewedding</strong>
+            <p id="status_gallery" style="font-size:0.76rem; color:#94a3b8; margin-top:2px;">Bisa pilih banyak foto sekaligus dari galeri HP/PC.</p>
+          </div>
+          <label class="upload-label-btn" style="width:auto; margin:0; padding:10px 18px;">
+            📤 Pilih &amp; Upload Foto Galeri
+            <input type="file" accept="image/*" multiple style="display:none;" onchange="handleGalleryUpload(this)" />
+          </label>
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+    </div>
+
+    <!-- 3. Pilih Musik Latar YouTube -->
+    <div class="card">
+      <h2>3. Pilih Musik Latar &amp; Video dari YouTube</h2>
       <div class="preset-chips">
-        <button class="chip" onclick="selectYouTubeVideo('jfKfPfyJRdk', 'Lofi Relaxing Wedding')">🎵 Lofi Chill Instrumental</button>
-        <button class="chip" onclick="selectYouTubeVideo('450p7goxZqg', 'John Legend - All of Me')">🎵 All of Me (Romantic)</button>
         <button class="chip" onclick="selectYouTubeVideo('rtOvBOTyX00', 'Christina Perri - A Thousand Years')">🎵 A Thousand Years</button>
+        <button class="chip" onclick="selectYouTubeVideo('450p7goxZqg', 'John Legend - All of Me')">🎵 All of Me</button>
+        <button class="chip" onclick="selectYouTubeVideo('jfKfPfyJRdk', 'Lofi Relaxing Wedding')">🎵 Lofi Chill Instrumental</button>
         <button class="chip" onclick="selectYouTubeVideo('0yW7w8F2TVA', 'James Arthur - Say You Wont Let Go')">🎵 Say You Won't Let Go</button>
       </div>
 
       <div class="grid-2">
         <div class="field">
-          <label>Cari Judul Lagu di YouTube (butuh YouTube Data API Key)</label>
+          <label>Cari Judul Lagu di YouTube</label>
           <div class="search-row">
             <input type="text" id="yt-search-query" placeholder="Ketik judul lagu pernikahan..." />
             <button class="btn btn-yt" onclick="searchYouTube()">🔍 Cari</button>
@@ -204,95 +323,121 @@
         </div>
         <div class="field">
           <label>Atau Tempel Link / ID Video YouTube Langsung</label>
-          <input type="text" id="yt-direct-url" placeholder="https://www.youtube.com/watch?v=... atau ID video" oninput="handleDirectYtInput()" />
+          <input type="text" id="yt-direct-url" value="rtOvBOTyX00" oninput="handleDirectYtInput()" />
         </div>
       </div>
 
       <div class="field">
-        <label>YouTube Data API v3 Key (Opsional untuk fitur pencarian langsung di halaman ini)</label>
-        <input type="password" id="yt-api-key" placeholder="AIzaSy... (tersimpan otomatis di browser Anda)" />
+        <label>YouTube Data API v3 Key (Opsional untuk pencarian langsung di halaman)</label>
+        <input type="password" id="yt-api-key" placeholder="AIzaSy... (tersimpan otomatis)" />
       </div>
 
       <div id="yt-results" class="yt-results"></div>
-
       <div id="yt-selected-box" class="output-box" style="display:none; border-color:#eab308;">
-        <strong>🎶 Lagu YouTube Terpilih:</strong> <span id="yt-selected-title"></span> (ID: <code id="yt-selected-id"></code>)<br/>
-        <div id="yt-preview-embed" style="margin-top:10px;"></div>
+        <strong>🎶 Lagu YouTube Terpilih:</strong> <span id="yt-selected-title"></span> (<code id="yt-selected-id"></code>)
       </div>
     </div>
 
-    <!-- 3. Data Mempelai -->
+    <!-- 4. Data Mempelai -->
     <div class="card">
-      <h2>3. Data Kedua Mempelai</h2>
+      <h2>4. Data Kedua Mempelai &amp; Ayat Suci</h2>
       <div class="grid-2">
         <div>
           <div class="field"><label>Nama Panggilan Pria</label><input type="text" id="groom_nick" value="Mamang" /></div>
           <div class="field"><label>Nama Lengkap &amp; Gelar Pria</label><input type="text" id="groom_full" value="Mamang Suryana, S.Kom." /></div>
-          <div class="field"><label>Nama Orang Tua Pria</label><input type="text" id="groom_parents" value="Putra pertama dari Bapak H. Sudirman & Ibu Hj. Aminah" /></div>
+          <div class="field"><label>Orang Tua Pria</label><input type="text" id="groom_parents" value="Putra pertama dari Bapak H. Sudirman & Ibu Hj. Aminah" /></div>
+          <div class="field"><label>Instagram Pria</label><input type="text" id="groom_ig" value="@mamangsuryana" /></div>
         </div>
         <div>
           <div class="field"><label>Nama Panggilan Wanita</label><input type="text" id="bride_nick" value="Yuni" /></div>
           <div class="field"><label>Nama Lengkap &amp; Gelar Wanita</label><input type="text" id="bride_full" value="Yuni Kartika, S.Pd." /></div>
-          <div class="field"><label>Nama Orang Tua Wanita</label><input type="text" id="bride_parents" value="Putri kedua dari Bapak Drs. Ahmad Fauzi & Ibu Nurhayati" /></div>
+          <div class="field"><label>Orang Tua Wanita</label><input type="text" id="bride_parents" value="Putri kedua dari Bapak Drs. Ahmad Fauzi & Ibu Nurhayati" /></div>
+          <div class="field"><label>Instagram Wanita</label><input type="text" id="bride_ig" value="@yunikartika" /></div>
         </div>
       </div>
       <div class="field">
         <label>Kutipan / Ayat Suci</label>
-        <textarea id="quote" rows="2">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya. (QS. Ar-Rum: 21)</textarea>
+        <textarea id="quote" rows="2">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)</textarea>
       </div>
     </div>
 
-    <!-- 4. Waktu & Tempat Acara -->
+    <!-- 5. Kisah Cinta (Love Story) -->
     <div class="card">
-      <h2>4. Waktu &amp; Lokasi Acara</h2>
+      <h2>5. Kisah Cinta (Love Story Timeline)</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label>Tahap 1 (Tahun | Judul | Cerita)</label>
+          <input type="text" id="story1_year" value="2022" style="margin-bottom:6px;" />
+          <input type="text" id="story1_title" value="Pertama Bertemu" style="margin-bottom:6px;" />
+          <textarea id="story1_desc" rows="2">Pertemuan pertama kami berawal dari kegiatan seminar kampus yang mempertemukan dua langkah.</textarea>
+        </div>
+        <div class="field">
+          <label>Tahap 2 (Tahun | Judul | Cerita)</label>
+          <input type="text" id="story2_year" value="2024" style="margin-bottom:6px;" />
+          <input type="text" id="story2_title" value="Menjalin Komitmen" style="margin-bottom:6px;" />
+          <textarea id="story2_desc" rows="2">Setelah saling mengenal keluarga masing-masing, kami memantapkan hati menuju jenjang serius.</textarea>
+        </div>
+        <div class="field">
+          <label>Tahap 3 (Tahun | Judul | Cerita)</label>
+          <input type="text" id="story3_year" value="2026" style="margin-bottom:6px;" />
+          <input type="text" id="story3_title" value="Lamaran & Menuju Halal" style="margin-bottom:6px;" />
+          <textarea id="story3_desc" rows="2">Atas restu kedua orang tua, kami melangsungkan khitbah dan menyempurnakan separuh agama.</textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Waktu & Tempat Acara + Turut Mengundang -->
+    <div class="card">
+      <h2>6. Jadwal Acara &amp; Turut Mengundang</h2>
       <div class="grid-2">
         <div>
           <div class="field"><label>Tanggal Hitung Mundur</label><input type="date" id="akad_date" value="2026-12-27" /></div>
-          <div class="field"><label>Teks Hari &amp; Tanggal Akad</label><input type="text" id="akad_display" value="Minggu, 27 Desember 2026" /></div>
+          <div class="field"><label>Hari &amp; Tanggal Akad</label><input type="text" id="akad_display" value="Minggu, 27 Desember 2026" /></div>
           <div class="field"><label>Jam Akad</label><input type="text" id="akad_time" value="08.00 - 10.00 WIB" /></div>
           <div class="field"><label>Tempat Akad</label><input type="text" id="akad_venue" value="Masjid Agung Al-Falah" /></div>
           <div class="field"><label>Alamat Akad</label><input type="text" id="akad_addr" value="Jl. Merdeka No. 45, Kota Pusat" /></div>
         </div>
         <div>
-          <div class="field"><label>Teks Hari &amp; Tanggal Resepsi</label><input type="text" id="resepsi_display" value="Minggu, 27 Desember 2026" /></div>
+          <div class="field"><label>Hari &amp; Tanggal Resepsi</label><input type="text" id="resepsi_display" value="Minggu, 27 Desember 2026" /></div>
           <div class="field"><label>Jam Resepsi</label><input type="text" id="resepsi_time" value="11.00 - 15.00 WIB" /></div>
           <div class="field"><label>Tempat Resepsi</label><input type="text" id="resepsi_venue" value="Grand Ballroom Hotel Nusantara" /></div>
           <div class="field"><label>Alamat Resepsi</label><input type="text" id="resepsi_addr" value="Jl. Jenderal Sudirman Kav. 12" /></div>
           <div class="field"><label>Link Google Maps</label><input type="text" id="maps_url" value="https://maps.google.com/?q=-6.200000,106.816666" /></div>
         </div>
       </div>
+      <div class="field">
+        <label>Daftar Turut Mengundang (1 baris per nama/keluarga):</label>
+        <textarea id="turut_input" rows="3">Keluarga Besar Bpk. H. Sulaiman
+Keluarga Besar Bpk. Drs. H. Rahmat Hidayat
+Rekan Guru &amp; Staf SMKN 1 Semparuk</textarea>
+      </div>
     </div>
 
-    <!-- 5. Foto & Amplop Digital -->
+    <!-- 7. Amplop Digital & Kirim Kado -->
     <div class="card">
-      <h2>5. Foto &amp; Amplop Digital</h2>
-      <div class="grid-2">
-        <div class="field"><label>URL Foto Sampul</label><input type="text" id="photo_cover" value="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" /></div>
-        <div class="field"><label>URL Foto Mempelai Pria</label><input type="text" id="photo_groom" value="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" /></div>
-        <div class="field"><label>URL Foto Mempelai Wanita</label><input type="text" id="photo_bride" value="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" /></div>
+      <h2>7. Amplop Digital &amp; Alamat Kirim Kado</h2>
+      <div class="grid-3">
+        <div class="field"><label>Bank / E-Wallet</label><input type="text" id="gift_bank" value="Bank BCA" /></div>
+        <div class="field"><label>Nomor Rekening</label><input type="text" id="gift_num" value="1234567890" /></div>
+        <div class="field"><label>Atas Nama</label><input type="text" id="gift_holder" value="Mamang Suryana" /></div>
       </div>
       <div class="field">
-        <label>Daftar URL Foto Galeri (pisahkan dengan koma)</label>
-        <textarea id="photo_gallery" rows="2">https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80, https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80</textarea>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label>Nama Bank / E-Wallet</label><input type="text" id="gift_bank" value="Bank BCA" /></div>
-        <div class="field"><label>Nomor Rekening</label><input type="text" id="gift_num" value="1234567890" /></div>
-        <div class="field"><label>Atas Nama Rekening</label><input type="text" id="gift_holder" value="Mamang Suryana" /></div>
+        <label>Alamat Pengiriman Kado Fisik</label>
+        <input type="text" id="shipping_address" value="Jl. Melati Indah Blok C No. 8 (Penerima: Mamang / Yuni - 081234567890)" />
       </div>
 
       <div class="btn-group">
-        <button class="btn btn-success" onclick="openLiveInvite()">👁️ Tes Buka Link Undangan Sekarang</button>
+        <button class="btn btn-success" onclick="openLiveInvite()">👁️ Buka Hasil Undangan Sekarang</button>
         <button class="btn btn-primary" onclick="downloadClientJson()">⬇️ Download File JSON Klien</button>
         <button class="btn btn-secondary" onclick="copyJsonCode()">📋 Salin Isi JSON</button>
       </div>
     </div>
 
-    <!-- 6. Generator Massal Link Nama Tamu WhatsApp -->
+    <!-- 8. Sebar Link Tamu WhatsApp -->
     <div class="card">
-      <h2>6. Generator Link Nama Tamu &amp; Sebar WhatsApp</h2>
+      <h2>8. Sebar Link Nama Tamu ke WhatsApp</h2>
       <div class="field">
-        <label>Masukkan Daftar Nama Tamu (1 nama per baris):</label>
+        <label>Daftar Nama Tamu (1 nama per baris):</label>
         <textarea id="guest-list-input" rows="4">Bapak H. Ahmad Fauzi
 Ibu Hj. Siti Aminah &amp; Keluarga
 Rekan Kerja Divisi IT</textarea>
@@ -308,10 +453,105 @@ Rekan Kerja Divisi IT</textarea>
       document.getElementById("template_id").value = urlParams.get("tpl");
     }
 
-    let selectedYoutubeId = "";
+    let selectedYoutubeId = "rtOvBOTyX00";
+    let galleryUrls = [
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80"
+    ];
 
-    const savedKey = localStorage.getItem("yt_api_key");
-    if (savedKey) document.getElementById("yt-api-key").value = savedKey;
+    const savedYtKey = localStorage.getItem("yt_api_key");
+    if (savedYtKey) document.getElementById("yt-api-key").value = savedYtKey;
+
+    const savedImgbbKey = localStorage.getItem("imgbb_api_key");
+    if (savedImgbbKey) document.getElementById("imgbb-api-key").value = savedImgbbKey;
+
+    function renderGalleryThumbs() {
+      const container = document.getElementById("gallery-thumbs");
+      container.innerHTML = galleryUrls.map((url, i) => `
+        <div class="gallery-thumb-item">
+          <img src="${url}" />
+          <button type="button" onclick="removeGalleryItem(${i})" title="Hapus">×</button>
+        </div>
+      `).join("");
+    }
+
+    function removeGalleryItem(index) {
+      galleryUrls.splice(index, 1);
+      renderGalleryThumbs();
+    }
+    renderGalleryThumbs();
+
+    function compressImageToDataUrl(file, maxWidth = 720, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processImageFile(file) {
+      const imgbbKey = document.getElementById("imgbb-api-key").value.trim();
+      if (imgbbKey) {
+        localStorage.setItem("imgbb_api_key", imgbbKey);
+        const compressedDataUrl = await compressImageToDataUrl(file, 1080, 0.82);
+        const base64Only = compressedDataUrl.split(",")[1];
+        const formData = new FormData();
+        formData.append("image", base64Only);
+
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(imgbbKey)}`, {
+          method: "POST",
+          body: formData
+        });
+        const json = await res.json();
+        if (json.success) return json.data.url;
+      }
+      return await compressImageToDataUrl(file, 480, 0.62);
+    }
+
+    async function handleSingleUpload(inputEl, targetInputId, previewImgId, statusId) {
+      const file = inputEl.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById(statusId);
+      statusEl.textContent = "⏳ Mengunggah foto...";
+      try {
+        const finalUrl = await processImageFile(file);
+        document.getElementById(targetInputId).value = finalUrl;
+        document.getElementById(previewImgId).src = finalUrl;
+        statusEl.textContent = "✅ Foto berhasil di-upload!";
+        statusEl.style.color = "#4ade80";
+      } catch (err) {
+        statusEl.textContent = "❌ Gagal upload foto.";
+        statusEl.style.color = "#f87171";
+      }
+    }
+
+    async function handleGalleryUpload(inputEl) {
+      const files = Array.from(inputEl.files);
+      if (!files.length) return;
+      const statusEl = document.getElementById("status_gallery");
+      statusEl.textContent = `⏳ Mengunggah ${files.length} foto galeri...`;
+      for (const file of files) {
+        const url = await processImageFile(file);
+        galleryUrls.push(url);
+      }
+      renderGalleryThumbs();
+      statusEl.textContent = `✅ ${files.length} foto berhasil ditambahkan ke galeri!`;
+      statusEl.style.color = "#4ade80";
+    }
 
     function getBaseUrl() {
       return window.location.origin + window.location.pathname.replace("builder.html", "index.html");
@@ -343,9 +583,6 @@ Rekan Kerja Divisi IT</textarea>
       document.getElementById("yt-selected-box").style.display = "block";
       document.getElementById("yt-selected-title").textContent = title;
       document.getElementById("yt-selected-id").textContent = videoId;
-      document.getElementById("yt-preview-embed").innerHTML = `
-        <iframe width="100%" height="120" src="https://www.youtube.com/embed/${videoId}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:10px;"></iframe>
-      `;
     }
 
     async function searchYouTube() {
@@ -354,7 +591,7 @@ Rekan Kerja Divisi IT</textarea>
       if (!query) return alert("Ketik judul lagu terlebih dahulu.");
       if (!apiKey) {
         window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, "_blank");
-        return alert("Pencarian dibuka di tab YouTube baru. Salin link videonya lalu tempel di kotak sebelah kanan!");
+        return;
       }
 
       localStorage.setItem("yt_api_key", apiKey);
@@ -365,12 +602,6 @@ Rekan Kerja Divisi IT</textarea>
         const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&q=${encodeURIComponent(query)}&key=${encodeURIComponent(apiKey)}`;
         const resp = await fetch(url);
         const data = await resp.json();
-
-        if (data.error) {
-          resBox.innerHTML = `<p style='color:#f87171;'>Error YouTube API: ${data.error.message}</p>`;
-          return;
-        }
-
         resBox.innerHTML = data.items.map((item) => {
           const vid = item.id.videoId;
           const title = item.snippet.title.replace(/'/g, "");
@@ -380,7 +611,7 @@ Rekan Kerja Divisi IT</textarea>
               <img src="${thumb}" alt="${title}" />
               <div class="yt-info">
                 <div class="yt-title">${title}</div>
-                <button class="btn-sm" style="background:#eab308; color:#0f172a; width:100%;" onclick="selectYouTubeVideo('${vid}', '${title}')">✓ Pilih Lagu Ini</button>
+                <button class="btn-sm" style="background:#eab308; color:#0f172a; width:100%;" onclick="selectYouTubeVideo('${vid}', '${title}')">✓ Pilih Lagu</button>
               </div>
             </div>
           `;
@@ -391,21 +622,39 @@ Rekan Kerja Divisi IT</textarea>
     }
 
     function buildJsonObject() {
-      const galleryList = document.getElementById("photo_gallery").value.split(",").map((s) => s.trim()).filter(Boolean);
       return {
         template_id: document.getElementById("template_id").value.trim(),
         youtube_id: selectedYoutubeId,
         groom: {
           nickname: document.getElementById("groom_nick").value.trim(),
           fullname: document.getElementById("groom_full").value.trim(),
-          parents: document.getElementById("groom_parents").value.trim()
+          parents: document.getElementById("groom_parents").value.trim(),
+          instagram: document.getElementById("groom_ig").value.trim()
         },
         bride: {
           nickname: document.getElementById("bride_nick").value.trim(),
           fullname: document.getElementById("bride_full").value.trim(),
-          parents: document.getElementById("bride_parents").value.trim()
+          parents: document.getElementById("bride_parents").value.trim(),
+          instagram: document.getElementById("bride_ig").value.trim()
         },
         quote: document.getElementById("quote").value.trim(),
+        love_story: [
+          {
+            year: document.getElementById("story1_year").value.trim(),
+            title: document.getElementById("story1_title").value.trim(),
+            desc: document.getElementById("story1_desc").value.trim()
+          },
+          {
+            year: document.getElementById("story2_year").value.trim(),
+            title: document.getElementById("story2_title").value.trim(),
+            desc: document.getElementById("story2_desc").value.trim()
+          },
+          {
+            year: document.getElementById("story3_year").value.trim(),
+            title: document.getElementById("story3_title").value.trim(),
+            desc: document.getElementById("story3_desc").value.trim()
+          }
+        ],
         events: [
           {
             title: "Akad Nikah",
@@ -426,11 +675,12 @@ Rekan Kerja Divisi IT</textarea>
             maps_url: document.getElementById("maps_url").value.trim()
           }
         ],
+        turut_mengundang: document.getElementById("turut_input").value.split("\n").map((s) => s.trim()).filter(Boolean),
         photos: {
           cover: document.getElementById("photo_cover").value.trim(),
           groom: document.getElementById("photo_groom").value.trim(),
           bride: document.getElementById("photo_bride").value.trim(),
-          gallery: galleryList
+          gallery: galleryUrls
         },
         gifts: [
           {
@@ -438,7 +688,8 @@ Rekan Kerja Divisi IT</textarea>
             number: document.getElementById("gift_num").value.trim(),
             holder: document.getElementById("gift_holder").value.trim()
           }
-        ]
+        ],
+        shipping_address: document.getElementById("shipping_address").value.trim()
       };
     }
 
