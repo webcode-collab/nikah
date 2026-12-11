@@ -18,11 +18,12 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Generate 2.400 Template & Data Demo
+      - name: Generate 2.400 Template Beragam
         run: |
           cat << 'EOF' > generate_templates.py
           import json
           import itertools
+          import random
           import os
 
           layouts = [
@@ -62,12 +63,23 @@ jobs:
               {"code": "minimal-line", "label": "Garis Minimalis", "particle": "none"}
           ]
 
+          cover_photos = [
+              "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80",
+              "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80"
+          ]
+
           animations = ["fade-up", "zoom-in"]
 
-          templates = {}
-          idx = 1
+          combos = list(itertools.product(layouts, palettes, fonts, ornaments, animations))
+          random.seed(42)
+          random.shuffle(combos)
 
-          for layout, pal, font, orn, anim in itertools.product(layouts, palettes, fonts, ornaments, animations):
+          templates = {}
+          for idx, (layout, pal, font, orn, anim) in enumerate(combos, start=1):
               tpl_id = f"{pal['code']}-{orn['code']}-{idx:04d}"
               templates[tpl_id] = {
                   "id": tpl_id,
@@ -89,81 +101,20 @@ jobs:
                   "ornament": orn["code"],
                   "ornament_label": orn["label"],
                   "particle": orn["particle"],
-                  "animation": anim
+                  "animation": anim,
+                  "sample_cover": cover_photos[idx % len(cover_photos)]
               }
-              idx += 1
 
           os.makedirs("data", exist_ok=True)
           with open("data/templates.json", "w", encoding="utf-8") as f:
               json.dump(templates, f, ensure_ascii=False, separators=(",", ":"))
-
-          demo_data = {
-              "template_id": "maroon-gold-floral-corner-0001",
-              "groom": {
-                  "nickname": "Andi",
-                  "fullname": "Andi Pratama, S.Kom.",
-                  "parents": "Putra pertama dari Bapak H. Sudirman & Ibu Hj. Aminah",
-                  "instagram": "@andipratama"
-              },
-              "bride": {
-                  "nickname": "Siti",
-                  "fullname": "Siti Rahmawati, S.Pd.",
-                  "parents": "Putri kedua dari Bapak Drs. Ahmad Fauzi & Ibu Nurhayati",
-                  "instagram": "@sitirahmawati"
-              },
-              "quote": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya. (QS. Ar-Rum: 21)",
-              "events": [
-                  {
-                      "title": "Akad Nikah",
-                      "date": "2026-12-27",
-                      "date_display": "Minggu, 27 Desember 2026",
-                      "time": "08.00 - 10.00 WIB",
-                      "venue": "Masjid Agung Al-Falah",
-                      "address": "Jl. Merdeka No. 45, Kota Pusat",
-                      "maps_url": "https://maps.google.com/?q=-6.200000,106.816666"
-                  },
-                  {
-                      "title": "Resepsi Pernikahan",
-                      "date": "2026-12-27",
-                      "date_display": "Minggu, 27 Desember 2026",
-                      "time": "11.00 - 15.00 WIB",
-                      "venue": "Grand Ballroom Hotel Nusantara",
-                      "address": "Jl. Jenderal Sudirman Kav. 12",
-                      "maps_url": "https://maps.google.com/?q=-6.200000,106.816666"
-                  }
-              ],
-              "photos": {
-                  "cover": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
-                  "groom": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80",
-                  "bride": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80",
-                  "gallery": [
-                      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80",
-                      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80",
-                      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80",
-                      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80"
-                  ]
-              },
-              "gifts": [
-                  {"bank": "Bank BCA", "number": "1234567890", "holder": "Andi Pratama"},
-                  {"bank": "Bank Mandiri", "number": "0987654321", "holder": "Siti Rahmawati"}
-              ],
-              "music_url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-          }
-
-          with open("data/demo.json", "w", encoding="utf-8") as f:
-              json.dump(demo_data, f, indent=2, ensure_ascii=False)
-
-          with open("clients/andi-siti.json", "w", encoding="utf-8") as f:
-              json.dump(demo_data, f, indent=2, ensure_ascii=False)
-
-          print(f"Berhasil generate {len(templates)} template unik!")
           EOF
           python generate_templates.py
 
-      - name: Commit & Push Templates
+      - name: Commit & Push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -m "Generate 2.400 template undangan otomatis"
+          git add data/templates.json
+          git commit -m "Acak urutan 2.400 template agar visual katalog beragam"
           git push
