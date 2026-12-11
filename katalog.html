@@ -3,335 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog 2.400+ Template Undangan Nikah Digital</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Parisienne&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sacramento&display=swap" />
+  <title>Katalog 5.000 Desain Struktur &amp; Tema Undangan</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" />
+  <script src="js/theme-engine.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      min-height: 100vh;
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f172a; color: #f8fafc; padding: 24px 16px 60px; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .header h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    .header p { color: #94a3b8; font-size: 0.9rem; }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      background: #1e293b; padding: 16px; border-radius: 16px; border: 1px solid #334155; margin-bottom: 20px;
+    }
+    .controls input, .controls select {
+      background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+      padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-family: inherit;
     }
 
-    header {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      padding: 24px 20px;
-      text-align: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .tpl-card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s;
     }
+    .tpl-card:hover { transform: translateY(-4px); border-color: #eab308; }
 
-    header h1 { font-size: 1.55rem; margin-bottom: 6px; }
-    header p { font-size: 0.88rem; color: #94a3b8; margin-bottom: 16px; }
-
-    .toolbar {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
+    .preview-banner {
+      height: 155px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-
-    .toolbar input, .toolbar select {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #f8fafc;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
+    .mini-frame {
+      width: 66px; height: 86px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; box-shadow: 0 8px 18px rgba(0,0,0,0.28);
     }
+    .tpl-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .tpl-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .tpl-meta { font-size: 0.75rem; color: #94a3b8; line-height: 1.45; margin-bottom: 12px; }
 
-    .toolbar input { flex: 1; min-width: 220px; max-width: 340px; }
-
-    .btn-builder {
-      background: #eab308;
-      color: #0f172a;
-      font-weight: 700;
-      text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-    }
-
-    .stats-bar {
-      max-width: 1200px;
-      margin: 18px auto 8px;
-      padding: 0 20px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: #94a3b8;
-    }
-
-    .grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 20px 60px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      overflow: hidden;
-      transition: transform 0.2s, border-color 0.2s;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover { transform: translateY(-4px); border-color: #eab308; }
-
-    .preview-box {
-      height: 230px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .mini-phone {
-      width: 156px;
-      height: 198px;
-      padding: 10px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
-      border: 2px solid;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .mini-photo {
-      width: 100%;
-      height: 76px;
-      object-fit: cover;
-      border-bottom: 2px solid;
-    }
-
-    .mini-tag {
-      font-size: 0.52rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-top: 4px;
-    }
-
-    .mini-title {
-      font-size: 1.35rem;
-      line-height: 1.15;
-    }
-
-    .mini-orn {
-      font-size: 0.62rem;
-      opacity: 0.8;
-    }
-
-    .mini-btn {
-      font-size: 0.58rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      color: #fff;
-      margin-bottom: 2px;
-    }
-
-    .card-body {
-      padding: 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .badge-cat {
-      display: inline-block;
-      font-size: 0.72rem;
-      background: rgba(234, 179, 8, 0.15);
-      color: #facc15;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      width: fit-content;
-    }
-
-    .card-title { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
-    .card-meta { font-size: 0.78rem; color: #94a3b8; margin-bottom: 14px; line-height: 1.45; }
-
-    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-preview, .btn-use {
-      text-align: center;
-      text-decoration: none;
-      padding: 9px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .btn-preview { background: #334155; color: #f8fafc; }
+    .actions { display: flex; gap: 8px; }
+    .btn { flex: 1; text-align: center; padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; text-decoration: none; }
+    .btn-prev { background: #334155; color: #fff; }
     .btn-use { background: #eab308; color: #0f172a; }
 
-    .load-more-wrap { text-align: center; padding-bottom: 60px; }
-    .btn-more {
-      background: #334155;
-      color: #fff;
-      border: 1px solid #475569;
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .page-btn { background: #1e293b; color: #eab308; border: 1px solid #334155; padding: 9px 18px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>✨ Katalog Ribuan Template Undangan Digital</h1>
-    <p>Setiap kartu memiliki kombinasi warna, foto, ornamen, font, dan bentuk layout berbeda.</p>
-    <div class="toolbar">
-      <input type="text" id="search-input" placeholder="Cari warna, ornamen, atau font (sage, gunungan, alex)..." />
-      <select id="category-filter"><option value="">Semua Kategori Tema</option></select>
-      <select id="layout-filter">
-        <option value="">Semua Layout</option>
-        <option value="split-classic">Split Screen Klasik</option>
-        <option value="split-arch">Split Screen Kubah</option>
-        <option value="split-card">Split Screen Kartu</option>
-        <option value="full-center">Full Screen Tengah</option>
-      </select>
-      <a href="builder.html" class="btn-builder">🛠️ Buat Undangan Baru</a>
+  <div class="container">
+    <div class="header">
+      <h1>🎨 Katalog <span id="total-count" style="color:#eab308;">5.000</span> Desain Struktur &amp; Tema Unik</h1>
+      <p>Setiap nomor memiliki kombinasi Sampul, Bentuk Bingkai Foto, Ornamen SVG, Susunan Halaman &amp; Transisi yang berbeda.</p>
     </div>
-  </header>
 
-  <div class="stats-bar">
-    <span id="count-info">Memuat template...</span>
-    <span>Klik <strong>Lihat Demo</strong> untuk buka undangan penuh</span>
-  </div>
+    <div class="controls">
+      <input type="text" id="search-input" placeholder="Cari nomor / nama / bentuk (misal: 0125, Kubah, Ukir)..." oninput="resetAndRender()" />
+      <select id="cover-filter" onchange="resetAndRender()">
+        <option value="ALL">Semua Model Sampul</option>
+      </select>
+      <select id="frame-filter" onchange="resetAndRender()">
+        <option value="ALL">Semua Bentuk Bingkai Foto</option>
+      </select>
+    </div>
 
-  <div class="grid" id="catalog-grid"></div>
+    <div class="grid" id="catalog-grid"></div>
 
-  <div class="load-more-wrap">
-    <button class="btn-more" id="load-more-btn" onclick="renderNextBatch()">Tampilkan Lebih Banyak (+40)</button>
+    <div class="pagination">
+      <button class="page-btn" id="prev-btn" onclick="changePage(-1)">← Sebelumnya</button>
+      <span id="page-info" style="font-size:0.88rem; color:#cbd5e1;">Halaman 1</span>
+      <button class="page-btn" id="next-btn" onclick="changePage(1)">Berikutnya →</button>
+    </div>
   </div>
 
   <script>
-    let allTemplates = [];
-    let filteredTemplates = [];
-    let renderedCount = 0;
-    const BATCH_SIZE = 40;
+    document.getElementById("total-count").textContent = ThemeEngine.TOTAL_THEMES.toLocaleString("id-ID");
 
-    const ornIcons = {
-      "floral-corner": "🌸 Floral Corner",
-      "gold-frame": "✨ Gold Frame",
-      "islamic-arch": "🕌 Islamic Arch",
-      "javanese-gunungan": "🏛️ Gunungan Adat",
-      "minimal-line": "〰️ Minimal Line"
-    };
+    const covSel = document.getElementById("cover-filter");
+    ThemeEngine.COVER_STYLES.forEach((c) => {
+      covSel.innerHTML += `<option value="${c.id}">${c.label}</option>`;
+    });
 
-    async function loadCatalog() {
-      const res = await fetch("data/templates.json?v=" + Date.now());
-      const data = await res.json();
-      allTemplates = Object.values(data);
+    const frmSel = document.getElementById("frame-filter");
+    ThemeEngine.FRAME_SHAPES.forEach((f) => {
+      frmSel.innerHTML += `<option value="${f.id}">${f.label}</option>`;
+    });
 
-      const categories = [...new Set(allTemplates.map((t) => t.category))];
-      const catSelect = document.getElementById("category-filter");
-      categories.forEach((cat) => {
-        const opt = document.createElement("option");
-        opt.value = cat;
-        opt.textContent = cat;
-        catSelect.appendChild(opt);
-      });
-
-      applyFilters();
+    function getMiniFrameStyle(frameId, surface, accent) {
+      let extra = "border-radius: 12px;";
+      if (frameId === "circle-halo") extra = "border-radius: 50%;";
+      else if (frameId === "arch-dome") extra = "border-radius: 50px 50px 6px 6px;";
+      else if (frameId === "double-heritage") extra = `border-radius: 4px; border: 4px double ${accent};`;
+      else if (frameId === "sharp-editorial") extra = "border-radius: 0;";
+      else if (frameId === "organic-petal") extra = "border-radius: 32px 4px 32px 4px;";
+      else if (frameId === "octagon-cut") extra = "clip-path: polygon(18% 0%, 82% 0%, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0% 82%, 0% 18%);";
+      else if (frameId === "pill-capsule") extra = "border-radius: 50px;";
+      else if (frameId === "shield-crest") extra = "clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);";
+      return `background:${surface}; border:2px solid ${accent}; ${extra}`;
     }
 
-    function applyFilters() {
-      const q = document.getElementById("search-input").value.toLowerCase().trim();
-      const cat = document.getElementById("category-filter").value;
-      const layout = document.getElementById("layout-filter").value;
+    let currentPage = 1;
+    const PER_PAGE = 24;
+    let filteredList = [];
 
-      filteredTemplates = allTemplates.filter((t) => {
-        const matchCat = !cat || t.category === cat;
-        const matchLayout = !layout || t.layout === layout;
-        const matchQuery =
-          !q ||
-          t.id.toLowerCase().includes(q) ||
-          t.name.toLowerCase().includes(q) ||
-          t.fonts.title.toLowerCase().includes(q) ||
-          t.ornament_label.toLowerCase().includes(q);
-        return matchCat && matchLayout && matchQuery;
-      });
+    function buildFilteredList() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const cov = covSel.value;
+      const frm = frmSel.value;
 
-      renderedCount = 0;
-      document.getElementById("catalog-grid").innerHTML = "";
-      document.getElementById("count-info").textContent = `Menampilkan ${filteredTemplates.length} template tersedia`;
-      renderNextBatch();
+      filteredList = [];
+      for (let i = 1; i <= ThemeEngine.TOTAL_THEMES; i++) {
+        const t = ThemeEngine.getThemeByIndex(i);
+        if (cov !== "ALL" && t.cover.id !== cov) continue;
+        if (frm !== "ALL" && t.frame.id !== frm) continue;
+        if (q && !t.name.toLowerCase().includes(q) && !t.dnaSummary.toLowerCase().includes(q) && !t.id.includes(q)) continue;
+        filteredList.push(t);
+      }
     }
 
-    function renderNextBatch() {
-      const grid = document.getElementById("catalog-grid");
-      const slice = filteredTemplates.slice(renderedCount, renderedCount + BATCH_SIZE);
+    function renderPage() {
+      const totalPages = Math.max(1, Math.ceil(filteredList.length / PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const slice = filteredList.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
 
-      const html = slice.map((t) => {
-        const radius =
-          t.layout === "split-arch"
-            ? "75px 75px 12px 12px"
-            : t.layout === "split-card"
-            ? "26px"
-            : t.layout === "full-center"
-            ? "4px"
-            : "12px";
-
-        const photoUrl = t.sample_cover || "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80";
-
-        return `
-          <div class="card">
-            <div class="preview-box" style="background: linear-gradient(145deg, ${t.colors.bg}, ${t.colors.primary});">
-              <div class="mini-phone" style="background:${t.colors.surface}; border-color:${t.colors.accent}; border-radius:${radius};">
-                <img class="mini-photo" src="${photoUrl}" style="border-color:${t.colors.accent};" loading="lazy" />
-                <span class="mini-tag" style="color:${t.colors.accent};">The Wedding</span>
-                <div class="mini-title" style="color:${t.colors.primary}; font-family:'${t.fonts.title}', cursive;">Andi &amp; Siti</div>
-                <span class="mini-orn" style="color:${t.colors.text};">${ornIcons[t.ornament] || t.ornament_label}</span>
-                <span class="mini-btn" style="background:${t.colors.primary};">Buka Undangan</span>
-              </div>
+      document.getElementById("catalog-grid").innerHTML = slice.map((t) => `
+        <div class="tpl-card">
+          <div class="preview-banner" style="background: linear-gradient(135deg, ${t.colors.bg} 0%, ${t.colors.primary} 100%);">
+            <div class="mini-frame" style="${getMiniFrameStyle(t.frame.id, t.colors.surface, t.colors.accent)}; color:${t.colors.primary};">
+              M &amp; Y
             </div>
-            <div class="card-body">
-              <div>
-                <span class="badge-cat">${t.category}</span>
-                <div class="card-title">${t.name}</div>
-                <div class="card-meta">
-                  Layout: ${t.layout_label}<br/>
-                  Ornamen: ${t.ornament_label}<br/>
-                  Font: ${t.fonts.title}
-                </div>
-              </div>
-              <div class="card-actions">
-                <a class="btn-preview" href="index.html?tpl=${t.id}" target="_blank">👁️ Lihat Demo</a>
-                <a class="btn-use" href="builder.html?tpl=${t.id}">✨ Pakai Tema</a>
-              </div>
+            <div style="flex:1; color:#fff; font-size:0.74rem; line-height:1.45;">
+              <div style="background:rgba(0,0,0,0.4); padding:4px 8px; border-radius:6px; margin-bottom:4px;">🚪 ${t.cover.label}</div>
+              <div style="background:rgba(0,0,0,0.4); padding:4px 8px; border-radius:6px;">🖼️ ${t.frame.label}</div>
             </div>
           </div>
-        `;
-      }).join("");
+          <div class="tpl-body">
+            <div>
+              <div class="tpl-title">${t.name}</div>
+              <div class="tpl-meta">Ornamen: ${t.ornament.label} • Efek: ${t.cover.exit} • Partikel: ${t.particle}</div>
+            </div>
+            <div class="actions">
+              <a class="btn btn-prev" href="index.html?tpl=${t.id}" target="_blank">👁️ Demo</a>
+              <a class="btn btn-use" href="builder.html?tpl=${t.id}">✏️ Pakai</a>
+            </div>
+          </div>
+        </div>
+      `).join("");
 
-      grid.insertAdjacentHTML("beforeend", html);
-      renderedCount += slice.length;
-
-      const moreBtn = document.getElementById("load-more-btn");
-      moreBtn.style.display = renderedCount < filteredTemplates.length ? "inline-block" : "none";
+      document.getElementById("page-info").textContent =
+        `Halaman ${currentPage} dari ${totalPages} (${filteredList.length.toLocaleString("id-ID")} desain)`;
+      document.getElementById("prev-btn").disabled = currentPage <= 1;
+      document.getElementById("next-btn").disabled = currentPage >= totalPages;
     }
 
-    document.getElementById("search-input").addEventListener("input", applyFilters);
-    document.getElementById("category-filter").addEventListener("change", applyFilters);
-    document.getElementById("layout-filter").addEventListener("change", applyFilters);
+    function resetAndRender() { currentPage = 1; buildFilteredList(); renderPage(); }
+    function changePage(d) { currentPage += d; renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
-    loadCatalog();
+    resetAndRender();
   </script>
 </body>
 </html>
