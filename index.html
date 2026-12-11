@@ -540,11 +540,39 @@
     const inlineDataParam = params.get("d");
     const isPreview = params.get("preview") === "1";
 
+    let currentPairSlug = "";
     let isPlaying = false;
     let ytPlayer = null;
     let ytVideoId = overrideYt || "";
     const audioEl = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
+
+    /* ================= GENERATOR LINK PENDEK ================= */
+    function toSlug(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function buildShortShareUrl(slug, guestName, tplId) {
+      const base = window.location.origin + window.location.pathname;
+      const u = new URLSearchParams();
+      if (slug) u.set("u", toSlug(slug));
+      if (tplId) u.set("tpl", tplId);
+      if (guestName && guestName.trim()) u.set("to", guestName.trim());
+      const qs = u.toString();
+      return qs ? `${base}?${qs}` : base;
+    }
+
+    function updateShareLinkPreview() {
+      const inputGuest = document.getElementById("share-guest-input");
+      const outEl = document.getElementById("short-share-url");
+      if (!inputGuest || !outEl) return;
+      const activeSlug = clientSlug || currentPairSlug || "undangan";
+      const activeTpl = overrideTpl || "";
+      outEl.value = buildShortShareUrl(activeSlug, inputGuest.value, activeTpl);
+    }
 
     /* ================= MESIN AUTO PLAY PER SECTION ================= */
     const SECTION_DURATION_MS = 4500;
@@ -780,6 +808,7 @@
       const gNick = dataRes.groom.nickname;
       const bNick = dataRes.bride.nickname;
       const pairTitle = `${gNick} & ${bNick}`;
+      currentPairSlug = toSlug(pairTitle);
       const coverImg = dataRes.photos.cover;
 
       document.title = `Undangan Pernikahan ${pairTitle}`;
@@ -992,6 +1021,12 @@
             <div class="wish-list anim-el delay-3" id="wish-list">
               <div class="wish-item"><strong>H. Ahmad Fauzi &amp; Keluarga</strong> <span class="wish-badge">Hadir</span><p style="margin-top:4px;">Barakallahu lakuma wa baraka 'alaikuma. Semoga menjadi keluarga sakinah mawaddah warahmah.</p></div>
             </div>
+            <div class="gift-card anim-el delay-4" style="margin-top:16px; text-align:left;">
+              <strong>🔗 Link Undangan Ringkas</strong>
+              <input type="text" id="share-guest-input" value="${guestParam !== 'Nama Tamu' ? guestParam : ''}" placeholder="Ketik nama tamu (mis. Bapak Ahmad)" oninput="updateShareLinkPreview()" style="width:100%; padding:8px 10px; margin:8px 0; border-radius:10px; border:1px solid rgba(128,128,128,0.3); background:var(--surface-color); color:var(--text-color); font-family:inherit; font-size:0.82rem;" />
+              <input type="text" id="short-share-url" readonly style="width:100%; padding:8px 10px; border-radius:10px; border:1px solid var(--accent-color); background:rgba(128,128,128,0.06); color:var(--text-color); font-size:0.78rem;" />
+              <button type="button" class="btn-outline" onclick="copyText(document.getElementById('short-share-url').value, this)">📋 Salin Link Pendek</button>
+            </div>
           </section>
         `
       };
@@ -1006,6 +1041,7 @@
       document.getElementById("dynamic-sections-container").innerHTML =
         tpl.sectionsOrder.map((key) => sectionBlocks[key] || "").join("") + footerHtml;
 
+      updateShareLinkPreview();
       startCountdown(eventDate);
 
       const finalYt = ytVideoId || dataRes.youtube_id;
