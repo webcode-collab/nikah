@@ -71,15 +71,24 @@
       background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.78) 100%);
     }
 
+    .card-floral-tl {
+      position: absolute; top: -10px; left: -10px; width: 112px; height: 112px;
+      z-index: 4; pointer-events: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.28));
+    }
+    .card-floral-br {
+      position: absolute; bottom: -10px; right: -10px; width: 112px; height: 112px;
+      z-index: 4; pointer-events: none; transform: rotate(180deg); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.28));
+    }
+
     .stage-badge {
       position: absolute;
       top: 10px;
-      left: 10px;
+      right: 10px;
       z-index: 5;
       background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(4px);
       color: #f8fafc;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 999px;
@@ -117,7 +126,7 @@
   <div class="container">
     <div class="header">
       <h1>💍 Katalog <span style="color:#eab308;">5.000</span> Desain &amp; Struktur Undangan</h1>
-      <p>Setiap desain memiliki kerangka layout, transisi slide, dan animasi yang unik — klik <strong>Demo Penuh</strong> untuk mencoba.</p>
+      <p>Dilengkapi buket bunga sudut &amp; ornamen floral di cover maupun konten — klik <strong>Demo Penuh</strong> untuk mencoba.</p>
     </div>
 
     <div class="controls">
@@ -147,26 +156,26 @@
 
   <script>
     const PALETTES = [
-      { name: "Burgundy Rose", cat: "Floral & Watercolor", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#B76E79", text: "#2D141B" },
-      { name: "Royal Midnight Gold", cat: "Royal & Luxury", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
-      { name: "Javanese Sogan", cat: "Adat & Nusantara", bg: "#2A180D", surface: "#FBF6EE", primary: "#6B3A1E", accent: "#C59B5F", text: "#2C1810" },
-      { name: "Sage Botanical", cat: "Botanical & Rustic", bg: "#2E4034", surface: "#F7FAF7", primary: "#3E5646", accent: "#88A692", text: "#1E2A22" },
-      { name: "Monochrome Editorial", cat: "Editorial & Minimal", bg: "#111111", surface: "#FFFFFF", primary: "#1A1A1A", accent: "#737373", text: "#171717" },
-      { name: "Emerald Velvet", cat: "Royal & Luxury", bg: "#08291E", surface: "#0E382A", primary: "#D4AF37", accent: "#A3D9C5", text: "#F4FBF8" },
-      { name: "Dusty Blue Mist", cat: "Floral & Watercolor", bg: "#274156", surface: "#F5F9FC", primary: "#3B6282", accent: "#8DB4D2", text: "#1B2E3C" },
-      { name: "Terracotta Sunset", cat: "Botanical & Rustic", bg: "#6E2C1B", surface: "#FFF9F5", primary: "#A8442A", accent: "#E08E79", text: "#38160E" },
-      { name: "Champagne Ivory", cat: "Editorial & Minimal", bg: "#4A4238", surface: "#FCFBF7", primary: "#8C7853", accent: "#C9B99A", text: "#2C2720" },
-      { name: "Lavender Dream", cat: "Floral & Watercolor", bg: "#3E2C54", surface: "#FAF7FC", primary: "#634685", accent: "#B49FCC", text: "#261A33" },
-      { name: "Maroon Keraton", cat: "Adat & Nusantara", bg: "#380B12", surface: "#FFFBF5", primary: "#7D1524", accent: "#D4AF37", text: "#2B0B10" },
-      { name: "Olive Tuscan", cat: "Botanical & Rustic", bg: "#3B4227", surface: "#F9FAF2", primary: "#5D693D", accent: "#A4B07E", text: "#232817" },
-      { name: "Blush Peach", cat: "Floral & Watercolor", bg: "#6B3832", surface: "#FFF9F8", primary: "#B5655B", accent: "#E8B4AD", text: "#3B1E1B" },
-      { name: "Teal Ocean Glass", cat: "Modern & Glass", bg: "#123C42", surface: "#F4FAFB", primary: "#1E6670", accent: "#6DB8C2", text: "#0E2D32" },
-      { name: "Obsidian Rose Gold", cat: "Modern & Glass", bg: "#141214", surface: "#1E1A1D", primary: "#E09F95", accent: "#F2C6BE", text: "#FAF5F5" },
-      { name: "Minang Crimson", cat: "Adat & Nusantara", bg: "#450A0A", surface: "#FFFDF7", primary: "#991B1B", accent: "#EAB308", text: "#290808" },
-      { name: "Sapphire Silver", cat: "Royal & Luxury", bg: "#102142", surface: "#F6F8FC", primary: "#1E3F7D", accent: "#8FA8D6", text: "#0D1A33" },
-      { name: "Violet Aurora", cat: "Modern & Glass", bg: "#1E1035", surface: "#130A24", primary: "#C084FC", accent: "#F0ABFC", text: "#FAF5FF" },
-      { name: "Sundanese Emerald", cat: "Adat & Nusantara", bg: "#163828", surface: "#F7FBF8", primary: "#256346", accent: "#C9A24B", text: "#0F261B" },
-      { name: "Bronze Luxury", cat: "Royal & Luxury", bg: "#2B1E16", surface: "#FAF6F2", primary: "#7A5238", accent: "#C99E7D", text: "#1F150F" }
+      { name: "Burgundy Rose", leaf: "#3E5646", cat: "Floral & Watercolor", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#D98A96", text: "#2D141B" },
+      { name: "Royal Midnight Gold", leaf: "#2D4A3E", cat: "Royal & Luxury", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
+      { name: "Javanese Sogan", leaf: "#4B5D3A", cat: "Adat & Nusantara", bg: "#2A180D", surface: "#FBF6EE", primary: "#6B3A1E", accent: "#C59B5F", text: "#2C1810" },
+      { name: "Sage Botanical", leaf: "#2F4F3E", cat: "Botanical & Rustic", bg: "#2E4034", surface: "#F7FAF7", primary: "#3E5646", accent: "#88A692", text: "#1E2A22" },
+      { name: "Monochrome Editorial", leaf: "#525252", cat: "Editorial & Minimal", bg: "#111111", surface: "#FFFFFF", primary: "#1A1A1A", accent: "#9CA3AF", text: "#171717" },
+      { name: "Emerald Velvet", leaf: "#1F5E48", cat: "Royal & Luxury", bg: "#08291E", surface: "#0E382A", primary: "#D4AF37", accent: "#A3D9C5", text: "#F4FBF8" },
+      { name: "Dusty Blue Mist", leaf: "#3B6258", cat: "Floral & Watercolor", bg: "#274156", surface: "#F5F9FC", primary: "#3B6282", accent: "#8DB4D2", text: "#1B2E3C" },
+      { name: "Terracotta Sunset", leaf: "#4D6344", cat: "Botanical & Rustic", bg: "#6E2C1B", surface: "#FFF9F5", primary: "#A8442A", accent: "#E08E79", text: "#38160E" },
+      { name: "Champagne Ivory", leaf: "#5C6B50", cat: "Editorial & Minimal", bg: "#4A4238", surface: "#FCFBF7", primary: "#8C7853", accent: "#C9B99A", text: "#2C2720" },
+      { name: "Lavender Dream", leaf: "#446352", cat: "Floral & Watercolor", bg: "#3E2C54", surface: "#FAF7FC", primary: "#634685", accent: "#B49FCC", text: "#261A33" },
+      { name: "Maroon Keraton", leaf: "#3B5239", cat: "Adat & Nusantara", bg: "#380B12", surface: "#FFFBF5", primary: "#7D1524", accent: "#D4AF37", text: "#2B0B10" },
+      { name: "Olive Tuscan", leaf: "#3B4A28", cat: "Botanical & Rustic", bg: "#3B4227", surface: "#F9FAF2", primary: "#5D693D", accent: "#A4B07E", text: "#232817" },
+      { name: "Blush Peach", leaf: "#46634E", cat: "Floral & Watercolor", bg: "#6B3832", surface: "#FFF9F8", primary: "#B5655B", accent: "#E8B4AD", text: "#3B1E1B" },
+      { name: "Teal Ocean Glass", leaf: "#245C56", cat: "Modern & Glass", bg: "#123C42", surface: "#F4FAFB", primary: "#1E6670", accent: "#6DB8C2", text: "#0E2D32" },
+      { name: "Obsidian Rose Gold", leaf: "#3F594C", cat: "Modern & Glass", bg: "#141214", surface: "#1E1A1D", primary: "#E09F95", accent: "#F2C6BE", text: "#FAF5F5" },
+      { name: "Minang Crimson", leaf: "#2F543D", cat: "Adat & Nusantara", bg: "#450A0A", surface: "#FFFDF7", primary: "#991B1B", accent: "#EAB308", text: "#290808" },
+      { name: "Sapphire Silver", leaf: "#345952", cat: "Royal & Luxury", bg: "#102142", surface: "#F6F8FC", primary: "#1E3F7D", accent: "#8FA8D6", text: "#0D1A33" },
+      { name: "Violet Aurora", leaf: "#37594D", cat: "Modern & Glass", bg: "#1E1035", surface: "#130A24", primary: "#C084FC", accent: "#F0ABFC", text: "#FAF5FF" },
+      { name: "Sundanese Emerald", leaf: "#1D4D37", cat: "Adat & Nusantara", bg: "#163828", surface: "#F7FBF8", primary: "#256346", accent: "#C9A24B", text: "#0F261B" },
+      { name: "Bronze Luxury", leaf: "#49593B", cat: "Royal & Luxury", bg: "#2B1E16", surface: "#FAF6F2", primary: "#7A5238", accent: "#C99E7D", text: "#1F150F" }
     ];
 
     const COVER_STYLES = [
@@ -207,6 +216,38 @@
       { names: "Kevin & Clarissa", mono: "K & C", photo: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80" },
       { names: "Hafiz & Intan", mono: "H & I", photo: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80" }
     ];
+
+    function renderMiniFloralSvg(primary, accent, leafColor) {
+      return `
+        <svg viewBox="0 0 180 180" fill="none">
+          <path d="M10 162 Q32 78 162 12" stroke="${leafColor}" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M44 128 C20 126, 8 110, 16 98 C32 102, 42 114, 44 128 Z" fill="${leafColor}" opacity="0.9"/>
+          <path d="M68 92 C44 82, 36 62, 48 52 C62 60, 70 76, 68 92 Z" fill="${leafColor}" opacity="0.86"/>
+          <path d="M104 58 C88 42, 88 22, 102 16 C112 28, 112 44, 104 58 Z" fill="${leafColor}" opacity="0.9"/>
+          <g transform="translate(54, 54)">
+            <circle cx="-12" cy="-10" r="15" fill="${primary}" opacity="0.9"/>
+            <circle cx="12" cy="-10" r="15" fill="${primary}" opacity="0.9"/>
+            <circle cx="-12" cy="12" r="15" fill="${primary}" opacity="0.9"/>
+            <circle cx="12" cy="12" r="15" fill="${primary}" opacity="0.9"/>
+            <circle cx="0" cy="0" r="13" fill="${accent}"/>
+            <circle cx="0" cy="0" r="6" fill="${primary}"/>
+            <circle cx="0" cy="0" r="2.5" fill="#FFF9F2"/>
+          </g>
+          <g transform="translate(96, 28)">
+            <circle cx="-7" cy="-5" r="9" fill="${accent}"/>
+            <circle cx="7" cy="-5" r="9" fill="${accent}"/>
+            <circle cx="0" cy="7" r="9" fill="${accent}"/>
+            <circle cx="0" cy="0" r="6" fill="${primary}"/>
+          </g>
+          <g transform="translate(26, 98)">
+            <circle cx="-7" cy="-5" r="9" fill="${accent}"/>
+            <circle cx="7" cy="-5" r="9" fill="${accent}"/>
+            <circle cx="0" cy="7" r="9" fill="${accent}"/>
+            <circle cx="0" cy="0" r="6" fill="${primary}"/>
+          </g>
+        </svg>
+      `;
+    }
 
     const TOTAL_THEMES = 5000;
     const catParams = new URLSearchParams(window.location.search);
@@ -255,11 +296,17 @@
       const vars = `--pri:${c.primary}; --acc:${c.accent}; --surf:${c.surface}; --txt:${c.text};`;
       const bgStyle = photo ? `background-image:url('${photo}');` : `background: linear-gradient(135deg, ${c.bg}, ${c.primary});`;
       const demoHref = `index.html?tpl=${t.id}${demoSuffix}`;
+      const bouquet = renderMiniFloralSvg(c.primary, c.accent, c.leaf);
+      const cardFlorals = `
+        <div class="card-floral-tl">${bouquet}</div>
+        <div class="card-floral-br">${bouquet}</div>
+      `;
 
       if (covId === "oval-monogram" || covId === "ring-halo") {
         const isRing = covId === "ring-halo";
         return `
           <div class="cover-stage" style="${vars} background: radial-gradient(circle at top, ${c.primary} 0%, ${c.surface} 62%); color:${c.text};">
+            ${cardFlorals}
             <span class="stage-badge">${t.cover.label}</span>
             <div class="mc-inner">
               ${photo ? `<img src="${photo}" style="width:${isRing ? '132px' : '118px'}; height:${isRing ? '132px' : '152px'}; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 0 0 3px ${c.accent}, 0 10px 22px rgba(0,0,0,0.2); margin-bottom:8px;" />` : ""}
@@ -276,6 +323,7 @@
         const isPol = covId === "polaroid-tilt";
         return `
           <div class="cover-stage dark-bg" style="${vars} ${bgStyle}">
+            ${cardFlorals}
             <span class="stage-badge">${t.cover.label}</span>
             <div class="mc-inner ${isPol ? 'mc-polaroid' : 'mc-editorial'}">
               ${photo ? `<img src="${photo}" style="width:100%; height:155px; object-fit:cover; display:block;" />` : ""}
@@ -302,6 +350,7 @@
 
       return `
         <div class="cover-stage dark-bg" style="${vars} ${bgStyle}">
+          ${cardFlorals}
           <span class="stage-badge">${t.cover.label}</span>
           <div class="mc-inner ${cls}">
             <div style="font-size:0.6rem; letter-spacing:2.5px; text-transform:uppercase; opacity:0.88;">The Wedding Of</div>
