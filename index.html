@@ -25,12 +25,7 @@
       overflow-x: hidden;
     }
 
-    /* Split Screen Layout ala mehnikah.com */
-    .app-wrapper {
-      display: flex;
-      min-height: 100vh;
-      width: 100%;
-    }
+    .app-wrapper { display: flex; min-height: 100vh; width: 100%; }
 
     .left-panel {
       display: none;
@@ -92,6 +87,15 @@
       body.layout-full-center .right-panel { margin: 0 auto; max-width: 540px; }
     }
 
+    /* Ornamen SVG Sudut Dinamis */
+    .ornament-svg {
+      width: 110px;
+      height: 40px;
+      margin: 0 auto 10px;
+      display: block;
+      fill: var(--accent-color);
+    }
+
     /* Cover Overlay */
     .cover-screen {
       position: fixed;
@@ -111,7 +115,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.78) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.8) 100%);
     }
 
     .cover-screen.opened {
@@ -130,7 +134,7 @@
       border: 1px solid rgba(255,255,255,0.28);
       border-radius: 24px;
       backdrop-filter: blur(6px);
-      background: rgba(0,0,0,0.25);
+      background: rgba(0,0,0,0.28);
     }
 
     .cover-subtitle {
@@ -156,17 +160,8 @@
       margin-bottom: 24px;
     }
 
-    .guest-box small {
-      display: block;
-      font-size: 0.78rem;
-      opacity: 0.85;
-      margin-bottom: 4px;
-    }
-
-    .guest-box strong {
-      font-size: 1.15rem;
-      color: #fff;
-    }
+    .guest-box small { display: block; font-size: 0.78rem; opacity: 0.85; margin-bottom: 4px; }
+    .guest-box strong { font-size: 1.15rem; color: #fff; }
 
     .btn-open {
       background-color: var(--primary-color);
@@ -177,13 +172,9 @@
       font-family: var(--font-body);
       font-size: 0.95rem;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
       box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
 
-    .btn-open:hover { transform: translateY(-2px); }
-
-    /* Sections */
     section {
       padding: 52px 26px;
       text-align: center;
@@ -210,11 +201,7 @@
       line-height: 1.2;
     }
 
-    /* Hero Mobile */
-    .hero-section {
-      padding: 48px 24px 56px;
-      background: linear-gradient(180deg, rgba(0,0,0,0.03) 0%, transparent 100%);
-    }
+    .hero-section { padding: 48px 24px 56px; }
 
     .hero-frame {
       width: 220px;
@@ -226,31 +213,14 @@
       border-radius: 20px;
     }
 
-    body.layout-split-arch .hero-frame {
-      border-radius: 140px 140px 18px 18px;
-    }
+    body.layout-split-arch .hero-frame { border-radius: 140px 140px 18px 18px; }
+    body.layout-split-card .hero-frame { border-radius: 50%; width: 230px; height: 230px; }
+    body.layout-full-center .hero-frame { border-radius: 8px; border-width: 5px; }
 
-    body.layout-split-card .hero-frame {
-      border-radius: 50%;
-      width: 230px;
-      height: 230px;
-    }
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; }
 
-    .hero-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .quote-text { font-style: italic; font-size: 0.92rem; line-height: 1.7; opacity: 0.9; margin-top: 16px; }
 
-    .quote-text {
-      font-style: italic;
-      font-size: 0.92rem;
-      line-height: 1.7;
-      opacity: 0.9;
-      margin-top: 16px;
-    }
-
-    /* Couple */
     .couple-card {
       margin: 24px 0;
       padding: 22px 16px;
@@ -268,34 +238,11 @@
       margin-bottom: 14px;
     }
 
-    .couple-name {
-      font-family: var(--font-title);
-      font-size: 2.2rem;
-      color: var(--primary-color);
-      margin-bottom: 6px;
-    }
+    .couple-name { font-family: var(--font-title); font-size: 2.2rem; color: var(--primary-color); margin-bottom: 6px; }
+    .couple-parents { font-size: 0.85rem; line-height: 1.5; opacity: 0.85; }
+    .ampersand { font-family: var(--font-title); font-size: 2.8rem; color: var(--accent-color); margin: 4px 0; }
 
-    .couple-parents {
-      font-size: 0.85rem;
-      line-height: 1.5;
-      opacity: 0.85;
-    }
-
-    .ampersand {
-      font-family: var(--font-title);
-      font-size: 2.8rem;
-      color: var(--accent-color);
-      margin: 4px 0;
-    }
-
-    /* Countdown */
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 18px;
-    }
-
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
     .count-box {
       background: var(--primary-color);
       color: #fff;
@@ -303,21 +250,9 @@
       border-radius: 14px;
       border: 1px solid var(--accent-color);
     }
+    .count-box span { display: block; font-size: 1.45rem; font-weight: 600; }
+    .count-box small { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
-    .count-box span {
-      display: block;
-      font-size: 1.45rem;
-      font-weight: 600;
-    }
-
-    .count-box small {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      opacity: 0.85;
-    }
-
-    /* Event Cards */
     .event-card {
       background: rgba(128,128,128,0.05);
       border: 1px solid var(--accent-color);
@@ -326,19 +261,8 @@
       margin-bottom: 18px;
     }
 
-    .event-card h3 {
-      font-family: var(--font-title);
-      font-size: 2.1rem;
-      color: var(--primary-color);
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
-
-    .event-card p {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin-bottom: 6px;
-    }
+    .event-card h3 { font-family: var(--font-title); font-size: 2.1rem; color: var(--primary-color); font-weight: 400; margin-bottom: 10px; }
+    .event-card p { font-size: 0.9rem; line-height: 1.6; margin-bottom: 6px; }
 
     .btn-outline {
       display: inline-block;
@@ -353,22 +277,9 @@
       background: transparent;
     }
 
-    /* Gallery */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gallery-grid img { width: 100%; height: 175px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(128,128,128,0.2); }
 
-    .gallery-grid img {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid rgba(128,128,128,0.2);
-    }
-
-    /* Gift */
     .gift-card {
       padding: 18px;
       border-radius: 14px;
@@ -377,7 +288,6 @@
       background: rgba(128,128,128,0.04);
     }
 
-    /* Floating Music & Badge */
     .music-btn {
       position: fixed;
       bottom: 20px;
@@ -405,7 +315,7 @@
       top: 12px;
       left: 12px;
       z-index: 800;
-      background: rgba(0,0,0,0.65);
+      background: rgba(0,0,0,0.72);
       color: #fff;
       padding: 6px 12px;
       border-radius: 999px;
@@ -414,31 +324,28 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Reveal Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: all 0.75s ease;
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
+    /* Hidden YouTube Audio Player */
+    #yt-audio-container {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
     }
 
-    /* Particle Canvas */
-    #particle-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 850;
-    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: all 0.75s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    #particle-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 850; }
   </style>
 </head>
 <body>
   <canvas id="particle-canvas"></canvas>
-  <a href="katalog.html" class="tpl-badge" id="tpl-badge">🎨 Pilih Template</a>
+  <div id="yt-audio-container"><div id="yt-player"></div></div>
+  <a href="katalog.html" class="tpl-badge" id="tpl-badge">🎨 Ganti Template</a>
 
-  <!-- Cover Screen -->
   <div class="cover-screen" id="cover-screen">
     <div class="cover-content">
       <div class="cover-subtitle">The Wedding Of</div>
@@ -451,7 +358,6 @@
     </div>
   </div>
 
-  <!-- Main Split Layout -->
   <div class="app-wrapper">
     <div class="left-panel" id="left-panel">
       <div class="left-caption">
@@ -461,8 +367,8 @@
     </div>
 
     <main class="right-panel">
-      <!-- Hero -->
       <section class="hero-section reveal active">
+        <div id="ornament-top"></div>
         <span class="section-tag">Walimatul Ursy</span>
         <div class="hero-frame">
           <img id="hero-photo" src="" alt="Mempelai" />
@@ -472,7 +378,6 @@
         <p class="quote-text" id="quote-text"></p>
       </section>
 
-      <!-- Couple -->
       <section class="reveal">
         <span class="section-tag">Mempelai</span>
         <h2 class="section-title">Assalamu'alaikum Wr. Wb.</h2>
@@ -495,7 +400,6 @@
         </div>
       </section>
 
-      <!-- Countdown -->
       <section class="reveal">
         <span class="section-tag">Menuju Hari Bahagia</span>
         <h2 class="section-title">Hitung Mundur</h2>
@@ -507,21 +411,18 @@
         </div>
       </section>
 
-      <!-- Events -->
       <section class="reveal">
         <span class="section-tag">Rangkaian Acara</span>
         <h2 class="section-title">Waktu &amp; Tempat</h2>
         <div id="events-container"></div>
       </section>
 
-      <!-- Gallery -->
       <section class="reveal">
         <span class="section-tag">Momen Bahagia</span>
         <h2 class="section-title">Galeri Foto</h2>
         <div class="gallery-grid" id="gallery-container"></div>
       </section>
 
-      <!-- Gift -->
       <section class="reveal">
         <span class="section-tag">Tanda Kasih</span>
         <h2 class="section-title">Amplop Digital</h2>
@@ -531,7 +432,6 @@
         <div id="gifts-container"></div>
       </section>
 
-      <!-- Footer -->
       <section style="padding:32px 20px; border-bottom:none;">
         <p style="font-size:0.85rem; opacity:0.8;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
         <h3 class="section-title" style="margin-top:14px; font-size:2.2rem;" id="footer-names">Andi &amp; Siti</h3>
@@ -547,32 +447,65 @@
     const clientSlug = params.get("u");
     const overrideTpl = params.get("tpl");
     const guestParam = params.get("to");
+    const overrideYt = params.get("yt");
 
-    if (guestParam) {
-      document.getElementById("guest-name").textContent = guestParam;
-    }
+    if (guestParam) document.getElementById("guest-name").textContent = guestParam;
 
     let isPlaying = false;
+    let ytPlayer = null;
+    let ytVideoId = overrideYt || "";
     const audioEl = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
 
+    const ornamentSvgs = {
+      "javanese-gunungan": `<svg class="ornament-svg" viewBox="0 0 100 40"><path d="M50 2 L68 24 L60 38 L40 38 L32 24 Z M50 8 L40 24 L45 34 L55 34 L60 24 Z"/></svg>`,
+      "islamic-arch": `<svg class="ornament-svg" viewBox="0 0 100 40"><path d="M50 3 C65 15 72 25 72 38 L28 38 C28 25 35 15 50 3 Z M50 10 C40 19 36 26 36 34 L64 34 C64 26 60 19 50 10 Z"/></svg>`,
+      "floral-corner": `<svg class="ornament-svg" viewBox="0 0 100 40"><circle cx="50" cy="20" r="6"/><circle cx="36" cy="20" r="4"/><circle cx="64" cy="20" r="4"/><path d="M15 20 Q32 8 50 20 Q68 8 85 20 Q68 32 50 20 Q32 32 15 20 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
+      "gold-frame": `<svg class="ornament-svg" viewBox="0 0 100 40"><rect x="20" y="10" width="60" height="20" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="50,4 56,20 50,36 44,20"/></svg>`,
+      "minimal-line": `<svg class="ornament-svg" viewBox="0 0 100 40"><line x1="15" y1="20" x2="85" y2="20" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="20" r="3"/></svg>`
+    };
+
+    function loadYouTubeAPI(videoId) {
+      if (!videoId) return;
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+
+      window.onYouTubeIframeAPIReady = function () {
+        ytPlayer = new YT.Player("yt-player", {
+          height: "1",
+          width: "1",
+          videoId: videoId,
+          playerVars: { autoplay: 0, loop: 1, playlist: videoId, controls: 0 },
+          events: {
+            onReady: () => {
+              if (isPlaying) ytPlayer.playVideo();
+            }
+          }
+        });
+      };
+    }
+
     function openInvitation() {
       document.getElementById("cover-screen").classList.add("opened");
-      if (audioEl.src) {
-        audioEl.play().then(() => {
-          isPlaying = true;
-          musicBtn.classList.add("spin");
-        }).catch(() => {});
+      isPlaying = true;
+      musicBtn.classList.add("spin");
+
+      if (ytPlayer && typeof ytPlayer.playVideo === "function") {
+        ytPlayer.playVideo();
+      } else if (audioEl.src) {
+        audioEl.play().catch(() => {});
       }
     }
 
     function toggleMusic() {
-      if (!audioEl.src) return;
       if (isPlaying) {
-        audioEl.pause();
+        if (ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo();
+        if (audioEl.src) audioEl.pause();
         musicBtn.classList.remove("spin");
       } else {
-        audioEl.play();
+        if (ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+        else if (audioEl.src) audioEl.play();
         musicBtn.classList.add("spin");
       }
       isPlaying = !isPlaying;
@@ -588,8 +521,7 @@
     function startCountdown(targetDateStr) {
       const target = new Date(targetDateStr + "T08:00:00").getTime();
       setInterval(() => {
-        const now = Date.now();
-        const diff = Math.max(0, target - now);
+        const diff = Math.max(0, target - Date.now());
         document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
         document.getElementById("cd-hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
         document.getElementById("cd-mins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
@@ -634,101 +566,99 @@
     }
 
     async function initApp() {
-      try {
-        const dataUrl = clientSlug ? `clients/${clientSlug}.json` : "data/demo.json";
-        const [dataRes, tplRes] = await Promise.all([
-          fetch(dataUrl).then((r) => (r.ok ? r.json() : fetch("data/demo.json").then((d) => d.json()))),
-          fetch("data/templates.json").then((r) => r.json())
-        ]);
+      const bust = "?v=" + Date.now();
+      const dataUrl = clientSlug ? `clients/${clientSlug}.json${bust}` : `data/demo.json${bust}`;
+      const [dataRes, tplRes] = await Promise.all([
+        fetch(dataUrl).then((r) => (r.ok ? r.json() : fetch(`data/demo.json${bust}`).then((d) => d.json()))),
+        fetch(`data/templates.json${bust}`).then((r) => r.json())
+      ]);
 
-        const tplKeys = Object.keys(tplRes);
-        const chosenTplId = overrideTpl && tplRes[overrideTpl] ? overrideTpl : (dataRes.template_id && tplRes[dataRes.template_id] ? dataRes.template_id : tplKeys[0]);
-        const tpl = tplRes[chosenTplId];
+      const tplKeys = Object.keys(tplRes);
+      const chosenTplId = overrideTpl && tplRes[overrideTpl] ? overrideTpl : (dataRes.template_id && tplRes[dataRes.template_id] ? dataRes.template_id : tplKeys[0]);
+      const tpl = tplRes[chosenTplId];
 
-        // Terapkan Tema & Font
-        const root = document.documentElement;
-        root.style.setProperty("--bg-color", tpl.colors.bg);
-        root.style.setProperty("--surface-color", tpl.colors.surface);
-        root.style.setProperty("--primary-color", tpl.colors.primary);
-        root.style.setProperty("--accent-color", tpl.colors.accent);
-        root.style.setProperty("--text-color", tpl.colors.text);
-        root.style.setProperty("--font-title", `'${tpl.fonts.title}', cursive`);
-        root.style.setProperty("--font-body", `'${tpl.fonts.body}', serif`);
-        document.body.className = `layout-${tpl.layout}`;
+      const root = document.documentElement;
+      root.style.setProperty("--bg-color", tpl.colors.bg);
+      root.style.setProperty("--surface-color", tpl.colors.surface);
+      root.style.setProperty("--primary-color", tpl.colors.primary);
+      root.style.setProperty("--accent-color", tpl.colors.accent);
+      root.style.setProperty("--text-color", tpl.colors.text);
+      root.style.setProperty("--font-title", `'${tpl.fonts.title}', cursive`);
+      root.style.setProperty("--font-body", `'${tpl.fonts.body}', serif`);
+      document.body.className = `layout-${tpl.layout}`;
 
-        const fontQuery = `family=${tpl.fonts.title.replace(/ /g, "+")}&family=${tpl.fonts.body.replace(/ /g, "+")}:wght@400;600`;
-        document.getElementById("dynamic-fonts").href = `https://fonts.googleapis.com/css2?${fontQuery}&display=swap`;
-        document.getElementById("tpl-badge").textContent = `🎨 ${tpl.name} (Ganti)`;
+      document.getElementById("ornament-top").style.color = tpl.colors.accent;
+      document.getElementById("ornament-top").innerHTML = ornamentSvgs[tpl.ornament] || "";
 
-        // Isi Data Pengantin
-        const pairTitle = `${dataRes.groom.nickname} & ${dataRes.bride.nickname}`;
-        document.title = `Undangan Pernikahan ${pairTitle}`;
-        document.getElementById("cover-names").textContent = pairTitle;
-        document.getElementById("left-names").textContent = pairTitle;
-        document.getElementById("hero-names").textContent = pairTitle;
-        document.getElementById("footer-names").textContent = pairTitle;
+      const fontQuery = `family=${tpl.fonts.title.replace(/ /g, "+")}&family=${tpl.fonts.body.replace(/ /g, "+")}:wght@400;600`;
+      document.getElementById("dynamic-fonts").href = `https://fonts.googleapis.com/css2?${fontQuery}&display=swap`;
+      document.getElementById("tpl-badge").textContent = `🎨 ${tpl.name} (Ganti)`;
 
-        document.getElementById("cover-screen").style.backgroundImage = `url('${dataRes.photos.cover}')`;
-        document.getElementById("left-panel").style.backgroundImage = `url('${dataRes.photos.cover}')`;
-        document.getElementById("hero-photo").src = dataRes.photos.cover;
-        document.getElementById("quote-text").textContent = dataRes.quote;
+      const pairTitle = `${dataRes.groom.nickname} & ${dataRes.bride.nickname}`;
+      document.title = `Undangan Pernikahan ${pairTitle}`;
+      document.getElementById("cover-names").textContent = pairTitle;
+      document.getElementById("left-names").textContent = pairTitle;
+      document.getElementById("hero-names").textContent = pairTitle;
+      document.getElementById("footer-names").textContent = pairTitle;
 
-        document.getElementById("groom-photo").src = dataRes.photos.groom;
-        document.getElementById("groom-fullname").textContent = dataRes.groom.fullname;
-        document.getElementById("groom-parents").textContent = dataRes.groom.parents;
+      const coverImg = (!clientSlug && tpl.sample_cover) ? tpl.sample_cover : dataRes.photos.cover;
+      document.getElementById("cover-screen").style.backgroundImage = `url('${coverImg}')`;
+      document.getElementById("left-panel").style.backgroundImage = `url('${coverImg}')`;
+      document.getElementById("hero-photo").src = coverImg;
+      document.getElementById("quote-text").textContent = dataRes.quote;
 
-        document.getElementById("bride-photo").src = dataRes.photos.bride;
-        document.getElementById("bride-fullname").textContent = dataRes.bride.fullname;
-        document.getElementById("bride-parents").textContent = dataRes.bride.parents;
+      document.getElementById("groom-photo").src = dataRes.photos.groom;
+      document.getElementById("groom-fullname").textContent = dataRes.groom.fullname;
+      document.getElementById("groom-parents").textContent = dataRes.groom.parents;
 
-        if (dataRes.events && dataRes.events.length > 0) {
-          document.getElementById("hero-date").textContent = dataRes.events[0].date_display;
-          startCountdown(dataRes.events[0].date);
+      document.getElementById("bride-photo").src = dataRes.photos.bride;
+      document.getElementById("bride-fullname").textContent = dataRes.bride.fullname;
+      document.getElementById("bride-parents").textContent = dataRes.bride.parents;
 
-          const evHtml = dataRes.events.map((ev) => `
-            <div class="event-card">
-              <h3>${ev.title}</h3>
-              <p><strong>${ev.date_display}</strong></p>
-              <p>Pukul ${ev.time}</p>
-              <p style="margin-top:8px;"><strong>${ev.venue}</strong><br/>${ev.address}</p>
-              <a class="btn-outline" href="${ev.maps_url}" target="_blank">📍 Buka Google Maps</a>
-            </div>
-          `).join("");
-          document.getElementById("events-container").innerHTML = evHtml;
-        }
-
-        if (dataRes.photos.gallery) {
-          document.getElementById("gallery-container").innerHTML = dataRes.photos.gallery
-            .map((url) => `<img src="${url}" loading="lazy" alt="Galeri" />`)
-            .join("");
-        }
-
-        if (dataRes.gifts) {
-          document.getElementById("gifts-container").innerHTML = dataRes.gifts.map((g) => `
-            <div class="gift-card">
-              <strong>${g.bank}</strong>
-              <p style="font-size:1.15rem; margin:6px 0; font-weight:600;">${g.number}</p>
-              <small>a.n. ${g.holder}</small><br/>
-              <button class="btn-outline" onclick="copyText('${g.number}', this)">📋 Salin Rekening</button>
-            </div>
-          `).join("");
-        }
-
-        if (dataRes.music_url) {
-          audioEl.src = dataRes.music_url;
-        }
-
-        initParticles(tpl.particle, tpl.colors.accent);
-      } catch (err) {
-        console.error("Gagal memuat undangan:", err);
+      if (dataRes.events && dataRes.events.length > 0) {
+        document.getElementById("hero-date").textContent = dataRes.events[0].date_display;
+        startCountdown(dataRes.events[0].date);
+        document.getElementById("events-container").innerHTML = dataRes.events.map((ev) => `
+          <div class="event-card">
+            <h3>${ev.title}</h3>
+            <p><strong>${ev.date_display}</strong></p>
+            <p>Pukul ${ev.time}</p>
+            <p style="margin-top:8px;"><strong>${ev.venue}</strong><br/>${ev.address}</p>
+            <a class="btn-outline" href="${ev.maps_url}" target="_blank">📍 Buka Google Maps</a>
+          </div>
+        `).join("");
       }
+
+      if (dataRes.photos.gallery) {
+        document.getElementById("gallery-container").innerHTML = dataRes.photos.gallery
+          .map((url) => `<img src="${url}" loading="lazy" alt="Galeri" />`)
+          .join("");
+      }
+
+      if (dataRes.gifts) {
+        document.getElementById("gifts-container").innerHTML = dataRes.gifts.map((g) => `
+          <div class="gift-card">
+            <strong>${g.bank}</strong>
+            <p style="font-size:1.15rem; margin:6px 0; font-weight:600;">${g.number}</p>
+            <small>a.n. ${g.holder}</small><br/>
+            <button class="btn-outline" onclick="copyText('${g.number}', this)">📋 Salin Rekening</button>
+          </div>
+        `).join("");
+      }
+
+      // Prioritaskan YouTube ID jika dipilih pelanggan, jika tidak pakai MP3
+      const finalYt = ytVideoId || dataRes.youtube_id;
+      if (finalYt) {
+        loadYouTubeAPI(finalYt);
+      } else if (dataRes.music_url) {
+        audioEl.src = dataRes.music_url;
+      }
+
+      initParticles(tpl.particle, tpl.colors.accent);
     }
 
-    // Scroll Reveal Observer
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) e.target.classList.add("active");
-      });
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("active"); });
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
