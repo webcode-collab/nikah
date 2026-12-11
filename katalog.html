@@ -3,68 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog 5.000 Desain Struktur &amp; Tema Undangan</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" />
+  <title>Katalog 5.000 Cover Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" />
   <script src="js/theme-engine.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f172a; color: #f8fafc; padding: 24px 16px 60px; }
-    .container { max-width: 1180px; margin: 0 auto; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      padding: 24px 16px 70px;
+    }
+    .container { max-width: 1240px; margin: 0 auto; }
+
     .header { text-align: center; margin-bottom: 24px; }
-    .header h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    .header h1 { font-size: 1.85rem; margin-bottom: 6px; }
     .header p { color: #94a3b8; font-size: 0.9rem; }
 
     .controls {
       display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
-      background: #1e293b; padding: 16px; border-radius: 16px; border: 1px solid #334155; margin-bottom: 20px;
+      background: #1e293b; padding: 16px; border-radius: 16px; border: 1px solid #334155;
+      margin-bottom: 24px;
     }
     .controls input, .controls select {
       background: #0f172a; color: #f8fafc; border: 1px solid #334155;
       padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-family: inherit;
     }
+    .controls input { min-width: 240px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    /* Grid Kartu Cover */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
     .tpl-card {
-      background: #1e293b; border: 1px solid #334155; border-radius: 16px;
-      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .tpl-card:hover { transform: translateY(-4px); border-color: #eab308; }
+    .tpl-card:hover {
+      transform: translateY(-6px);
+      border-color: #eab308;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
 
-    .preview-banner {
-      height: 155px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    /* MOCKUP COVER SAMPUL UNDANGAN (ASPEK RASIO PORTRAIT) */
+    .cover-stage {
+      position: relative;
+      height: 365px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      background-size: cover;
+      background-position: center;
     }
-    .mini-frame {
-      width: 66px; height: 86px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-      font-size: 0.72rem; font-weight: 700; box-shadow: 0 8px 18px rgba(0,0,0,0.28);
+    .cover-stage.dark-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.78) 100%);
     }
-    .tpl-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .tpl-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
-    .tpl-meta { font-size: 0.75rem; color: #94a3b8; line-height: 1.45; margin-bottom: 12px; }
+
+    .stage-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 5;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      color: #f8fafc;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Variasi Wadah Mini Cover di Katalog */
+    .mc-inner { position: relative; z-index: 2; width: 100%; }
+
+    .mc-arch {
+      color: #fff;
+      padding: 36px 14px 20px;
+      border: 2px solid var(--acc);
+      border-radius: 140px 140px 12px 12px;
+      background: rgba(12, 10, 8, 0.52);
+      backdrop-filter: blur(4px);
+    }
+    .mc-ukir {
+      color: #fff;
+      padding: 24px 14px;
+      border: 3px double var(--acc);
+      outline: 1px solid var(--acc);
+      outline-offset: -7px;
+      background: rgba(24, 14, 8, 0.72);
+    }
+    .mc-editorial {
+      background: var(--surf);
+      color: var(--txt);
+      width: 100%;
+      text-align: left;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    }
+    .mc-leaf {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--txt);
+      padding: 22px 14px;
+      border-radius: 44px 6px 44px 6px;
+      border: 2px solid var(--pri);
+    }
+    .mc-glass {
+      color: #fff;
+      padding: 22px 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+    }
+    .mc-octagon {
+      color: #fff;
+      padding: 26px 14px;
+      background: rgba(10, 15, 28, 0.72);
+      clip-path: polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%);
+    }
+    .mc-polaroid {
+      background: #fff;
+      color: #1e293b;
+      padding: 10px 10px 16px;
+      transform: rotate(-2.5deg);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.4);
+    }
+
+    .mc-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.05rem;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+    .mc-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--pri);
+      color: #fff;
+      border: 1px solid var(--acc);
+      text-decoration: none;
+    }
+
+    /* Info Bawah Kartu */
+    .tpl-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      background: #1e293b;
+    }
+    .tpl-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 3px; color: #f8fafc; }
+    .tpl-meta { font-size: 0.74rem; color: #94a3b8; line-height: 1.4; margin-bottom: 12px; }
 
     .actions { display: flex; gap: 8px; }
-    .btn { flex: 1; text-align: center; padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; text-decoration: none; }
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
     .btn-prev { background: #334155; color: #fff; }
     .btn-use { background: #eab308; color: #0f172a; }
 
-    .pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
-    .page-btn { background: #1e293b; color: #eab308; border: 1px solid #334155; padding: 9px 18px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      background: #1e293b;
+      color: #eab308;
+      border: 1px solid #334155;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
     .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>🎨 Katalog <span id="total-count" style="color:#eab308;">5.000</span> Desain Struktur &amp; Tema Unik</h1>
-      <p>Setiap nomor memiliki kombinasi Sampul, Bentuk Bingkai Foto, Ornamen SVG, Susunan Halaman &amp; Transisi yang berbeda.</p>
+      <h1>💍 Katalog <span id="total-count" style="color:#eab308;">5.000</span> Cover Undangan Digital</h1>
+      <p>Pilih tampilan sampul undangan favorit Anda — klik <strong>Demo</strong> untuk melihat animasi penuh atau <strong>Pakai Desain</strong>.</p>
     </div>
 
     <div class="controls">
-      <input type="text" id="search-input" placeholder="Cari nomor / nama / bentuk (misal: 0125, Kubah, Ukir)..." oninput="resetAndRender()" />
-      <select id="cover-filter" onchange="resetAndRender()">
-        <option value="ALL">Semua Model Sampul</option>
+      <input type="text" id="search-input" placeholder="Cari tema / warna / nomor (misal: Gold, Nusantara, 0088)..." oninput="resetAndRender()" />
+      <select id="cat-filter" onchange="resetAndRender()">
+        <option value="ALL">Semua Kategori Nuansa</option>
+        <option value="Floral & Watercolor">Floral &amp; Watercolor</option>
+        <option value="Royal & Luxury">Royal &amp; Luxury</option>
+        <option value="Adat & Nusantara">Adat &amp; Nusantara</option>
+        <option value="Botanical & Rustic">Botanical &amp; Rustic</option>
+        <option value="Editorial & Minimal">Editorial &amp; Minimal</option>
+        <option value="Modern & Glass">Modern &amp; Glass</option>
       </select>
-      <select id="frame-filter" onchange="resetAndRender()">
-        <option value="ALL">Semua Bentuk Bingkai Foto</option>
+      <select id="cover-filter" onchange="resetAndRender()">
+        <option value="ALL">Semua Bentuk Sampul Cover</option>
       </select>
     </div>
 
@@ -85,22 +250,68 @@
       covSel.innerHTML += `<option value="${c.id}">${c.label}</option>`;
     });
 
-    const frmSel = document.getElementById("frame-filter");
-    ThemeEngine.FRAME_SHAPES.forEach((f) => {
-      frmSel.innerHTML += `<option value="${f.id}">${f.label}</option>`;
-    });
+    function buildCoverPreviewHtml(t) {
+      const c = t.colors;
+      const covId = t.cover.id;
+      const photo = t.coverPhoto;
+      const vars = `--pri:${c.primary}; --acc:${c.accent}; --surf:${c.surface}; --txt:${c.text};`;
 
-    function getMiniFrameStyle(frameId, surface, accent) {
-      let extra = "border-radius: 12px;";
-      if (frameId === "circle-halo") extra = "border-radius: 50%;";
-      else if (frameId === "arch-dome") extra = "border-radius: 50px 50px 6px 6px;";
-      else if (frameId === "double-heritage") extra = `border-radius: 4px; border: 4px double ${accent};`;
-      else if (frameId === "sharp-editorial") extra = "border-radius: 0;";
-      else if (frameId === "organic-petal") extra = "border-radius: 32px 4px 32px 4px;";
-      else if (frameId === "octagon-cut") extra = "clip-path: polygon(18% 0%, 82% 0%, 100% 18%, 100% 82%, 82% 100%, 18% 100%, 0% 82%, 0% 18%);";
-      else if (frameId === "pill-capsule") extra = "border-radius: 50px;";
-      else if (frameId === "shield-crest") extra = "clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);";
-      return `background:${surface}; border:2px solid ${accent}; ${extra}`;
+      if (covId === "oval-monogram" || covId === "ring-halo") {
+        const isRing = covId === "ring-halo";
+        return `
+          <div class="cover-stage" style="${vars} background: radial-gradient(circle at top, ${c.primary} 0%, ${c.surface} 62%); color:${c.text};">
+            <span class="stage-badge">${t.cover.label}</span>
+            <div class="mc-inner">
+              <img src="${photo}" style="width:${isRing ? '132px' : '118px'}; height:${isRing ? '132px' : '152px'}; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 0 0 3px ${c.accent}, 0 10px 22px rgba(0,0,0,0.2); margin-bottom:8px;" />
+              <div style="font-size:1.45rem; font-weight:700; color:${c.primary}; line-height:1;">M &amp; Y</div>
+              <div style="font-size:0.85rem; font-weight:700; margin:3px 0;">Mamang &amp; Yuni</div>
+              <div style="font-size:0.65rem; opacity:0.75;">Kepada Yth: Nama Tamu</div>
+              <a href="index.html?tpl=${t.id}" target="_blank" class="mc-btn">📖 Buka Undangan</a>
+            </div>
+          </div>
+        `;
+      }
+
+      if (covId === "editorial-split" || covId === "polaroid-tilt") {
+        const isPol = covId === "polaroid-tilt";
+        return `
+          <div class="cover-stage dark-bg" style="${vars} background-image:url('${photo}');">
+            <span class="stage-badge">${t.cover.label}</span>
+            <div class="mc-inner ${isPol ? 'mc-polaroid' : 'mc-editorial'}">
+              <img src="${photo}" style="width:100%; height:155px; object-fit:cover; display:block;" />
+              <div style="padding:${isPol ? '10px 4px 2px' : '14px 16px 16px'};">
+                <div style="font-size:0.58rem; letter-spacing:2px; font-weight:700; color:${c.primary};">THE WEDDING OF</div>
+                <div class="mc-names" style="font-size:1.85rem; margin:2px 0;">Mamang &amp; Yuni</div>
+                <div style="font-size:0.66rem; opacity:0.75;">Kepada Yth: <strong>Nama Tamu</strong></div>
+                <a href="index.html?tpl=${t.id}" target="_blank" class="mc-btn" style="border-radius:3px;">BUKA UNDANGAN →</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const mapClass = {
+        "royal-arch": "mc-arch",
+        "double-ukir": "mc-ukir",
+        "leaf-asymmetric": "mc-leaf",
+        "glass-floating": "mc-glass",
+        "octagon-crest": "mc-octagon",
+        "envelope-seal": "mc-leaf"
+      };
+      const cls = mapClass[covId] || "mc-arch";
+
+      return `
+        <div class="cover-stage dark-bg" style="${vars} background-image:url('${photo}');">
+          <span class="stage-badge">${t.cover.label}</span>
+          <div class="mc-inner ${cls}">
+            <div style="font-size:0.6rem; letter-spacing:2.5px; text-transform:uppercase; opacity:0.88;">The Wedding Of</div>
+            <div class="mc-names">Mamang &amp; Yuni</div>
+            <div style="font-size:0.65rem; opacity:0.85;">Kepada Yth:</div>
+            <div style="font-size:0.8rem; font-weight:700; margin:2px 0 6px;">Bapak/Ibu/Saudara/i</div>
+            <a href="index.html?tpl=${t.id}" target="_blank" class="mc-btn">✉️ Buka Undangan</a>
+          </div>
+        </div>
+      `;
     }
 
     let currentPage = 1;
@@ -109,14 +320,14 @@
 
     function buildFilteredList() {
       const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const cat = document.getElementById("cat-filter").value;
       const cov = covSel.value;
-      const frm = frmSel.value;
 
       filteredList = [];
       for (let i = 1; i <= ThemeEngine.TOTAL_THEMES; i++) {
         const t = ThemeEngine.getThemeByIndex(i);
+        if (cat !== "ALL" && t.category !== cat) continue;
         if (cov !== "ALL" && t.cover.id !== cov) continue;
-        if (frm !== "ALL" && t.frame.id !== frm) continue;
         if (q && !t.name.toLowerCase().includes(q) && !t.dnaSummary.toLowerCase().includes(q) && !t.id.includes(q)) continue;
         filteredList.push(t);
       }
@@ -129,30 +340,22 @@
 
       document.getElementById("catalog-grid").innerHTML = slice.map((t) => `
         <div class="tpl-card">
-          <div class="preview-banner" style="background: linear-gradient(135deg, ${t.colors.bg} 0%, ${t.colors.primary} 100%);">
-            <div class="mini-frame" style="${getMiniFrameStyle(t.frame.id, t.colors.surface, t.colors.accent)}; color:${t.colors.primary};">
-              M &amp; Y
-            </div>
-            <div style="flex:1; color:#fff; font-size:0.74rem; line-height:1.45;">
-              <div style="background:rgba(0,0,0,0.4); padding:4px 8px; border-radius:6px; margin-bottom:4px;">🚪 ${t.cover.label}</div>
-              <div style="background:rgba(0,0,0,0.4); padding:4px 8px; border-radius:6px;">🖼️ ${t.frame.label}</div>
-            </div>
-          </div>
+          ${buildCoverPreviewHtml(t)}
           <div class="tpl-body">
             <div>
               <div class="tpl-title">${t.name}</div>
-              <div class="tpl-meta">Ornamen: ${t.ornament.label} • Efek: ${t.cover.exit} • Partikel: ${t.particle}</div>
+              <div class="tpl-meta">${t.category} • Frame: ${t.frame.label}</div>
             </div>
             <div class="actions">
-              <a class="btn btn-prev" href="index.html?tpl=${t.id}" target="_blank">👁️ Demo</a>
-              <a class="btn btn-use" href="builder.html?tpl=${t.id}">✏️ Pakai</a>
+              <a class="btn btn-prev" href="index.html?tpl=${t.id}" target="_blank">👁️ Demo Penuh</a>
+              <a class="btn btn-use" href="builder.html?tpl=${t.id}">✏️ Pakai Desain</a>
             </div>
           </div>
         </div>
       `).join("");
 
       document.getElementById("page-info").textContent =
-        `Halaman ${currentPage} dari ${totalPages} (${filteredList.length.toLocaleString("id-ID")} desain)`;
+        `Halaman ${currentPage} dari ${totalPages} (${filteredList.length.toLocaleString("id-ID")} cover undangan)`;
       document.getElementById("prev-btn").disabled = currentPage <= 1;
       document.getElementById("next-btn").disabled = currentPage >= totalPages;
     }
