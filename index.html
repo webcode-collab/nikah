@@ -7,11 +7,11 @@
   <link id="dynamic-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" />
   <style>
     :root {
-      --bg-color: #3B0A11;
-      --surface-color: #FFFDF9;
-      --primary-color: #7A1C24;
-      --accent-color: #D4AF37;
-      --text-color: #2B181A;
+      --bg-color: #5A1829;
+      --surface-color: #FFFDFD;
+      --primary-color: #7A1C33;
+      --accent-color: #B76E79;
+      --text-color: #2D141B;
       --font-title: 'Great Vibes', cursive;
       --font-body: 'Playfair Display', serif;
     }
@@ -25,31 +25,24 @@
       overflow-x: hidden;
     }
 
-    /* Keyframes Animasi & Transisi */
     @keyframes kenBurns {
       0% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.1) translate(-1.5%, -1%); }
+      50% { transform: scale(1.09) translate(-1%, -1%); }
       100% { transform: scale(1) translate(0, 0); }
     }
-
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-7px) rotate(1.5deg); }
     }
-
-    @keyframes swayCorner {
+    @keyframes swayFloral {
       0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(5deg) scale(1.05); }
+      50% { transform: rotate(3.5deg) scale(1.03); }
     }
-
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); transform: scale(1); }
-      50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); transform: scale(1.04); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(183, 110, 121, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 0 12px rgba(183, 110, 121, 0); transform: scale(1.03); }
     }
-
-    @keyframes spinSlow {
-      100% { transform: rotate(360deg); }
-    }
+    @keyframes spinSlow { 100% { transform: rotate(360deg); } }
 
     .app-wrapper { display: flex; min-height: 100vh; width: 100%; }
 
@@ -62,14 +55,13 @@
       overflow: hidden;
     }
 
-    /* Transisi Crossfade Slideshow Panel Kiri */
     .left-bg-img {
       position: absolute;
       inset: 0;
       background-size: cover;
       background-position: center;
       animation: kenBurns 20s ease-in-out infinite;
-      transition: background-image 1.4s ease-in-out, opacity 1.2s ease-in-out;
+      transition: background-image 1.4s ease-in-out;
     }
 
     .left-panel::after {
@@ -88,159 +80,149 @@
       color: #fff;
       animation: floatSlow 6s ease-in-out infinite;
     }
-
-    .left-caption p {
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      font-size: 0.85rem;
-      color: var(--accent-color);
-      margin-bottom: 8px;
-    }
-
-    .left-caption h1 {
-      font-family: var(--font-title);
-      font-size: 4.3rem;
-      font-weight: 400;
-      line-height: 1.1;
-    }
+    .left-caption p { letter-spacing: 3px; text-transform: uppercase; font-size: 0.85rem; color: var(--accent-color); margin-bottom: 8px; }
+    .left-caption h1 { font-family: var(--font-title); font-size: 4.3rem; font-weight: 400; line-height: 1.1; }
 
     .right-panel {
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       margin: 0 auto;
       background-color: var(--surface-color);
       min-height: 100vh;
       position: relative;
-      box-shadow: 0 0 40px rgba(0,0,0,0.45);
+      box-shadow: 0 0 45px rgba(0,0,0,0.45);
       overflow: hidden;
-      padding-bottom: 70px;
+      padding-bottom: 80px;
     }
 
     @media (min-width: 960px) {
       .left-panel { display: block; }
-      .right-panel { margin: 0; width: 480px; flex-shrink: 0; }
-      body.layout-full-center .left-panel { display: none; }
-      body.layout-full-center .right-panel { margin: 0 auto; max-width: 540px; }
+      .right-panel { margin: 0; width: 490px; flex-shrink: 0; }
+      body.cover-watercolor .left-panel,
+      body.layout-modern-magazine .left-panel { display: none; }
+      body.cover-watercolor .right-panel,
+      body.layout-modern-magazine .right-panel { margin: 0 auto; max-width: 520px; }
     }
 
-    /* Ornamen SVG Sudut */
-    .corner-deco {
-      position: absolute;
-      width: 95px;
-      height: 95px;
-      pointer-events: none;
-      opacity: 0.25;
-      color: var(--accent-color);
-      animation: swayCorner 7s ease-in-out infinite;
-    }
-    .corner-tl { top: 8px; left: 8px; }
-    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
-
-    .ornament-svg {
-      width: 115px;
-      height: 42px;
-      margin: 0 auto 10px;
-      display: block;
-      fill: var(--accent-color);
-      animation: floatSlow 4.5s ease-in-out infinite;
-    }
-
-    /* Transisi Tirai Pembuka (3D Curtain Reveal) */
+    /* ==================== VARIASI GAYA COVER ==================== */
     .cover-screen {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background-size: cover;
-      background-position: center;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
-      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.1s ease, filter 1.1s ease;
-    }
-
-    .cover-screen::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.84) 100%);
+      padding: 20px;
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease, filter 1s ease;
+      background-size: cover;
+      background-position: center;
     }
 
     .cover-screen.opened {
-      transform: translateY(-100%) scale(1.12);
+      transform: translateY(-100%) scale(1.08);
       opacity: 0;
-      filter: blur(10px);
+      filter: blur(8px);
       pointer-events: none;
     }
 
-    .cover-content {
+    /* Gaya 1: Watercolor Floral & Monogram (Persis Referensi Mehnikah) */
+    .cover-screen.style-watercolor {
+      background-image: none !important;
+      background-color: var(--surface-color);
+      color: var(--text-color);
+    }
+    .watercolor-top-splash {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 36vh;
+      background: radial-gradient(ellipse at top, var(--primary-color) 0%, var(--accent-color) 55%, transparent 80%);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .watercolor-bottom-floral {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 130px;
+      pointer-events: none;
+      opacity: 0.9;
+      animation: swayFloral 6s ease-in-out infinite;
+    }
+    .monogram-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0 6px;
+      font-family: var(--font-body);
+    }
+    .monogram-letter {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      line-height: 1;
+    }
+    .monogram-letter.second { margin-top: 18px; }
+    .oval-cover-photo {
+      width: 175px;
+      height: 230px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      margin: 0 auto 10px;
+      position: relative;
+      z-index: 2;
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Gaya 2: Glass Card & Kubah */
+    .cover-screen.style-glass::before,
+    .cover-screen.style-arch::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.82) 100%);
+    }
+    .cover-box-dark {
       position: relative;
       z-index: 2;
       color: #fff;
-      max-width: 420px;
+      max-width: 410px;
       width: 100%;
-      padding: 36px 24px;
-      border: 1px solid rgba(255,255,255,0.28);
+      padding: 34px 24px;
+      border: 1px solid rgba(255,255,255,0.3);
       border-radius: 24px;
       backdrop-filter: blur(8px);
-      background: rgba(0,0,0,0.34);
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      background: rgba(0,0,0,0.35);
     }
-
-    .cover-screen.opened .cover-content {
-      transform: scale(0.85) translateY(-40px);
-      opacity: 0;
+    .cover-screen.style-arch .cover-box-dark {
+      border-radius: 200px 200px 24px 24px;
+      padding-top: 52px;
+      border: 2px solid var(--accent-color);
     }
-
-    .cover-subtitle {
-      font-size: 0.8rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent-color);
-      margin-bottom: 12px;
-    }
-
-    .cover-names {
-      font-family: var(--font-title);
-      font-size: 3.4rem;
-      line-height: 1.15;
-      margin: 12px 0 20px;
-    }
-
-    .guest-box {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 24px;
-    }
-
-    .guest-box small { display: block; font-size: 0.78rem; opacity: 0.85; margin-bottom: 4px; }
-    .guest-box strong { font-size: 1.15rem; color: #fff; }
 
     .btn-open {
       background-color: var(--primary-color);
       color: #fff;
       border: 1px solid var(--accent-color);
-      padding: 13px 30px;
+      padding: 12px 28px;
       border-radius: 999px;
       font-family: var(--font-body);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       animation: pulseGlow 2.4s infinite;
-      transition: transform 0.3s ease;
+      margin-top: 10px;
     }
-    .btn-open:active { transform: scale(0.94); }
 
+    /* ==================== SECTION STYLES ==================== */
     section {
-      padding: 58px 26px;
+      padding: 54px 24px;
       text-align: center;
       position: relative;
       border-bottom: 1px solid rgba(128,128,128,0.14);
     }
 
-    /* Garis Pemisah Transisi Antar Section */
     section::after {
       content: "✦";
       position: absolute;
@@ -254,190 +236,266 @@
     }
 
     .section-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       letter-spacing: 2.5px;
       text-transform: uppercase;
       color: var(--accent-color);
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: block;
     }
 
     .section-title {
       font-family: var(--font-title);
-      font-size: 2.7rem;
+      font-size: 2.65rem;
       color: var(--primary-color);
       font-weight: 400;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       line-height: 1.2;
     }
 
-    .hero-section { padding: 52px 24px 58px; }
-
+    /* Hero Frame Variasi */
     .hero-frame {
-      width: 225px;
-      height: 295px;
-      margin: 0 auto 24px;
+      width: 215px;
+      height: 280px;
+      margin: 0 auto 20px;
       overflow: hidden;
       border: 3px solid var(--accent-color);
-      box-shadow: 0 14px 34px rgba(0,0,0,0.18);
-      border-radius: 20px;
-      position: relative;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.16);
+      border-radius: 50%;
     }
+    body.layout-split-editorial .hero-frame { border-radius: 20px; }
+    body.layout-royal-arch-luxury .hero-frame { border-radius: 140px 140px 16px 16px; }
+    body.layout-modern-magazine .hero-frame { border-radius: 6px; width: 260px; height: 220px; }
 
-    body.layout-split-arch .hero-frame { border-radius: 140px 140px 18px 18px; }
-    body.layout-split-card .hero-frame { border-radius: 50%; width: 235px; height: 235px; }
-    body.layout-full-center .hero-frame { border-radius: 8px; border-width: 5px; }
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; animation: kenBurns 16s ease-in-out infinite; }
 
-    .hero-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      animation: kenBurns 16s ease-in-out infinite;
+    /* Variasi Layout Mempelai */
+    .couple-wrapper.side-by-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
     }
-
-    .quote-text { font-style: italic; font-size: 0.92rem; line-height: 1.7; opacity: 0.9; margin-top: 16px; }
+    .couple-wrapper.side-by-side .ampersand { display: none; }
+    .couple-wrapper.side-by-side .couple-card { margin: 0; padding: 16px 10px; }
+    .couple-wrapper.side-by-side .couple-photo { width: 96px; height: 96px; }
+    .couple-wrapper.side-by-side .couple-name { font-size: 1.75rem; }
 
     .couple-card {
-      margin: 24px 0;
-      padding: 22px 16px;
+      margin: 18px 0;
+      padding: 20px 16px;
       border-radius: 18px;
       background: rgba(128,128,128,0.05);
-      border: 1px solid rgba(128,128,128,0.15);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      border: 1px solid rgba(128,128,128,0.16);
     }
-    .couple-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
-
     .couple-photo {
-      width: 124px;
-      height: 124px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--accent-color);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       animation: floatSlow 5s ease-in-out infinite;
     }
+    .couple-name { font-family: var(--font-title); font-size: 2.15rem; color: var(--primary-color); margin-bottom: 6px; }
+    .couple-parents { font-size: 0.83rem; line-height: 1.5; opacity: 0.85; }
+    .ampersand { font-family: var(--font-title); font-size: 2.8rem; color: var(--accent-color); margin: 4px 0; }
 
-    .couple-name { font-family: var(--font-title); font-size: 2.2rem; color: var(--primary-color); margin-bottom: 6px; }
-    .couple-parents { font-size: 0.85rem; line-height: 1.5; opacity: 0.85; }
-    .ampersand {
-      font-family: var(--font-title);
-      font-size: 3rem;
-      color: var(--accent-color);
-      margin: 4px 0;
+    /* Love Story Timeline */
+    .timeline {
+      position: relative;
+      text-align: left;
+      padding-left: 22px;
+      border-left: 2px solid var(--accent-color);
+      margin-top: 16px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+      background: rgba(128,128,128,0.05);
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(128,128,128,0.15);
+    }
+    .timeline-item::before {
+      content: "❤";
+      position: absolute;
+      left: -32px;
+      top: 14px;
+      width: 18px;
+      height: 18px;
+      background: var(--primary-color);
+      color: #fff;
+      font-size: 0.65rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timeline-year {
       display: inline-block;
-      animation: floatSlow 3.5s ease-in-out infinite;
+      background: var(--primary-color);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
 
-    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+    /* Countdown */
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
     .count-box {
       background: var(--primary-color);
       color: #fff;
       padding: 14px 6px;
       border-radius: 14px;
       border: 1px solid var(--accent-color);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .count-box:hover { transform: translateY(-6px) scale(1.06); }
     .count-box span { display: block; font-size: 1.45rem; font-weight: 600; }
-    .count-box small { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
+    .count-box small { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
+    /* Event Cards */
     .event-card {
       background: rgba(128,128,128,0.05);
       border: 1px solid var(--accent-color);
       border-radius: 18px;
-      padding: 24px 18px;
-      margin-bottom: 18px;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      padding: 22px 16px;
+      margin-bottom: 16px;
     }
-    .event-card:hover { transform: translateY(-5px); box-shadow: 0 12px 26px rgba(0,0,0,0.09); }
-
-    .event-card h3 { font-family: var(--font-title); font-size: 2.1rem; color: var(--primary-color); font-weight: 400; margin-bottom: 10px; }
-    .event-card p { font-size: 0.9rem; line-height: 1.6; margin-bottom: 6px; }
+    .event-card h3 { font-family: var(--font-title); font-size: 2.1rem; color: var(--primary-color); font-weight: 400; margin-bottom: 8px; }
+    .event-card p { font-size: 0.88rem; line-height: 1.55; margin-bottom: 5px; }
 
     .btn-outline {
       display: inline-block;
-      margin-top: 12px;
-      padding: 9px 20px;
+      margin-top: 10px;
+      padding: 8px 18px;
       border-radius: 999px;
       border: 1px solid var(--primary-color);
       color: var(--primary-color);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       background: transparent;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
-    .btn-outline:hover { background: var(--primary-color); color: #fff; transform: scale(1.04); }
+    .btn-outline:hover { background: var(--primary-color); color: #fff; }
 
+    /* Gallery Variasi */
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .gallery-grid img {
       width: 100%;
-      height: 175px;
+      height: 165px;
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid rgba(128,128,128,0.2);
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      cursor: pointer;
+      transition: transform 0.4s ease;
     }
-    .gallery-grid img:hover { transform: scale(1.05); box-shadow: 0 10px 22px rgba(0,0,0,0.2); }
+    .gallery-grid img:hover { transform: scale(1.04); }
+    .gallery-grid.featured-top img:first-child { grid-column: span 2; height: 230px; }
+    .gallery-grid.masonry img:nth-child(3n+1) { grid-row: span 2; height: 340px; }
 
-    .gift-card {
+    /* Turut Mengundang */
+    .turut-list {
+      list-style: none;
+      background: rgba(128,128,128,0.05);
+      border-radius: 16px;
       padding: 18px;
+      border: 1px solid rgba(128,128,128,0.15);
+    }
+    .turut-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(128,128,128,0.2);
+      font-size: 0.88rem;
+    }
+    .turut-list li:last-child { border-bottom: none; }
+
+    /* RSVP & Ucapan */
+    .rsvp-form {
+      text-align: left;
+      background: rgba(128,128,128,0.05);
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(128,128,128,0.18);
+      margin-bottom: 18px;
+    }
+    .rsvp-form input, .rsvp-form select, .rsvp-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(128,128,128,0.3);
+      background: var(--surface-color);
+      color: var(--text-color);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    .wish-list {
+      max-height: 260px;
+      overflow-y: auto;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wish-item {
+      background: rgba(128,128,128,0.06);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-left: 3px solid var(--primary-color);
+      font-size: 0.84rem;
+    }
+    .wish-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-color);
+      color: #fff;
+      margin-left: 6px;
+    }
+
+    /* Gift */
+    .gift-card {
+      padding: 16px;
       border-radius: 14px;
       border: 1px dashed var(--accent-color);
       margin-bottom: 12px;
       background: rgba(128,128,128,0.04);
-      transition: transform 0.35s ease;
     }
-    .gift-card:hover { transform: translateY(-3px); }
 
-    /* Navigasi Bawah Melayang dengan Transisi Halus */
+    /* Bottom Nav & Music */
     .bottom-nav {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 880;
       display: flex;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.85);
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.88);
       backdrop-filter: blur(10px);
       padding: 6px 10px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
     }
-
-    @media (min-width: 960px) {
-      .bottom-nav {
-        left: auto;
-        right: 110px;
-        transform: none;
-      }
-    }
-
     .bottom-nav a {
       color: #f8fafc;
       text-decoration: none;
       font-size: 0.72rem;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
-      transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
     }
-
-    .bottom-nav a:hover, .bottom-nav a.nav-active {
-      background: var(--primary-color);
-      color: #fff;
-      transform: translateY(-2px);
-    }
+    .bottom-nav a:hover { background: var(--primary-color); }
 
     .music-btn {
       position: fixed;
-      bottom: 16px;
-      right: 18px;
+      bottom: 14px;
+      right: 16px;
       z-index: 900;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: var(--primary-color);
       color: #fff;
@@ -446,11 +504,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-      transition: transform 0.3s ease;
+      font-size: 1.1rem;
     }
-    .music-btn:hover { transform: scale(1.1); }
     .spin { animation: spinSlow 4s linear infinite; }
 
     .tpl-badge {
@@ -458,56 +513,22 @@
       top: 12px;
       left: 12px;
       z-index: 800;
-      background: rgba(0,0,0,0.72);
+      background: rgba(0,0,0,0.75);
       color: #fff;
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.72rem;
       text-decoration: none;
-      backdrop-filter: blur(4px);
     }
 
-    #yt-audio-container {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0.01;
-      pointer-events: none;
-      bottom: 0;
-      left: 0;
-    }
+    #yt-audio-container { position: fixed; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; bottom: 0; left: 0; }
 
-    /* Sistem Transisi Berurutan (Staggered Multi-Direction Transitions) */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-45px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(45px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-zoom {
-      opacity: 0;
-      transform: scale(0.84);
-      transition: opacity 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .delay-1 { transition-delay: 0.12s; }
-    .delay-2 { transition-delay: 0.26s; }
-    .delay-3 { transition-delay: 0.4s; }
-    .delay-4 { transition-delay: 0.54s; }
-
-    .active {
-      opacity: 1 !important;
-      transform: translate(0, 0) scale(1) !important;
-    }
+    /* Reveal Transitions */
+    .reveal { opacity: 0; transform: translateY(36px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-zoom { opacity: 0; transform: scale(0.86); transition: all 0.85s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .active { opacity: 1 !important; transform: translate(0, 0) scale(1) !important; }
 
     #particle-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 850; }
   </style>
@@ -517,18 +538,8 @@
   <div id="yt-audio-container"><div id="yt-player"></div></div>
   <a href="katalog.html" class="tpl-badge" id="tpl-badge">🎨 Ganti Template</a>
 
-  <!-- Cover Screen dengan Transisi Tirai 3D -->
-  <div class="cover-screen" id="cover-screen">
-    <div class="cover-content">
-      <div class="cover-subtitle">The Wedding Of</div>
-      <div class="cover-names" id="cover-names">Mempelai</div>
-      <div class="guest-box">
-        <small>Kepada Yth. Bapak/Ibu/Saudara/i:</small>
-        <strong id="guest-name">Tamu Undangan</strong>
-      </div>
-      <button class="btn-open" onclick="openInvitation()">✉️ Buka Undangan</button>
-    </div>
-  </div>
+  <!-- Dynamic Cover Screen -->
+  <div class="cover-screen" id="cover-screen"></div>
 
   <div class="app-wrapper">
     <div class="left-panel">
@@ -539,96 +550,16 @@
       </div>
     </div>
 
-    <main class="right-panel">
-      <!-- Hero Section -->
-      <section id="sec-home" class="hero-section">
-        <svg class="corner-deco corner-tl" viewBox="0 0 100 100"><path d="M5 5 C45 5 55 35 90 15 C60 45 45 55 15 90 C35 55 5 45 5 5 Z" fill="currentColor"/></svg>
-        <svg class="corner-deco corner-tr" viewBox="0 0 100 100"><path d="M5 5 C45 5 55 35 90 15 C60 45 45 55 15 90 C35 55 5 45 5 5 Z" fill="currentColor"/></svg>
-
-        <div id="ornament-top" class="reveal"></div>
-        <span class="section-tag reveal delay-1">Walimatul Ursy</span>
-        <div class="hero-frame reveal-zoom delay-2">
-          <img id="hero-photo" src="" alt="Mempelai" />
-        </div>
-        <h2 class="section-title reveal delay-3" id="hero-names">Mempelai</h2>
-        <p id="hero-date" class="reveal delay-3" style="font-weight:600; color:var(--primary-color);"></p>
-        <p class="quote-text reveal delay-4" id="quote-text"></p>
-      </section>
-
-      <!-- Couple Section -->
-      <section id="sec-couple">
-        <span class="section-tag reveal">Mempelai</span>
-        <h2 class="section-title reveal delay-1">Assalamu'alaikum Wr. Wb.</h2>
-        <p class="reveal delay-1" style="font-size:0.88rem; opacity:0.85; margin-bottom:16px;">
-          Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
-        </p>
-
-        <div class="couple-card reveal-left delay-2">
-          <img class="couple-photo" id="groom-photo" src="" alt="Mempelai Pria" />
-          <div class="couple-name" id="groom-fullname"></div>
-          <div class="couple-parents" id="groom-parents"></div>
-        </div>
-
-        <div class="ampersand reveal-zoom delay-2">&amp;</div>
-
-        <div class="couple-card reveal-right delay-3">
-          <img class="couple-photo" id="bride-photo" src="" alt="Mempelai Wanita" />
-          <div class="couple-name" id="bride-fullname"></div>
-          <div class="couple-parents" id="bride-parents"></div>
-        </div>
-      </section>
-
-      <!-- Countdown Section -->
-      <section id="sec-countdown">
-        <span class="section-tag reveal">Menuju Hari Bahagia</span>
-        <h2 class="section-title reveal delay-1">Hitung Mundur</h2>
-        <div class="countdown-grid">
-          <div class="count-box reveal-zoom delay-1"><span id="cd-days">00</span><small>Hari</small></div>
-          <div class="count-box reveal-zoom delay-2"><span id="cd-hours">00</span><small>Jam</small></div>
-          <div class="count-box reveal-zoom delay-3"><span id="cd-mins">00</span><small>Menit</small></div>
-          <div class="count-box reveal-zoom delay-4"><span id="cd-secs">00</span><small>Detik</small></div>
-        </div>
-      </section>
-
-      <!-- Events Section -->
-      <section id="sec-events">
-        <span class="section-tag reveal">Rangkaian Acara</span>
-        <h2 class="section-title reveal delay-1">Waktu &amp; Tempat</h2>
-        <div id="events-container"></div>
-      </section>
-
-      <!-- Gallery Section -->
-      <section id="sec-gallery">
-        <span class="section-tag reveal">Momen Bahagia</span>
-        <h2 class="section-title reveal delay-1">Galeri Foto</h2>
-        <div class="gallery-grid" id="gallery-container"></div>
-      </section>
-
-      <!-- Gift Section -->
-      <section id="sec-gift">
-        <span class="section-tag reveal">Tanda Kasih</span>
-        <h2 class="section-title reveal delay-1">Amplop Digital</h2>
-        <p class="reveal delay-1" style="font-size:0.86rem; opacity:0.85; margin-bottom:16px;">
-          Doa restu Anda merupakan karunia yang sangat berarti bagi kami.
-        </p>
-        <div id="gifts-container"></div>
-      </section>
-
-      <!-- Footer -->
-      <section style="padding:36px 20px; border-bottom:none;">
-        <p class="reveal" style="font-size:0.85rem; opacity:0.8;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
-        <h3 class="section-title reveal-zoom delay-1" style="margin-top:14px; font-size:2.2rem;" id="footer-names">Mempelai</h3>
-      </section>
-    </main>
+    <main class="right-panel" id="dynamic-sections-container"></main>
   </div>
 
-  <!-- Navigasi Cepat Bawah -->
   <nav class="bottom-nav">
-    <a href="#sec-home">🏠</a>
+    <a href="#sec-hero">🏠</a>
     <a href="#sec-couple">💑 Mempelai</a>
+    <a href="#sec-story">💕 Kisah</a>
     <a href="#sec-events">📅 Acara</a>
     <a href="#sec-gallery">🖼️ Galeri</a>
-    <a href="#sec-gift">🎁 Kado</a>
+    <a href="#sec-rsvp">💌 Ucapan</a>
   </nav>
 
   <audio id="bg-music" loop></audio>
@@ -638,11 +569,9 @@
     const params = new URLSearchParams(window.location.search);
     const clientSlug = params.get("u");
     const overrideTpl = params.get("tpl");
-    const guestParam = params.get("to");
+    const guestParam = params.get("to") || "Nama Tamu";
     const overrideYt = params.get("yt");
     const inlineDataParam = params.get("d");
-
-    if (guestParam) document.getElementById("guest-name").textContent = guestParam;
 
     let isPlaying = false;
     let ytPlayer = null;
@@ -650,23 +579,13 @@
     const audioEl = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
 
-    const ornamentSvgs = {
-      "javanese-gunungan": `<svg class="ornament-svg" viewBox="0 0 100 40"><path d="M50 2 L68 24 L60 38 L40 38 L32 24 Z M50 8 L40 24 L45 34 L55 34 L60 24 Z"/></svg>`,
-      "islamic-arch": `<svg class="ornament-svg" viewBox="0 0 100 40"><path d="M50 3 C65 15 72 25 72 38 L28 38 C28 25 35 15 50 3 Z M50 10 C40 19 36 26 36 34 L64 34 C64 26 60 19 50 10 Z"/></svg>`,
-      "floral-corner": `<svg class="ornament-svg" viewBox="0 0 100 40"><circle cx="50" cy="20" r="6"/><circle cx="36" cy="20" r="4"/><circle cx="64" cy="20" r="4"/><path d="M15 20 Q32 8 50 20 Q68 8 85 20 Q68 32 50 20 Q32 32 15 20 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
-      "gold-frame": `<svg class="ornament-svg" viewBox="0 0 100 40"><rect x="20" y="10" width="60" height="20" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="50,4 56,20 50,36 44,20"/></svg>`,
-      "minimal-line": `<svg class="ornament-svg" viewBox="0 0 100 40"><line x1="15" y1="20" x2="85" y2="20" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="20" r="3"/></svg>`
-    };
-
     function decodeInlineData(str) {
       try {
         const binStr = atob(decodeURIComponent(str));
         const bytes = new Uint8Array(binStr.length);
         for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
         return JSON.parse(new TextDecoder().decode(bytes));
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function loadYouTubeAPI(videoId) {
@@ -674,53 +593,21 @@
       const tag = document.createElement("script");
       tag.src = "https://www.youtube.com/iframe_api";
       document.head.appendChild(tag);
-
       window.onYouTubeIframeAPIReady = function () {
         ytPlayer = new YT.Player("yt-player", {
-          height: "1",
-          width: "1",
-          videoId: videoId,
+          height: "1", width: "1", videoId: videoId,
           playerVars: { autoplay: 0, loop: 1, playlist: videoId, controls: 0 },
-          events: {
-            onReady: () => { if (isPlaying) ytPlayer.playVideo(); }
-          }
+          events: { onReady: () => { if (isPlaying) ytPlayer.playVideo(); } }
         });
       };
-    }
-
-    function observeAllAnimations() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("active");
-          }
-        });
-      }, { threshold: 0.1 });
-
-      document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-zoom").forEach((el) => {
-        observer.observe(el);
-      });
     }
 
     function openInvitation() {
       document.getElementById("cover-screen").classList.add("opened");
       isPlaying = true;
       musicBtn.classList.add("spin");
-
-      // Picu ulang animasi Hero begitu tirai sampul terbuka
-      setTimeout(() => {
-        document.querySelectorAll("#sec-home .reveal, #sec-home .reveal-zoom").forEach((el) => {
-          el.classList.remove("active");
-          void el.offsetWidth;
-          el.classList.add("active");
-        });
-      }, 250);
-
-      if (ytPlayer && typeof ytPlayer.playVideo === "function") {
-        ytPlayer.playVideo();
-      } else if (audioEl.src) {
-        audioEl.play().catch(() => {});
-      }
+      if (ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+      else if (audioEl.src) audioEl.play().catch(() => {});
     }
 
     function toggleMusic() {
@@ -743,25 +630,32 @@
       setTimeout(() => (btn.textContent = old), 2000);
     }
 
+    function addWish(e) {
+      e.preventDefault();
+      const name = document.getElementById("w-name").value.trim();
+      const status = document.getElementById("w-status").value;
+      const msg = document.getElementById("w-msg").value.trim();
+      if (!name || !msg) return;
+
+      const list = document.getElementById("wish-list");
+      const item = document.createElement("div");
+      item.className = "wish-item";
+      item.innerHTML = `<strong>${name}</strong> <span class="wish-badge">${status}</span><p style="margin-top:4px;">${msg}</p>`;
+      list.prepend(item);
+      document.getElementById("w-msg").value = "";
+    }
+
     function startCountdown(targetDateStr) {
       const target = new Date(targetDateStr + "T08:00:00").getTime();
       setInterval(() => {
         const diff = Math.max(0, target - Date.now());
-        document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        const d = document.getElementById("cd-days");
+        if (!d) return;
+        d.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
         document.getElementById("cd-hours").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
         document.getElementById("cd-mins").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
         document.getElementById("cd-secs").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
       }, 1000);
-    }
-
-    function startLeftSlideshow(photos) {
-      if (!photos || photos.length <= 1) return;
-      let idx = 0;
-      const leftEl = document.getElementById("left-panel");
-      setInterval(() => {
-        idx = (idx + 1) % photos.length;
-        leftEl.style.backgroundImage = `url('${photos[idx]}')`;
-      }, 5000);
     }
 
     function initParticles(type, color) {
@@ -770,32 +664,23 @@
       const ctx = canvas.getContext("2d");
       let w = (canvas.width = window.innerWidth);
       let h = (canvas.height = window.innerHeight);
-      window.addEventListener("resize", () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      });
+      window.addEventListener("resize", () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
 
-      const items = Array.from({ length: 28 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        size: Math.random() * 6 + 4,
-        vy: Math.random() * 1.2 + 0.5,
-        vx: (Math.random() - 0.5) * 0.9,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.04,
-        swayOffset: Math.random() * 100
+      const items = Array.from({ length: 26 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        size: Math.random() * 6 + 4, vy: Math.random() * 1.1 + 0.5,
+        vx: (Math.random() - 0.5) * 0.8, angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.04, sway: Math.random() * 100
       }));
 
       function draw() {
         ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = color;
-
         items.forEach((p) => {
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.angle);
-          ctx.globalAlpha = 0.62;
-
+          ctx.globalAlpha = 0.58;
           if (mode === "sparkles" || mode === "stars") {
             ctx.beginPath();
             for (let i = 0; i < 4; i++) {
@@ -810,17 +695,11 @@
             ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
             ctx.fill();
           }
-
           ctx.restore();
-
           p.y += p.vy;
-          p.x += p.vx + Math.sin((p.y + p.swayOffset) * 0.02) * 0.45;
+          p.x += p.vx + Math.sin((p.y + p.sway) * 0.02) * 0.4;
           p.angle += p.spin;
-
-          if (p.y > h + 15) {
-            p.y = -15;
-            p.x = Math.random() * w;
-          }
+          if (p.y > h + 15) { p.y = -15; p.x = Math.random() * w; }
         });
         requestAnimationFrame(draw);
       }
@@ -850,78 +729,245 @@
       root.style.setProperty("--text-color", tpl.colors.text);
       root.style.setProperty("--font-title", `'${tpl.fonts.title}', cursive`);
       root.style.setProperty("--font-body", `'${tpl.fonts.body}', serif`);
-      document.body.className = `layout-${tpl.layout}`;
 
-      document.getElementById("ornament-top").style.color = tpl.colors.accent;
-      document.getElementById("ornament-top").innerHTML = ornamentSvgs[tpl.ornament] || "";
+      const coverStyle = tpl.cover_style || "watercolor";
+      document.body.className = `layout-${tpl.layout} cover-${coverStyle}`;
 
       const fontQuery = `family=${tpl.fonts.title.replace(/ /g, "+")}&family=${tpl.fonts.body.replace(/ /g, "+")}:wght@400;600`;
       document.getElementById("dynamic-fonts").href = `https://fonts.googleapis.com/css2?${fontQuery}&display=swap`;
       document.getElementById("tpl-badge").textContent = `🎨 ${tpl.name} (Ganti)`;
 
-      const pairTitle = `${dataRes.groom.nickname} & ${dataRes.bride.nickname}`;
-      document.title = `Undangan Pernikahan ${pairTitle}`;
-      document.getElementById("cover-names").textContent = pairTitle;
-      document.getElementById("left-names").textContent = pairTitle;
-      document.getElementById("hero-names").textContent = pairTitle;
-      document.getElementById("footer-names").textContent = pairTitle;
-
+      const gNick = dataRes.groom.nickname;
+      const bNick = dataRes.bride.nickname;
+      const pairTitle = `${gNick} & ${bNick}`;
       const coverImg = (!inlineDataParam && !clientSlug && tpl.sample_cover) ? tpl.sample_cover : dataRes.photos.cover;
-      document.getElementById("cover-screen").style.backgroundImage = `url('${coverImg}')`;
+
+      document.title = `Undangan Pernikahan ${pairTitle}`;
+      document.getElementById("left-names").textContent = pairTitle;
       document.getElementById("left-panel").style.backgroundImage = `url('${coverImg}')`;
-      document.getElementById("hero-photo").src = coverImg;
-      document.getElementById("quote-text").textContent = dataRes.quote;
 
-      document.getElementById("groom-photo").src = dataRes.photos.groom;
-      document.getElementById("groom-fullname").textContent = dataRes.groom.fullname;
-      document.getElementById("groom-parents").textContent = dataRes.groom.parents;
-
-      document.getElementById("bride-photo").src = dataRes.photos.bride;
-      document.getElementById("bride-fullname").textContent = dataRes.bride.fullname;
-      document.getElementById("bride-parents").textContent = dataRes.bride.parents;
-
-      if (dataRes.events && dataRes.events.length > 0) {
-        document.getElementById("hero-date").textContent = dataRes.events[0].date_display;
-        startCountdown(dataRes.events[0].date);
-        document.getElementById("events-container").innerHTML = dataRes.events.map((ev, i) => `
-          <div class="event-card ${i % 2 === 0 ? 'reveal-left' : 'reveal-right'} delay-${i + 1}">
-            <h3>${ev.title}</h3>
-            <p><strong>${ev.date_display}</strong></p>
-            <p>Pukul ${ev.time}</p>
-            <p style="margin-top:8px;"><strong>${ev.venue}</strong><br/>${ev.address}</p>
-            <a class="btn-outline" href="${ev.maps_url}" target="_blank">📍 Buka Google Maps</a>
+      // Render Cover sesuai Gaya Template (Watercolor Monogram vs Glass vs Arch)
+      const coverEl = document.getElementById("cover-screen");
+      if (coverStyle === "watercolor") {
+        coverEl.className = "cover-screen style-watercolor";
+        coverEl.innerHTML = `
+          <div class="watercolor-top-splash"></div>
+          <svg class="watercolor-bottom-floral" viewBox="0 0 400 110" preserveAspectRatio="none">
+            <circle cx="45" cy="85" r="32" fill="${tpl.colors.accent}" opacity="0.35"/>
+            <circle cx="75" cy="95" r="24" fill="${tpl.colors.primary}" opacity="0.25"/>
+            <circle cx="355" cy="85" r="32" fill="${tpl.colors.accent}" opacity="0.35"/>
+            <circle cx="325" cy="95" r="24" fill="${tpl.colors.primary}" opacity="0.25"/>
+            <path d="M0 110 Q100 65 200 95 Q300 65 400 110 Z" fill="${tpl.colors.accent}" opacity="0.22"/>
+          </svg>
+          <div style="position:relative; z-index:2; max-width:400px; width:100%;">
+            <img class="oval-cover-photo" src="${coverImg}" alt="${pairTitle}" />
+            <div class="monogram-wrap">
+              <span class="monogram-letter">${gNick.charAt(0).toUpperCase()}</span>
+              <span class="monogram-letter second">${bNick.charAt(0).toUpperCase()}</span>
+            </div>
+            <div style="font-size:1.15rem; font-weight:600; color:var(--primary-color); margin-bottom:18px;">
+              ${gNick} &amp; ${bNick}
+            </div>
+            <p style="font-size:0.82rem; opacity:0.8;">Kepada Yth:</p>
+            <p style="font-size:1.1rem; font-weight:700; font-style:italic; margin:4px 0 8px;">${guestParam}</p>
+            <p style="font-size:0.74rem; font-style:italic; opacity:0.75; margin-bottom:14px;">Mohon maaf apabila ada kesalahan penulisan nama atau gelar.</p>
+            <button class="btn-open" onclick="openInvitation()">📖 Buka Undangan</button>
           </div>
-        `).join("");
-      }
-
-      if (dataRes.photos.gallery) {
-        const slideList = [coverImg, ...dataRes.photos.gallery];
-        startLeftSlideshow(slideList);
-        document.getElementById("gallery-container").innerHTML = dataRes.photos.gallery
-          .map((url, i) => `<img class="reveal-zoom delay-${(i % 4) + 1}" src="${url}" loading="lazy" alt="Galeri" />`)
-          .join("");
-      }
-
-      if (dataRes.gifts) {
-        document.getElementById("gifts-container").innerHTML = dataRes.gifts.map((g, i) => `
-          <div class="gift-card reveal delay-${i + 1}">
-            <strong>${g.bank}</strong>
-            <p style="font-size:1.15rem; margin:6px 0; font-weight:600;">${g.number}</p>
-            <small>a.n. ${g.holder}</small><br/>
-            <button class="btn-outline" onclick="copyText('${g.number}', this)">📋 Salin Rekening</button>
+        `;
+      } else {
+        coverEl.className = `cover-screen style-${coverStyle}`;
+        coverEl.style.backgroundImage = `url('${coverImg}')`;
+        coverEl.innerHTML = `
+          <div class="cover-box-dark">
+            <p style="font-size:0.78rem; letter-spacing:3px; text-transform:uppercase; color:var(--accent-color);">The Wedding Of</p>
+            <h1 style="font-family:var(--font-title); font-size:3.4rem; margin:12px 0 18px; font-weight:400;">${pairTitle}</h1>
+            <div style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); border-radius:14px; padding:12px 16px; margin-bottom:18px;">
+              <small style="display:block; font-size:0.76rem; opacity:0.85;">Kepada Yth. Bapak/Ibu/Saudara/i:</small>
+              <strong style="font-size:1.1rem;">${guestParam}</strong>
+            </div>
+            <button class="btn-open" onclick="openInvitation()">✉️ Buka Undangan</button>
           </div>
-        `).join("");
+        `;
       }
+
+      // Kumpulan 11 Section Lengkap yang Urutannya Berubah Sesuai Template
+      const eventDate = (dataRes.events && dataRes.events[0]) ? dataRes.events[0].date : "2026-12-27";
+      const eventDateDisplay = (dataRes.events && dataRes.events[0]) ? dataRes.events[0].date_display : "Minggu, 27 Desember 2026";
+      const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Pernikahan " + pairTitle)}&dates=${eventDate.replace(/-/g, "")}/${eventDate.replace(/-/g, "")}`;
+
+      const sectionBlocks = {
+        hero: `
+          <section id="sec-hero">
+            <span class="section-tag reveal">Walimatul Ursy</span>
+            <div class="hero-frame reveal-zoom"><img src="${coverImg}" alt="${pairTitle}" /></div>
+            <h2 class="section-title reveal">${pairTitle}</h2>
+            <p class="reveal" style="font-weight:600; color:var(--primary-color);">${eventDateDisplay}</p>
+            <a class="btn-outline reveal" href="${gCalUrl}" target="_blank">🗓️ Simpan ke Google Kalender</a>
+          </section>
+        `,
+        quote: `
+          <section id="sec-quote">
+            <span class="section-tag reveal">Firman Allah SWT</span>
+            <p class="reveal" style="font-style:italic; font-size:0.94rem; line-height:1.75; opacity:0.9;">"${dataRes.quote}"</p>
+          </section>
+        `,
+        couple: `
+          <section id="sec-couple">
+            <span class="section-tag reveal">Mempelai</span>
+            <h2 class="section-title reveal">Assalamu'alaikum Wr. Wb.</h2>
+            <p class="reveal" style="font-size:0.86rem; opacity:0.85; margin-bottom:18px;">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+            <div class="couple-wrapper ${tpl.couple_style || 'vertical-cards'}">
+              <div class="couple-card reveal-left">
+                <img class="couple-photo" src="${dataRes.photos.groom}" alt="Pria" />
+                <div class="couple-name">${dataRes.groom.fullname}</div>
+                <div class="couple-parents">${dataRes.groom.parents}</div>
+                ${dataRes.groom.instagram ? `<div style="margin-top:8px; font-size:0.78rem; color:var(--primary-color); font-weight:600;">📷 ${dataRes.groom.instagram}</div>` : ""}
+              </div>
+              <div class="ampersand reveal-zoom">&amp;</div>
+              <div class="couple-card reveal-right">
+                <img class="couple-photo" src="${dataRes.photos.bride}" alt="Wanita" />
+                <div class="couple-name">${dataRes.bride.fullname}</div>
+                <div class="couple-parents">${dataRes.bride.parents}</div>
+                ${dataRes.bride.instagram ? `<div style="margin-top:8px; font-size:0.78rem; color:var(--primary-color); font-weight:600;">📷 ${dataRes.bride.instagram}</div>` : ""}
+              </div>
+            </div>
+          </section>
+        `,
+        story: `
+          <section id="sec-story">
+            <span class="section-tag reveal">Perjalanan Cinta</span>
+            <h2 class="section-title reveal">Kisah Cinta Kami</h2>
+            <div class="timeline">
+              ${(dataRes.love_story || []).map((st) => `
+                <div class="timeline-item reveal">
+                  <span class="timeline-year">${st.year}</span>
+                  <h4 style="font-size:1rem; margin-bottom:4px; color:var(--primary-color);">${st.title}</h4>
+                  <p style="font-size:0.84rem; line-height:1.55; opacity:0.88;">${st.desc}</p>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `,
+        countdown: `
+          <section id="sec-countdown">
+            <span class="section-tag reveal">Menuju Hari Bahagia</span>
+            <h2 class="section-title reveal">Hitung Mundur Acara</h2>
+            <div class="countdown-grid">
+              <div class="count-box reveal-zoom"><span id="cd-days">00</span><small>Hari</small></div>
+              <div class="count-box reveal-zoom"><span id="cd-hours">00</span><small>Jam</small></div>
+              <div class="count-box reveal-zoom"><span id="cd-mins">00</span><small>Menit</small></div>
+              <div class="count-box reveal-zoom"><span id="cd-secs">00</span><small>Detik</small></div>
+            </div>
+          </section>
+        `,
+        events: `
+          <section id="sec-events">
+            <span class="section-tag reveal">Rangkaian Acara</span>
+            <h2 class="section-title reveal">Waktu &amp; Lokasi</h2>
+            ${(dataRes.events || []).map((ev, i) => `
+              <div class="event-card ${i % 2 === 0 ? 'reveal-left' : 'reveal-right'}">
+                <h3>${ev.title}</h3>
+                <p><strong>${ev.date_display}</strong></p>
+                <p>Pukul ${ev.time}</p>
+                <p style="margin-top:6px;"><strong>${ev.venue}</strong><br/>${ev.address}</p>
+                <a class="btn-outline" href="${ev.maps_url}" target="_blank">📍 Petunjuk Arah Maps</a>
+              </div>
+            `).join("")}
+          </section>
+        `,
+        turut: `
+          <section id="sec-turut">
+            <span class="section-tag reveal">Kehormatan Kami</span>
+            <h2 class="section-title reveal">Turut Mengundang</h2>
+            <ul class="turut-list reveal">
+              ${(dataRes.turut_mengundang || ["Keluarga Besar Kedua Mempelai"]).map((t) => `<li>${t}</li>`).join("")}
+            </ul>
+          </section>
+        `,
+        gallery: `
+          <section id="sec-gallery">
+            <span class="section-tag reveal">Momen Bahagia</span>
+            <h2 class="section-title reveal">Galeri Prewedding</h2>
+            <div class="gallery-grid ${tpl.gallery_style || 'grid-2'}">
+              ${(dataRes.photos.gallery || []).map((url) => `<img class="reveal-zoom" src="${url}" loading="lazy" alt="Galeri" />`).join("")}
+            </div>
+          </section>
+        `,
+        video: `
+          <section id="sec-video">
+            <span class="section-tag reveal">Cuplikan Momen</span>
+            <h2 class="section-title reveal">Video Prewedding</h2>
+            <div class="reveal-zoom" style="border-radius:16px; overflow:hidden; border:2px solid var(--accent-color);">
+              <iframe width="100%" height="230" src="https://www.youtube.com/embed/${ytVideoId || dataRes.youtube_id || 'rtOvBOTyX00'}" frameborder="0" allowfullscreen></iframe>
+            </div>
+          </section>
+        `,
+        gift: `
+          <section id="sec-gift">
+            <span class="section-tag reveal">Tanda Kasih</span>
+            <h2 class="section-title reveal">Amplop Digital &amp; Kado</h2>
+            <p class="reveal" style="font-size:0.85rem; opacity:0.85; margin-bottom:14px;">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui:</p>
+            ${(dataRes.gifts || []).map((g) => `
+              <div class="gift-card reveal">
+                <strong>${g.bank}</strong>
+                <p style="font-size:1.15rem; margin:6px 0; font-weight:600;">${g.number}</p>
+                <small>a.n. ${g.holder}</small><br/>
+                <button class="btn-outline" onclick="copyText('${g.number}', this)">📋 Salin Nomor Rekening</button>
+              </div>
+            `).join("")}
+            ${dataRes.shipping_address ? `
+              <div class="gift-card reveal" style="margin-top:12px;">
+                <strong>🎁 Kirim Kado Fisik</strong>
+                <p style="font-size:0.84rem; margin:6px 0;">${dataRes.shipping_address}</p>
+                <button class="btn-outline" onclick="copyText('${dataRes.shipping_address}', this)">📋 Salin Alamat</button>
+              </div>
+            ` : ""}
+          </section>
+        `,
+        rsvp: `
+          <section id="sec-rsvp">
+            <span class="section-tag reveal">Konfirmasi &amp; Doa</span>
+            <h2 class="section-title reveal">Buku Tamu &amp; RSVP</h2>
+            <form class="rsvp-form reveal" onsubmit="addWish(event)">
+              <input type="text" id="w-name" value="${guestParam !== 'Nama Tamu' ? guestParam : ''}" placeholder="Nama Anda" required />
+              <select id="w-status">
+                <option value="Hadir">✅ InsyaAllah Hadir</option>
+                <option value="Ragu-ragu">🕒 Masih Ragu</option>
+                <option value="Berhalangan">🙏 Maaf Berhalangan</option>
+              </select>
+              <textarea id="w-msg" rows="3" placeholder="Tuliskan ucapan & doa restu untuk kedua mempelai..." required></textarea>
+              <button type="submit" class="btn-open" style="width:100%; animation:none;">💌 Kirim Ucapan &amp; Konfirmasi</button>
+            </form>
+            <div class="wish-list reveal" id="wish-list">
+              <div class="wish-item"><strong>H. Ahmad Fauzi &amp; Keluarga</strong> <span class="wish-badge">Hadir</span><p style="margin-top:4px;">Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga menjadi keluarga sakinah mawaddah warahmah.</p></div>
+              <div class="wish-item"><strong>Rekan Kerja Divisi IT</strong> <span class="wish-badge">Hadir</span><p style="margin-top:4px;">Selamat menempuh hidup baru! Lancar sampai hari H ya.</p></div>
+            </div>
+          </section>
+        `
+      };
+
+      const order = tpl.sections_order || ["hero", "quote", "couple", "story", "countdown", "events", "turut", "gallery", "video", "gift", "rsvp"];
+      const footerHtml = `
+        <section style="padding:36px 20px; border-bottom:none;">
+          <p style="font-size:0.85rem; opacity:0.8;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.</p>
+          <h3 class="section-title" style="margin-top:14px; font-size:2.3rem;">${pairTitle}</h3>
+        </section>
+      `;
+
+      document.getElementById("dynamic-sections-container").innerHTML =
+        order.map((key) => sectionBlocks[key] || "").join("") + footerHtml;
+
+      startCountdown(eventDate);
 
       const finalYt = ytVideoId || dataRes.youtube_id;
-      if (finalYt) {
-        loadYouTubeAPI(finalYt);
-      } else if (dataRes.music_url) {
-        audioEl.src = dataRes.music_url;
-      }
+      if (finalYt) loadYouTubeAPI(finalYt);
+      else if (dataRes.music_url) audioEl.src = dataRes.music_url;
 
-      // Aktifkan observer setelah seluruh elemen dinamis (acara, galeri, kado) selesai dirender
-      observeAllAnimations();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("active"); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-zoom").forEach((el) => observer.observe(el));
+
       initParticles(tpl.particle, tpl.colors.accent);
     }
 
