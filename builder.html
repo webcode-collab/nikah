@@ -519,7 +519,7 @@ Rekan Kerja Divisi IT</textarea>
         const json = await res.json();
         if (json.success) return json.data.url;
       }
-      return await compressImageToDataUrl(file, 480, 0.62);
+      return await compressImageToDataUrl(file, 540, 0.65);
     }
 
     async function handleSingleUpload(inputEl, targetInputId, previewImgId, statusId) {
@@ -695,14 +695,26 @@ Rekan Kerja Divisi IT</textarea>
 
     function buildFullInviteUrl(guestName = "") {
       const tpl = document.getElementById("template_id").value.trim();
+      const slug = document.getElementById("slug").value.trim().replace(/\s+/g, "-") || "klien";
       const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
       const toParam = guestName ? `&to=${encodeURIComponent(guestName)}` : "";
       const encodedData = encodeInlineData(buildJsonObject());
+
+      if (encodedData.length > 3500) {
+        return `${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}${toParam}`;
+      }
       return `${getBaseUrl()}?tpl=${encodeURIComponent(tpl)}${ytParam}${toParam}&d=${encodedData}`;
     }
 
     function openLiveInvite() {
-      window.open(buildFullInviteUrl(), "_blank");
+      const tpl = document.getElementById("template_id").value.trim();
+      const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
+      try {
+        localStorage.setItem("nikah_preview_data", JSON.stringify(buildJsonObject()));
+      } catch (e) {
+        alert("Ukuran foto lokal melebihi kapasitas browser. Gunakan ImgBB API Key atau download file JSON klien.");
+      }
+      window.open(`${getBaseUrl()}?tpl=${encodeURIComponent(tpl)}${ytParam}&preview=1`, "_blank");
     }
 
     function downloadClientJson() {
