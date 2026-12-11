@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Katalog 2.400+ Template Undangan Nikah Digital</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Parisienne&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sacramento&display=swap" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -17,26 +17,15 @@
     header {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       border-bottom: 1px solid rgba(255,255,255,0.1);
-      padding: 28px 20px;
+      padding: 24px 20px;
       text-align: center;
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(10px);
     }
 
-    header h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #f8fafc;
-    }
-
-    header p {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      margin-bottom: 18px;
-    }
+    header h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    header p { font-size: 0.88rem; color: #94a3b8; margin-bottom: 16px; }
 
     .toolbar {
       max-width: 1100px;
@@ -54,11 +43,9 @@
       padding: 10px 14px;
       border-radius: 10px;
       font-size: 0.88rem;
-      outline: none;
     }
 
     .toolbar input { flex: 1; min-width: 220px; max-width: 340px; }
-    .toolbar input:focus, .toolbar select:focus { border-color: #eab308; }
 
     .btn-builder {
       background: #eab308;
@@ -68,9 +55,6 @@
       padding: 10px 18px;
       border-radius: 10px;
       font-size: 0.88rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .stats-bar {
@@ -79,7 +63,6 @@
       padding: 0 20px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
       font-size: 0.85rem;
       color: #94a3b8;
     }
@@ -89,7 +72,7 @@
       margin: 0 auto;
       padding: 16px 20px 60px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 20px;
     }
 
@@ -103,53 +86,63 @@
       flex-direction: column;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: #eab308;
-    }
+    .card:hover { transform: translateY(-4px); border-color: #eab308; }
 
     .preview-box {
-      height: 210px;
-      padding: 18px;
+      height: 230px;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      overflow: hidden;
     }
 
     .mini-phone {
-      width: 145px;
-      height: 180px;
-      border-radius: 14px;
-      padding: 14px 10px;
+      width: 156px;
+      height: 198px;
+      padding: 10px;
       text-align: center;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
       border: 2px solid;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-photo {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-bottom: 2px solid;
     }
 
     .mini-tag {
-      font-size: 0.55rem;
+      font-size: 0.52rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-top: 4px;
     }
 
     .mini-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.55rem;
-      line-height: 1.1;
-      margin-bottom: 8px;
+      font-size: 1.35rem;
+      line-height: 1.15;
+    }
+
+    .mini-orn {
+      font-size: 0.62rem;
+      opacity: 0.8;
     }
 
     .mini-btn {
-      font-size: 0.6rem;
-      padding: 4px 10px;
+      font-size: 0.58rem;
+      padding: 4px 12px;
       border-radius: 999px;
       color: #fff;
+      margin-bottom: 2px;
     }
 
     .card-body {
@@ -171,25 +164,10 @@
       width: fit-content;
     }
 
-    .card-title {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
+    .card-title { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .card-meta { font-size: 0.78rem; color: #94a3b8; margin-bottom: 14px; line-height: 1.45; }
 
-    .card-meta {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn-preview, .btn-use {
       text-align: center;
       text-decoration: none;
@@ -197,26 +175,11 @@
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
-      transition: opacity 0.2s;
     }
+    .btn-preview { background: #334155; color: #f8fafc; }
+    .btn-use { background: #eab308; color: #0f172a; }
 
-    .btn-preview {
-      background: #334155;
-      color: #f8fafc;
-    }
-
-    .btn-use {
-      background: #eab308;
-      color: #0f172a;
-    }
-
-    .btn-preview:hover, .btn-use:hover { opacity: 0.9; }
-
-    .load-more-wrap {
-      text-align: center;
-      padding-bottom: 60px;
-    }
-
+    .load-more-wrap { text-align: center; padding-bottom: 60px; }
     .btn-more {
       background: #334155;
       color: #fff;
@@ -231,12 +194,10 @@
 <body>
   <header>
     <h1>✨ Katalog Ribuan Template Undangan Digital</h1>
-    <p>Klik <strong>Lihat Demo</strong> untuk membuka link live undangan, atau <strong>Pakai Tema</strong> untuk membuat link klien.</p>
+    <p>Setiap kartu memiliki kombinasi warna, foto, ornamen, font, dan bentuk layout berbeda.</p>
     <div class="toolbar">
-      <input type="text" id="search-input" placeholder="Cari kode, warna, atau font (misal: maroon, sage, vibes)..." />
-      <select id="category-filter">
-        <option value="">Semua Kategori Tema</option>
-      </select>
+      <input type="text" id="search-input" placeholder="Cari warna, ornamen, atau font (sage, gunungan, alex)..." />
+      <select id="category-filter"><option value="">Semua Kategori Tema</option></select>
       <select id="layout-filter">
         <option value="">Semua Layout</option>
         <option value="split-classic">Split Screen Klasik</option>
@@ -249,8 +210,8 @@
   </header>
 
   <div class="stats-bar">
-    <span id="count-info">Memuat 2.400 template...</span>
-    <span>Klik template untuk live preview</span>
+    <span id="count-info">Memuat template...</span>
+    <span>Klik <strong>Lihat Demo</strong> untuk buka undangan penuh</span>
   </div>
 
   <div class="grid" id="catalog-grid"></div>
@@ -265,12 +226,19 @@
     let renderedCount = 0;
     const BATCH_SIZE = 40;
 
+    const ornIcons = {
+      "floral-corner": "🌸 Floral Corner",
+      "gold-frame": "✨ Gold Frame",
+      "islamic-arch": "🕌 Islamic Arch",
+      "javanese-gunungan": "🏛️ Gunungan Adat",
+      "minimal-line": "〰️ Minimal Line"
+    };
+
     async function loadCatalog() {
-      const res = await fetch("data/templates.json");
+      const res = await fetch("data/templates.json?v=" + Date.now());
       const data = await res.json();
       allTemplates = Object.values(data);
 
-      // Populate kategori unik
       const categories = [...new Set(allTemplates.map((t) => t.category))];
       const catSelect = document.getElementById("category-filter");
       categories.forEach((cat) => {
@@ -313,17 +281,23 @@
       const html = slice.map((t) => {
         const radius =
           t.layout === "split-arch"
-            ? "65px 65px 12px 12px"
+            ? "75px 75px 12px 12px"
             : t.layout === "split-card"
-            ? "24px"
+            ? "26px"
+            : t.layout === "full-center"
+            ? "4px"
             : "12px";
+
+        const photoUrl = t.sample_cover || "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80";
 
         return `
           <div class="card">
-            <div class="preview-box" style="background:${t.colors.bg};">
+            <div class="preview-box" style="background: linear-gradient(145deg, ${t.colors.bg}, ${t.colors.primary});">
               <div class="mini-phone" style="background:${t.colors.surface}; border-color:${t.colors.accent}; border-radius:${radius};">
+                <img class="mini-photo" src="${photoUrl}" style="border-color:${t.colors.accent};" loading="lazy" />
                 <span class="mini-tag" style="color:${t.colors.accent};">The Wedding</span>
-                <div class="mini-title" style="color:${t.colors.primary};">Andi &amp; Siti</div>
+                <div class="mini-title" style="color:${t.colors.primary}; font-family:'${t.fonts.title}', cursive;">Andi &amp; Siti</div>
+                <span class="mini-orn" style="color:${t.colors.text};">${ornIcons[t.ornament] || t.ornament_label}</span>
                 <span class="mini-btn" style="background:${t.colors.primary};">Buka Undangan</span>
               </div>
             </div>
@@ -333,7 +307,8 @@
                 <div class="card-title">${t.name}</div>
                 <div class="card-meta">
                   Layout: ${t.layout_label}<br/>
-                  Font: ${t.fonts.title} &amp; ${t.fonts.body}
+                  Ornamen: ${t.ornament_label}<br/>
+                  Font: ${t.fonts.title}
                 </div>
               </div>
               <div class="card-actions">
