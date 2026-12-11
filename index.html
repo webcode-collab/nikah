@@ -85,51 +85,51 @@
     body.p-sway .couple-photo,
     body.p-tilt-glide .couple-photo { animation: pSway 5.5s ease-in-out infinite; }
 
-    /* ================= DEKORASI GAMBAR BUNGA PNG ASLI ================= */
-    .real-floral-img {
+    /* ================= DEKORASI BUNGA CAT AIR REALISTIS ================= */
+    .wc-floral-img {
       position: absolute;
       pointer-events: none;
       z-index: 6;
       object-fit: contain;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.18));
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.16));
       user-select: none;
     }
-    .rf-tl {
-      top: -14px;
-      left: -14px;
-      width: 175px;
-      height: 175px;
+    .wc-tl {
+      top: -12px;
+      left: -12px;
+      width: 185px;
+      height: 185px;
       transform-origin: top left;
       animation: floralBreezeTL 6.5s ease-in-out infinite;
     }
-    .rf-br {
-      bottom: -14px;
-      right: -14px;
-      width: 175px;
-      height: 175px;
+    .wc-br {
+      bottom: -12px;
+      right: -12px;
+      width: 185px;
+      height: 185px;
       transform-origin: bottom right;
       animation: floralBreezeBR 7s ease-in-out infinite;
     }
-    .rf-top-center {
-      top: -10px;
+    .wc-top-center {
+      top: -8px;
       left: 50%;
       transform: translateX(-50%);
-      width: 240px;
-      height: 110px;
+      width: 250px;
+      height: 112px;
     }
-    .rf-bottom-center {
-      bottom: -10px;
+    .wc-bottom-center {
+      bottom: -8px;
       left: 50%;
       transform: translateX(-50%) rotate(180deg);
-      width: 240px;
-      height: 110px;
+      width: 250px;
+      height: 112px;
     }
-    .cover-floral-tl {
+    .cover-wc-tl {
       position: absolute;
-      top: -18px;
-      left: -18px;
-      width: 210px;
-      height: 210px;
+      top: -16px;
+      left: -16px;
+      width: 215px;
+      height: 215px;
       object-fit: contain;
       pointer-events: none;
       z-index: 7;
@@ -137,12 +137,12 @@
       animation: floralBreezeTL 6s ease-in-out infinite;
       filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
     }
-    .cover-floral-br {
+    .cover-wc-br {
       position: absolute;
-      bottom: -18px;
-      right: -18px;
-      width: 210px;
-      height: 210px;
+      bottom: -16px;
+      right: -16px;
+      width: 215px;
+      height: 215px;
       object-fit: contain;
       pointer-events: none;
       z-index: 7;
@@ -151,7 +151,7 @@
       filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
     }
 
-    /* ================= 4 GAYA BINGKAI BERSIH NON-FLORAL (LUXE / EDITORIAL) ================= */
+    /* ================= 5 GAYA BINGKAI BERSIH NON-FLORAL (LUXE / EDITORIAL) ================= */
     .clean-ornament-frame {
       position: absolute;
       inset: 14px;
@@ -178,8 +178,12 @@
       border: 1.5px solid var(--accent-color);
       border-radius: 210px 210px 16px 16px;
     }
+    .deco-minimal-single .clean-ornament-frame {
+      inset: 16px;
+      border: 1px solid rgba(183, 110, 121, 0.28);
+    }
 
-    /* PEMBATAS GARIS TIPIS ELEGAN (PENGGANTI SVG KAKU) */
+    /* PEMBATAS GARIS TIPIS ELEGAN */
     .minimal-divider {
       display: flex;
       align-items: center;
@@ -510,36 +514,234 @@
   <button class="music-btn" id="music-btn" onclick="toggleMusic()" title="Musik Latar">🎵</button>
 
   <script>
-    /* ================= ASET GAMBAR BUNGA PNG TRANSPARAN ASLI (BUKAN SVG KODE) ================= */
-    const FLORAL_ASSETS = {
+    /* ================= GENERATOR BUNGA CAT AIR REALISTIS (100% OFFLINE & ANTI-BLOKIR) ================= */
+    const FLORAL_THEMES = {
       "rose-blush": {
         mode: "corner",
-        img: "https://png.pngtree.com/png-clipart/20230418/original/pngtree-watercolor-pink-roses-floral-corner-arrangement-png-image_9065571.png"
+        petals: ["#F7C6CF", "#E89AA8", "#FADDE2", "#D47A8B"],
+        center: "#B85668",
+        leaves: ["#7A9B83", "#5F8068", "#96B59E"],
+        goldAccent: true
+      },
+      "burgundy-peony": {
+        mode: "corner",
+        petals: ["#8C1D35", "#6B1226", "#C45D72", "#A82844"],
+        center: "#F0C869",
+        leaves: ["#35523D", "#4A6B53", "#263D2D"],
+        goldAccent: true
       },
       "eucalyptus-sage": {
         mode: "top-bottom",
-        img: "https://png.pngtree.com/png-clipart/20230417/original/pngtree-watercolor-greenery-eucalyptus-leaves-border-png-image_9063421.png"
+        petals: ["#FFFFFF", "#F4F7F4", "#E6EDE7", "#DCE6DD"],
+        center: "#C9B97A",
+        leaves: ["#698B74", "#86A690", "#51705B"],
+        goldAccent: false
       },
-      "peony-botanical": {
+      "keraton-melati": {
         mode: "corner",
-        img: "https://png.pngtree.com/png-clipart/20230502/original/pngtree-watercolor-peach-peony-floral-corner-frame-png-image_9133587.png"
+        petals: ["#FFFDF7", "#F7F1E1", "#EDE2C8", "#FFFFFF"],
+        center: "#D4AF37",
+        leaves: ["#4B6338", "#65804E", "#8A7236"],
+        goldAccent: true
       },
-      "sakura-petal": {
+      "tropical-orchid": {
         mode: "top-bottom",
-        img: "https://png.pngtree.com/png-clipart/20220124/original/pngtree-watercolor-cherry-blossom-branch-png-image_7185461.png"
+        petals: ["#FDE8EE", "#F7C8D6", "#FFFFFF", "#EBB0C2"],
+        center: "#D9778F",
+        leaves: ["#2E6B4E", "#3F8765", "#1F4F38"],
+        goldAccent: false
       }
     };
 
-    /* 8 GAYA DEKORASI: 4 BUNGA PNG ASLI + 4 BINGKAI MEWAH BERSIH TANPA BUNGA */
+    const _wcCache = {};
+
+    function createWatercolorFloralURI(themeKey) {
+      if (_wcCache[themeKey]) return _wcCache[themeKey];
+      const cfg = FLORAL_THEMES[themeKey] || FLORAL_THEMES["rose-blush"];
+      const isTopBot = cfg.mode === "top-bottom";
+      const W = isTopBot ? 560 : 440;
+      const H = isTopBot ? 240 : 440;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      function seededRand(seed) {
+        let s = seed % 2147483647;
+        return () => (s = (s * 16807) % 2147483647) / 2147483647;
+      }
+      const rand = seededRand(themeKey.length * 9973);
+
+      // 1. Sapuan wash cat air transparan lembut di dasar rangkaian
+      for (let i = 0; i < 6; i++) {
+        const wx = isTopBot ? W * (0.25 + i * 0.1) : 65 + rand() * 130;
+        const wy = isTopBot ? 45 + rand() * 55 : 65 + rand() * 130;
+        const rad = 55 + rand() * 45;
+        const grad = ctx.createRadialGradient(wx, wy, 4, wx, wy, rad);
+        grad.addColorStop(0, cfg.petals[i % cfg.petals.length] + "44");
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(wx, wy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Gambar tangkai & daun eucalyptus/botanical cat air berlapis
+      function drawLeafBranch(startX, startY, angle, length, leafCount) {
+        ctx.save();
+        ctx.translate(startX, startY);
+        ctx.rotate(angle);
+
+        ctx.strokeStyle = cfg.leaves[1] + "AA";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(length * 0.5, -10, length, 4);
+        ctx.stroke();
+
+        for (let i = 1; i <= leafCount; i++) {
+          const t = i / (leafCount + 0.5);
+          const lx = length * t;
+          const ly = Math.sin(t * Math.PI) * -5;
+          const side = i % 2 === 0 ? 1 : -1;
+          const leafLen = (1 - t * 0.35) * 26 + 10;
+          const leafWid = leafLen * 0.58;
+
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.rotate(side * (0.55 + rand() * 0.25));
+
+          const col = cfg.leaves[i % cfg.leaves.length];
+          const lGrad = ctx.createRadialGradient(leafLen * 0.4, 0, 2, leafLen * 0.5, 0, leafLen);
+          lGrad.addColorStop(0, col + "DD");
+          lGrad.addColorStop(0.75, col + "99");
+          lGrad.addColorStop(1, col + "44");
+
+          ctx.fillStyle = lGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(leafLen * 0.35, -leafWid, leafLen * 0.85, -leafWid * 0.7, leafLen, 0);
+          ctx.bezierCurveTo(leafLen * 0.85, leafWid * 0.7, leafLen * 0.35, leafWid, 0, 0);
+          ctx.fill();
+
+          // Tulang daun tipis
+          ctx.strokeStyle = "rgba(255,255,255,0.35)";
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(2, 0);
+          ctx.lineTo(leafLen * 0.78, 0);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // 3. Gambar kelopak mawar / peony cat air berlapis (watercolor blooms)
+      function drawWatercolorBloom(cx, cy, radius) {
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        for (let layer = 3; layer >= 0; layer--) {
+          const r = radius * (0.32 + layer * 0.23);
+          const petalCount = 5 + layer * 2;
+          const baseCol = cfg.petals[layer % cfg.petals.length];
+
+          for (let p = 0; p < petalCount; p++) {
+            const ang = (p / petalCount) * Math.PI * 2 + layer * 0.45 + rand() * 0.2;
+            ctx.save();
+            ctx.rotate(ang);
+
+            const pGrad = ctx.createRadialGradient(0, r * 0.3, 1, 0, r * 0.55, r);
+            pGrad.addColorStop(0, cfg.center + "88");
+            pGrad.addColorStop(0.45, baseCol + "CC");
+            pGrad.addColorStop(0.88, baseCol + "99");
+            pGrad.addColorStop(1, baseCol + "33");
+
+            ctx.fillStyle = pGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-r * 0.65, r * 0.25, -r * 0.75, r * 0.95, 0, r);
+            ctx.bezierCurveTo(r * 0.75, r * 0.95, r * 0.65, r * 0.25, 0, 0);
+            ctx.fill();
+
+            ctx.strokeStyle = baseCol + "66";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Putik bunga lembut di tengah
+        ctx.fillStyle = cfg.center + "CC";
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+        for (let d = 0; d < 8; d++) {
+          const a = (d / 8) * Math.PI * 2;
+          ctx.fillStyle = "#FFF8DCAA";
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * radius * 0.18, Math.sin(a) * radius * 0.18, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 4. Percikan tinta emas (gold splatter)
+      function drawGoldAccents(points) {
+        if (!cfg.goldAccent) return;
+        points.forEach(([gx, gy]) => {
+          ctx.fillStyle = "rgba(212, 175, 55, 0.72)";
+          for (let s = 0; s < 7; s++) {
+            ctx.beginPath();
+            ctx.arc(gx + (rand() - 0.5) * 70, gy + (rand() - 0.5) * 70, 1 + rand() * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+
+      if (isTopBot) {
+        drawLeafBranch(W * 0.5, 22, 0.18, 210, 7);
+        drawLeafBranch(W * 0.5, 22, Math.PI - 0.18, 210, 7);
+        drawLeafBranch(W * 0.5, 28, 0.45, 145, 5);
+        drawLeafBranch(W * 0.5, 28, Math.PI - 0.45, 145, 5);
+        drawWatercolorBloom(W * 0.5, 44, 44);
+        drawWatercolorBloom(W * 0.5 - 52, 38, 32);
+        drawWatercolorBloom(W * 0.5 + 52, 38, 32);
+        drawWatercolorBloom(W * 0.5 - 98, 46, 22);
+        drawWatercolorBloom(W * 0.5 + 98, 46, 22);
+        drawGoldAccents([[W * 0.5, 44], [W * 0.36, 42], [W * 0.64, 42]]);
+      } else {
+        drawLeafBranch(24, 24, 0.12, 295, 8);
+        drawLeafBranch(24, 24, 1.42, 295, 8);
+        drawLeafBranch(36, 36, 0.52, 200, 6);
+        drawLeafBranch(36, 36, 1.05, 200, 6);
+        drawWatercolorBloom(62, 62, 54);
+        drawWatercolorBloom(126, 46, 40);
+        drawWatercolorBloom(46, 128, 40);
+        drawWatercolorBloom(112, 110, 34);
+        drawWatercolorBloom(185, 40, 26);
+        drawWatercolorBloom(40, 186, 26);
+        drawGoldAccents([[70, 70], [140, 55], [55, 140]]);
+      }
+
+      _wcCache[themeKey] = canvas.toDataURL("image/png");
+      return _wcCache[themeKey];
+    }
+
+    /* 10 VARIASI DEKORASI: 5 BUNGA CAT AIR REALISTIS + 5 BINGKAI MEWAH BERSIH TANPA BUNGA */
     const DECORATION_MODES = [
       "rose-blush",
       "gold-hairline",
-      "eucalyptus-sage",
+      "burgundy-peony",
       "editorial-swiss",
-      "peony-botanical",
+      "eucalyptus-sage",
       "glass-luxe",
-      "sakura-petal",
-      "royal-arch-line"
+      "keraton-melati",
+      "royal-arch-line",
+      "tropical-orchid",
+      "minimal-single"
     ];
 
     const PALETTES = [
@@ -788,27 +990,28 @@
       ["hero", "couple", "quote", "countdown", "events", "gallery", "video", "story", "gift", "rsvp"]
     ];
 
-    /* MERENDER GAMBAR BUNGA PNG ASLI ATAU BINGKAI BERSIH NON-FLORAL */
+    /* MERENDER BUNGA CAT AIR REALISTIS (DATA URI) ATAU BINGKAI BERSIH NON-FLORAL */
     function renderDecorationHtml(decoMode, isCover) {
-      const asset = FLORAL_ASSETS[decoMode];
-      if (!asset) {
+      const cfg = FLORAL_THEMES[decoMode];
+      if (!cfg) {
         return isCover ? "" : `<div class="clean-ornament-frame"></div>`;
       }
+      const dataUri = createWatercolorFloralURI(decoMode);
       if (isCover) {
         return `
-          <img class="cover-floral-tl" src="${asset.img}" alt="" onerror="this.style.display='none'" />
-          <img class="cover-floral-br" src="${asset.img}" alt="" onerror="this.style.display='none'" />
+          <img class="cover-wc-tl" src="${dataUri}" alt="" />
+          <img class="cover-wc-br" src="${dataUri}" alt="" />
         `;
       }
-      if (asset.mode === "top-bottom") {
+      if (cfg.mode === "top-bottom") {
         return `
-          <img class="real-floral-img rf-top-center" src="${asset.img}" alt="" onerror="this.style.display='none'" />
-          <img class="real-floral-img rf-bottom-center" src="${asset.img}" alt="" onerror="this.style.display='none'" />
+          <img class="wc-floral-img wc-top-center" src="${dataUri}" alt="" />
+          <img class="wc-floral-img wc-bottom-center" src="${dataUri}" alt="" />
         `;
       }
       return `
-        <img class="real-floral-img rf-tl" src="${asset.img}" alt="" onerror="this.style.display='none'" />
-        <img class="real-floral-img rf-br" src="${asset.img}" alt="" onerror="this.style.display='none'" />
+        <img class="wc-floral-img wc-tl" src="${dataUri}" alt="" />
+        <img class="wc-floral-img wc-br" src="${dataUri}" alt="" />
       `;
     }
 
