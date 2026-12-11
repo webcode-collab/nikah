@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Customer — Kelola &amp; Sebar Undangan Pernikahan</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ccircle cx='26' cy='35' r='12' fill='none' stroke='%23eab308' stroke-width='3.5'/%3E%3Ccircle cx='38' cy='35' r='12' fill='none' stroke='%23fef08a' stroke-width='3.5'/%3E%3Cpath d='M32 15c1.6-2.5 5.2-2.5 5.2 0.6 0 2.6-5.2 5.9-5.2 5.9s-5.2-3.3-5.2-5.9c0-3.1 3.6-3.1 5.2-0.6z' fill='%23eab308'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -12,20 +13,20 @@
       background: #0b1120;
       color: #f8fafc;
       min-height: 100vh;
-      padding: 24px 16px 72px;
+      padding: 22px 16px 76px;
       line-height: 1.5;
     }
-    .container { max-width: 1020px; margin: 0 auto; }
+    .container { max-width: 1040px; margin: 0 auto; }
 
-    /* TOP BAR */
+    /* TOPBAR */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
       border-bottom: 1px solid #1e293b;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
@@ -35,54 +36,36 @@
       font-weight: 800;
       padding: 6px 12px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
-    .brand h1 { font-size: 1.18rem; font-weight: 700; }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
 
-    /* LOGIN BOX */
-    .login-card {
-      max-width: 460px;
-      margin: 44px auto;
+    .slug-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .slug-switcher input {
       background: #1e293b;
       border: 1px solid #334155;
-      border-radius: 20px;
-      padding: 32px 26px;
-      text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    }
-    .login-card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.75rem;
-      margin-bottom: 8px;
-      color: #fef08a;
-    }
-    .login-card p {
-      font-size: 0.86rem;
-      color: #94a3b8;
-      margin-bottom: 20px;
-    }
-    .input-group { display: flex; flex-direction: column; gap: 12px; text-align: left; }
-    .input-group label { font-size: 0.8rem; font-weight: 600; color: #cbd5e1; }
-    .input-group input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid #475569;
-      background: #0f172a;
       color: #fff;
-      font-size: 0.94rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      width: 185px;
       font-family: inherit;
     }
-    .input-group input:focus { outline: none; border-color: #eab308; }
+    .slug-switcher input:focus { outline: none; border-color: #eab308; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 11px 18px;
-      border-radius: 11px;
-      font-size: 0.84rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
       font-weight: 700;
       border: none;
       cursor: pointer;
@@ -97,21 +80,18 @@
     .btn-outline { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
     .btn-sm { padding: 7px 12px; font-size: 0.76rem; border-radius: 8px; }
 
-    /* DASHBOARD */
-    .dashboard { display: none; }
-    .dashboard.active { display: block; }
-
+    /* HERO SUMMARY */
     .hero-summary {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       border: 1px solid #334155;
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 22px;
+      gap: 18px;
+      margin-bottom: 20px;
     }
     .couple-info { display: flex; align-items: center; gap: 16px; }
     .couple-avatar {
@@ -125,9 +105,9 @@
     }
     .couple-info h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       color: #fef08a;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .pill {
@@ -139,7 +119,33 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .quick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .quick-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* TABS */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: #eab308;
+      color: #0f172a;
+      border-color: #eab308;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
 
     .grid-2 {
       display: grid;
@@ -157,7 +163,7 @@
       padding: 20px;
     }
     .panel-card h3 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-bottom: 6px;
       color: #f8fafc;
       display: flex;
@@ -171,13 +177,20 @@
       margin-bottom: 14px;
     }
 
+    label.field-lbl {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
     textarea, select, input.field-dark {
       width: 100%;
       background: #0f172a;
       color: #f8fafc;
       border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 11px 12px;
+      border-radius: 11px;
+      padding: 10px 12px;
       font-family: inherit;
       font-size: 0.84rem;
       line-height: 1.5;
@@ -189,7 +202,7 @@
     }
 
     .guest-list-box {
-      max-height: 450px;
+      max-height: 460px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -242,61 +255,57 @@
   <div class="container">
     <div class="topbar">
       <div class="brand">
-        <span class="brand-badge">💍 CUSTOMER PORTAL</span>
-        <h1>Dasbor &amp; Generator Link Tamu</h1>
+        <span class="brand-badge">💍 PORTAL UNDANGAN</span>
+        <h1>Dasbor Mempelai &amp; Sebar Tamu</h1>
       </div>
-      <div id="topbar-actions" style="display:none; gap:8px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="logoutClient()">Ganti Kode Undangan</button>
-      </div>
-    </div>
-
-    <!-- HALAMAN MASUK KODE UNDANGAN -->
-    <div class="login-card" id="login-view">
-      <h2>Selamat Datang Mempelai</h2>
-      <p>Masukkan <strong>Kode Undangan (Slug)</strong> Anda untuk membuka undangan, memilih desain dari 5.000 tema, dan membuat link khusus nama tamu.</p>
-      <form class="input-group" onsubmit="handleLogin(event)">
-        <label for="slug-input">Kode Undangan Anda</label>
-        <input type="text" id="slug-input" placeholder="Contoh: raka-nadia" required />
-        <button type="submit" class="btn btn-gold" id="btn-login">🔓 Buka Dasbor Undangan</button>
+      <form class="slug-switcher" onsubmit="handleSwitchSlug(event)">
+        <input type="text" id="slug-input" placeholder="Kode undangan (misal: mamang-yuni)" required />
+        <button type="submit" class="btn btn-gold btn-sm">📂 Muat Kode</button>
+        <a href="index.html" class="btn btn-outline btn-sm">🏠 Beranda</a>
       </form>
-      <div style="margin-top:20px; padding-top:16px; border-top:1px solid #334155; font-size:0.78rem; color:#94a3b8;">
-        Belum memilih desain? <a href="katalog.html" style="color:#eab308; font-weight:600; text-decoration:none;">Lihat Katalog 5.000 Desain →</a>
-      </div>
     </div>
 
-    <!-- DASHBOARD CUSTOMER -->
-    <div class="dashboard" id="dashboard-view">
-      <div class="hero-summary">
-        <div class="couple-info">
-          <img class="couple-avatar" id="cust-avatar" src="" alt="Foto Mempelai" />
-          <div>
-            <h2 id="cust-names">Mempelai</h2>
-            <div style="font-size:0.84rem; color:#cbd5e1;" id="cust-date">Tanggal Acara</div>
-            <div class="meta-pills">
-              <span class="pill" id="cust-slug-pill">Kode: -</span>
-              <span class="pill" id="cust-tpl-pill">Desain: -</span>
-            </div>
+    <!-- RINGKASAN UNDANGAN AKTIF -->
+    <div class="hero-summary">
+      <div class="couple-info">
+        <img class="couple-avatar" id="cust-avatar" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" alt="Foto Mempelai" />
+        <div>
+          <h2 id="cust-names">Mempelai</h2>
+          <div style="font-size:0.84rem; color:#cbd5e1;" id="cust-date">📅 Memuat jadwal...</div>
+          <div class="meta-pills">
+            <span class="pill" id="cust-slug-pill">Kode: -</span>
+            <span class="pill" id="cust-tpl-pill">Desain: -</span>
+            <span class="pill" id="cust-source-pill">Status: Siap</span>
           </div>
         </div>
-        <div class="quick-actions">
-          <a class="btn btn-gold" id="btn-open-inv" href="undangan.html" target="_blank" rel="noopener">👁️ Lihat Undangan</a>
-          <a class="btn btn-slate" id="btn-change-tpl" href="katalog.html">🎨 Ganti Desain (5.000)</a>
-        </div>
       </div>
+      <div class="quick-actions">
+        <a class="btn btn-gold" id="btn-open-inv" href="undangan.html" target="_blank" rel="noopener">👁️ Buka Undangan</a>
+        <a class="btn btn-slate" id="btn-change-tpl" href="katalog.html">🎨 Pilih Desain (5.000)</a>
+        <a class="btn btn-outline" id="btn-edit-full" href="builder.html">🛠️ Editor Lengkap</a>
+      </div>
+    </div>
 
+    <!-- NAVIGASI TAB -->
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" onclick="switchTab('tab-guests', this)">📲 Sebar Link Tamu WhatsApp</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-quick-edit', this)">✏️ Ubah Data Cepat &amp; Musik</button>
+    </div>
+
+    <!-- TAB 1: SEBAR LINK TAMU WHATSAPP -->
+    <div class="tab-pane active" id="tab-guests">
       <div class="grid-2">
-        <!-- KOLOM KIRI: EDITOR CEPAT & DAFTAR TAMU -->
         <div class="panel-card">
-          <h3>📋 Editor Nama Tamu &amp; Pesan WA</h3>
-          <p class="sub">Tulis 1 nama tamu per baris. Link unik dan teks WhatsApp otomatis dibuatkan secara instan.</p>
+          <h3>📋 Daftar Nama Tamu &amp; Format WA</h3>
+          <p class="sub">Tulis 1 nama tamu per baris. Setiap tamu mendapat link undangan khusus dengan namanya tercantum di sampul.</p>
 
-          <label for="quick-couple-input" style="display:block; font-size:0.78rem; font-weight:600; color:#cbd5e1; margin-bottom:6px;">Nama Panggilan Mempelai (untuk teks WA)</label>
-          <input type="text" id="quick-couple-input" class="field-dark" placeholder="Contoh: Raka & Nadia" oninput="syncQuickCouple()" />
+          <label class="field-lbl" for="quick-couple-input">Nama Panggilan Mempelai (Teks WA)</label>
+          <input type="text" id="quick-couple-input" class="field-dark" placeholder="Contoh: Mamang & Yuni" oninput="syncQuickCouple()" />
 
-          <label for="guest-names-input" style="display:block; font-size:0.78rem; font-weight:600; color:#cbd5e1; margin-bottom:6px;">Daftar Nama Tamu (1 baris = 1 tamu)</label>
-          <textarea id="guest-names-input" rows="6" placeholder="Bapak H. Ahmad Fauzi &amp; Keluarga&#10;Ibu Hj. Siti Aminah&#10;Rizky Ramadhan, S.Kom&#10;Keluarga Besar Rekan Kerja" oninput="generateGuestLinks()"></textarea>
+          <label class="field-lbl" for="guest-names-input">Daftar Nama Tamu (1 baris = 1 tamu)</label>
+          <textarea id="guest-names-input" rows="6" placeholder="Bapak H. Ahmad Fauzi &amp; Keluarga&#10;Ibu Hj. Siti Aminah&#10;Rekan Guru SMKN 1 Semparuk" oninput="generateGuestLinks()"></textarea>
 
-          <label for="wa-template-select" style="display:block; font-size:0.78rem; font-weight:600; color:#cbd5e1; margin-bottom:6px;">Gaya Kalimat Pengantar WhatsApp</label>
+          <label class="field-lbl" for="wa-template-select">Gaya Kalimat Pengantar WhatsApp</label>
           <select id="wa-template-select" onchange="generateGuestLinks()">
             <option value="islami">Assalamu'alaikum (Resmi Islami)</option>
             <option value="nasional">Dengan Hormat (Nasional Formal)</option>
@@ -309,16 +318,49 @@
           </div>
         </div>
 
-        <!-- KOLOM KANAN: HASIL LINK & TOMBOL KIRIM WA -->
         <div class="panel-card">
-          <h3>
-            <span>📲 Daftar Link Siap Kirim (<span id="guest-count">0</span> Tamu)</span>
-          </h3>
-          <p class="sub">Cari nama tamu atau klik <strong>Kirim WA</strong> untuk membuka WhatsApp dengan format undangan siap kirim.</p>
+          <h3><span>📲 Daftar Link Siap Kirim (<span id="guest-count">0</span> Tamu)</span></h3>
+          <p class="sub">Klik <strong>Kirim WA</strong> untuk langsung membuka WhatsApp dengan pesan &amp; link tamu otomatis.</p>
 
-          <input type="text" id="guest-search-input" class="field-dark" placeholder="🔍 Filter nama tamu..." oninput="generateGuestLinks()" />
+          <input type="text" id="guest-search-input" class="field-dark" placeholder="🔍 Cari nama tamu..." oninput="generateGuestLinks()" />
 
           <div class="guest-list-box" id="guest-list-output"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: UBAH DATA CEPAT -->
+    <div class="tab-pane" id="tab-quick-edit">
+      <div class="panel-card">
+        <h3>✏️ Ubah Cepat Data Undangan</h3>
+        <p class="sub">Perubahan disimpan ke browser Anda dan langsung tampil saat klik <strong>Buka Undangan</strong> (atau unduh JSON untuk update permanen).</p>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-lbl">Nama Panggilan Pria</label>
+            <input type="text" id="edit-groom-nick" class="field-dark" />
+            <label class="field-lbl">Nama Lengkap Pria</label>
+            <input type="text" id="edit-groom-full" class="field-dark" />
+            <label class="field-lbl">Nama Panggilan Wanita</label>
+            <input type="text" id="edit-bride-nick" class="field-dark" />
+            <label class="field-lbl">Nama Lengkap Wanita</label>
+            <input type="text" id="edit-bride-full" class="field-dark" />
+          </div>
+          <div>
+            <label class="field-lbl">ID Desain (1 – 5000)</label>
+            <input type="text" id="edit-tpl-id" class="field-dark" />
+            <label class="field-lbl">ID Video / Lagu YouTube</label>
+            <input type="text" id="edit-yt-id" class="field-dark" placeholder="Contoh: rtOvBOTyX00" />
+            <label class="field-lbl">Hari &amp; Tanggal Acara</label>
+            <input type="text" id="edit-date-display" class="field-dark" />
+            <label class="field-lbl">Tempat Acara Utama</label>
+            <input type="text" id="edit-venue" class="field-dark" />
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+          <button type="button" class="btn btn-gold" onclick="saveQuickEdits()">💾 Simpan Perubahan</button>
+          <button type="button" class="btn btn-slate" onclick="downloadUpdatedJson()">⬇️ Download JSON Terbaru</button>
         </div>
       </div>
     </div>
@@ -331,6 +373,7 @@
     let activeSlug = "";
     let clientData = null;
     let toastTimer = null;
+    let guestLinksCache = [];
 
     function escapeHtml(str) {
       return String(str || "")
@@ -347,13 +390,21 @@
       box.textContent = msg;
       box.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.remove("show"), 2200);
+      toastTimer = setTimeout(() => box.classList.remove("show"), 2400);
+    }
+
+    function switchTab(paneId, btnEl) {
+      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      const pane = document.getElementById(paneId);
+      if (pane) pane.classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
     }
 
     function copyToClipboard(text, onDone) {
       const finish = () => {
         if (typeof onDone === "function") onDone();
-        showToast("Tersalin ke clipboard");
+        showToast("✓ Tersalin ke clipboard");
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
@@ -407,33 +458,41 @@
       try {
         const rawUrl = `https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/main/clients/${clean}.json?t=${ts}`;
         const rawResp = await fetch(rawUrl, { cache: "no-store" });
-        if (rawResp.ok) return await rawResp.json();
+        if (rawResp.ok) {
+          const json = await rawResp.json();
+          return { data: json, source: "GitHub Live" };
+        }
       } catch (e) {}
 
       try {
         const localResp = await fetch(`clients/${clean}.json?v=${ts}`, { cache: "no-store" });
-        if (localResp.ok) return await localResp.json();
+        if (localResp.ok) {
+          const json = await localResp.json();
+          return { data: json, source: "Server" };
+        }
       } catch (e) {}
 
       const cached = localStorage.getItem(`nikah_client_${clean}`);
       if (cached) {
-        try { return JSON.parse(cached); } catch (e) {}
+        try {
+          return { data: JSON.parse(cached), source: "Draft Lokal" };
+        } catch (e) {}
       }
       return null;
     }
 
     function buildFallbackClientData(slug) {
       const parts = slug.split("-").filter(Boolean);
-      const gNick = parts[0] ? parts[0].charAt(0).toUpperCase() + parts[0].slice(1) : "Mempelai Pria";
-      const bNick = parts[1] ? parts[1].charAt(0).toUpperCase() + parts[1].slice(1) : "Mempelai Wanita";
+      const gNick = parts[0] ? parts[0].charAt(0).toUpperCase() + parts[0].slice(1) : "Mamang";
+      const bNick = parts[1] ? parts[1].charAt(0).toUpperCase() + parts[1].slice(1) : "Yuni";
       const savedTpl = localStorage.getItem(`nikah_tpl_${slug}`) || params.get("tpl") || "design-0001";
 
       return {
-        slug,
         template_id: savedTpl,
+        youtube_id: "rtOvBOTyX00",
         groom: { nickname: gNick, fullname: gNick },
         bride: { nickname: bNick, fullname: bNick },
-        events: [{ date_display: "Jadwal Acara Sesuai Undangan" }],
+        events: [{ date_display: "Minggu, 27 Desember 2026", venue: "Gedung Acara Pernikahan" }],
         photos: {
           cover: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80"
         }
@@ -441,14 +500,14 @@
     }
 
     async function loadCustomerDashboard(slugInput) {
-      const clean = toSlug(slugInput);
-      const btnLogin = document.getElementById("btn-login");
-      if (!clean) return;
+      const clean = toSlug(slugInput) || "mamang-yuni";
+      document.getElementById("slug-input").value = clean;
+      document.getElementById("cust-source-pill").textContent = "Memuat...";
 
-      btnLogin.textContent = "⏳ Memuat Data Undangan...";
-      btnLogin.disabled = true;
+      const fetched = await fetchClientJson(clean);
+      let data = fetched ? fetched.data : null;
+      let sourceLabel = fetched ? fetched.source : "Template Baru";
 
-      let data = await fetchClientJson(clean);
       if (!data || !data.groom || !data.bride) {
         data = buildFallbackClientData(clean);
       }
@@ -459,9 +518,6 @@
         localStorage.setItem(`nikah_tpl_${clean}`, tplParam);
       }
 
-      btnLogin.textContent = "🔓 Buka Dasbor Undangan";
-      btnLogin.disabled = false;
-
       activeSlug = clean;
       clientData = data;
       localStorage.setItem("nikah_active_customer_slug", clean);
@@ -469,59 +525,105 @@
       const newUrl = `${window.location.pathname}?u=${encodeURIComponent(clean)}`;
       window.history.replaceState({}, "", newUrl);
 
-      const pairTitle = `${data.groom.nickname} & ${data.bride.nickname}`;
-      const tplId = data.template_id || "design-0001";
-      const eventDate = (data.events && data.events[0] && data.events[0].date_display) || "Jadwal Acara Tersimpan";
-
-      document.getElementById("cust-names").textContent = pairTitle;
-      document.getElementById("quick-couple-input").value = pairTitle;
-      document.getElementById("cust-date").textContent = `📅 ${eventDate}`;
-      document.getElementById("cust-slug-pill").textContent = `Kode: ${clean}`;
-      document.getElementById("cust-tpl-pill").textContent = `Desain: ${tplId.toUpperCase()}`;
-      document.getElementById("cust-avatar").src =
-        (data.photos && data.photos.cover) ||
-        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80";
-
-      document.getElementById("btn-open-inv").href = `undangan.html?u=${encodeURIComponent(clean)}&tpl=${encodeURIComponent(tplId)}`;
-      document.getElementById("btn-change-tpl").href = `katalog.html?u=${encodeURIComponent(clean)}`;
-
-      document.getElementById("login-view").style.display = "none";
-      document.getElementById("dashboard-view").classList.add("active");
-      document.getElementById("topbar-actions").style.display = "flex";
+      refreshDashboardUI(sourceLabel);
 
       const savedGuests = localStorage.getItem(`nikah_guests_${clean}`);
       document.getElementById("guest-names-input").value =
-        savedGuests !== null ? savedGuests : "Bapak/Ibu/Saudara/i\nKeluarga Besar";
+        savedGuests !== null ? savedGuests : "Bapak H. Ahmad Fauzi & Keluarga\nIbu Hj. Siti Aminah\nRekan Kerja & Sahabat";
 
       generateGuestLinks();
+    }
+
+    function refreshDashboardUI(sourceLabel) {
+      if (!clientData) return;
+      const gNick = (clientData.groom && clientData.groom.nickname) || "Mempelai Pria";
+      const bNick = (clientData.bride && clientData.bride.nickname) || "Mempelai Wanita";
+      const pairTitle = bNick ? `${gNick} & ${bNick}` : gNick;
+      const tplId = clientData.template_id || "design-0001";
+      const ev0 = (clientData.events && clientData.events[0]) || {};
+
+      document.getElementById("cust-names").textContent = pairTitle;
+      document.getElementById("quick-couple-input").value = pairTitle;
+      document.getElementById("cust-date").textContent = `📅 ${ev0.date_display || "Jadwal Acara Tersimpan"}`;
+      document.getElementById("cust-slug-pill").textContent = `Kode: ${activeSlug}`;
+      document.getElementById("cust-tpl-pill").textContent = `Desain: ${tplId.toUpperCase()}`;
+      if (sourceLabel) document.getElementById("cust-source-pill").textContent = `Sumber: ${sourceLabel}`;
+
+      document.getElementById("cust-avatar").src =
+        (clientData.photos && clientData.photos.cover) ||
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80";
+
+      document.getElementById("btn-open-inv").href = `undangan.html?u=${encodeURIComponent(activeSlug)}&tpl=${encodeURIComponent(tplId)}`;
+      document.getElementById("btn-change-tpl").href = `katalog.html?u=${encodeURIComponent(activeSlug)}`;
+      document.getElementById("btn-edit-full").href = `builder.html?u=${encodeURIComponent(activeSlug)}&tpl=${encodeURIComponent(tplId)}`;
+
+      // Populate Quick Edit Tab
+      document.getElementById("edit-groom-nick").value = clientData.groom.nickname || "";
+      document.getElementById("edit-groom-full").value = clientData.groom.fullname || "";
+      document.getElementById("edit-bride-nick").value = clientData.bride.nickname || "";
+      document.getElementById("edit-bride-full").value = clientData.bride.fullname || "";
+      document.getElementById("edit-tpl-id").value = tplId;
+      document.getElementById("edit-yt-id").value = clientData.youtube_id || "";
+      document.getElementById("edit-date-display").value = ev0.date_display || "";
+      document.getElementById("edit-venue").value = ev0.venue || "";
+    }
+
+    function saveQuickEdits() {
+      if (!clientData) return;
+      clientData.groom.nickname = document.getElementById("edit-groom-nick").value.trim() || "Mempelai Pria";
+      clientData.groom.fullname = document.getElementById("edit-groom-full").value.trim() || clientData.groom.nickname;
+      clientData.bride.nickname = document.getElementById("edit-bride-nick").value.trim() || "Mempelai Wanita";
+      clientData.bride.fullname = document.getElementById("edit-bride-full").value.trim() || clientData.bride.nickname;
+      clientData.template_id = document.getElementById("edit-tpl-id").value.trim() || "design-0001";
+      clientData.youtube_id = document.getElementById("edit-yt-id").value.trim();
+
+      if (!Array.isArray(clientData.events) || !clientData.events.length) {
+        clientData.events = [{}];
+      }
+      clientData.events[0].date_display = document.getElementById("edit-date-display").value.trim();
+      clientData.events[0].venue = document.getElementById("edit-venue").value.trim();
+      clientData.updated_at = new Date().toISOString();
+
+      const jsonText = JSON.stringify(clientData, null, 2);
+      localStorage.setItem(`nikah_client_${activeSlug}`, jsonText);
+      localStorage.setItem("nikah_preview_data", jsonText);
+
+      refreshDashboardUI("Tersimpan Lokal");
+      generateGuestLinks();
+      showToast("✅ Perubahan disimpan! Klik Buka Undangan untuk melihat hasil.");
+    }
+
+    function downloadUpdatedJson() {
+      if (!clientData) return;
+      saveQuickEdits();
+      const blob = new Blob([JSON.stringify(clientData, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${activeSlug}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
     }
 
     function syncQuickCouple() {
       if (!clientData) return;
       const val = document.getElementById("quick-couple-input").value.trim() || "Mempelai";
       document.getElementById("cust-names").textContent = val;
-      clientData.groom.nickname = val;
-      clientData.bride.nickname = "";
       generateGuestLinks();
     }
 
-    function handleLogin(e) {
+    function handleSwitchSlug(e) {
       e.preventDefault();
       const val = document.getElementById("slug-input").value.trim();
       loadCustomerDashboard(val);
     }
 
-    function logoutClient() {
-      localStorage.removeItem("nikah_active_customer_slug");
-      window.location.href = window.location.pathname;
-    }
-
     function getPairLabel() {
+      const quickVal = (document.getElementById("quick-couple-input").value || "").trim();
+      if (quickVal) return quickVal;
       if (!clientData) return "Mempelai";
       const g = (clientData.groom && clientData.groom.nickname) || "";
       const b = (clientData.bride && clientData.bride.nickname) || "";
-      if (g && b) return `${g} & ${b}`;
-      return g || b || "Mempelai";
+      return g && b ? `${g} & ${b}` : g || b || "Mempelai";
     }
 
     function buildGuestUrl(guestName) {
@@ -547,6 +649,15 @@
       return `Assalamu'alaikum Wr. Wb.\n\nKepada Yth.\n*${guestName}*\n\nDengan memohon rahmat dan ridho Allah SWT, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:\n\n*${pairTitle}*\n\nInfo lengkap waktu & lokasi acara silakan buka tautan undangan berikut:\n${url}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.\n\nWassalamu'alaikum Wr. Wb.\nKami yang berbahagia,\n*${pairTitle}*`;
     }
 
+    function copySingleGuestLink(idx, btnEl) {
+      const url = guestLinksCache[idx];
+      if (!url) return;
+      copyToClipboard(url, () => {
+        btnEl.textContent = "✓ Tersalin";
+        setTimeout(() => (btnEl.textContent = "📋 Salin"), 1600);
+      });
+    }
+
     function generateGuestLinks() {
       if (!activeSlug || !clientData) return;
       const rawText = document.getElementById("guest-names-input").value;
@@ -564,6 +675,7 @@
 
       document.getElementById("guest-count").textContent = allNames.length;
       const container = document.getElementById("guest-list-output");
+      guestLinksCache = [];
 
       if (!visibleNames.length) {
         container.innerHTML = `<div style="font-size:0.82rem; color:#64748b; padding:18px; text-align:center;">${
@@ -574,6 +686,7 @@
 
       container.innerHTML = visibleNames.map((name, idx) => {
         const link = buildGuestUrl(name);
+        guestLinksCache.push(link);
         const waMsg = buildWhatsAppMessage(name, link);
         const waHref = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
         return `
@@ -583,7 +696,7 @@
               <div class="guest-link">${escapeHtml(link)}</div>
             </div>
             <div class="guest-btns">
-              <button type="button" class="btn btn-slate btn-sm" onclick="copyToClipboard('${escapeHtml(link).replace(/'/g, "\\'")}', () => { this.textContent='✓ Tersalin'; setTimeout(() => this.textContent='📋 Salin', 1600); })">📋 Salin</button>
+              <button type="button" class="btn btn-slate btn-sm" onclick="copySingleGuestLink(${idx}, this)">📋 Salin</button>
               <a class="btn btn-emerald btn-sm" href="${escapeHtml(waHref)}" target="_blank" rel="noopener">💬 Kirim WA</a>
             </div>
           </div>
@@ -608,11 +721,8 @@
       generateGuestLinks();
     }
 
-    const initialSlug = params.get("u") || localStorage.getItem("nikah_active_customer_slug");
-    if (initialSlug) {
-      document.getElementById("slug-input").value = initialSlug;
-      loadCustomerDashboard(initialSlug);
-    }
+    const initialSlug = params.get("u") || localStorage.getItem("nikah_active_customer_slug") || "mamang-yuni";
+    loadCustomerDashboard(initialSlug);
   </script>
 </body>
 </html>
