@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Katalog 5.000 Desain Undangan Pernikahan Digital — Rp 49.000</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:ital,wght@0,600;0,700;1,500&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Italiana&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -123,6 +123,11 @@
       border-color: #dfc38d;
       color: #5c4314;
       font-weight: 700;
+    }
+    .cat-pill-highlight.active {
+      background: #18221e;
+      color: #fde68a;
+      border-color: #18221e;
     }
 
     /* SEARCH & SUB-FILTER BAR */
@@ -273,7 +278,6 @@
       background: radial-gradient(circle, #1e3a8a 20%, #090d16 80%);
     }
 
-    /* iPhone Kiri: Menyesuaikan (Profil & Acara Singkat) */
     .iphone-left {
       width: 78px;
       height: 234px;
@@ -284,7 +288,6 @@
       padding-bottom: 5px;
     }
 
-    /* iPhone Tengah: Cover Depan Utama */
     .iphone-center {
       width: 144px;
       height: 282px;
@@ -294,7 +297,6 @@
         0 22px 42px rgba(0, 0, 0, 0.52);
     }
 
-    /* iPhone Kanan: Gallery */
     .iphone-right {
       width: 78px;
       height: 234px;
@@ -360,8 +362,8 @@
 
     /* GAYA COVER MINI SESUAI UNDANGAN.HTML */
     .ip-inner { position: relative; z-index: 3; width: 100%; }
-    .ip-arch { color: #fff; padding: 14px 6px 9px; border: 1px solid var(--acc); border-radius: 60px 60px 6px 6px; background: rgba(12, 10, 8, 0.52); backdrop-filter: blur(3px); }
-    .ip-ukir { color: #fff; padding: 10px 6px; border: 2px double var(--acc); background: rgba(24, 14, 8, 0.72); }
+    .ip-arch { color: #fff; padding: 14px 6px 9px; border: 1px solid var(--acc); border-radius: 60px 60px 6px 6px; background: rgba(12, 10, 8, 0.56); backdrop-filter: blur(3px); }
+    .ip-ukir { color: #fff; padding: 10px 6px; border: 2px double var(--acc); background: rgba(24, 14, 8, 0.74); border-radius: 6px; }
     .ip-editorial { background: var(--surf); color: var(--txt); width: 100%; text-align: left; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.3); }
     .ip-leaf { background: rgba(255, 255, 255, 0.93); color: var(--txt); padding: 10px 6px; border-radius: 20px 3px 20px 3px; border: 1px solid var(--pri); }
     .ip-glass { color: #fff; padding: 10px 6px; border-radius: 10px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.35); }
@@ -369,9 +371,9 @@
     .ip-polaroid { background: #fff; color: #1e293b; padding: 5px 5px 8px; transform: rotate(-2deg); box-shadow: 0 8px 16px rgba(0,0,0,0.38); }
 
     .ph-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 1.05rem;
-      line-height: 1.05;
+      font-family: var(--fnt-script, 'Great Vibes', cursive);
+      font-size: var(--fnt-size, 1.05rem);
+      line-height: 1.08;
       margin: 2px 0;
     }
     .ph-pill-btn {
@@ -573,7 +575,6 @@
       <a href="index.html" class="logo">💍 UndanganDigital</a>
       <div class="nav-links">
         <a href="index.html" class="nav-btn">← Beranda</a>
-        <a href="customer.html" class="nav-btn">Portal Klien</a>
       </div>
     </div>
   </header>
@@ -587,25 +588,25 @@
     <!-- PILL KATEGORI -->
     <div class="cat-tabs-wrap" id="cat-tabs">
       <button type="button" class="cat-pill active" data-cat="ALL" onclick="selectCategory('ALL', this)">
-        Tema Spesial <span class="cat-count">5.000</span>
+        Semua Tema <span class="cat-count" id="cnt-all">5.000</span>
       </button>
       <button type="button" class="cat-pill" data-cat="Floral & Watercolor" onclick="selectCategory('Floral & Watercolor', this)">
-        Tema Floral <span class="cat-count">1.250</span>
+        Tema Floral <span class="cat-count" id="cnt-floral">1.000</span>
       </button>
       <button type="button" class="cat-pill" data-cat="Adat & Nusantara" onclick="selectCategory('Adat & Nusantara', this)">
-        Tema Art Adat <span class="cat-count">1.000</span>
+        Tema Art Adat <span class="cat-count" id="cnt-adat">1.000</span>
       </button>
       <button type="button" class="cat-pill" data-cat="Royal & Luxury" onclick="selectCategory('Royal & Luxury', this)">
-        Tema Luxury <span class="cat-count">1.000</span>
+        Tema Luxury <span class="cat-count" id="cnt-luxury">1.000</span>
       </button>
       <button type="button" class="cat-pill" data-cat="Botanical & Rustic" onclick="selectCategory('Botanical & Rustic', this)">
-        Tema Botanical <span class="cat-count">750</span>
+        Tema Botanical <span class="cat-count" id="cnt-botanical">750</span>
       </button>
       <button type="button" class="cat-pill" data-cat="Modern & Glass" onclick="selectCategory('Modern & Glass', this)">
         Tema Exclusive <span class="badge-new">NEW</span>
       </button>
       <button type="button" class="cat-pill cat-pill-highlight" data-cat="Editorial & Minimal" onclick="selectCategory('Editorial & Minimal', this)">
-        Minimalis Editorial (Total 5.000 Pilihan Tema) →
+        Minimalis Editorial (<span id="cnt-editorial">500</span> Pilihan) →
       </button>
     </div>
 
@@ -819,11 +820,21 @@
       { id: "minimal-single", label: "Ultra Minimalist (Bersih)" }
     ];
 
+    /* SINKRONISASI TIPOGRAFI DENGAN UNDANGAN.HTML */
+    const CATEGORY_PREVIEW_FONTS = {
+      "Floral & Watercolor": { family: "'Great Vibes', cursive", size: "1.08rem", label: "Kaligrafi Klasik" },
+      "Royal & Luxury":      { family: "'Cinzel Decorative', serif", size: "0.78rem", label: "Royal Serif" },
+      "Adat & Nusantara":    { family: "'Alex Brush', cursive", size: "1.12rem", label: "Skrip Nusantara" },
+      "Botanical & Rustic":  { family: "'Sacramento', cursive", size: "1.12rem", label: "Botanical Script" },
+      "Editorial & Minimal": { family: "'Bodoni Moda', serif", size: "0.84rem", label: "Editorial Serif" },
+      "Modern & Glass":      { family: "'Italiana', serif", size: "0.88rem", label: "Modern Geometris" }
+    };
+
     const PALETTES = [
       { name: "Burgundy Rose", cat: "Floral & Watercolor", stage: "#c9a6ad", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#D98A96", text: "#2D141B" },
       { name: "Royal Midnight Gold", cat: "Royal & Luxury", stage: "#9aa8be", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
       { name: "Javanese Sogan", cat: "Adat & Nusantara", stage: "#c8b39e", bg: "#2A180D", surface: "#FBF6EE", primary: "#6B3A1E", accent: "#C59B5F", text: "#2C1810" },
-      { name: "Sage Botanical", cat: "Botanical & Rustic", stage: "#b3c2ba", bg: "#2E4034", surface: "#F7FAF7", primary: "#3E5646", accent: "#88A692", text: "#1E2A22" },
+      { name: "Sage Botanical", cat: "Botanical & Rustic", stage: "#b3c2ba", bg: "#18291E", surface: "#F7FAF7", primary: "#2B4C3B", accent: "#C9A961", text: "#1E2A22" },
       { name: "Monochrome Editorial", cat: "Editorial & Minimal", stage: "#c4c4c4", bg: "#111111", surface: "#FFFFFF", primary: "#1A1A1A", accent: "#9CA3AF", text: "#171717" },
       { name: "Emerald Velvet", cat: "Royal & Luxury", stage: "#9ebfb3", bg: "#08291E", surface: "#0E382A", primary: "#D4AF37", accent: "#A3D9C5", text: "#F4FBF8" },
       { name: "Dusty Blue Mist", cat: "Floral & Watercolor", stage: "#adc2d4", bg: "#274156", surface: "#F5F9FC", primary: "#3B6282", accent: "#8DB4D2", text: "#1B2E3C" },
@@ -922,6 +933,7 @@
       const cov = COVER_STYLES[hashNum(safeNum, 3) % COVER_STYLES.length];
       const deco = DECO_TYPES[hashNum(safeNum, 5) % DECO_TYPES.length];
       const pair = DEMO_PAIRS[hashNum(safeNum, 14) % DEMO_PAIRS.length];
+      const fnt = CATEGORY_PREVIEW_FONTS[pal.cat] || CATEGORY_PREVIEW_FONTS["Floral & Watercolor"];
       const numStr = String(safeNum).padStart(4, "0");
 
       return {
@@ -933,8 +945,31 @@
         cover: cov,
         deco: deco,
         pair: pair,
-        colors: pal
+        colors: pal,
+        font: fnt
       };
+    }
+
+    /* HITUNG JUMLAH RIIL TIAP KATEGORI AGAR AKURAT 100% */
+    function initCategoryCounts() {
+      const counts = {
+        "Floral & Watercolor": 0,
+        "Adat & Nusantara": 0,
+        "Royal & Luxury": 0,
+        "Botanical & Rustic": 0,
+        "Modern & Glass": 0,
+        "Editorial & Minimal": 0
+      };
+      for (let i = 1; i <= TOTAL_THEMES; i++) {
+        const pal = PALETTES[hashNum(i, 1) % PALETTES.length];
+        if (counts[pal.cat] !== undefined) counts[pal.cat]++;
+      }
+      document.getElementById("cnt-all").textContent = TOTAL_THEMES.toLocaleString("id-ID");
+      document.getElementById("cnt-floral").textContent = counts["Floral & Watercolor"].toLocaleString("id-ID");
+      document.getElementById("cnt-adat").textContent = counts["Adat & Nusantara"].toLocaleString("id-ID");
+      document.getElementById("cnt-luxury").textContent = counts["Royal & Luxury"].toLocaleString("id-ID");
+      document.getElementById("cnt-botanical").textContent = counts["Botanical & Rustic"].toLocaleString("id-ID");
+      document.getElementById("cnt-editorial").textContent = counts["Editorial & Minimal"].toLocaleString("id-ID");
     }
 
     const covSel = document.getElementById("cover-filter");
@@ -980,7 +1015,7 @@
               <img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.names)}" style="width:100%; height:76px; object-fit:cover; display:block;" />
               <div style="padding:${isPol ? '6px 3px 2px' : '7px 8px 8px'};">
                 <div style="font-size:0.36rem; letter-spacing:1.2px; font-weight:700; color:${c.primary};">THE WEDDING OF</div>
-                <div class="ph-script" style="font-size:0.95rem; margin:1px 0;">${escapeHtml(p.names)}</div>
+                <div class="ph-script" style="margin:1px 0;">${escapeHtml(p.names)}</div>
                 <div style="font-size:0.4rem; opacity:0.75;">Kepada Yth: <strong>Nama Tamu</strong></div>
                 <span class="ph-pill-btn" style="border-radius:3px;">BUKA UNDANGAN →</span>
               </div>
@@ -1017,23 +1052,22 @@
       const c = t.colors;
       const p = t.pair;
       const decoHtml = renderMiniPhoneDeco(t.deco.id);
-      const vars = `--stage-bg:${c.stage}; --pri:${c.primary}; --acc:${c.accent}; --surf:${c.surface}; --txt:${c.text};`;
+      const vars = `--stage-bg:${c.stage}; --pri:${c.primary}; --acc:${c.accent}; --surf:${c.surface}; --txt:${c.text}; --fnt-script:${t.font.family}; --fnt-size:${t.font.size};`;
 
       return `
         <div class="mockup-stage" style="${vars}">
           <div class="stage-watermark">${escapeHtml(t.watermarkTitle)}</div>
 
           <div class="phones-trio">
-            <!-- iPHONE KIRI: MENYESUAIKAN (MEMPELAI & LOKASI) -->
+            <!-- iPHONE KIRI: BINGKAI KUBAH MEMPELAI -->
             <div class="iphone-frame iphone-left">
               <div class="dynamic-island"></div>
-              <div class="iphone-screen" style="background:${c.surface}; color:${c.text};">
-                ${decoHtml}
-                <div class="ip-inner">
-                  <div style="font-size:0.36rem; letter-spacing:0.9px; color:${c.primary}; font-weight:800;">MEMPELAI</div>
-                  <img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.names)}" style="width:42px; height:52px; object-fit:cover; border-radius:10px; border:1.5px solid ${c.accent}; margin:4px auto; display:block;" />
-                  <div class="ph-script" style="font-size:0.78rem; color:${c.primary};">${escapeHtml(p.names)}</div>
-                  <div style="font-size:0.36rem; opacity:0.8; margin-top:2px;">📍 ${escapeHtml(p.city)}</div>
+              <div class="iphone-screen" style="background:${c.bg}; color:#fff;">
+                <div class="ip-inner" style="border:1px solid ${c.accent}; border-radius:40px 40px 8px 8px; padding:10px 4px 8px; background:rgba(255,255,255,0.06);">
+                  <div style="font-size:0.34rem; letter-spacing:0.9px; color:${c.accent}; font-weight:800;">MEMPELAI</div>
+                  <img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.names)}" style="width:40px; height:52px; object-fit:cover; border-radius:24px 24px 6px 6px; border:1.5px solid ${c.accent}; margin:4px auto; display:block;" />
+                  <div class="ph-script" style="font-size:0.75rem; color:${c.accent};">${escapeHtml(p.names)}</div>
+                  <div style="font-size:0.34rem; opacity:0.82; margin-top:2px;">📍 ${escapeHtml(p.city)}</div>
                 </div>
               </div>
             </div>
@@ -1103,7 +1137,7 @@
           <div class="card-info">
             <div>
               <div class="card-title">${escapeHtml(t.shortTitle)}</div>
-              <div class="card-sub">${escapeHtml(t.cover.label)} • ${escapeHtml(t.deco.label)}</div>
+              <div class="card-sub">${escapeHtml(t.cover.label)} • ${escapeHtml(t.font.label)}</div>
               <div class="card-price">
                 <span class="price-now">${HARGA_PROMO}</span>
                 <span class="price-old">${HARGA_CORET}</span>
@@ -1129,7 +1163,7 @@
       const demoUrl = window.location.origin + window.location.pathname.replace(/[^/]*$/, `undangan.html?tpl=${t.id}`);
       document.getElementById("modal-theme-summary").innerHTML = `
         <div style="font-weight:800; color:#1c1917; font-size:0.95rem; margin-bottom:4px;">${escapeHtml(t.shortTitle)}</div>
-        <div style="color:#57534e;">Cover: ${escapeHtml(t.cover.label)} • Dekorasi: ${escapeHtml(t.deco.label)}</div>
+        <div style="color:#57534e;">Cover: ${escapeHtml(t.cover.label)} • Tipografi: ${escapeHtml(t.font.label)}</div>
         <div style="margin-top:6px; font-weight:800; color:#15803d;">Harga Promo: ${HARGA_PROMO}</div>
         <div style="font-size:0.72rem; color:#78716c; margin-top:4px; word-break:break-all;">Demo: ${escapeHtml(demoUrl)}</div>
       `;
@@ -1167,6 +1201,7 @@
     function resetAndRender() { currentPage = 1; buildFilteredList(); renderPage(); }
     function changePage(d) { currentPage += d; renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
+    initCategoryCounts();
     resetAndRender();
   </script>
 </body>
