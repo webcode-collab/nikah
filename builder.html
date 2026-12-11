@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Builder Undangan Lengkap & Upload Foto</title>
+  <title>Builder Undangan Lengkap &amp; Upload Foto</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <script src="js/theme-engine.js"></script>
   <style>
@@ -27,16 +27,18 @@
     }
 
     .top-bar h1 { font-size: 1.45rem; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn-back {
       background: #1e293b;
       color: #eab308;
       border: 1px solid #334155;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 10px;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
     }
+    .btn-back:hover { border-color: #eab308; }
 
     .card {
       background: #1e293b;
@@ -216,6 +218,7 @@
       border: none;
       cursor: pointer;
       text-decoration: none;
+      display: inline-block;
     }
   </style>
 </head>
@@ -223,7 +226,11 @@
   <div class="container">
     <div class="top-bar">
       <h1>🛠️ Builder Undangan Lengkap &amp; Upload Foto</h1>
-      <a href="katalog.html" class="btn-back" id="link-katalog">🎨 Buka Katalog Template</a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-back">🏠 Beranda</a>
+        <a href="katalog.html" class="btn-back" id="link-katalog">🎨 Katalog Admin</a>
+        <a href="customer.html" class="btn-back" id="link-customer-portal" target="_blank">💍 Portal Customer</a>
+      </div>
     </div>
 
     <!-- 1. Pengaturan URL & Template -->
@@ -518,7 +525,9 @@ Rekan Kerja Divisi IT</textarea>
     function syncKatalogHref() {
       const s = toSlugSafe(document.getElementById("slug").value.trim());
       const a = document.getElementById("link-katalog");
+      const c = document.getElementById("link-customer-portal");
       if (a) a.href = s ? `katalog.html?u=${encodeURIComponent(s)}` : "katalog.html";
+      if (c) c.href = s ? `customer.html?u=${encodeURIComponent(s)}` : "customer.html";
     }
     syncKatalogHref();
 
@@ -652,7 +661,7 @@ Rekan Kerja Divisi IT</textarea>
     }
 
     function getBaseUrl() {
-      return window.location.origin + window.location.pathname.replace(/builder\.html$/i, "index.html");
+      return window.location.origin + window.location.pathname.replace(/[^/]*$/, "undangan.html");
     }
 
     function extractYoutubeId(input) {
@@ -899,13 +908,17 @@ Rekan Kerja Divisi IT</textarea>
       }
 
       const inviteLink = buildInviteUrl("", jsonObj, !hasGitHub, false);
+      const portalLink = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "customer.html")}?u=${encodeURIComponent(slug)}`;
 
       out.innerHTML = `
         ${ghStatusHtml}
-        <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-top:8px;">Link Undangan Siap Sebar:</label>
+        <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-top:8px;">Link Undangan (Untuk Tamu):</label>
         <input type="text" readonly value="${inviteLink}" style="width:100%; padding:8px 10px; margin:6px 0 8px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#f8fafc;" />
+        <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-top:6px;">Link Portal Klien (Kirim ke Mempelai):</label>
+        <input type="text" readonly value="${portalLink}" style="width:100%; padding:8px 10px; margin:6px 0 8px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#fde047;" />
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-sm" style="background:#334155; color:#fff;" onclick="navigator.clipboard.writeText('${inviteLink}'); this.textContent='✓ Tersalin'">📋 Salin Link</button>
+          <button type="button" class="btn-sm" style="background:#334155; color:#fff;" onclick="navigator.clipboard.writeText('${inviteLink}'); this.textContent='✓ Tersalin'">📋 Salin Link Undangan</button>
+          <button type="button" class="btn-sm" style="background:#334155; color:#fde047;" onclick="navigator.clipboard.writeText('${portalLink}'); this.textContent='✓ Tersalin'">💍 Salin Link Portal Klien</button>
           <a class="btn-sm" style="background:#16a34a; color:#fff;" href="${inviteLink}" target="_blank">👁️ Buka Undangan</a>
         </div>
       `;
