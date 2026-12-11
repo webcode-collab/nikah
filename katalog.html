@@ -279,6 +279,9 @@
     ];
 
     const TOTAL_THEMES = 5000;
+    const catParams = new URLSearchParams(window.location.search);
+    const activeClientSlug = (catParams.get("u") || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
     let defaultPhotos = [];
     let pairNames = "Mamang & Yuni";
     let pairMonogram = "M & Y";
@@ -403,7 +406,9 @@
       if (currentPage > totalPages) currentPage = totalPages;
       const slice = filteredList.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
       const hasDraft = Boolean(localStorage.getItem("nikah_preview_data"));
-      const demoSuffix = hasDraft ? "&preview=1" : "";
+      const slugPart = activeClientSlug ? `&u=${encodeURIComponent(activeClientSlug)}` : "";
+      const demoSuffix = `${slugPart}${hasDraft ? "&preview=1" : ""}`;
+      const builderSlugPart = activeClientSlug ? `&u=${encodeURIComponent(activeClientSlug)}` : "";
 
       document.getElementById("catalog-grid").innerHTML = slice.map((t) => `
         <div class="tpl-card">
@@ -415,7 +420,7 @@
             </div>
             <div class="actions">
               <a class="btn btn-prev" href="index.html?tpl=${t.id}${demoSuffix}" target="_blank">👁️ Demo Penuh</a>
-              <a class="btn btn-use" href="builder.html?tpl=${t.id}">✏️ Pakai Desain</a>
+              <a class="btn btn-use" href="builder.html?tpl=${t.id}${builderSlugPart}">✏️ Pakai Desain</a>
             </div>
           </div>
         </div>
@@ -431,13 +436,29 @@
     function changePage(d) { currentPage += d; renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
     async function initCatalog() {
+      const ts = Date.now();
       try {
         let dataRes = null;
-        if (localStorage.getItem("nikah_preview_data")) {
+        if (activeClientSlug) {
+          try {
+            const rawResp = await fetch(`https://raw.githubusercontent.com/webcode-collab/nikah/main/clients/${activeClientSlug}.json?t=${ts}`, { cache: "no-store" });
+            if (rawResp.ok) dataRes = await rawResp.json();
+          } catch (e) {}
+          if (!dataRes) {
+            try {
+              const resp = await fetch(`clients/${activeClientSlug}.json?v=${ts}`, { cache: "no-store" });
+              if (resp.ok) dataRes = await resp.json();
+            } catch (e) {}
+          }
+          if (!dataRes && localStorage.getItem(`nikah_client_${activeClientSlug}`)) {
+            try { dataRes = JSON.parse(localStorage.getItem(`nikah_client_${activeClientSlug}`)); } catch (e) {}
+          }
+        }
+        if (!dataRes && localStorage.getItem("nikah_preview_data")) {
           try { dataRes = JSON.parse(localStorage.getItem("nikah_preview_data")); } catch (e) {}
         }
         if (!dataRes) {
-          dataRes = await fetch("data/demo.json?v=" + Date.now()).then((r) => r.json());
+          dataRes = await fetch("data/demo.json?v=" + ts, { cache: "no-store" }).then((r) => r.json());
         }
         if (dataRes && dataRes.photos) {
           const pool = [dataRes.photos.cover, ...(dataRes.photos.gallery || [])].filter(Boolean);
