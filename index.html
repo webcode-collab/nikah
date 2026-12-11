@@ -51,13 +51,116 @@
     .right-panel {
       width: 100%; max-width: 495px; margin: 0 auto;
       background-color: var(--surface-color); min-height: 100vh;
-      position: relative; box-shadow: 0 0 45px rgba(0,0,0,0.45); overflow: hidden; padding-bottom: 90px;
+      position: relative; box-shadow: 0 0 45px rgba(0,0,0,0.45); overflow: hidden; padding-bottom: 95px;
     }
     @media (min-width: 960px) {
       .left-panel { display: block; }
       .right-panel { margin: 0; width: 495px; flex-shrink: 0; }
     }
 
+    /* ================= 10 VARIASI FRAME UTAMA HALAMAN UNDANGAN ================= */
+    .invitation-page-frame {
+      position: relative;
+      margin: 12px;
+      min-height: calc(100vh - 24px);
+    }
+
+    /* 1. Frame Ukir Ganda Klasik */
+    body.frame-double-heritage .invitation-page-frame {
+      border: 4px double var(--accent-color);
+      outline: 1.5px solid var(--primary-color);
+      outline-offset: 4px;
+    }
+    body.frame-double-heritage .invitation-page-frame::before,
+    body.frame-double-heritage .invitation-page-frame::after {
+      content: "❖";
+      position: fixed;
+      font-size: 1.25rem;
+      color: var(--primary-color);
+      z-index: 20;
+      pointer-events: none;
+    }
+    body.frame-double-heritage .invitation-page-frame::before { top: 14px; right: 18px; }
+    body.frame-double-heritage .invitation-page-frame::after { bottom: 68px; right: 18px; }
+
+    /* 2. Frame Kubah Melengkung */
+    body.frame-arch-dome .invitation-page-frame {
+      border: 2.5px solid var(--accent-color);
+      border-radius: 230px 230px 24px 24px;
+      padding-top: 28px;
+      box-shadow: inset 0 0 0 6px var(--surface-color), inset 0 0 0 7.5px var(--primary-color);
+    }
+
+    /* 3. Frame Lingkaran Halo & Berlian */
+    body.frame-circle-halo .invitation-page-frame {
+      border: 2px solid var(--accent-color);
+      border-radius: 36px;
+      box-shadow: 0 0 0 5px var(--surface-color), 0 0 0 6.5px var(--accent-color);
+    }
+
+    /* 4. Frame Editorial Majalah */
+    body.frame-sharp-editorial .invitation-page-frame {
+      margin: 14px;
+      border-left: 5px solid var(--primary-color);
+      border-right: 1px solid var(--accent-color);
+      border-top: 1px solid var(--accent-color);
+      border-bottom: 5px solid var(--primary-color);
+    }
+
+    /* 5. Frame Kelopak Organik */
+    body.frame-organic-petal .invitation-page-frame {
+      border: 2.5px solid var(--primary-color);
+      border-radius: 75px 14px 75px 14px;
+      box-shadow: inset 0 0 24px rgba(183, 110, 121, 0.14);
+    }
+
+    /* 6. Frame Potongan Segi Delapan (Art Deco) */
+    body.frame-octagon-cut .invitation-page-frame {
+      border: 3px solid var(--accent-color);
+      background-image:
+        linear-gradient(135deg, var(--primary-color) 14px, transparent 14px),
+        linear-gradient(225deg, var(--primary-color) 14px, transparent 14px),
+        linear-gradient(315deg, var(--primary-color) 14px, transparent 14px),
+        linear-gradient(45deg, var(--primary-color) 14px, transparent 14px);
+      background-position: top left, top right, bottom right, bottom left;
+      background-size: 28px 28px;
+      background-repeat: no-repeat;
+    }
+
+    /* 7. Frame Kapsul & Pilar Ganda */
+    body.frame-pill-capsule .invitation-page-frame {
+      border-left: 4px double var(--primary-color);
+      border-right: 4px double var(--primary-color);
+      border-top: 2px solid var(--accent-color);
+      border-bottom: 2px solid var(--accent-color);
+      border-radius: 90px 90px 30px 30px;
+      padding-top: 18px;
+    }
+
+    /* 8. Frame Bayangan Berlapis 3D */
+    body.frame-offset-shadow .invitation-page-frame {
+      margin: 14px 18px 18px 12px;
+      border: 2px solid var(--primary-color);
+      border-radius: 16px;
+      box-shadow: 7px 7px 0 var(--accent-color);
+    }
+
+    /* 9. Frame Perisai Bangsawan */
+    body.frame-shield-crest .invitation-page-frame {
+      border: 2px solid var(--accent-color);
+      border-top: 8px solid var(--primary-color);
+      border-bottom: 8px solid var(--primary-color);
+      border-radius: 12px 12px 48px 48px;
+    }
+
+    /* 10. Frame Squircle Modern */
+    body.frame-soft-squircle .invitation-page-frame {
+      border: 2px solid rgba(183, 110, 121, 0.45);
+      border-radius: 42px;
+      box-shadow: inset 0 0 0 8px rgba(128, 128, 128, 0.04);
+    }
+
+    /* ================= COVER SCREEN ================= */
     .cover-screen {
       position: fixed; inset: 0; z-index: 999;
       display: flex; align-items: center; justify-content: center;
@@ -121,6 +224,7 @@
       font-size: 0.92rem; cursor: pointer; animation: pulseGlow 2.4s infinite; margin-top: 12px;
     }
 
+    /* ================= 10 BINGKAI FOTO HERO & MEMPELAI ================= */
     .hero-frame {
       width: 220px; height: 280px; margin: 0 auto 20px; overflow: hidden;
       border: 3px solid var(--accent-color); box-shadow: 0 14px 32px rgba(0,0,0,0.18);
@@ -149,6 +253,7 @@
     body.frame-shield-crest .couple-photo { clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%); border: none; }
     body.frame-soft-squircle .couple-photo { border-radius: 28px; }
 
+    /* ================= 10 BINGKAI KARTU ACARA & MEMPELAI ================= */
     .couple-card, .event-card {
       background: rgba(128,128,128,0.05);
       border: 1px solid var(--accent-color);
@@ -160,22 +265,25 @@
     body.frame-double-heritage .couple-card, body.frame-double-heritage .event-card { border-radius: 2px; border: 4px double var(--accent-color); }
     body.frame-sharp-editorial .couple-card, body.frame-sharp-editorial .event-card { border-radius: 0; border: none; border-left: 4px solid var(--primary-color); text-align: left; }
     body.frame-organic-petal .couple-card, body.frame-organic-petal .event-card { border-radius: 44px 8px 44px 8px; }
+    body.frame-octagon-cut .couple-card, body.frame-octagon-cut .event-card { border: 2px solid var(--accent-color); border-radius: 0; }
+    body.frame-pill-capsule .couple-card, body.frame-pill-capsule .event-card { border-radius: 40px; }
     body.frame-offset-shadow .couple-card, body.frame-offset-shadow .event-card { border-radius: 12px; box-shadow: 7px 7px 0 rgba(128,128,128,0.18); }
+    body.frame-shield-crest .couple-card, body.frame-shield-crest .event-card { border-radius: 8px 8px 34px 34px; border-top: 3px solid var(--primary-color); }
     body.frame-soft-squircle .couple-card, body.frame-soft-squircle .event-card { border-radius: 24px; }
 
-    .couple-wrapper.side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+    .couple-wrapper.side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
     .couple-wrapper.side-by-side .ampersand { display: none; }
-    .couple-wrapper.side-by-side .couple-card { padding: 14px 10px; text-align: center; }
-    .couple-wrapper.side-by-side .couple-photo { width: 92px; height: 92px; }
-    .couple-wrapper.side-by-side .couple-name { font-size: 1.65rem; }
+    .couple-wrapper.side-by-side .couple-card { padding: 14px 8px; text-align: center; }
+    .couple-wrapper.side-by-side .couple-photo { width: 88px; height: 88px; }
+    .couple-wrapper.side-by-side .couple-name { font-size: 1.55rem; }
 
-    section { padding: 52px 24px; text-align: center; position: relative; border-bottom: 1px solid rgba(128,128,128,0.14); }
-    .ornament-divider { margin-top: 26px; display: flex; justify-content: center; opacity: 0.9; }
+    section { padding: 44px 20px; text-align: center; position: relative; border-bottom: 1px solid rgba(128,128,128,0.14); }
+    .ornament-divider { margin-top: 24px; display: flex; justify-content: center; opacity: 0.92; }
 
     .section-tag { font-size: 0.74rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent-color); font-weight: 600; margin-bottom: 6px; display: block; }
-    .section-title { font-family: var(--font-title); font-size: 2.65rem; color: var(--primary-color); font-weight: 400; margin-bottom: 16px; line-height: 1.2; }
-    .couple-name { font-family: var(--font-title); font-size: 2.15rem; color: var(--primary-color); margin-bottom: 6px; }
-    .couple-parents { font-size: 0.83rem; line-height: 1.5; opacity: 0.85; }
+    .section-title { font-family: var(--font-title); font-size: 2.6rem; color: var(--primary-color); font-weight: 400; margin-bottom: 16px; line-height: 1.2; }
+    .couple-name { font-family: var(--font-title); font-size: 2.1rem; color: var(--primary-color); margin-bottom: 6px; }
+    .couple-parents { font-size: 0.82rem; line-height: 1.5; opacity: 0.85; }
     .ampersand { font-family: var(--font-title); font-size: 2.8rem; color: var(--accent-color); margin: 4px 0; }
 
     .timeline { position: relative; text-align: left; padding-left: 22px; border-left: 2px solid var(--accent-color); margin-top: 16px; }
@@ -188,21 +296,21 @@
     .count-box span { display: block; font-size: 1.45rem; font-weight: 600; }
     .count-box small { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
-    .event-card h3 { font-family: var(--font-title); font-size: 2.1rem; color: var(--primary-color); font-weight: 400; margin-bottom: 8px; }
-    .event-card p { font-size: 0.88rem; line-height: 1.55; margin-bottom: 5px; }
+    .event-card h3 { font-family: var(--font-title); font-size: 2.05rem; color: var(--primary-color); font-weight: 400; margin-bottom: 8px; }
+    .event-card p { font-size: 0.86rem; line-height: 1.55; margin-bottom: 5px; }
 
-    .btn-outline { display: inline-block; margin-top: 10px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--primary-color); color: var(--primary-color); text-decoration: none; font-size: 0.82rem; cursor: pointer; background: transparent; }
+    .btn-outline { display: inline-block; margin-top: 10px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--primary-color); color: var(--primary-color); text-decoration: none; font-size: 0.8rem; cursor: pointer; background: transparent; }
     .btn-outline:hover { background: var(--primary-color); color: #fff; }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .gallery-grid img { width: 100%; height: 165px; object-fit: cover; border-radius: 12px; transition: transform 0.4s ease; }
+    .gallery-grid img { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; transition: transform 0.4s ease; }
     .gallery-grid img:hover { transform: scale(1.04); }
-    .gallery-grid.featured-top img:first-child { grid-column: span 2; height: 230px; }
-    .gallery-grid.editorial-strip img { grid-column: span 2; height: 220px; border-radius: 0; }
-    .gallery-grid.masonry img:nth-child(3n+1) { grid-row: span 2; height: 340px; }
+    .gallery-grid.featured-top img:first-child { grid-column: span 2; height: 225px; }
+    .gallery-grid.editorial-strip img { grid-column: span 2; height: 215px; border-radius: 0; }
+    .gallery-grid.masonry img:nth-child(3n+1) { grid-row: span 2; height: 330px; }
 
     .turut-list { list-style: none; background: rgba(128,128,128,0.05); border-radius: 16px; padding: 18px; border: 1px solid rgba(128,128,128,0.15); }
-    .turut-list li { padding: 8px 0; border-bottom: 1px dashed rgba(128,128,128,0.2); font-size: 0.88rem; }
+    .turut-list li { padding: 8px 0; border-bottom: 1px dashed rgba(128,128,128,0.2); font-size: 0.86rem; }
     .turut-list li:last-child { border-bottom: none; }
 
     .rsvp-form { text-align: left; background: rgba(128,128,128,0.05); padding: 18px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.18); margin-bottom: 18px; }
@@ -247,7 +355,10 @@
         <h1 id="left-names">Mempelai</h1>
       </div>
     </div>
-    <main class="right-panel" id="dynamic-sections-container"></main>
+    <main class="right-panel">
+      <!-- PEMBUNGKUS FRAME UTAMA UNDANGAN -->
+      <div class="invitation-page-frame" id="dynamic-sections-container"></div>
+    </main>
   </div>
 
   <nav class="bottom-nav">
@@ -263,7 +374,6 @@
   <button class="music-btn" id="music-btn" onclick="toggleMusic()" title="Musik Latar">🎵</button>
 
   <script>
-    /* ================= MESIN TEMA MANDIRI (5.000 KOMBINASI) ================= */
     const PALETTES = [
       { name: "Burgundy Rose", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#B76E79", text: "#2D141B" },
       { name: "Royal Midnight Gold", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
@@ -312,16 +422,16 @@
     ];
 
     const FRAME_SHAPES = [
-      { id: "circle-halo", label: "Lingkaran Halo" },
-      { id: "arch-dome", label: "Kubah Melengkung" },
-      { id: "double-heritage", label: "Ukir Ganda Klasik" },
-      { id: "sharp-editorial", label: "Kotak Tajam Editorial" },
-      { id: "organic-petal", label: "Kelopak Asimetris" },
-      { id: "octagon-cut", label: "Potongan Segi Delapan" },
-      { id: "pill-capsule", label: "Kapsul Tinggi" },
-      { id: "offset-shadow", label: "Bayangan Berlapis" },
-      { id: "shield-crest", label: "Perisai Bangsawan" },
-      { id: "soft-squircle", label: "Squircle Modern" }
+      { id: "circle-halo", label: "Frame Lingkaran Halo" },
+      { id: "arch-dome", label: "Frame Kubah Melengkung" },
+      { id: "double-heritage", label: "Frame Ukir Ganda Klasik" },
+      { id: "sharp-editorial", label: "Frame Garis Editorial" },
+      { id: "organic-petal", label: "Frame Kelopak Asimetris" },
+      { id: "octagon-cut", label: "Frame Segi Delapan" },
+      { id: "pill-capsule", label: "Frame Kapsul Pilar" },
+      { id: "offset-shadow", label: "Frame Bayangan Berlapis" },
+      { id: "shield-crest", label: "Frame Perisai Bangsawan" },
+      { id: "soft-squircle", label: "Frame Squircle Modern" }
     ];
 
     const ORNAMENTS = ["floral-vine", "batik-kawung", "art-deco", "islamic-star", "botanical-twig"];
@@ -384,7 +494,6 @@
       return `<svg width="160" height="24" viewBox="0 0 160 24"><path d="M15 12 C45 2, 65 22, 80 12 C95 2, 115 22, 145 12" stroke="${accent}" fill="none" stroke-width="1.5"/><circle cx="80" cy="12" r="4" fill="${primary}"/></svg>`;
     }
 
-    /* ================= LOGIKA UNDANGAN ================= */
     const params = new URLSearchParams(window.location.search);
     const clientSlug = params.get("u");
     const overrideTpl = params.get("tpl");
