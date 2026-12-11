@@ -538,7 +538,8 @@
     const overrideTpl = params.get("tpl");
     const guestParam = params.get("to") || "Nama Tamu";
     const overrideYt = params.get("yt");
-    const inlineDataParam = params.get("d");
+    const hashParams = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+    const inlineDataParam = params.get("d") || hashParams.get("d");
     const isPreview = params.get("preview") === "1";
 
     let currentPairSlug = "";
@@ -554,6 +555,20 @@
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "");
+    }
+
+    function detectGitHubRepo() {
+      let owner = "webcode-collab";
+      let repo = "nikah";
+      const host = window.location.hostname || "";
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      if (host.endsWith(".github.io")) {
+        owner = host.replace(".github.io", "") || owner;
+        if (parts.length > 0 && !parts[0].endsWith(".html")) {
+          repo = parts[0];
+        }
+      }
+      return { owner, repo };
     }
 
     function buildShortShareUrl(slug, guestName, tplId) {
@@ -777,29 +792,44 @@
     }
 
     async function initApp() {
-      const bust = "?v=" + Date.now();
+      const ts = Date.now();
+      const bust = "?v=" + ts;
       let dataRes = null;
       const cleanSlug = clientSlug ? toSlug(clientSlug.trim()) : "";
+      const gh = detectGitHubRepo();
 
-      if (cleanSlug) {
-        try {
-          const resp = await fetch(`clients/${cleanSlug}.json${bust}`);
-          if (resp.ok) dataRes = await resp.json();
-        } catch (e) {}
+      if (inlineDataParam) {
+        dataRes = decodeInlineData(inlineDataParam);
       }
 
-      if (!dataRes && cleanSlug && localStorage.getItem(`nikah_client_${cleanSlug}`)) {
-        try { dataRes = JSON.parse(localStorage.getItem(`nikah_client_${cleanSlug}`)); } catch (e) {}
+      if (!dataRes && cleanSlug) {
+        // 1. Prioritaskan raw.githubusercontent.com dengan cache-buster agar update commit langsung terbaca tanpa menunggu CDN Pages
+        try {
+          const rawUrl = `https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/main/clients/${cleanSlug}.json?t=${ts}`;
+          const rawResp = await fetch(rawUrl, { cache: "no-store" });
+          if (rawResp.ok) dataRes = await rawResp.json();
+        } catch (e) {}
+
+        // 2. Fallback ke folder lokal/GitHub Pages clients/<slug>.json
+        if (!dataRes) {
+          try {
+            const resp = await fetch(`clients/${cleanSlug}.json${bust}`, { cache: "no-store" });
+            if (resp.ok) dataRes = await resp.json();
+          } catch (e) {}
+        }
+
+        // 3. Fallback ke localStorage khusus slug di perangkat pembuat
+        if (!dataRes && localStorage.getItem(`nikah_client_${cleanSlug}`)) {
+          try { dataRes = JSON.parse(localStorage.getItem(`nikah_client_${cleanSlug}`)); } catch (e) {}
+        }
       }
 
       if (!dataRes && (isPreview || !cleanSlug) && localStorage.getItem("nikah_preview_data")) {
         try { dataRes = JSON.parse(localStorage.getItem("nikah_preview_data")); } catch (e) { dataRes = null; }
       }
 
-      if (!dataRes && inlineDataParam) dataRes = decodeInlineData(inlineDataParam);
-
       if (!dataRes) {
-        dataRes = await fetch(`data/demo.json${bust}`).then((r) => r.json());
+        dataRes = await fetch(`data/demo.json${bust}`, { cache: "no-store" }).then((r) => r.json());
       }
 
       const chosenTplId = overrideTpl || dataRes.template_id || "design-0001";
@@ -819,7 +849,7 @@
 
       const fontQuery = `family=${tpl.fonts.title.replace(/ /g, "+")}&family=${tpl.fonts.body.replace(/ /g, "+")}:wght@400;600`;
       document.getElementById("dynamic-fonts").href = `https://fonts.googleapis.com/css2?${fontQuery}&display=swap`;
-      document.getElementById("tpl-badge").textContent = "Ganti Desain";
+      document.getElementById("tpl-badge").href = cleanSlug ? `katalog.html?u=${encodeURIComponent(cleanSlug)}` : "katalog.html";
 
       const gNick = dataRes.groom.nickname;
       const bNick = dataRes.bride.nickname;
