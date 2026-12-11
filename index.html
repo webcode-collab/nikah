@@ -24,7 +24,7 @@
       overflow-x: hidden;
     }
 
-    /* ================= KEYFRAMES FOTO, BUNGA & EFEK ================= */
+    /* ================= KEYFRAMES ================= */
     @keyframes pKenBurns {
       0% { transform: scale(1) translate(0, 0); }
       50% { transform: scale(1.12) translate(-2%, -1.5%); }
@@ -42,21 +42,9 @@
       0%, 100% { transform: translateY(0px) scale(1); }
       50% { transform: translateY(-7px) scale(1.04); }
     }
-    @keyframes floralSwayTL {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(3.5deg) scale(1.03); }
-    }
-    @keyframes floralSwayBR {
-      0%, 100% { transform: rotate(180deg) scale(1); }
-      50% { transform: rotate(183.5deg) scale(1.03); }
-    }
-    @keyframes floralSwayTR {
-      0%, 100% { transform: scaleX(-1) rotate(0deg); }
-      50% { transform: scaleX(-1) rotate(3deg); }
-    }
-    @keyframes floralSwayBL {
-      0%, 100% { transform: scaleY(-1) rotate(0deg); }
-      50% { transform: scaleY(-1) rotate(3deg); }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.02); }
     }
     @keyframes spinRing { 100% { transform: rotate(360deg); } }
     @keyframes pulseGlow {
@@ -98,53 +86,53 @@
     body.p-kenburns .hero-frame img,
     body.p-kenburns .left-bg-img { animation: pKenBurns 18s ease-in-out infinite; }
     body.p-kenburns .couple-photo { animation: pBreath 6s ease-in-out infinite; }
-
     body.p-breath .hero-frame img,
     body.p-breath .left-bg-img { animation: pBreath 11s ease-in-out infinite; }
     body.p-breath .couple-photo { animation: pTiltGlide 5.5s ease-in-out infinite; }
-
     body.p-sway .hero-frame img,
     body.p-sway .left-bg-img { animation: pKenBurns 16s ease-in-out infinite; }
     body.p-sway .couple-photo { animation: pSway 5s ease-in-out infinite; }
-
     body.p-tilt-glide .hero-frame img,
     body.p-tilt-glide .left-bg-img { animation: pTiltGlide 9s ease-in-out infinite; }
     body.p-tilt-glide .couple-photo { animation: pBreath 5s ease-in-out infinite; }
 
-    /* ================= DEKORASI BUKET BUNGA SUDUT ================= */
-    .floral-corner {
+    /* ================= LAYER AKSESORI BUNGA & ORNAMEN PENUH ================= */
+    .floral-stage-layer {
       position: absolute;
-      width: 145px;
-      height: 145px;
+      inset: 0;
       pointer-events: none;
       z-index: 6;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+      overflow: hidden;
     }
-    .floral-corner.fc-tl { top: -8px; left: -8px; transform-origin: top left; animation: floralSwayTL 6s ease-in-out infinite; }
-    .floral-corner.fc-tr { top: -8px; right: -8px; transform-origin: top right; animation: floralSwayTR 6.5s ease-in-out infinite; }
-    .floral-corner.fc-bl { bottom: -8px; left: -8px; transform-origin: bottom left; animation: floralSwayBL 7s ease-in-out infinite; }
-    .floral-corner.fc-br { bottom: -8px; right: -8px; transform-origin: bottom right; animation: floralSwayBR 6.2s ease-in-out infinite; }
+    .floral-stage-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      animation: gentleFloat 6.5s ease-in-out infinite;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2));
+    }
+    .cover-floral-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 7;
+      overflow: hidden;
+    }
+    .cover-floral-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      animation: gentleFloat 6s ease-in-out infinite;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+    }
 
-    .cover-floral-tl {
-      position: absolute; top: -18px; left: -18px; width: 175px; height: 175px;
-      pointer-events: none; z-index: 8; transform-origin: top left;
-      animation: floralSwayTL 5.8s ease-in-out infinite;
-      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
-    }
-    .cover-floral-br {
-      position: absolute; bottom: -18px; right: -18px; width: 175px; height: 175px;
-      pointer-events: none; z-index: 8; transform-origin: bottom right;
-      animation: floralSwayBR 6.4s ease-in-out infinite;
-      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
-    }
     .hero-floral-crown {
-      width: 195px;
-      height: 54px;
-      margin: 0 auto -14px;
+      width: 240px;
+      height: 56px;
+      margin: 0 auto -10px;
       position: relative;
       z-index: 5;
       pointer-events: none;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.14));
     }
 
     #auto-progress {
@@ -228,7 +216,7 @@
     body.exit-split-horizon .cover-screen.opened { clip-path: inset(50% 0 50% 0); opacity: 1; }
     body.exit-theater-curtain .cover-screen.opened { transform: scale(1.08); opacity: 0; transition-duration: 0.7s; }
 
-    .cov-inner { position: relative; z-index: 2; max-width: 400px; width: 100%; }
+    .cov-inner { position: relative; z-index: 4; max-width: 400px; width: 100%; }
     .cov-royal-arch { color: #fff; padding: 56px 24px 32px; border: 2px solid var(--accent-color); border-radius: 210px 210px 18px 18px; background: rgba(15, 12, 10, 0.62); backdrop-filter: blur(8px); }
     .cov-double-ukir { color: #fff; padding: 38px 24px; border: 4px double var(--accent-color); outline: 2px solid var(--accent-color); outline-offset: -11px; background: rgba(24, 15, 8, 0.8); }
     .cov-editorial-split { background: var(--surface-color); color: var(--text-color); overflow: visible; text-align: left; box-shadow: 0 25px 60px rgba(0,0,0,0.45); }
@@ -253,7 +241,7 @@
     /* ================= AUTO PLAY PER SECTION + 6 TRANSISI ================= */
     .section-stage {
       display: none;
-      padding: 52px 20px;
+      padding: 58px 20px;
       min-height: calc(100vh - 108px);
       text-align: center;
       position: relative;
@@ -272,7 +260,7 @@
     body.st-drop-bounce .section-stage.autoplay-current { animation: stDropBounce 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     /* ================= 6 ARSITEKTUR LAYOUT BERBEDA ================= */
-    body.arch-editorial .section-stage { text-align: left; padding: 48px 22px; }
+    body.arch-editorial .section-stage { text-align: left; padding: 54px 22px; }
     body.arch-editorial .section-title { font-size: 2.35rem; letter-spacing: 1px; text-transform: uppercase; border-bottom: 2px solid var(--primary-color); padding-bottom: 8px; }
     body.arch-editorial .hero-frame { width: 100%; height: 270px; border-radius: 0; border: none; border-bottom: 5px solid var(--primary-color); }
     body.arch-editorial .couple-card, body.arch-editorial .event-card { border-radius: 0; border: none; border-left: 4px solid var(--primary-color); background: rgba(128,128,128,0.06); }
@@ -353,7 +341,7 @@
 
     .timeline { position: relative; text-align: left; padding-left: 22px; border-left: 2px solid var(--accent-color); margin-top: 16px; }
     .timeline-item { position: relative; margin-bottom: 18px; background: rgba(128,128,128,0.05); padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(128,128,128,0.16); }
-    .timeline-item::before { content: "🌸"; position: absolute; left: -32px; top: 14px; width: 20px; height: 20px; background: var(--primary-color); color: #fff; font-size: 0.65rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .timeline-item::before { content: "✦"; position: absolute; left: -32px; top: 14px; width: 20px; height: 20px; background: var(--primary-color); color: #fff; font-size: 0.65rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
     .timeline-year { display: inline-block; background: var(--primary-color); color: #fff; font-size: 0.72rem; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px; }
 
     .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
@@ -518,10 +506,21 @@
       { id: "soft-squircle", label: "Frame Squircle Modern" }
     ];
 
+    /* 8 KOMPOSISI AKSESORI BUNGA & ORNAMEN YANG KONTRAS POSISI & BENTUKNYA */
+    const FLORAL_STYLES = [
+      "sakura-arch",        // 1. Lengkungan Ranting Sakura di ATAS & BAWAH penuh
+      "tropical-frame",     // 2. Daun Monstera & Palem Raksasa di SAMPING KIRI & KANAN
+      "royal-gunungan",     // 3. Gunungan Wayang & Ukiran Keraton di PUNCAK TENGAH
+      "sunflower-crown",    // 4. Bunga Matahari & Gandum di DIAGONAL KIRI-BAWAH & KANAN-ATAS
+      "orchid-drape",       // 5. Tirai Anggrek Bulan MENJUNTAI VERTIKAL dari atas
+      "artdeco-fan",        // 6. Kipas Geometris Emas Art-Deco di KEEMPAT SISI
+      "wreath-ring",        // 7. Lingkaran Karangan Daun Zaitun MELINGKAR PENUH di tengah
+      "wildflower-meadow"   // 8. Padang Lavender & Daisy TUMBUH DARI DASAR BAWAH
+    ];
+
     const LAYOUT_ARCHS = ["arch-editorial", "arch-poster", "arch-split-duo", "arch-monogram", "arch-layered", "arch-glass"];
     const ANIM_STYLES = ["anim-float-glide", "anim-spring-side", "anim-card-3d", "anim-zoom-pop", "anim-editorial-wipe", "anim-rotate-in"];
     const STAGE_TRANSITIONS = ["st-rise-curve", "st-slide-x", "st-zoom-fade", "st-flip-3d", "st-wipe-reveal", "st-drop-bounce"];
-    const FLORAL_STYLES = ["layered-rose", "blossom-peony", "jasmine-lotus", "botanical-eucalyptus", "golden-floral"];
 
     const COPY_THEMES = [
       {
@@ -705,151 +704,174 @@
       ["hero", "couple", "quote", "countdown", "events", "gallery", "video", "story", "gift", "rsvp"]
     ];
 
-    /* ================= GENERATOR BUKET BUNGA SVG BERLAPIS ================= */
-    function renderCornerFloralSvg(floralType, primary, accent, leafColor) {
-      if (floralType === "botanical-eucalyptus") {
-        return `
-          <svg viewBox="0 0 180 180" fill="none">
-            <path d="M8 165 Q25 75 155 12" stroke="${leafColor}" stroke-width="3" stroke-linecap="round"/>
-            <path d="M12 120 Q48 80 110 42" stroke="${leafColor}" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
-            <ellipse cx="32" cy="128" rx="14" ry="8" transform="rotate(-35 32 128)" fill="${leafColor}" opacity="0.88"/>
-            <ellipse cx="52" cy="96" rx="16" ry="9" transform="rotate(-48 52 96)" fill="${leafColor}" opacity="0.82"/>
-            <ellipse cx="82" cy="68" rx="15" ry="8" transform="rotate(-32 82 68)" fill="${leafColor}" opacity="0.9"/>
-            <ellipse cx="116" cy="40" rx="13" ry="7" transform="rotate(-25 116 40)" fill="${leafColor}" opacity="0.78"/>
-            <ellipse cx="26" cy="84" rx="13" ry="7" transform="rotate(-70 26 84)" fill="${accent}" opacity="0.55"/>
-            <ellipse cx="64" cy="46" rx="13" ry="7" transform="rotate(-65 64 46)" fill="${accent}" opacity="0.6"/>
-            <circle cx="42" cy="54" r="14" fill="${primary}" opacity="0.9"/>
-            <circle cx="42" cy="54" r="8" fill="${accent}"/>
-            <circle cx="42" cy="54" r="3.5" fill="#FFF8E7"/>
-            <circle cx="74" cy="28" r="10" fill="${accent}" opacity="0.95"/>
-            <circle cx="74" cy="28" r="4" fill="${primary}"/>
-            <circle cx="24" cy="102" r="9" fill="${accent}" opacity="0.9"/>
-            <circle cx="24" cy="102" r="3.5" fill="${primary}"/>
-          </svg>
-        `;
-      }
-      if (floralType === "jasmine-lotus") {
-        return `
-          <svg viewBox="0 0 180 180" fill="none">
-            <path d="M10 155 C30 85, 85 35, 160 15" stroke="${leafColor}" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M35 115 C15 95, 12 72, 28 65 C38 80, 42 98, 35 115 Z" fill="${leafColor}" opacity="0.85"/>
-            <path d="M78 72 C62 48, 65 25, 82 22 C88 40, 88 58, 78 72 Z" fill="${leafColor}" opacity="0.88"/>
-            <path d="M118 44 C112 22, 122 8, 136 12 C134 28, 128 38, 118 44 Z" fill="${leafColor}" opacity="0.8"/>
-            <!-- Bunga Teratai Utama -->
-            <g transform="translate(52, 52)">
-              <ellipse cx="0" cy="-18" rx="8" ry="18" fill="${primary}" opacity="0.92"/>
-              <ellipse cx="0" cy="18" rx="8" ry="18" fill="${primary}" opacity="0.92"/>
-              <ellipse cx="-18" cy="0" rx="18" ry="8" fill="${primary}" opacity="0.92"/>
-              <ellipse cx="18" cy="0" rx="18" ry="8" fill="${primary}" opacity="0.92"/>
-              <ellipse cx="-13" cy="-13" rx="14" ry="7" transform="rotate(45 -13 -13)" fill="${accent}"/>
-              <ellipse cx="13" cy="-13" rx="14" ry="7" transform="rotate(-45 13 -13)" fill="${accent}"/>
-              <ellipse cx="-13" cy="13" rx="14" ry="7" transform="rotate(-45 -13 13)" fill="${accent}"/>
-              <ellipse cx="13" cy="13" rx="14" ry="7" transform="rotate(45 13 13)" fill="${accent}"/>
-              <circle cx="0" cy="0" r="8" fill="#FFFDF5"/>
-              <circle cx="0" cy="0" r="4" fill="${primary}"/>
-            </g>
-            <!-- Kuncup Melati -->
-            <g transform="translate(102, 28) scale(0.65)">
-              <ellipse cx="0" cy="-14" rx="7" ry="14" fill="${accent}"/>
-              <ellipse cx="0" cy="14" rx="7" ry="14" fill="${accent}"/>
-              <ellipse cx="-14" cy="0" rx="14" ry="7" fill="${accent}"/>
-              <ellipse cx="14" cy="0" rx="14" ry="7" fill="${accent}"/>
-              <circle cx="0" cy="0" r="6" fill="${primary}"/>
-            </g>
-            <g transform="translate(26, 102) scale(0.62)">
-              <ellipse cx="0" cy="-14" rx="7" ry="14" fill="${accent}"/>
-              <ellipse cx="0" cy="14" rx="7" ry="14" fill="${accent}"/>
-              <ellipse cx="-14" cy="0" rx="14" ry="7" fill="${accent}"/>
-              <ellipse cx="14" cy="0" rx="14" ry="7" fill="${accent}"/>
-              <circle cx="0" cy="0" r="6" fill="${primary}"/>
-            </g>
-          </svg>
-        `;
-      }
-      // Default: Buket Mawar & Peony Berlapis (Layered Rose & Peony Bouquet)
-      return `
-        <svg viewBox="0 0 180 180" fill="none">
-          <!-- Ranting & Daun Hijau -->
-          <path d="M10 162 Q32 78 162 12" stroke="${leafColor}" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M44 128 C20 126, 8 110, 16 98 C32 102, 42 114, 44 128 Z" fill="${leafColor}" opacity="0.88"/>
-          <path d="M68 92 C44 82, 36 62, 48 52 C62 60, 70 76, 68 92 Z" fill="${leafColor}" opacity="0.84"/>
-          <path d="M104 58 C88 42, 88 22, 102 16 C112 28, 112 44, 104 58 Z" fill="${leafColor}" opacity="0.9"/>
-          <path d="M132 34 C126 18, 134 6, 148 8 C148 20, 142 28, 132 34 Z" fill="${leafColor}" opacity="0.82"/>
-          <path d="M26 76 C12 64, 10 46, 22 40 C30 50, 32 64, 26 76 Z" fill="${leafColor}" opacity="0.8"/>
-
-          <!-- Mawar Besar Utama (Kelopak Berlapis) -->
-          <g transform="translate(54, 54)">
-            <circle cx="-12" cy="-10" r="15" fill="${primary}" opacity="0.88"/>
-            <circle cx="12" cy="-10" r="15" fill="${primary}" opacity="0.88"/>
-            <circle cx="-12" cy="12" r="15" fill="${primary}" opacity="0.88"/>
-            <circle cx="12" cy="12" r="15" fill="${primary}" opacity="0.88"/>
-            <circle cx="0" cy="-14" r="14" fill="${accent}" opacity="0.92"/>
-            <circle cx="14" cy="0" r="14" fill="${accent}" opacity="0.92"/>
-            <circle cx="0" cy="14" r="14" fill="${accent}" opacity="0.92"/>
-            <circle cx="-14" cy="0" r="14" fill="${accent}" opacity="0.92"/>
-            <circle cx="0" cy="0" r="12" fill="${primary}"/>
-            <path d="M-6 0 A6 6 0 1 1 6 0 A4 4 0 1 1 -2 0" stroke="#FFF9F2" stroke-width="2" stroke-linecap="round"/>
-          </g>
-
-          <!-- Mawar Pendamping 1 -->
-          <g transform="translate(96, 28)">
-            <circle cx="-8" cy="-6" r="10" fill="${accent}"/>
-            <circle cx="8" cy="-6" r="10" fill="${accent}"/>
-            <circle cx="0" cy="8" r="10" fill="${accent}"/>
-            <circle cx="0" cy="0" r="8" fill="${primary}"/>
-            <circle cx="0" cy="0" r="3" fill="#FFF9F2"/>
-          </g>
-
-          <!-- Mawar Pendamping 2 -->
-          <g transform="translate(26, 98)">
-            <circle cx="-8" cy="-6" r="10" fill="${accent}"/>
-            <circle cx="8" cy="-6" r="10" fill="${accent}"/>
-            <circle cx="0" cy="8" r="10" fill="${accent}"/>
-            <circle cx="0" cy="0" r="8" fill="${primary}"/>
-            <circle cx="0" cy="0" r="3" fill="#FFF9F2"/>
-          </g>
-
-          <!-- Putik & Kuncup Kecil -->
-          <circle cx="124" cy="18" r="5" fill="${primary}" opacity="0.85"/>
-          <circle cx="16" cy="126" r="5" fill="${primary}" opacity="0.85"/>
-          <circle cx="84" cy="52" r="3.5" fill="#FFF8E7"/>
-          <circle cx="48" cy="86" r="3.5" fill="#FFF8E7"/>
-        </svg>
+    /* ================= 8 KOMPOSISI AKSESORI PENUH YANG SANGAT BERBEDA ================= */
+    function renderFullFloralOverlaySvg(floralType, primary, accent, leafColor) {
+      const sakuraBlossom = (x, y, s) => `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" fill="${accent}"/>
+          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(72)" fill="${primary}"/>
+          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(144)" fill="${accent}"/>
+          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(216)" fill="${primary}"/>
+          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(288)" fill="${accent}"/>
+          <circle cx="0" cy="0" r="4.5" fill="#FFFBEB"/>
+        </g>
       `;
+
+      switch (floralType) {
+        case "sakura-arch":
+          // RANTING SAKURA MELINTANG PENUH DI ATAS & BAWAH
+          return `
+            <svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none">
+              <path d="M-10 42 C110 85, 260 15, 410 55" stroke="#4A2E2B" stroke-width="5" stroke-linecap="round"/>
+              <path d="M90 52 C145 95, 195 108, 240 120" stroke="#4A2E2B" stroke-width="3" stroke-linecap="round"/>
+              <path d="M410 658 C290 615, 140 685, -10 645" stroke="#4A2E2B" stroke-width="5" stroke-linecap="round"/>
+              ${sakuraBlossom(65, 52, 1.15)}
+              ${sakuraBlossom(155, 68, 0.9)}
+              ${sakuraBlossom(235, 118, 0.85)}
+              ${sakuraBlossom(335, 42, 1.1)}
+              ${sakuraBlossom(75, 654, 1.1)}
+              ${sakuraBlossom(220, 636, 0.95)}
+              ${sakuraBlossom(330, 648, 1.15)}
+            </svg>
+          `;
+
+        case "tropical-frame":
+          // DAUN MONSTERA & PALEM RAKSASA DI SISI KIRI & KANAN
+          return `
+            <svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none">
+              <!-- Sisi Kiri Tengah -->
+              <path d="M-15 210 C65 180, 115 235, 92 285 C65 270, 52 275, 76 296 C48 312, 32 325, -15 320 Z" fill="${leafColor}" opacity="0.92"/>
+              <path d="M-15 390 C70 365, 120 420, 96 470 C68 455, 55 460, 78 480 C50 495, 34 508, -15 502 Z" fill="${primary}" opacity="0.82"/>
+              <!-- Sisi Kanan Tengah -->
+              <path d="M415 210 C335 180, 285 235, 308 285 C335 270, 348 275, 324 296 C352 312, 368 325, 415 320 Z" fill="${leafColor}" opacity="0.92"/>
+              <path d="M415 390 C330 365, 280 420, 304 470 C332 455, 345 460, 322 480 C350 495, 366 508, 415 502 Z" fill="${primary}" opacity="0.82"/>
+              <!-- Bunga Hibiscus di Pinggir -->
+              <circle cx="48" cy="348" r="18" fill="${accent}"/>
+              <circle cx="48" cy="348" r="7" fill="#FDE047"/>
+              <circle cx="352" cy="348" r="18" fill="${accent}"/>
+              <circle cx="352" cy="348" r="7" fill="#FDE047"/>
+            </svg>
+          `;
+
+        case "royal-gunungan":
+          // GUNUNGAN WAYANG & UKIRAN KERATON DI TENGAH PUNCAK ATAS & BAWAH
+          return `
+            <svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none">
+              <!-- Gunungan Puncak Atas -->
+              <path d="M200 6 C235 45, 275 72, 290 108 L110 108 C125 72, 165 45, 200 6 Z" fill="${primary}" opacity="0.25" stroke="${accent}" stroke-width="3"/>
+              <path d="M200 22 C222 52, 248 72, 258 98 L142 98 C152 72, 178 52, 200 22 Z" stroke="${primary}" stroke-width="2.2"/>
+              <polygon points="200,38 210,58 200,78 190,58" fill="${accent}"/>
+              <!-- Gunungan Dasar Bawah -->
+              <path d="M200 694 C235 655, 275 628, 290 592 L110 592 C125 628, 165 655, 200 694 Z" fill="${primary}" opacity="0.25" stroke="${accent}" stroke-width="3"/>
+              <polygon points="200,662 210,642 200,622 190,642" fill="${accent}"/>
+            </svg>
+          `;
+
+        case "sunflower-crown":
+          // BUNGA MATAHARI BESAR DI DIAGONAL KIRI-BAWAH & KANAN-ATAS
+          return `
+            <svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none">
+              <!-- Kanan Atas -->
+              <g transform="translate(345, 58) scale(1.65)">
+                ${Array.from({ length: 14 }, (_, i) => `<polygon points="0,-32 6,-12 -6,-12" transform="rotate(${i * 25.7})" fill="${accent}"/>`).join("")}
+                <circle cx="0" cy="0" r="14" fill="${primary}"/>
+                <circle cx="0" cy="0" r="8" fill="#3B2314"/>
+              </g>
+              <!-- Kiri Bawah -->
+              <g transform="translate(55, 642) scale(1.65)">
+                ${Array.from({ length: 14 }, (_, i) => `<polygon points="0,-32 6,-12 -6,-12" transform="rotate(${i * 25.7})" fill="${accent}"/>`).join("")}
+                <circle cx="0" cy="0" r="14" fill="${primary}"/>
+                <circle cx="0" cy="0" r="8" fill="#3B2314"/>
+              </g>
+              <!-- Tangkai Padi -->
+              <path d="M240 12 Q295 45 345 58" stroke="${leafColor}" stroke-width="3"/>
+              <path d="M160 688 Q105 655 55 642" stroke="${leafColor}" stroke-width="3"/>
+            </svg>
+          `;
+
+        case "orchid-drape":
+          // TIRAI ANGGREK BULAN MENJUNTAI VERTIKAL DARI ATAS KE BAWAH
+          return `
+            <svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none">
+              <path d="M45 0 C35 90, 62 170, 42 255" stroke="${leafColor}" stroke-width="3"/>
+              <path d="M125 0 C138 65, 112 125, 130 185" stroke="${leafColor}" stroke-width="2.5"/>
+              <path d="M275 0 C262 65, 288 125, 270 185" stroke="${leafColor}" stroke-width="2.5"/>
+              <path d="M355 0 C365 90, 338 170, 358 255" stroke="${leafColor}" stroke-width="3"/>
+              ${[
+                [46, 65], [48, 145], [44, 225],
+                [128, 55], [124, 135],
+                [272, 55], [276, 135],
+                [354, 65], [352, 145], [356, 225]
+              ].map(([x, y]) => `
+                <g transform="translate(${x}, ${y})">
+                  <ellipse cx="-14" cy="0" rx="13" ry="8" fill="${primary}"/>
+                  <ellipse cx="14" cy="0" rx="13" ry="8" fill="${primary}"/>
+                  <ellipse cx="0" cy="-12" rx="7" ry="12" fill="${accent}"/>
+                  <circle cx="0" cy="2" r="5" fill="#FFFDF7"/>
+                </g>
+              `).join("")}
+            </svg>
+          `;
+
+        case "artdeco-fan":
+          // KIPAS GEOMETRIS EMAS ART-DECO TANPA DAUN SAMA SEKALI
+          return `
+            <svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none">
+              <rect x="14" y="14" width="372" height="672" stroke="${accent}" stroke-width="2"/>
+              <rect x="22" y="22" width="356" height="656" stroke="${primary}" stroke-width="1.5" stroke-dasharray="10 6"/>
+              <!-- Kipas Tengah Atas -->
+              <path d="M110 14 A90 90 0 0 0 290 14" stroke="${accent}" stroke-width="2.5"/>
+              <path d="M140 14 A60 60 0 0 0 260 14" stroke="${primary}" stroke-width="2"/>
+              <line x1="200" y1="14" x2="200" y2="104" stroke="${accent}" stroke-width="2"/>
+              <line x1="200" y1="14" x2="145" y2="85" stroke="${accent}" stroke-width="1.6"/>
+              <line x1="200" y1="14" x2="255" y2="85" stroke="${accent}" stroke-width="1.6"/>
+              <!-- Kipas Tengah Bawah -->
+              <path d="M110 686 A90 90 0 0 1 290 686" stroke="${accent}" stroke-width="2.5"/>
+              <path d="M140 686 A60 60 0 0 1 260 686" stroke="${primary}" stroke-width="2"/>
+              <line x1="200" y1="686" x2="200" y2="596" stroke="${accent}" stroke-width="2"/>
+            </svg>
+          `;
+
+        case "wreath-ring":
+          // KARANGAN DAUN ZAITUN MELINGKAR BESAR DI TENGAH BINGKAI
+          return `
+            <svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none">
+              <circle cx="200" cy="350" r="175" stroke="${leafColor}" stroke-width="3" stroke-dasharray="14 8"/>
+              <circle cx="200" cy="350" r="165" stroke="${accent}" stroke-width="1.8"/>
+              ${Array.from({ length: 16 }, (_, i) => {
+                const rad = (i * 22.5 * Math.PI) / 180;
+                const x = 200 + 175 * Math.cos(rad);
+                const y = 350 + 175 * Math.sin(rad);
+                return `<ellipse cx="${x}" cy="${y}" rx="13" ry="5" transform="rotate(${i * 22.5 + 45} ${x} ${y})" fill="${i % 2 === 0 ? leafColor : primary}" opacity="0.85"/>`;
+              }).join("")}
+            </svg>
+          `;
+
+        default: // "wildflower-meadow"
+          // PADANG LAVENDER & DAISY TUMBUH VERTIKAL DARI DASAR BAWAH
+          return `
+            <svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none">
+              ${[35, 85, 140, 200, 260, 315, 365].map((x, idx) => {
+                const topY = 545 + (idx % 3) * 24;
+                return `
+                  <line x1="${x}" y1="700" x2="${x}" y2="${topY}" stroke="${leafColor}" stroke-width="3"/>
+                  <ellipse cx="${x}" cy="${topY}" rx="7" ry="12" fill="${primary}"/>
+                  <ellipse cx="${x - 6}" cy="${topY + 18}" rx="6" ry="4" fill="${accent}"/>
+                  <ellipse cx="${x + 6}" cy="${topY + 26}" rx="6" ry="4" fill="${accent}"/>
+                  <circle cx="${x}" cy="${topY + 42}" r="7" fill="#FFFDF7" stroke="${primary}" stroke-width="2"/>
+                `;
+              }).join("")}
+            </svg>
+          `;
+      }
     }
 
-    function renderFloralGarlandSvg(primary, accent, leafColor) {
+    function renderFloralGarlandSvg(floralType, primary, accent, leafColor) {
       return `
-        <svg width="230" height="48" viewBox="0 0 230 48" fill="none">
-          <!-- Ranting Kiri & Kanan -->
-          <path d="M18 28 Q68 14 115 24 Q162 14 212 28" stroke="${leafColor}" stroke-width="2.2" stroke-linecap="round"/>
-          <ellipse cx="42" cy="21" rx="11" ry="5" transform="rotate(-18 42 21)" fill="${leafColor}" opacity="0.85"/>
-          <ellipse cx="68" cy="26" rx="12" ry="5.5" transform="rotate(16 68 26)" fill="${leafColor}" opacity="0.8"/>
-          <ellipse cx="188" cy="21" rx="11" ry="5" transform="rotate(18 188 21)" fill="${leafColor}" opacity="0.85"/>
-          <ellipse cx="162" cy="26" rx="12" ry="5.5" transform="rotate(-16 162 26)" fill="${leafColor}" opacity="0.8"/>
-          <!-- Bunga Kiri -->
-          <g transform="translate(88, 22)">
-            <circle cx="-5" cy="-4" r="6.5" fill="${accent}"/>
-            <circle cx="5" cy="-4" r="6.5" fill="${accent}"/>
-            <circle cx="0" cy="5" r="6.5" fill="${accent}"/>
-            <circle cx="0" cy="0" r="4.5" fill="${primary}"/>
-          </g>
-          <!-- Bunga Kanan -->
-          <g transform="translate(142, 22)">
-            <circle cx="-5" cy="-4" r="6.5" fill="${accent}"/>
-            <circle cx="5" cy="-4" r="6.5" fill="${accent}"/>
-            <circle cx="0" cy="5" r="6.5" fill="${accent}"/>
-            <circle cx="0" cy="0" r="4.5" fill="${primary}"/>
-          </g>
-          <!-- Bunga Tengah Utama -->
-          <g transform="translate(115, 22)">
-            <circle cx="-8" cy="-6" r="9.5" fill="${primary}" opacity="0.9"/>
-            <circle cx="8" cy="-6" r="9.5" fill="${primary}" opacity="0.9"/>
-            <circle cx="-8" cy="6" r="9.5" fill="${primary}" opacity="0.9"/>
-            <circle cx="8" cy="6" r="9.5" fill="${primary}" opacity="0.9"/>
-            <circle cx="0" cy="0" r="9" fill="${accent}"/>
-            <circle cx="0" cy="0" r="4" fill="#FFF9F2"/>
-          </g>
+        <svg width="230" height="44" viewBox="0 0 230 44" fill="none">
+          <path d="M18 22 H86 M144 22 H212" stroke="${accent}" stroke-width="1.8"/>
+          <polygon points="115,6 129,22 115,38 101,22" fill="${primary}" stroke="${accent}" stroke-width="2"/>
+          <circle cx="115" cy="22" r="4" fill="#FFFDF7"/>
         </svg>
       `;
     }
@@ -1260,8 +1282,8 @@
       currentPairSlug = cleanSlug || toSlug(pairTitle);
       const coverImg = dataRes.photos.cover;
 
-      const cornerBouquet = renderCornerFloralSvg(tpl.floralType, tpl.colors.primary, tpl.colors.accent, tpl.colors.leaf);
-      const garlandDivider = `<div class="ornament-divider">${renderFloralGarlandSvg(tpl.colors.primary, tpl.colors.accent, tpl.colors.leaf)}</div>`;
+      const fullFloralSvg = renderFullFloralOverlaySvg(tpl.floralType, tpl.colors.primary, tpl.colors.accent, tpl.colors.leaf);
+      const garlandDivider = `<div class="ornament-divider">${renderFloralGarlandSvg(tpl.floralType, tpl.colors.primary, tpl.colors.accent, tpl.colors.leaf)}</div>`;
 
       document.title = `Undangan Pernikahan ${pairTitle}`;
       document.getElementById("left-subtitle").textContent = tx.coverSub;
@@ -1270,17 +1292,13 @@
 
       const coverEl = document.getElementById("cover-screen");
       const covId = tpl.cover.id;
-
-      const coverFloralsHtml = `
-        <div class="cover-floral-tl">${cornerBouquet}</div>
-        <div class="cover-floral-br">${cornerBouquet}</div>
-      `;
+      const coverOverlayHtml = `<div class="cover-floral-layer">${fullFloralSvg}</div>`;
 
       if (covId === "oval-monogram" || covId === "ring-halo") {
         coverEl.classList.add("no-dark");
         coverEl.style.background = `radial-gradient(circle at top, ${tpl.colors.primary} 0%, ${tpl.colors.surface} 55%)`;
         coverEl.innerHTML = `
-          ${coverFloralsHtml}
+          ${coverOverlayHtml}
           <div class="cov-inner">
             <img src="${coverImg}" style="width:${covId === 'ring-halo' ? '200px' : '175px'}; height:${covId === 'ring-halo' ? '200px' : '230px'}; border-radius:50%; object-fit:cover; border:5px solid #fff; box-shadow:0 0 0 4px var(--accent-color), 0 16px 34px rgba(0,0,0,0.22); margin-bottom:14px; animation:pSway 5s infinite;" />
             <div style="font-size:2.4rem; font-weight:700; color:var(--primary-color);">${monogram}</div>
@@ -1293,7 +1311,7 @@
       } else if (covId === "editorial-split" || covId === "polaroid-tilt") {
         coverEl.style.backgroundImage = `url('${coverImg}')`;
         coverEl.innerHTML = `
-          ${coverFloralsHtml}
+          ${coverOverlayHtml}
           <div class="cov-inner ${covId === 'polaroid-tilt' ? 'cov-polaroid-tilt' : 'cov-editorial-split'}">
             <img src="${coverImg}" style="width:100%; height:250px; object-fit:cover; display:block;" />
             <div style="padding:${covId === 'polaroid-tilt' ? '16px 8px 4px' : '22px 24px 28px'};">
@@ -1309,7 +1327,7 @@
           ? `cov-${covId}` : "cov-royal-arch";
         coverEl.style.backgroundImage = `url('${coverImg}')`;
         coverEl.innerHTML = `
-          ${coverFloralsHtml}
+          ${coverOverlayHtml}
           <div class="cov-inner ${boxClass}">
             <p style="font-size:0.75rem; letter-spacing:3.5px; text-transform:uppercase; color:var(--accent-color);">${tx.coverSub}</p>
             <h1 style="font-family:var(--font-title); font-size:3.4rem; margin:12px 0; font-weight:400;">${pairTitle}</h1>
@@ -1341,7 +1359,6 @@
         <section class="section-stage" id="sec-hero">
           ${tpl.layoutArch === "arch-monogram" ? `<div class="monogram-badge anim-el">${monogram}</div>` : ""}
           <span class="section-tag anim-el">${tx.heroTag}</span>
-          <div class="hero-floral-crown anim-el">${renderFloralGarlandSvg(tpl.colors.primary, tpl.colors.accent, tpl.colors.leaf)}</div>
           <div class="hero-frame"><img src="${coverImg}" alt="${pairTitle}" /></div>
           <h2 class="section-title anim-el delay-1">${pairTitle}</h2>
           <p class="anim-el delay-2" style="font-weight:600; color:var(--primary-color);">${eventDateDisplay}</p>
@@ -1537,15 +1554,10 @@
         </section>
       `;
 
-      const pageFloralsHtml = `
-        <div class="floral-corner fc-tl">${cornerBouquet}</div>
-        <div class="floral-corner fc-tr">${cornerBouquet}</div>
-        <div class="floral-corner fc-bl">${cornerBouquet}</div>
-        <div class="floral-corner fc-br">${cornerBouquet}</div>
-      `;
+      const pageOverlayHtml = `<div class="floral-stage-layer">${fullFloralSvg}</div>`;
 
       document.getElementById("dynamic-sections-container").innerHTML =
-        pageFloralsHtml + tpl.sectionsOrder.map((key) => sectionBlocks[key] || "").join("") + footerHtml;
+        pageOverlayHtml + tpl.sectionsOrder.map((key) => sectionBlocks[key] || "").join("") + footerHtml;
 
       updateShareLinkPreview();
       startCountdown(eventDate);
