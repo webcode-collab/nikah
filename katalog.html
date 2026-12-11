@@ -73,50 +73,50 @@
 
     .mini-floral-tl {
       position: absolute;
-      top: -12px;
-      left: -12px;
-      width: 125px;
-      height: 125px;
+      top: -10px;
+      left: -10px;
+      width: 135px;
+      height: 135px;
       object-fit: contain;
       z-index: 4;
       pointer-events: none;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.32));
     }
     .mini-floral-br {
       position: absolute;
-      bottom: -12px;
-      right: -12px;
-      width: 125px;
-      height: 125px;
+      bottom: -10px;
+      right: -10px;
+      width: 135px;
+      height: 135px;
       object-fit: contain;
       z-index: 4;
       pointer-events: none;
       transform: rotate(180deg);
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.32));
     }
     .mini-floral-top {
       position: absolute;
-      top: -8px;
+      top: -6px;
       left: 50%;
       transform: translateX(-50%);
-      width: 165px;
-      height: 75px;
+      width: 175px;
+      height: 80px;
       object-fit: contain;
       z-index: 4;
       pointer-events: none;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28));
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
     }
     .mini-floral-bot {
       position: absolute;
-      bottom: -8px;
+      bottom: -6px;
       left: 50%;
       transform: translateX(-50%) rotate(180deg);
-      width: 165px;
-      height: 75px;
+      width: 175px;
+      height: 80px;
       object-fit: contain;
       z-index: 4;
       pointer-events: none;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28));
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
     }
 
     .stage-badge {
@@ -165,11 +165,11 @@
   <div class="container">
     <div class="header">
       <h1>💍 Katalog <span style="color:#eab308;">5.000</span> Desain &amp; Struktur Undangan</h1>
-      <p>Kombinasi gambar bunga cat air asli &amp; desain editorial bersih tanpa ornamen kaku.</p>
+      <p>Kombinasi 5 variasi bunga cat air realistis (100% offline &amp; anti-blokir) &amp; 5 gaya bingkai mewah bersih.</p>
     </div>
 
     <div class="controls">
-      <input type="text" id="search-input" placeholder="Cari tema / nomor (misal: Gold, 0088)..." oninput="resetAndRender()" />
+      <input type="text" id="search-input" placeholder="Cari tema / nomor (misal: Gold, 0223)..." oninput="resetAndRender()" />
       <select id="deco-filter" onchange="resetAndRender()">
         <option value="ALL">Semua Gaya Dekorasi (Floral &amp; Bersih)</option>
       </select>
@@ -188,34 +188,227 @@
   </div>
 
   <script>
-    const FLORAL_ASSETS = {
+    /* ================= GENERATOR BUNGA CAT AIR REALISTIS (SAMA PERSIS DENGAN INDEX.HTML) ================= */
+    const FLORAL_THEMES = {
       "rose-blush": {
         mode: "corner",
-        img: "https://png.pngtree.com/png-clipart/20230418/original/pngtree-watercolor-pink-roses-floral-corner-arrangement-png-image_9065571.png"
+        petals: ["#F7C6CF", "#E89AA8", "#FADDE2", "#D47A8B"],
+        center: "#B85668",
+        leaves: ["#7A9B83", "#5F8068", "#96B59E"],
+        goldAccent: true
+      },
+      "burgundy-peony": {
+        mode: "corner",
+        petals: ["#8C1D35", "#6B1226", "#C45D72", "#A82844"],
+        center: "#F0C869",
+        leaves: ["#35523D", "#4A6B53", "#263D2D"],
+        goldAccent: true
       },
       "eucalyptus-sage": {
         mode: "top-bottom",
-        img: "https://png.pngtree.com/png-clipart/20230417/original/pngtree-watercolor-greenery-eucalyptus-leaves-border-png-image_9063421.png"
+        petals: ["#FFFFFF", "#F4F7F4", "#E6EDE7", "#DCE6DD"],
+        center: "#C9B97A",
+        leaves: ["#698B74", "#86A690", "#51705B"],
+        goldAccent: false
       },
-      "peony-botanical": {
+      "keraton-melati": {
         mode: "corner",
-        img: "https://png.pngtree.com/png-clipart/20230502/original/pngtree-watercolor-peach-peony-floral-corner-frame-png-image_9133587.png"
+        petals: ["#FFFDF7", "#F7F1E1", "#EDE2C8", "#FFFFFF"],
+        center: "#D4AF37",
+        leaves: ["#4B6338", "#65804E", "#8A7236"],
+        goldAccent: true
       },
-      "sakura-petal": {
+      "tropical-orchid": {
         mode: "top-bottom",
-        img: "https://png.pngtree.com/png-clipart/20220124/original/pngtree-watercolor-cherry-blossom-branch-png-image_7185461.png"
+        petals: ["#FDE8EE", "#F7C8D6", "#FFFFFF", "#EBB0C2"],
+        center: "#D9778F",
+        leaves: ["#2E6B4E", "#3F8765", "#1F4F38"],
+        goldAccent: false
       }
     };
 
+    const _wcCache = {};
+
+    function createWatercolorFloralURI(themeKey) {
+      if (_wcCache[themeKey]) return _wcCache[themeKey];
+      const cfg = FLORAL_THEMES[themeKey] || FLORAL_THEMES["rose-blush"];
+      const isTopBot = cfg.mode === "top-bottom";
+      const W = isTopBot ? 560 : 440;
+      const H = isTopBot ? 240 : 440;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      function seededRand(seed) {
+        let s = seed % 2147483647;
+        return () => (s = (s * 16807) % 2147483647) / 2147483647;
+      }
+      const rand = seededRand(themeKey.length * 9973);
+
+      for (let i = 0; i < 6; i++) {
+        const wx = isTopBot ? W * (0.25 + i * 0.1) : 65 + rand() * 130;
+        const wy = isTopBot ? 45 + rand() * 55 : 65 + rand() * 130;
+        const rad = 55 + rand() * 45;
+        const grad = ctx.createRadialGradient(wx, wy, 4, wx, wy, rad);
+        grad.addColorStop(0, cfg.petals[i % cfg.petals.length] + "44");
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(wx, wy, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawLeafBranch(startX, startY, angle, length, leafCount) {
+        ctx.save();
+        ctx.translate(startX, startY);
+        ctx.rotate(angle);
+
+        ctx.strokeStyle = cfg.leaves[1] + "AA";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(length * 0.5, -10, length, 4);
+        ctx.stroke();
+
+        for (let i = 1; i <= leafCount; i++) {
+          const t = i / (leafCount + 0.5);
+          const lx = length * t;
+          const ly = Math.sin(t * Math.PI) * -5;
+          const side = i % 2 === 0 ? 1 : -1;
+          const leafLen = (1 - t * 0.35) * 26 + 10;
+          const leafWid = leafLen * 0.58;
+
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.rotate(side * (0.55 + rand() * 0.25));
+
+          const col = cfg.leaves[i % cfg.leaves.length];
+          const lGrad = ctx.createRadialGradient(leafLen * 0.4, 0, 2, leafLen * 0.5, 0, leafLen);
+          lGrad.addColorStop(0, col + "DD");
+          lGrad.addColorStop(0.75, col + "99");
+          lGrad.addColorStop(1, col + "44");
+
+          ctx.fillStyle = lGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(leafLen * 0.35, -leafWid, leafLen * 0.85, -leafWid * 0.7, leafLen, 0);
+          ctx.bezierCurveTo(leafLen * 0.85, leafWid * 0.7, leafLen * 0.35, leafWid, 0, 0);
+          ctx.fill();
+
+          ctx.strokeStyle = "rgba(255,255,255,0.35)";
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(2, 0);
+          ctx.lineTo(leafLen * 0.78, 0);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function drawWatercolorBloom(cx, cy, radius) {
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        for (let layer = 3; layer >= 0; layer--) {
+          const r = radius * (0.32 + layer * 0.23);
+          const petalCount = 5 + layer * 2;
+          const baseCol = cfg.petals[layer % cfg.petals.length];
+
+          for (let p = 0; p < petalCount; p++) {
+            const ang = (p / petalCount) * Math.PI * 2 + layer * 0.45 + rand() * 0.2;
+            ctx.save();
+            ctx.rotate(ang);
+
+            const pGrad = ctx.createRadialGradient(0, r * 0.3, 1, 0, r * 0.55, r);
+            pGrad.addColorStop(0, cfg.center + "88");
+            pGrad.addColorStop(0.45, baseCol + "CC");
+            pGrad.addColorStop(0.88, baseCol + "99");
+            pGrad.addColorStop(1, baseCol + "33");
+
+            ctx.fillStyle = pGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-r * 0.65, r * 0.25, -r * 0.75, r * 0.95, 0, r);
+            ctx.bezierCurveTo(r * 0.75, r * 0.95, r * 0.65, r * 0.25, 0, 0);
+            ctx.fill();
+
+            ctx.strokeStyle = baseCol + "66";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        ctx.fillStyle = cfg.center + "CC";
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+        for (let d = 0; d < 8; d++) {
+          const a = (d / 8) * Math.PI * 2;
+          ctx.fillStyle = "#FFF8DCAA";
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * radius * 0.18, Math.sin(a) * radius * 0.18, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawGoldAccents(points) {
+        if (!cfg.goldAccent) return;
+        points.forEach(([gx, gy]) => {
+          ctx.fillStyle = "rgba(212, 175, 55, 0.72)";
+          for (let s = 0; s < 7; s++) {
+            ctx.beginPath();
+            ctx.arc(gx + (rand() - 0.5) * 70, gy + (rand() - 0.5) * 70, 1 + rand() * 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+
+      if (isTopBot) {
+        drawLeafBranch(W * 0.5, 22, 0.18, 210, 7);
+        drawLeafBranch(W * 0.5, 22, Math.PI - 0.18, 210, 7);
+        drawLeafBranch(W * 0.5, 28, 0.45, 145, 5);
+        drawLeafBranch(W * 0.5, 28, Math.PI - 0.45, 145, 5);
+        drawWatercolorBloom(W * 0.5, 44, 44);
+        drawWatercolorBloom(W * 0.5 - 52, 38, 32);
+        drawWatercolorBloom(W * 0.5 + 52, 38, 32);
+        drawWatercolorBloom(W * 0.5 - 98, 46, 22);
+        drawWatercolorBloom(W * 0.5 + 98, 46, 22);
+        drawGoldAccents([[W * 0.5, 44], [W * 0.36, 42], [W * 0.64, 42]]);
+      } else {
+        drawLeafBranch(24, 24, 0.12, 295, 8);
+        drawLeafBranch(24, 24, 1.42, 295, 8);
+        drawLeafBranch(36, 36, 0.52, 200, 6);
+        drawLeafBranch(36, 36, 1.05, 200, 6);
+        drawWatercolorBloom(62, 62, 54);
+        drawWatercolorBloom(126, 46, 40);
+        drawWatercolorBloom(46, 128, 40);
+        drawWatercolorBloom(112, 110, 34);
+        drawWatercolorBloom(185, 40, 26);
+        drawWatercolorBloom(40, 186, 26);
+        drawGoldAccents([[70, 70], [140, 55], [55, 140]]);
+      }
+
+      _wcCache[themeKey] = canvas.toDataURL("image/png");
+      return _wcCache[themeKey];
+    }
+
     const DECO_TYPES = [
-      { id: "rose-blush", label: "Watercolor Rose (Bunga Asli)" },
+      { id: "rose-blush", label: "Watercolor Rose Blush (Bunga)" },
       { id: "gold-hairline", label: "Minimalist Gold Line (Bersih)" },
-      { id: "eucalyptus-sage", label: "Eucalyptus Greenery (Daun Asli)" },
+      { id: "burgundy-peony", label: "Burgundy Peony & Gold (Bunga)" },
       { id: "editorial-swiss", label: "Editorial Clean (Tanpa Bunga)" },
-      { id: "peony-botanical", label: "Peach Peony Floral (Bunga Asli)" },
+      { id: "eucalyptus-sage", label: "Eucalyptus & White Rose (Bunga)" },
       { id: "glass-luxe", label: "Frosted Glass Modern (Bersih)" },
-      { id: "sakura-petal", label: "Cherry Blossom Sakura (Bunga Asli)" },
-      { id: "royal-arch-line", label: "Royal Arch Hairline (Bersih)" }
+      { id: "keraton-melati", label: "Keraton Melati & Emas (Bunga)" },
+      { id: "royal-arch-line", label: "Royal Arch Hairline (Bersih)" },
+      { id: "tropical-orchid", label: "Tropical Orchid & Palm (Bunga)" },
+      { id: "minimal-single", label: "Ultra Minimalist (Bersih)" }
     ];
 
     const PALETTES = [
@@ -272,17 +465,18 @@
     ];
 
     function renderMiniDecoHtml(decoId) {
-      const asset = FLORAL_ASSETS[decoId];
-      if (!asset) return "";
-      if (asset.mode === "top-bottom") {
+      const cfg = FLORAL_THEMES[decoId];
+      if (!cfg) return "";
+      const dataUri = createWatercolorFloralURI(decoId);
+      if (cfg.mode === "top-bottom") {
         return `
-          <img class="mini-floral-top" src="${asset.img}" alt="" onerror="this.style.display='none'" />
-          <img class="mini-floral-bot" src="${asset.img}" alt="" onerror="this.style.display='none'" />
+          <img class="mini-floral-top" src="${dataUri}" alt="" />
+          <img class="mini-floral-bot" src="${dataUri}" alt="" />
         `;
       }
       return `
-        <img class="mini-floral-tl" src="${asset.img}" alt="" onerror="this.style.display='none'" />
-        <img class="mini-floral-br" src="${asset.img}" alt="" onerror="this.style.display='none'" />
+        <img class="mini-floral-tl" src="${dataUri}" alt="" />
+        <img class="mini-floral-br" src="${dataUri}" alt="" />
       `;
     }
 
