@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Builder Undangan Lengkap & Upload Foto</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-  <!-- Tambahkan di dalam <head> tepat sebelum <style> -->
-<script src="js/theme-engine.js"></script>
+  <script src="js/theme-engine.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -194,6 +193,7 @@
       padding: 14px;
       margin-top: 14px;
       font-size: 0.85rem;
+      line-height: 1.5;
     }
 
     .guest-row {
@@ -244,6 +244,29 @@
           <small id="design-dna-info" style="display:block; margin-top:6px; color:#eab308; font-size:0.76rem;"></small>
         </div>
       </div>
+
+      <details style="margin-top:10px; background:#0f172a; border:1px solid #334155; border-radius:12px; padding:12px;">
+        <summary style="cursor:pointer; font-size:0.82rem; font-weight:700; color:#cbd5e1;">
+          ⚙️ Opsional: Auto-Simpan ke Folder <code>clients/</code> di GitHub Repo
+        </summary>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="field">
+            <label>Owner / Username GitHub</label>
+            <input type="text" id="gh-owner" placeholder="mis. webcode-collab" />
+          </div>
+          <div class="field">
+            <label>Nama Repo GitHub</label>
+            <input type="text" id="gh-repo" placeholder="mis. undangan-digital" />
+          </div>
+          <div class="field">
+            <label>GitHub Token (PAT dengan izin Contents: Read &amp; Write)</label>
+            <input type="password" id="gh-token" placeholder="github_pat_... atau ghp_..." />
+          </div>
+        </div>
+        <small style="color:#94a3b8; font-size:0.74rem;">
+          Jika diisi, klik <strong>✨ Buat Undangan</strong> akan otomatis membuat/memperbarui <code>clients/&lt;slug&gt;.json</code> di GitHub sekaligus mengunduh salinan lokalnya. Jika dikosongkan, tombol tetap menyimpan <em>draft</em> &amp; mengunduh file JSON siap taruh ke folder <code>clients/</code>.
+        </small>
+      </details>
     </div>
 
     <!-- 2. Upload Foto Utama & Galeri dari Perangkat -->
@@ -433,10 +456,12 @@ Rekan Guru &amp; Staf SMKN 1 Semparuk</textarea>
       </div>
 
       <div class="btn-group">
-        <button class="btn btn-success" onclick="openLiveInvite()">👁️ Buka Hasil Undangan Sekarang</button>
-        <button class="btn btn-primary" onclick="downloadClientJson()">⬇️ Download File JSON Klien</button>
-        <button class="btn btn-secondary" onclick="copyJsonCode()">📋 Salin Isi JSON</button>
+        <button type="button" class="btn btn-primary" onclick="buatUndangan()">✨ Buat Undangan</button>
+        <button type="button" class="btn btn-success" onclick="openLiveInvite()">👁️ Buka Pratinjau</button>
+        <button type="button" class="btn btn-secondary" onclick="downloadClientJson()">⬇️ Download File JSON Klien</button>
+        <button type="button" class="btn btn-secondary" onclick="copyJsonCode()">📋 Salin Isi JSON</button>
       </div>
+      <div id="buat-undangan-result" class="output-box" style="display:none;"></div>
     </div>
 
     <!-- 8. Sebar Link Tamu WhatsApp -->
@@ -448,7 +473,7 @@ Rekan Guru &amp; Staf SMKN 1 Semparuk</textarea>
 Ibu Hj. Siti Aminah &amp; Keluarga
 Rekan Kerja Divisi IT</textarea>
       </div>
-      <button class="btn btn-success" onclick="generateGuestLinks()">🔗 Buat Semua Link Tamu</button>
+      <button type="button" class="btn btn-success" onclick="generateGuestLinks()">🔗 Buat Semua Link Tamu</button>
       <div id="guest-links-output" style="margin-top:14px;"></div>
     </div>
   </div>
@@ -458,6 +483,7 @@ Rekan Kerja Divisi IT</textarea>
     if (urlParams.get("tpl")) {
       document.getElementById("template_id").value = urlParams.get("tpl");
     }
+
     function updateDesignInfo() {
       const val = document.getElementById("template_id").value.trim();
       const infoEl = document.getElementById("design-dna-info");
@@ -487,6 +513,30 @@ Rekan Kerja Divisi IT</textarea>
 
     const savedImgbbKey = localStorage.getItem("imgbb_api_key");
     if (savedImgbbKey) document.getElementById("imgbb-api-key").value = savedImgbbKey;
+
+    const savedGhOwner = localStorage.getItem("gh_owner");
+    if (savedGhOwner) document.getElementById("gh-owner").value = savedGhOwner;
+
+    const savedGhRepo = localStorage.getItem("gh_repo");
+    if (savedGhRepo) document.getElementById("gh-repo").value = savedGhRepo;
+
+    const savedGhToken = localStorage.getItem("gh_token");
+    if (savedGhToken) document.getElementById("gh-token").value = savedGhToken;
+
+    function toSlugSafe(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "klien";
+    }
+
+    function getCleanSlug() {
+      const raw = document.getElementById("slug").value.trim()
+        || `${document.getElementById("groom_nick").value}-${document.getElementById("bride_nick").value}`;
+      const clean = toSlugSafe(raw);
+      document.getElementById("slug").value = clean;
+      return clean;
+    }
 
     function renderGalleryThumbs() {
       const container = document.getElementById("gallery-thumbs");
@@ -576,13 +626,6 @@ Rekan Kerja Divisi IT</textarea>
 
     function getBaseUrl() {
       return window.location.origin + window.location.pathname.replace("builder.html", "index.html");
-    }
-
-    function encodeInlineData(obj) {
-      const bytes = new TextEncoder().encode(JSON.stringify(obj));
-      let binStr = "";
-      bytes.forEach((b) => (binStr += String.fromCharCode(b)));
-      return encodeURIComponent(btoa(binStr));
     }
 
     function extractYoutubeId(input) {
@@ -714,37 +757,123 @@ Rekan Kerja Divisi IT</textarea>
       };
     }
 
-    function buildFullInviteUrl(guestName = "") {
-      const tpl = document.getElementById("template_id").value.trim();
-      const slug = document.getElementById("slug").value.trim().replace(/\s+/g, "-") || "klien";
+    function buildShortInviteUrl(guestName = "") {
+      const tpl = document.getElementById("template_id").value.trim() || "design-0001";
+      const slug = getCleanSlug();
       const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
       const toParam = guestName ? `&to=${encodeURIComponent(guestName)}` : "";
-      const encodedData = encodeInlineData(buildJsonObject());
+      return `${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}${toParam}`;
+    }
 
-      if (encodedData.length > 3500) {
-        return `${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}${toParam}`;
+    function triggerJsonDownload(slug, jsonText) {
+      const blob = new Blob([jsonText], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${slug}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    async function pushToGitHubClients(slug, jsonText) {
+      const owner = document.getElementById("gh-owner").value.trim();
+      const repo = document.getElementById("gh-repo").value.trim();
+      const token = document.getElementById("gh-token").value.trim();
+
+      if (owner) localStorage.setItem("gh_owner", owner);
+      if (repo) localStorage.setItem("gh_repo", repo);
+      if (token) localStorage.setItem("gh_token", token);
+
+      if (!owner || !repo || !token) {
+        return { skipped: true };
       }
-      return `${getBaseUrl()}?tpl=${encodeURIComponent(tpl)}${ytParam}${toParam}&d=${encodedData}`;
+
+      const path = `clients/${slug}.json`;
+      const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(path)}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      let sha = undefined;
+      const checkResp = await fetch(apiBase, { headers });
+      if (checkResp.ok) {
+        const existing = await checkResp.json();
+        sha = existing.sha;
+      }
+
+      const bytes = new TextEncoder().encode(jsonText);
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      const contentBase64 = btoa(bin);
+
+      const putResp = await fetch(apiBase, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify({
+          message: `feat(clients): simpan data undangan ${slug}.json`,
+          content: contentBase64,
+          ...(sha ? { sha } : {})
+        })
+      });
+
+      if (!putResp.ok) {
+        const errJson = await putResp.json().catch(() => ({}));
+        throw new Error(errJson.message || `HTTP ${putResp.status}`);
+      }
+      return { skipped: false, path };
+    }
+
+    async function buatUndangan() {
+      const slug = getCleanSlug();
+      const jsonObj = buildJsonObject();
+      const jsonText = JSON.stringify(jsonObj, null, 2);
+      const shortLink = buildShortInviteUrl("");
+      const out = document.getElementById("buat-undangan-result");
+      out.style.display = "block";
+
+      try {
+        localStorage.setItem("nikah_preview_data", jsonText);
+      } catch (e) {}
+
+      triggerJsonDownload(slug, jsonText);
+
+      let ghStatusHtml = `<div>📁 File <code>${slug}.json</code> diunduh. Pindahkan/upload ke folder <code>clients/${slug}.json</code> agar link tamu aktif.</div>`;
+      try {
+        const gh = await pushToGitHubClients(slug, jsonText);
+        if (!gh.skipped) {
+          ghStatusHtml = `<div style="color:#4ade80;">✅ Tersimpan otomatis ke GitHub di <code>${gh.path}</code> (salinan <code>${slug}.json</code> juga diunduh).</div>`;
+        }
+      } catch (err) {
+        ghStatusHtml = `<div style="color:#fbbf24;">⚠️ Gagal auto-commit GitHub (${err.message}). File <code>${slug}.json</code> tetap diunduh—silakan upload manual ke folder <code>clients/</code>.</div>`;
+      }
+
+      out.innerHTML = `
+        ${ghStatusHtml}
+        <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-top:8px;">Link Undangan Pendek:</label>
+        <input type="text" readonly value="${shortLink}" style="width:100%; padding:8px 10px; margin:6px 0 8px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#f8fafc;" />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-sm" style="background:#334155; color:#fff;" onclick="navigator.clipboard.writeText('${shortLink}'); this.textContent='✓ Tersalin'">📋 Salin Link</button>
+          <a class="btn-sm" style="background:#16a34a; color:#fff;" href="${shortLink}&preview=1" target="_blank">👁️ Buka Pratinjau</a>
+        </div>
+      `;
     }
 
     function openLiveInvite() {
-      const tpl = document.getElementById("template_id").value.trim();
+      const slug = getCleanSlug();
+      const tpl = document.getElementById("template_id").value.trim() || "design-0001";
       const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
       try {
         localStorage.setItem("nikah_preview_data", JSON.stringify(buildJsonObject()));
       } catch (e) {
         alert("Ukuran foto lokal melebihi kapasitas browser. Gunakan ImgBB API Key atau download file JSON klien.");
       }
-      window.open(`${getBaseUrl()}?tpl=${encodeURIComponent(tpl)}${ytParam}&preview=1`, "_blank");
+      window.open(`${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}&preview=1`, "_blank");
     }
 
     function downloadClientJson() {
-      const slug = document.getElementById("slug").value.trim().replace(/\s+/g, "-") || "klien";
-      const blob = new Blob([JSON.stringify(buildJsonObject(), null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${slug}.json`;
-      a.click();
+      const slug = getCleanSlug();
+      triggerJsonDownload(slug, JSON.stringify(buildJsonObject(), null, 2));
     }
 
     function copyJsonCode() {
@@ -758,7 +887,7 @@ Rekan Kerja Divisi IT</textarea>
       const names = document.getElementById("guest-list-input").value.split("\n").map((n) => n.trim()).filter(Boolean);
 
       document.getElementById("guest-links-output").innerHTML = names.map((guest) => {
-        const inviteUrl = buildFullInviteUrl(guest);
+        const inviteUrl = buildShortInviteUrl(guest);
         const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. *${guest}*,\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami *${groom} & ${bride}*.\n\nBuka undangan digital:\n${inviteUrl}\n\nTerima kasih.`;
         const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
         return `
@@ -768,7 +897,7 @@ Rekan Kerja Divisi IT</textarea>
               <small style="color:#94a3b8;">Link undangan siap kirim (${inviteUrl.length} karakter)</small>
             </div>
             <div class="guest-actions">
-              <button class="btn-sm" style="background:#334155; color:#fff;" onclick="navigator.clipboard.writeText('${inviteUrl}'); this.textContent='✓ Tersalin'">Salin Link</button>
+              <button type="button" class="btn-sm" style="background:#334155; color:#fff;" onclick="navigator.clipboard.writeText('${inviteUrl}'); this.textContent='✓ Tersalin'">Salin Link</button>
               <a class="btn-sm" style="background:#16a34a; color:#fff;" href="${waUrl}" target="_blank">Kirim WA</a>
             </div>
           </div>
