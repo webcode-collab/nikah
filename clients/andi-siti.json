@@ -1,5 +1,60 @@
 {
-  "groom": "Andi Pratama",
-  "bride": "Siti Rahmawati",
-  "date": "2026-12-27"
+  "template_id": "maroon-gold-floral-corner-0001",
+  "groom": {
+    "nickname": "Andi",
+    "fullname": "Andi Pratama, S.Kom.",
+    "parents": "Putra pertama dari Bapak H. Sudirman & Ibu Hj. Aminah",
+    "instagram": "@andipratama"
+  },
+  "bride": {
+    "nickname": "Siti",
+    "fullname": "Siti Rahmawati, S.Pd.",
+    "parents": "Putri kedua dari Bapak Drs. Ahmad Fauzi & Ibu Nurhayati",
+    "instagram": "@sitirahmawati"
+  },
+  "quote": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya. (QS. Ar-Rum: 21)",
+  "events": [
+    {
+      "title": "Akad Nikah",
+      "date": "2026-12-27",
+      "date_display": "Minggu, 27 Desember 2026",
+      "time": "08.00 - 10.00 WIB",
+      "venue": "Masjid Agung Al-Falah",
+      "address": "Jl. Merdeka No. 45, Kota Pusat",
+      "maps_url": "https://maps.google.com/?q=-6.200000,106.816666"
+    },
+    {
+      "title": "Resepsi Pernikahan",
+      "date": "2026-12-27",
+      "date_display": "Minggu, 27 Desember 2026",
+      "time": "11.00 - 15.00 WIB",
+      "venue": "Grand Ballroom Hotel Nusantara",
+      "address": "Jl. Jenderal Sudirman Kav. 12",
+      "maps_url": "https://maps.google.com/?q=-6.200000,106.816666"
+    }
+  ],
+  "photos": {
+    "cover": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+    "groom": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80",
+    "bride": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80"
+    ]
+  },
+  "gifts": [
+    {
+      "bank": "Bank BCA",
+      "number": "1234567890",
+      "holder": "Andi Pratama"
+    },
+    {
+      "bank": "Bank Mandiri",
+      "number": "0987654321",
+      "holder": "Siti Rahmawati"
+    }
+  ],
+  "music_url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
 }
