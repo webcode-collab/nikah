@@ -342,7 +342,8 @@
     .music-btn { position: fixed; bottom: 14px; right: 16px; z-index: 900; width: 44px; height: 44px; border-radius: 50%; background: var(--primary-color); color: #fff; border: 2px solid var(--accent-color); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
     .spin { animation: spinRing 4s linear infinite; }
 
-    .tpl-badge { position: fixed; top: 12px; left: 12px; z-index: 800; background: rgba(0,0,0,0.78); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.72rem; text-decoration: none; }
+    .tpl-badge { display: none; }
+    body.is-preview-mode .tpl-badge { display: inline-block; position: fixed; top: 12px; left: 12px; z-index: 800; background: rgba(0,0,0,0.78); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.72rem; text-decoration: none; }
     #yt-audio-container { position: fixed; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; bottom: 0; left: 0; }
 
     /* ================= 5 GAYA ANIMASI ELEMEN PER TEMA ================= */
@@ -368,7 +369,7 @@
   <div id="auto-progress"></div>
   <canvas id="particle-canvas"></canvas>
   <div id="yt-audio-container"><div id="yt-player"></div></div>
-  <a href="katalog.html" class="tpl-badge" id="tpl-badge">🎨 Ganti Desain</a>
+  <a href="katalog.html" class="tpl-badge" id="tpl-badge">Ganti Desain</a>
 
   <div class="curtain-left"></div>
   <div class="curtain-right"></div>
@@ -548,7 +549,6 @@
     const audioEl = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
 
-    /* ================= GENERATOR LINK PENDEK ================= */
     function toSlug(str) {
       return String(str || "")
         .toLowerCase()
@@ -788,6 +788,10 @@
         } catch (e) {}
       }
 
+      if (!dataRes && cleanSlug && localStorage.getItem(`nikah_client_${cleanSlug}`)) {
+        try { dataRes = JSON.parse(localStorage.getItem(`nikah_client_${cleanSlug}`)); } catch (e) {}
+      }
+
       if (!dataRes && (isPreview || !cleanSlug) && localStorage.getItem("nikah_preview_data")) {
         try { dataRes = JSON.parse(localStorage.getItem("nikah_preview_data")); } catch (e) { dataRes = null; }
       }
@@ -811,11 +815,11 @@
       root.style.setProperty("--font-title", `'${tpl.fonts.title}', cursive`);
       root.style.setProperty("--font-body", `'${tpl.fonts.body}', serif`);
 
-      document.body.className = `frame-${tpl.frame.id} exit-${tpl.cover.exit} ${tpl.animStyle.cls} ${tpl.photoAnim}`;
+      document.body.className = `frame-${tpl.frame.id} exit-${tpl.cover.exit} ${tpl.animStyle.cls} ${tpl.photoAnim}${isPreview ? " is-preview-mode" : ""}`;
 
       const fontQuery = `family=${tpl.fonts.title.replace(/ /g, "+")}&family=${tpl.fonts.body.replace(/ /g, "+")}:wght@400;600`;
       document.getElementById("dynamic-fonts").href = `https://fonts.googleapis.com/css2?${fontQuery}&display=swap`;
-      document.getElementById("tpl-badge").textContent = `🎨 ${tpl.name} • Auto Play`;
+      document.getElementById("tpl-badge").textContent = "Ganti Desain";
 
       const gNick = dataRes.groom.nickname;
       const bNick = dataRes.bride.nickname;
