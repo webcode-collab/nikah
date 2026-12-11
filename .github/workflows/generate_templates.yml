@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Generate 2.400 Template Beragam
+      - name: Generate 3.000 Template Berbeda Struktur
         run: |
           cat << 'EOF' > generate_templates.py
           import json
@@ -26,24 +26,69 @@ jobs:
           import random
           import os
 
-          layouts = [
-              {"id": "split-classic", "name": "Split Screen Klasik"},
-              {"id": "split-arch", "name": "Split Screen Kubah"},
-              {"id": "split-card", "name": "Split Screen Kartu"},
-              {"id": "full-center", "name": "Full Screen Tengah"}
+          # 6 Arsitektur Struktur Halaman & Cover yang Benar-Benar Berbeda
+          structures = [
+              {
+                  "id": "watercolor-monogram",
+                  "name": "Watercolor Floral & Monogram (Ala Mehnikah)",
+                  "cover_style": "watercolor",
+                  "couple_style": "side-by-side",
+                  "gallery_style": "masonry",
+                  "order": ["hero", "quote", "couple", "story", "countdown", "events", "gallery", "video", "rsvp", "gift", "turut"]
+              },
+              {
+                  "id": "split-editorial",
+                  "name": "Split Screen Desktop & Editorial",
+                  "cover_style": "glass-card",
+                  "couple_style": "vertical-cards",
+                  "gallery_style": "grid-2",
+                  "order": ["hero", "couple", "quote", "countdown", "events", "story", "gallery", "video", "gift", "rsvp", "turut"]
+              },
+              {
+                  "id": "royal-arch-luxury",
+                  "name": "Kubah Royal & Bingkai Emas",
+                  "cover_style": "arch-frame",
+                  "couple_style": "circular-duo",
+                  "gallery_style": "featured-top",
+                  "order": ["hero", "quote", "countdown", "couple", "events", "turut", "story", "gallery", "video", "rsvp", "gift"]
+              },
+              {
+                  "id": "javanese-classic",
+                  "name": "Klasik Adat & Gunungan",
+                  "cover_style": "ornate-border",
+                  "couple_style": "vertical-cards",
+                  "gallery_style": "grid-2",
+                  "order": ["hero", "quote", "couple", "events", "countdown", "turut", "story", "gallery", "gift", "rsvp", "video"]
+              },
+              {
+                  "id": "modern-magazine",
+                  "name": "Majalah Modern & Tipografi Besar",
+                  "cover_style": "magazine-split",
+                  "couple_style": "side-by-side",
+                  "gallery_style": "masonry",
+                  "order": ["hero", "story", "couple", "countdown", "events", "gallery", "video", "rsvp", "gift", "turut", "quote"]
+              },
+              {
+                  "id": "islamic-botanical",
+                  "name": "Botanical Islami & Kubah",
+                  "cover_style": "watercolor",
+                  "couple_style": "circular-duo",
+                  "gallery_style": "featured-top",
+                  "order": ["hero", "quote", "couple", "countdown", "events", "story", "turut", "gallery", "gift", "rsvp", "video"]
+              }
           ]
 
           palettes = [
+              {"code": "burgundy-rose", "cat": "Watercolor & Floral", "bg": "#5A1829", "surface": "#FFFDFD", "primary": "#7A1C33", "accent": "#B76E79", "text": "#2D141B"},
+              {"code": "sage-olive", "cat": "Botanical & Rustic", "bg": "#2B3D32", "surface": "#F8FAF8", "primary": "#456350", "accent": "#A68A56", "text": "#1D2B22"},
               {"code": "maroon-gold", "cat": "Adat & Mewah", "bg": "#3B0A11", "surface": "#FFFDF9", "primary": "#7A1C24", "accent": "#D4AF37", "text": "#2B181A"},
-              {"code": "sage-cream", "cat": "Floral & Rustic", "bg": "#2F4538", "surface": "#F7F9F7", "primary": "#4A6B56", "accent": "#B5945B", "text": "#1E2D24"},
-              {"code": "navy-silver", "cat": "Modern & Elegan", "bg": "#0F1E36", "surface": "#F8FAFC", "primary": "#1E3A5F", "accent": "#94A3B8", "text": "#0F172A"},
-              {"code": "terracotta-sand", "cat": "Rustic & Boho", "bg": "#5C2C1D", "surface": "#FDF8F5", "primary": "#A64B2A", "accent": "#D99B66", "text": "#3A1C12"},
-              {"code": "emerald-gold", "cat": "Islami & Mewah", "bg": "#082F26", "surface": "#F4FBF8", "primary": "#0F5132", "accent": "#C9A227", "text": "#0B251E"},
-              {"code": "dusty-rose", "cat": "Floral & Romantis", "bg": "#4A2532", "surface": "#FFF8FA", "primary": "#9E4764", "accent": "#D49B7E", "text": "#331821"},
-              {"code": "royal-black", "cat": "Eksklusif & Gelap", "bg": "#111111", "surface": "#1C1C1C", "primary": "#D4AF37", "accent": "#F3E5AB", "text": "#F5F5F5"},
-              {"code": "sky-pastel", "cat": "Minimalis & Cerah", "bg": "#2B4C65", "surface": "#F5FAFD", "primary": "#4A7C9B", "accent": "#E0A96D", "text": "#1B3244"},
-              {"code": "lavender-mist", "cat": "Floral & Romantis", "bg": "#35284C", "surface": "#FAF8FF", "primary": "#6B4E9B", "accent": "#C792DF", "text": "#231A33"},
-              {"code": "chocolate-mocca", "cat": "Adat & Klasik", "bg": "#362216", "surface": "#FCF9F6", "primary": "#6F4E37", "accent": "#C59B6D", "text": "#26170E"}
+              {"code": "navy-champagne", "cat": "Modern & Elegan", "bg": "#0F1E36", "surface": "#F8FAFC", "primary": "#1E3A5F", "accent": "#C5A059", "text": "#0F172A"},
+              {"code": "terracotta-cream", "cat": "Boho & Estetik", "bg": "#5C2C1D", "surface": "#FDF9F6", "primary": "#A64B2A", "accent": "#D99B66", "text": "#3A1C12"},
+              {"code": "emerald-gold", "cat": "Islami & Mewah", "bg": "#082F26", "surface": "#F5FBF8", "primary": "#0F5132", "accent": "#C9A227", "text": "#0B251E"},
+              {"code": "dusty-mauve", "cat": "Romantis & Pastel", "bg": "#4A2535", "surface": "#FFF9FB", "primary": "#9E4768", "accent": "#D49B7E", "text": "#331823"},
+              {"code": "midnight-gold", "cat": "Eksklusif Gelap", "bg": "#0D0D0D", "surface": "#18181B", "primary": "#D4AF37", "accent": "#F3E5AB", "text": "#F4F4F5"},
+              {"code": "ocean-mist", "cat": "Minimalis Cerah", "bg": "#23435A", "surface": "#F6FAFD", "primary": "#3B6E8C", "accent": "#D89A5B", "text": "#182D3D"},
+              {"code": "espresso-latte", "cat": "Klasik Hangat", "bg": "#362216", "surface": "#FCF9F6", "primary": "#6F4E37", "accent": "#C59B6D", "text": "#26170E"}
           ]
 
           fonts = [
@@ -51,42 +96,43 @@ jobs:
               {"code": "alex-montserrat", "title": "Alex Brush", "body": "Montserrat"},
               {"code": "sacramento-lora", "title": "Sacramento", "body": "Lora"},
               {"code": "cinzel-poppins", "title": "Cinzel Decorative", "body": "Poppins"},
-              {"code": "parisienne-cormorant", "title": "Parisienne", "body": "Cormorant Garamond"},
-              {"code": "allura-quicksand", "title": "Allura", "body": "Quicksand"}
+              {"code": "parisienne-cormorant", "title": "Parisienne", "body": "Cormorant Garamond"}
           ]
 
           ornaments = [
-              {"code": "floral-corner", "label": "Bunga Sudut", "particle": "petals"},
+              {"code": "floral-watercolor", "label": "Bunga Watercolor", "particle": "petals"},
               {"code": "gold-frame", "label": "Bingkai Emas", "particle": "sparkles"},
               {"code": "islamic-arch", "label": "Ornamen Islami", "particle": "stars"},
               {"code": "javanese-gunungan", "label": "Gunungan Adat", "particle": "leaves"},
-              {"code": "minimal-line", "label": "Garis Minimalis", "particle": "none"}
+              {"code": "minimal-line", "label": "Garis Minimalis", "particle": "petals"}
           ]
 
           cover_photos = [
-              "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
-              "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
-              "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80",
-              "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
-              "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80",
-              "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80"
+              "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80",
+              "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80",
+              "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80",
+              "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80",
+              "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80",
+              "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80"
           ]
 
-          animations = ["fade-up", "zoom-in"]
-
-          combos = list(itertools.product(layouts, palettes, fonts, ornaments, animations))
-          random.seed(42)
+          combos = list(itertools.product(structures, palettes, fonts, ornaments))
+          random.seed(99)
           random.shuffle(combos)
 
           templates = {}
-          for idx, (layout, pal, font, orn, anim) in enumerate(combos, start=1):
-              tpl_id = f"{pal['code']}-{orn['code']}-{idx:04d}"
+          for idx, (st, pal, font, orn) in enumerate(combos, start=1):
+              tpl_id = f"{st['id']}-{pal['code']}-{idx:04d}"
               templates[tpl_id] = {
                   "id": tpl_id,
                   "name": f"{pal['cat']} #{idx:04d}",
                   "category": pal["cat"],
-                  "layout": layout["id"],
-                  "layout_label": layout["name"],
+                  "layout": st["id"],
+                  "layout_label": st["name"],
+                  "cover_style": st["cover_style"],
+                  "couple_style": st["couple_style"],
+                  "gallery_style": st["gallery_style"],
+                  "sections_order": st["order"],
                   "colors": {
                       "bg": pal["bg"],
                       "surface": pal["surface"],
@@ -101,13 +147,91 @@ jobs:
                   "ornament": orn["code"],
                   "ornament_label": orn["label"],
                   "particle": orn["particle"],
-                  "animation": anim,
                   "sample_cover": cover_photos[idx % len(cover_photos)]
               }
 
           os.makedirs("data", exist_ok=True)
           with open("data/templates.json", "w", encoding="utf-8") as f:
               json.dump(templates, f, ensure_ascii=False, separators=(",", ":"))
+
+          demo_data = {
+              "template_id": list(templates.keys())[0],
+              "groom": {
+                  "nickname": "Mamang",
+                  "fullname": "Mamang Suryana, S.Kom.",
+                  "parents": "Putra pertama dari Bapak H. Sudirman & Ibu Hj. Aminah",
+                  "instagram": "@mamangsuryana"
+              },
+              "bride": {
+                  "nickname": "Yuni",
+                  "fullname": "Yuni Kartika, S.Pd.",
+                  "parents": "Putri kedua dari Bapak Drs. Ahmad Fauzi & Ibu Nurhayati",
+                  "instagram": "@yunikartika"
+              },
+              "quote": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)",
+              "love_story": [
+                  {"year": "2022", "title": "Pertama Bertemu", "desc": "Pertemuan pertama kami berawal dari kegiatan seminar teknologi di kampus yang mempertemukan dua langkah menuju satu tujuan."},
+                  {"year": "2024", "title": "Menjalin Komitmen", "desc": "Setelah saling mengenal karakter dan keluarga masing-masing, kami memantapkan hati untuk melangkah ke jenjang yang lebih serius."},
+                  {"year": "2026", "title": "Lamaran & Menuju Halal", "desc": "Atas restu kedua orang tua, kami melangsungkan khitbah dan insyaAllah menyempurnakan separuh agama di hari pernikahan kami."}
+              ],
+              "events": [
+                  {
+                      "title": "Akad Nikah",
+                      "date": "2026-12-27",
+                      "date_display": "Minggu, 27 Desember 2026",
+                      "time": "08.00 - 10.00 WIB",
+                      "venue": "Masjid Agung Al-Falah",
+                      "address": "Jl. Merdeka No. 45, Kota Pusat",
+                      "maps_url": "https://maps.google.com/?q=-6.200000,106.816666"
+                  },
+                  {
+                      "title": "Resepsi Pernikahan",
+                      "date": "2026-12-27",
+                      "date_display": "Minggu, 27 Desember 2026",
+                      "time": "11.00 - 15.00 WIB",
+                      "venue": "Grand Ballroom Hotel Nusantara",
+                      "address": "Jl. Jenderal Sudirman Kav. 12",
+                      "maps_url": "https://maps.google.com/?q=-6.200000,106.816666"
+                  },
+                  {
+                      "title": "Ngunduh Mantu",
+                      "date": "2026-12-29",
+                      "date_display": "Selasa, 29 Desember 2026",
+                      "time": "10.00 - 14.00 WIB",
+                      "venue": "Kediaman Mempelai Pria",
+                      "address": "Jl. Melati Indah Blok C No. 8",
+                      "maps_url": "https://maps.google.com/?q=-6.200000,106.816666"
+                  }
+              ],
+              "turut_mengundang": [
+                  "Keluarga Besar Bpk. H. Sulaiman (Pontianak)",
+                  "Keluarga Besar Bpk. Drs. H. Rahmat Hidayat (Sambas)",
+                  "Rekan Guru & Staf SMKN 1 Semparuk",
+                  "Ikatan Alumni Informatika"
+              ],
+              "photos": {
+                  "cover": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+                  "groom": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80",
+                  "bride": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80",
+                  "gallery": [
+                      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80",
+                      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80",
+                      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80",
+                      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80",
+                      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80",
+                      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80"
+                  ]
+              },
+              "gifts": [
+                  {"bank": "Bank BCA", "number": "1234567890", "holder": "Mamang Suryana"},
+                  {"bank": "Bank Mandiri", "number": "0987654321", "holder": "Yuni Kartika"}
+              ],
+              "shipping_address": "Jl. Melati Indah Blok C No. 8, Kec. Semparuk, Kab. Sambas (Penerima: Mamang / Yuni - 081234567890)",
+              "youtube_id": "rtOvBOTyX00"
+          }
+
+          with open("data/demo.json", "w", encoding="utf-8") as f:
+              json.dump(demo_data, f, indent=2, ensure_ascii=False)
           EOF
           python generate_templates.py
 
@@ -115,6 +239,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/templates.json
-          git commit -m "Acak urutan 2.400 template agar visual katalog beragam"
+          git add data/templates.json data/demo.json
+          git commit -m "Upgrade 1.500 template dengan struktur layout dan 11 section lengkap"
           git push
