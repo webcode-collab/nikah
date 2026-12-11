@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Builder Undangan Lengkap & Upload Foto</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <!-- Tambahkan di dalam <head> tepat sebelum <style> -->
+<script src="js/theme-engine.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -227,15 +229,19 @@
 
     <!-- 1. Pengaturan URL & Template -->
     <div class="card">
-      <h2>1. Pengaturan Link &amp; Pilihan Template</h2>
+      <h2>1. Pengaturan Link &amp; Pilihan Desain (1 – 5.000)</h2>
       <div class="grid-2">
         <div class="field">
           <label>Slug URL Klien (huruf kecil tanpa spasi)</label>
           <input type="text" id="slug" value="mamang-yuni" />
         </div>
         <div class="field">
-          <label>ID Template Pilihan</label>
-          <input type="text" id="template_id" value="watercolor-monogram-burgundy-rose-0001" />
+          <label>ID Desain Pilihan (ketik angka 1 - 5000 atau design-0001)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="template_id" value="design-0001" oninput="updateDesignInfo()" />
+            <button type="button" class="btn btn-secondary" style="padding:8px 12px; white-space:nowrap;" onclick="pickRandomDesign()">🎲 Acak</button>
+          </div>
+          <small id="design-dna-info" style="display:block; margin-top:6px; color:#eab308; font-size:0.76rem;"></small>
         </div>
       </div>
     </div>
