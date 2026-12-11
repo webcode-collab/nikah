@@ -28,7 +28,7 @@
       background: #0f172a; color: #f8fafc; border: 1px solid #334155;
       padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-family: inherit;
     }
-    .controls input { min-width: 240px; }
+    .controls input { min-width: 220px; }
 
     .grid {
       display: grid;
@@ -71,13 +71,17 @@
       background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.78) 100%);
     }
 
-    .card-floral-tl {
-      position: absolute; top: -10px; left: -10px; width: 112px; height: 112px;
-      z-index: 4; pointer-events: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.28));
+    .card-floral-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
     }
-    .card-floral-br {
-      position: absolute; bottom: -10px; right: -10px; width: 112px; height: 112px;
-      z-index: 4; pointer-events: none; transform: rotate(180deg); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.28));
+    .card-floral-overlay svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.32));
     }
 
     .stage-badge {
@@ -85,14 +89,14 @@
       top: 10px;
       right: 10px;
       z-index: 5;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.85);
       backdrop-filter: blur(4px);
-      color: #f8fafc;
+      color: #fde047;
       font-size: 0.64rem;
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(253, 224, 71, 0.35);
     }
 
     .mc-inner { position: relative; z-index: 2; width: 100%; }
@@ -126,19 +130,13 @@
   <div class="container">
     <div class="header">
       <h1>💍 Katalog <span style="color:#eab308;">5.000</span> Desain &amp; Struktur Undangan</h1>
-      <p>Dilengkapi buket bunga sudut &amp; ornamen floral di cover maupun konten — klik <strong>Demo Penuh</strong> untuk mencoba.</p>
+      <p>8 tata letak &amp; bentuk aksesori bunga/ornamen berbeda: Lengkungan Sakura, Daun Samping, Gunungan Puncak, Matahari Diagonal, Tirai Anggrek, Kipas Art-Deco, Karangan Lingkaran, &amp; Taman Bawah.</p>
     </div>
 
     <div class="controls">
-      <input type="text" id="search-input" placeholder="Cari tema / warna / nomor (misal: Gold, Nusantara, 0088)..." oninput="resetAndRender()" />
-      <select id="cat-filter" onchange="resetAndRender()">
-        <option value="ALL">Semua Kategori Nuansa</option>
-        <option value="Floral & Watercolor">Floral &amp; Watercolor</option>
-        <option value="Royal & Luxury">Royal &amp; Luxury</option>
-        <option value="Adat & Nusantara">Adat &amp; Nusantara</option>
-        <option value="Botanical & Rustic">Botanical &amp; Rustic</option>
-        <option value="Editorial & Minimal">Editorial &amp; Minimal</option>
-        <option value="Modern & Glass">Modern &amp; Glass</option>
+      <input type="text" id="search-input" placeholder="Cari tema / nomor (misal: Gold, 0088)..." oninput="resetAndRender()" />
+      <select id="floral-filter" onchange="resetAndRender()">
+        <option value="ALL">Semua Bentuk &amp; Posisi Aksesori</option>
       </select>
       <select id="cover-filter" onchange="resetAndRender()">
         <option value="ALL">Semua Bentuk Sampul Cover</option>
@@ -178,6 +176,17 @@
       { name: "Bronze Luxury", leaf: "#49593B", cat: "Royal & Luxury", bg: "#2B1E16", surface: "#FAF6F2", primary: "#7A5238", accent: "#C99E7D", text: "#1F150F" }
     ];
 
+    const FLORAL_TYPES = [
+      { id: "sakura-arch", label: "Lengkungan Sakura Atas-Bawah" },
+      { id: "tropical-frame", label: "Daun Monstera Samping Kiri-Kanan" },
+      { id: "royal-gunungan", label: "Gunungan Keraton Puncak Tengah" },
+      { id: "sunflower-crown", label: "Bunga Matahari Diagonal" },
+      { id: "orchid-drape", label: "Tirai Anggrek Menjuntai" },
+      { id: "artdeco-fan", label: "Kipas Geometris Art-Deco" },
+      { id: "wreath-ring", label: "Lingkaran Karangan Daun" },
+      { id: "wildflower-meadow", label: "Taman Lavender Dasar Bawah" }
+    ];
+
     const COVER_STYLES = [
       { id: "oval-monogram", label: "Oval Watercolor Monogram" },
       { id: "royal-arch", label: "Gerbang Kubah Emas" },
@@ -200,15 +209,6 @@
       "Glass Floating Modern"
     ];
 
-    const TRANS_LABELS = [
-      "Curved Rise",
-      "Slide Horizontal",
-      "Zoom Blur",
-      "3D Flip Card",
-      "Curtain Wipe",
-      "Bounce Drop"
-    ];
-
     const DEMO_PAIRS = [
       { names: "Raka & Nadia", mono: "R & N", photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" },
       { names: "Bagas & Sekar", mono: "B & S", photo: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80" },
@@ -217,36 +217,109 @@
       { names: "Hafiz & Intan", mono: "H & I", photo: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80" }
     ];
 
-    function renderMiniFloralSvg(primary, accent, leafColor) {
-      return `
-        <svg viewBox="0 0 180 180" fill="none">
-          <path d="M10 162 Q32 78 162 12" stroke="${leafColor}" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M44 128 C20 126, 8 110, 16 98 C32 102, 42 114, 44 128 Z" fill="${leafColor}" opacity="0.9"/>
-          <path d="M68 92 C44 82, 36 62, 48 52 C62 60, 70 76, 68 92 Z" fill="${leafColor}" opacity="0.86"/>
-          <path d="M104 58 C88 42, 88 22, 102 16 C112 28, 112 44, 104 58 Z" fill="${leafColor}" opacity="0.9"/>
-          <g transform="translate(54, 54)">
-            <circle cx="-12" cy="-10" r="15" fill="${primary}" opacity="0.9"/>
-            <circle cx="12" cy="-10" r="15" fill="${primary}" opacity="0.9"/>
-            <circle cx="-12" cy="12" r="15" fill="${primary}" opacity="0.9"/>
-            <circle cx="12" cy="12" r="15" fill="${primary}" opacity="0.9"/>
-            <circle cx="0" cy="0" r="13" fill="${accent}"/>
-            <circle cx="0" cy="0" r="6" fill="${primary}"/>
-            <circle cx="0" cy="0" r="2.5" fill="#FFF9F2"/>
-          </g>
-          <g transform="translate(96, 28)">
-            <circle cx="-7" cy="-5" r="9" fill="${accent}"/>
-            <circle cx="7" cy="-5" r="9" fill="${accent}"/>
-            <circle cx="0" cy="7" r="9" fill="${accent}"/>
-            <circle cx="0" cy="0" r="6" fill="${primary}"/>
-          </g>
-          <g transform="translate(26, 98)">
-            <circle cx="-7" cy="-5" r="9" fill="${accent}"/>
-            <circle cx="7" cy="-5" r="9" fill="${accent}"/>
-            <circle cx="0" cy="7" r="9" fill="${accent}"/>
-            <circle cx="0" cy="0" r="6" fill="${primary}"/>
-          </g>
-        </svg>
+    function renderMiniOverlaySvg(floralType, primary, accent, leafColor) {
+      const sakuraBlossom = (x, y, s) => `
+        <g transform="translate(${x}, ${y}) scale(${s})">
+          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" fill="${accent}"/>
+          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(72)" fill="${primary}"/>
+          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(144)" fill="${accent}"/>
+          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(216)" fill="${primary}"/>
+          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(288)" fill="${accent}"/>
+          <circle cx="0" cy="0" r="4.5" fill="#FFFBEB"/>
+        </g>
       `;
+
+      switch (floralType) {
+        case "sakura-arch":
+          return `
+            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
+              <path d="M-10 35 C95 75, 195 10, 310 45" stroke="#4A2E2B" stroke-width="4.5"/>
+              <path d="M310 365 C205 325, 105 390, -10 355" stroke="#4A2E2B" stroke-width="4.5"/>
+              ${sakuraBlossom(55, 42, 0.9)}
+              ${sakuraBlossom(150, 48, 0.75)}
+              ${sakuraBlossom(245, 34, 0.9)}
+              ${sakuraBlossom(65, 362, 0.9)}
+              ${sakuraBlossom(235, 355, 0.9)}
+            </svg>
+          `;
+        case "tropical-frame":
+          return `
+            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
+              <path d="M-10 120 C55 95, 92 145, 74 185 C50 172, 42 178, 60 194 C36 205, 22 215, -10 210 Z" fill="${leafColor}"/>
+              <path d="M310 120 C245 95, 208 145, 226 185 C250 172, 258 178, 240 194 C264 205, 278 215, 310 210 Z" fill="${leafColor}"/>
+              <circle cx="35" cy="235" r="14" fill="${accent}"/>
+              <circle cx="265" cy="235" r="14" fill="${accent}"/>
+            </svg>
+          `;
+        case "royal-gunungan":
+          return `
+            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
+              <path d="M150 6 C180 35, 210 56, 222 84 L78 84 C90 56, 120 35, 150 6 Z" fill="${primary}" opacity="0.35" stroke="${accent}" stroke-width="2.5"/>
+              <polygon points="150,26 158,42 150,58 142,42" fill="${accent}"/>
+              <path d="M150 394 C180 365, 210 344, 222 316 L78 316 C90 344, 120 365, 150 394 Z" fill="${primary}" opacity="0.35" stroke="${accent}" stroke-width="2.5"/>
+            </svg>
+          `;
+        case "sunflower-crown":
+          return `
+            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
+              <g transform="translate(256, 44) scale(1.25)">
+                ${Array.from({ length: 12 }, (_, i) => `<polygon points="0,-30 6,-12 -6,-12" transform="rotate(${i * 30})" fill="${accent}"/>`).join("")}
+                <circle cx="0" cy="0" r="13" fill="${primary}"/>
+              </g>
+              <g transform="translate(44, 356) scale(1.25)">
+                ${Array.from({ length: 12 }, (_, i) => `<polygon points="0,-30 6,-12 -6,-12" transform="rotate(${i * 30})" fill="${accent}"/>`).join("")}
+                <circle cx="0" cy="0" r="13" fill="${primary}"/>
+              </g>
+            </svg>
+          `;
+        case "orchid-drape":
+          return `
+            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
+              <line x1="36" y1="0" x2="36" y2="155" stroke="${leafColor}" stroke-width="2.5"/>
+              <line x1="95" y1="0" x2="95" y2="105" stroke="${leafColor}" stroke-width="2"/>
+              <line x1="205" y1="0" x2="205" y2="105" stroke="${leafColor}" stroke-width="2"/>
+              <line x1="264" y1="0" x2="264" y2="155" stroke="${leafColor}" stroke-width="2.5"/>
+              ${[[36, 48], [36, 118], [95, 44], [205, 44], [264, 48], [264, 118]].map(([x, y]) => `
+                <g transform="translate(${x}, ${y}) scale(0.8)">
+                  <ellipse cx="-14" cy="0" rx="13" ry="8" fill="${primary}"/>
+                  <ellipse cx="14" cy="0" rx="13" ry="8" fill="${primary}"/>
+                  <ellipse cx="0" cy="-12" rx="7" ry="12" fill="${accent}"/>
+                  <circle cx="0" cy="2" r="5" fill="#FFFDF7"/>
+                </g>
+              `).join("")}
+            </svg>
+          `;
+        case "artdeco-fan":
+          return `
+            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
+              <rect x="10" y="10" width="280" height="380" stroke="${accent}" stroke-width="2"/>
+              <path d="M80 10 A70 70 0 0 0 220 10" stroke="${accent}" stroke-width="2.5"/>
+              <line x1="150" y1="10" x2="150" y2="80" stroke="${accent}" stroke-width="2"/>
+              <path d="M80 390 A70 70 0 0 1 220 390" stroke="${accent}" stroke-width="2.5"/>
+              <line x1="150" y1="390" x2="150" y2="320" stroke="${accent}" stroke-width="2"/>
+            </svg>
+          `;
+        case "wreath-ring":
+          return `
+            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
+              <circle cx="150" cy="200" r="128" stroke="${leafColor}" stroke-width="3" stroke-dasharray="12 6"/>
+              <circle cx="150" cy="200" r="120" stroke="${accent}" stroke-width="1.5"/>
+            </svg>
+          `;
+        default:
+          return `
+            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
+              ${[30, 75, 125, 175, 225, 270].map((x, idx) => {
+                const topY = 305 + (idx % 2) * 20;
+                return `
+                  <line x1="${x}" y1="400" x2="${x}" y2="${topY}" stroke="${leafColor}" stroke-width="2.8"/>
+                  <ellipse cx="${x}" cy="${topY}" rx="6" ry="11" fill="${primary}"/>
+                  <circle cx="${x}" cy="${topY + 26}" r="6" fill="#FFFDF7" stroke="${accent}" stroke-width="2"/>
+                `;
+              }).join("")}
+            </svg>
+          `;
+      }
     }
 
     const TOTAL_THEMES = 5000;
@@ -266,8 +339,8 @@
     function getTheme(safeNum) {
       const pal = PALETTES[hashNum(safeNum, 1) % PALETTES.length];
       const cov = COVER_STYLES[hashNum(safeNum, 3) % COVER_STYLES.length];
+      const flr = FLORAL_TYPES[hashNum(safeNum, 5) % FLORAL_TYPES.length];
       const archLabel = ARCH_LABELS[hashNum(safeNum, 8) % ARCH_LABELS.length];
-      const transLabel = TRANS_LABELS[hashNum(safeNum, 12) % TRANS_LABELS.length];
       const demoPair = DEMO_PAIRS[hashNum(safeNum, 14) % DEMO_PAIRS.length];
       const numStr = String(safeNum).padStart(4, "0");
       return {
@@ -275,17 +348,18 @@
         name: `${pal.name} #${numStr}`,
         category: pal.cat,
         cover: cov,
+        floral: flr,
         archLabel: archLabel,
-        transLabel: transLabel,
         pair: customClientPair || demoPair,
         colors: pal
       };
     }
 
     const covSel = document.getElementById("cover-filter");
-    COVER_STYLES.forEach((c) => {
-      covSel.innerHTML += `<option value="${c.id}">${c.label}</option>`;
-    });
+    COVER_STYLES.forEach((c) => { covSel.innerHTML += `<option value="${c.id}">${c.label}</option>`; });
+
+    const flrSel = document.getElementById("floral-filter");
+    FLORAL_TYPES.forEach((f) => { flrSel.innerHTML += `<option value="${f.id}">${f.label}</option>`; });
 
     function buildCoverPreviewHtml(t, demoSuffix) {
       const c = t.colors;
@@ -296,18 +370,15 @@
       const vars = `--pri:${c.primary}; --acc:${c.accent}; --surf:${c.surface}; --txt:${c.text};`;
       const bgStyle = photo ? `background-image:url('${photo}');` : `background: linear-gradient(135deg, ${c.bg}, ${c.primary});`;
       const demoHref = `index.html?tpl=${t.id}${demoSuffix}`;
-      const bouquet = renderMiniFloralSvg(c.primary, c.accent, c.leaf);
-      const cardFlorals = `
-        <div class="card-floral-tl">${bouquet}</div>
-        <div class="card-floral-br">${bouquet}</div>
-      `;
+      const overlaySvg = renderMiniOverlaySvg(t.floral.id, c.primary, c.accent, c.leaf);
+      const cardOverlay = `<div class="card-floral-overlay">${overlaySvg}</div>`;
 
       if (covId === "oval-monogram" || covId === "ring-halo") {
         const isRing = covId === "ring-halo";
         return `
           <div class="cover-stage" style="${vars} background: radial-gradient(circle at top, ${c.primary} 0%, ${c.surface} 62%); color:${c.text};">
-            ${cardFlorals}
-            <span class="stage-badge">${t.cover.label}</span>
+            ${cardOverlay}
+            <span class="stage-badge">${t.floral.label}</span>
             <div class="mc-inner">
               ${photo ? `<img src="${photo}" style="width:${isRing ? '132px' : '118px'}; height:${isRing ? '132px' : '152px'}; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 0 0 3px ${c.accent}, 0 10px 22px rgba(0,0,0,0.2); margin-bottom:8px;" />` : ""}
               <div style="font-size:1.45rem; font-weight:700; color:${c.primary}; line-height:1;">${pairMonogram}</div>
@@ -323,8 +394,8 @@
         const isPol = covId === "polaroid-tilt";
         return `
           <div class="cover-stage dark-bg" style="${vars} ${bgStyle}">
-            ${cardFlorals}
-            <span class="stage-badge">${t.cover.label}</span>
+            ${cardOverlay}
+            <span class="stage-badge">${t.floral.label}</span>
             <div class="mc-inner ${isPol ? 'mc-polaroid' : 'mc-editorial'}">
               ${photo ? `<img src="${photo}" style="width:100%; height:155px; object-fit:cover; display:block;" />` : ""}
               <div style="padding:${isPol ? '10px 4px 2px' : '14px 16px 16px'};">
@@ -350,8 +421,8 @@
 
       return `
         <div class="cover-stage dark-bg" style="${vars} ${bgStyle}">
-          ${cardFlorals}
-          <span class="stage-badge">${t.cover.label}</span>
+          ${cardOverlay}
+          <span class="stage-badge">${t.floral.label}</span>
           <div class="mc-inner ${cls}">
             <div style="font-size:0.6rem; letter-spacing:2.5px; text-transform:uppercase; opacity:0.88;">The Wedding Of</div>
             <div class="mc-names">${pairNames}</div>
@@ -369,15 +440,15 @@
 
     function buildFilteredList() {
       const q = document.getElementById("search-input").value.trim().toLowerCase();
-      const cat = document.getElementById("cat-filter").value;
+      const flr = flrSel.value;
       const cov = covSel.value;
 
       filteredList = [];
       for (let i = 1; i <= TOTAL_THEMES; i++) {
         const t = getTheme(i);
-        if (cat !== "ALL" && t.category !== cat) continue;
+        if (flr !== "ALL" && t.floral.id !== flr) continue;
         if (cov !== "ALL" && t.cover.id !== cov) continue;
-        if (q && !t.name.toLowerCase().includes(q) && !t.cover.label.toLowerCase().includes(q) && !t.id.includes(q)) continue;
+        if (q && !t.name.toLowerCase().includes(q) && !t.floral.label.toLowerCase().includes(q) && !t.id.includes(q)) continue;
         filteredList.push(t);
       }
     }
@@ -394,7 +465,7 @@
           <div class="tpl-body">
             <div>
               <div class="tpl-title">${t.name}</div>
-              <div class="tpl-meta">Layout: ${t.archLabel} • Transisi: ${t.transLabel}</div>
+              <div class="tpl-meta">${t.cover.label} • ${t.archLabel}</div>
             </div>
             <div class="actions">
               <a class="btn btn-prev" href="index.html?tpl=${t.id}${slugPart}" target="_blank">👁️ Demo Penuh</a>
