@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Katalog 5.000 Cover Undangan Pernikahan Digital</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" />
-  <script src="js/theme-engine.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -31,7 +30,6 @@
     }
     .controls input { min-width: 240px; }
 
-    /* Grid Kartu Cover */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
@@ -53,7 +51,6 @@
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
 
-    /* MOCKUP COVER SAMPUL UNDANGAN (ASPEK RASIO PORTRAIT) */
     .cover-stage {
       position: relative;
       height: 365px;
@@ -71,7 +68,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.78) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.75) 100%);
     }
 
     .stage-badge {
@@ -89,7 +86,6 @@
       border: 1px solid rgba(255,255,255,0.2);
     }
 
-    /* Variasi Wadah Mini Cover di Katalog */
     .mc-inner { position: relative; z-index: 2; width: 100%; }
 
     .mc-arch {
@@ -163,7 +159,6 @@
       text-decoration: none;
     }
 
-    /* Info Bawah Kartu */
     .tpl-body {
       padding: 14px;
       display: flex;
@@ -214,7 +209,7 @@
   <div class="container">
     <div class="header">
       <h1>💍 Katalog <span id="total-count" style="color:#eab308;">5.000</span> Cover Undangan Digital</h1>
-      <p>Pilih tampilan sampul undangan favorit Anda — klik <strong>Demo</strong> untuk melihat animasi penuh atau <strong>Pakai Desain</strong>.</p>
+      <p>Pilih tampilan sampul undangan favorit Anda — klik <strong>Demo Penuh</strong> untuk melihat animasi atau <strong>Pakai Desain</strong>.</p>
     </div>
 
     <div class="controls">
@@ -243,10 +238,115 @@
   </div>
 
   <script>
-    document.getElementById("total-count").textContent = ThemeEngine.TOTAL_THEMES.toLocaleString("id-ID");
+    function makeCoupleArtSvg(bgTop, bgBot, suitColor, dressColor, flowerColor) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${bgTop}"/>
+            <stop offset="100%" stop-color="${bgBot}"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#g)"/>
+        <circle cx="200" cy="185" r="135" fill="${flowerColor}" opacity="0.18"/>
+        <circle cx="70" cy="90" r="65" fill="${flowerColor}" opacity="0.22"/>
+        <circle cx="335" cy="110" r="75" fill="${flowerColor}" opacity="0.22"/>
+        <path d="M95 500 C95 365, 130 330, 165 330 C200 330, 225 365, 225 500 Z" fill="${suitColor}"/>
+        <polygon points="165,335 152,395 165,410 178,395" fill="#ffffff" opacity="0.9"/>
+        <circle cx="165" cy="272" r="36" fill="#e8be9e"/>
+        <path d="M129 266 C129 232, 201 232, 201 266 C195 250, 140 250, 129 266 Z" fill="#1e1b18"/>
+        <path d="M185 500 C185 370, 215 335, 248 335 C282 335, 315 370, 315 500 Z" fill="${dressColor}"/>
+        <path d="M210 278 C210 236, 286 236, 286 278 C286 322, 272 355, 248 355 C224 355, 210 322, 210 278 Z" fill="${flowerColor}"/>
+        <circle cx="248" cy="280" r="33" fill="#f1cbb0"/>
+        <circle cx="205" cy="395" r="24" fill="${flowerColor}"/>
+        <circle cx="192" cy="388" r="12" fill="#ffffff" opacity="0.85"/>
+        <circle cx="218" cy="390" r="12" fill="#ffffff" opacity="0.85"/>
+        <circle cx="205" cy="404" r="12" fill="#ffffff" opacity="0.85"/>
+        <circle cx="110" cy="180" r="5" fill="#ffffff" opacity="0.6"/>
+        <circle cx="295" cy="195" r="4" fill="#ffffff" opacity="0.6"/>
+        <circle cx="200" cy="95" r="6" fill="#ffffff" opacity="0.5"/>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    const CATEGORY_PHOTOS = {
+      "Floral & Watercolor": makeCoupleArtSvg("#7A1C33", "#2D141B", "#1E293B", "#FFF1F2", "#FDA4AF"),
+      "Royal & Luxury": makeCoupleArtSvg("#1E293B", "#090D16", "#0F172A", "#FEF3C7", "#D4AF37"),
+      "Adat & Nusantara": makeCoupleArtSvg("#6B3A1E", "#241208", "#3B1D0E", "#FDE68A", "#C59B5F"),
+      "Botanical & Rustic": makeCoupleArtSvg("#3E5646", "#18241C", "#29382E", "#ECFDF5", "#86EFAC"),
+      "Editorial & Minimal": makeCoupleArtSvg("#334155", "#0F172A", "#111827", "#F8FAFC", "#CBD5E1"),
+      "Modern & Glass": makeCoupleArtSvg("#1E3A8A", "#0F172A", "#172554", "#E0F2FE", "#7DD3FC")
+    };
+
+    const PALETTES = [
+      { name: "Burgundy Rose", cat: "Floral & Watercolor", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#B76E79", text: "#2D141B" },
+      { name: "Royal Midnight Gold", cat: "Royal & Luxury", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
+      { name: "Javanese Sogan", cat: "Adat & Nusantara", bg: "#2A180D", surface: "#FBF6EE", primary: "#6B3A1E", accent: "#C59B5F", text: "#2C1810" },
+      { name: "Sage Botanical", cat: "Botanical & Rustic", bg: "#2E4034", surface: "#F7FAF7", primary: "#3E5646", accent: "#88A692", text: "#1E2A22" },
+      { name: "Monochrome Editorial", cat: "Editorial & Minimal", bg: "#111111", surface: "#FFFFFF", primary: "#1A1A1A", accent: "#737373", text: "#171717" },
+      { name: "Emerald Velvet", cat: "Royal & Luxury", bg: "#08291E", surface: "#0E382A", primary: "#D4AF37", accent: "#A3D9C5", text: "#F4FBF8" },
+      { name: "Dusty Blue Mist", cat: "Floral & Watercolor", bg: "#274156", surface: "#F5F9FC", primary: "#3B6282", accent: "#8DB4D2", text: "#1B2E3C" },
+      { name: "Terracotta Sunset", cat: "Botanical & Rustic", bg: "#6E2C1B", surface: "#FFF9F5", primary: "#A8442A", accent: "#E08E79", text: "#38160E" },
+      { name: "Champagne Ivory", cat: "Editorial & Minimal", bg: "#4A4238", surface: "#FCFBF7", primary: "#8C7853", accent: "#C9B99A", text: "#2C2720" },
+      { name: "Lavender Dream", cat: "Floral & Watercolor", bg: "#3E2C54", surface: "#FAF7FC", primary: "#634685", accent: "#B49FCC", text: "#261A33" },
+      { name: "Maroon Keraton", cat: "Adat & Nusantara", bg: "#380B12", surface: "#FFFBF5", primary: "#7D1524", accent: "#D4AF37", text: "#2B0B10" },
+      { name: "Olive Tuscan", cat: "Botanical & Rustic", bg: "#3B4227", surface: "#F9FAF2", primary: "#5D693D", accent: "#A4B07E", text: "#232817" },
+      { name: "Blush Peach", cat: "Floral & Watercolor", bg: "#6B3832", surface: "#FFF9F8", primary: "#B5655B", accent: "#E8B4AD", text: "#3B1E1B" },
+      { name: "Teal Ocean Glass", cat: "Modern & Glass", bg: "#123C42", surface: "#F4FAFB", primary: "#1E6670", accent: "#6DB8C2", text: "#0E2D32" },
+      { name: "Obsidian Rose Gold", cat: "Modern & Glass", bg: "#141214", surface: "#1E1A1D", primary: "#E09F95", accent: "#F2C6BE", text: "#FAF5F5" },
+      { name: "Minang Crimson", cat: "Adat & Nusantara", bg: "#450A0A", surface: "#FFFDF7", primary: "#991B1B", accent: "#EAB308", text: "#290808" },
+      { name: "Sapphire Silver", cat: "Royal & Luxury", bg: "#102142", surface: "#F6F8FC", primary: "#1E3F7D", accent: "#8FA8D6", text: "#0D1A33" },
+      { name: "Violet Aurora", cat: "Modern & Glass", bg: "#1E1035", surface: "#130A24", primary: "#C084FC", accent: "#F0ABFC", text: "#FAF5FF" },
+      { name: "Sundanese Emerald", cat: "Adat & Nusantara", bg: "#163828", surface: "#F7FBF8", primary: "#256346", accent: "#C9A24B", text: "#0F261B" },
+      { name: "Bronze Luxury", cat: "Royal & Luxury", bg: "#2B1E16", surface: "#FAF6F2", primary: "#7A5238", accent: "#C99E7D", text: "#1F150F" }
+    ];
+
+    const COVER_STYLES = [
+      { id: "oval-monogram", label: "Oval Watercolor Monogram" },
+      { id: "royal-arch", label: "Gerbang Kubah Emas" },
+      { id: "double-ukir", label: "Bingkai Ukir Ganda 3D" },
+      { id: "editorial-split", label: "Majalah Editorial Split" },
+      { id: "leaf-asymmetric", label: "Bingkai Daun Asimetris" },
+      { id: "glass-floating", label: "Kartu Kaca Melayang" },
+      { id: "octagon-crest", label: "Bingkai Segi Delapan" },
+      { id: "polaroid-tilt", label: "Polaroid Romantis Miring" },
+      { id: "ring-halo", label: "Lingkaran Cincin Cahaya" },
+      { id: "envelope-seal", label: "Segel Amplop Klasik" }
+    ];
+
+    const FRAME_LABELS = [
+      "Lingkaran Halo", "Kubah Melengkung", "Ukir Ganda Klasik", "Kotak Tajam Editorial",
+      "Kelopak Asimetris", "Potongan Segi Delapan", "Kapsul Tinggi", "Bayangan Berlapis",
+      "Perisai Bangsawan", "Squircle Modern"
+    ];
+
+    const TOTAL_THEMES = 5000;
+
+    function hashNum(n, seed) {
+      let x = (n * 2654435761 + seed * 1013904223) >>> 0;
+      x ^= x >>> 16;
+      x = Math.imul(x, 2246822507) >>> 0;
+      x ^= x >>> 13;
+      return x >>> 0;
+    }
+
+    function getTheme(safeNum) {
+      const pal = PALETTES[hashNum(safeNum, 1) % PALETTES.length];
+      const cov = COVER_STYLES[hashNum(safeNum, 3) % COVER_STYLES.length];
+      const frm = FRAME_LABELS[hashNum(safeNum, 4) % FRAME_LABELS.length];
+      const numStr = String(safeNum).padStart(4, "0");
+      return {
+        id: `design-${numStr}`,
+        name: `${pal.name} #${numStr}`,
+        category: pal.cat,
+        coverPhoto: CATEGORY_PHOTOS[pal.cat],
+        cover: cov,
+        frameLabel: frm,
+        colors: pal
+      };
+    }
 
     const covSel = document.getElementById("cover-filter");
-    ThemeEngine.COVER_STYLES.forEach((c) => {
+    COVER_STYLES.forEach((c) => {
       covSel.innerHTML += `<option value="${c.id}">${c.label}</option>`;
     });
 
@@ -324,11 +424,11 @@
       const cov = covSel.value;
 
       filteredList = [];
-      for (let i = 1; i <= ThemeEngine.TOTAL_THEMES; i++) {
-        const t = ThemeEngine.getThemeByIndex(i);
+      for (let i = 1; i <= TOTAL_THEMES; i++) {
+        const t = getTheme(i);
         if (cat !== "ALL" && t.category !== cat) continue;
         if (cov !== "ALL" && t.cover.id !== cov) continue;
-        if (q && !t.name.toLowerCase().includes(q) && !t.dnaSummary.toLowerCase().includes(q) && !t.id.includes(q)) continue;
+        if (q && !t.name.toLowerCase().includes(q) && !t.cover.label.toLowerCase().includes(q) && !t.id.includes(q)) continue;
         filteredList.push(t);
       }
     }
@@ -344,7 +444,7 @@
           <div class="tpl-body">
             <div>
               <div class="tpl-title">${t.name}</div>
-              <div class="tpl-meta">${t.category} • Frame: ${t.frame.label}</div>
+              <div class="tpl-meta">${t.category} • Frame: ${t.frameLabel}</div>
             </div>
             <div class="actions">
               <a class="btn btn-prev" href="index.html?tpl=${t.id}" target="_blank">👁️ Demo Penuh</a>
