@@ -17,7 +17,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: var(--font-body);
       background-color: var(--bg-color);
@@ -25,7 +24,7 @@
       overflow-x: hidden;
     }
 
-    /* ================= KEYFRAMES FOTO PER TEMA ================= */
+    /* ================= KEYFRAMES FOTO & EFEK ================= */
     @keyframes pKenBurns {
       0% { transform: scale(1) translate(0, 0); }
       50% { transform: scale(1.11) translate(-1.8%, -1.2%); }
@@ -43,7 +42,6 @@
       0%, 100% { transform: translateY(0px) scale(1); }
       50% { transform: translateY(-6px) scale(1.03); }
     }
-
     @keyframes spinRing { 100% { transform: rotate(360deg); } }
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(183, 110, 121, 0.55); transform: scale(1); }
@@ -53,12 +51,11 @@
       0% { transform: translateX(-140%) skewX(-20deg); }
       100% { transform: translateX(240%) skewX(-20deg); }
     }
-    @keyframes heroEntrance {
-      0% { opacity: 0; transform: scale(0.84) translateY(30px); filter: blur(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    @keyframes sectionAutoIn {
+      0% { opacity: 0; transform: translateY(28px) scale(0.97); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
-    /* Penerapan animasi foto sesuai tema */
     body.p-kenburns .hero-frame img,
     body.p-kenburns .left-bg-img { animation: pKenBurns 18s ease-in-out infinite; }
     body.p-kenburns .couple-photo { animation: pBreath 6s ease-in-out infinite; }
@@ -75,11 +72,10 @@
     body.p-tilt-glide .left-bg-img { animation: pTiltGlide 9s ease-in-out infinite; }
     body.p-tilt-glide .couple-photo { animation: pBreath 5s ease-in-out infinite; }
 
-    /* Bilah Progres Scroll Atas */
-    #scroll-progress {
+    #auto-progress {
       position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
       background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
-      z-index: 950; transition: width 0.1s linear;
+      z-index: 950; transition: width 0.08s linear;
     }
 
     .app-wrapper { display: flex; min-height: 100vh; width: 100%; }
@@ -93,7 +89,7 @@
     .right-panel {
       width: 100%; max-width: 495px; margin: 0 auto;
       background-color: var(--surface-color); min-height: 100vh;
-      position: relative; box-shadow: 0 0 45px rgba(0,0,0,0.45); overflow: hidden; padding-bottom: 95px;
+      position: relative; box-shadow: 0 0 45px rgba(0,0,0,0.45); overflow: hidden; padding-bottom: 84px;
       opacity: 0; transform: scale(0.96);
       transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -114,8 +110,8 @@
     body.frame-double-heritage .invitation-page-frame::after {
       content: "❖"; position: fixed; font-size: 1.25rem; color: var(--primary-color); z-index: 20; pointer-events: none;
     }
-    body.frame-double-heritage .invitation-page-frame::before { top: 14px; right: 18px; }
-    body.frame-double-heritage .invitation-page-frame::after { bottom: 68px; right: 18px; }
+    body.frame-double-heritage .invitation-page-frame::before { top: 44px; right: 18px; }
+    body.frame-double-heritage .invitation-page-frame::after { bottom: 72px; right: 18px; }
 
     body.frame-arch-dome .invitation-page-frame {
       border: 2.5px solid var(--accent-color); border-radius: 230px 230px 24px 24px; padding-top: 28px;
@@ -161,7 +157,7 @@
       box-shadow: inset 0 0 0 8px rgba(128, 128, 128, 0.04);
     }
 
-    /* ================= 10 TRANSISI PEMBUKA COVER SINEMATIK ================= */
+    /* ================= TRANSISI PEMBUKA COVER ================= */
     .cover-screen {
       position: fixed; inset: 0; z-index: 999;
       display: flex; align-items: center; justify-content: center;
@@ -171,7 +167,6 @@
                   filter 1.2s ease,
                   clip-path 1.3s cubic-bezier(0.77, 0, 0.175, 1);
       background-size: cover; background-position: center;
-      will-change: transform, opacity, filter, clip-path;
     }
     .cover-screen::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.58); }
     .cover-screen.no-dark::before { display: none; }
@@ -203,63 +198,47 @@
     body.exit-theater-curtain .cover-screen.opened { transform: scale(1.08); opacity: 0; transition-duration: 0.7s; }
 
     .cov-inner { position: relative; z-index: 2; max-width: 400px; width: 100%; }
-
-    .cov-royal-arch {
-      color: #fff; padding: 56px 24px 32px;
-      border: 2px solid var(--accent-color); border-radius: 210px 210px 18px 18px;
-      background: rgba(15, 12, 10, 0.62); backdrop-filter: blur(8px);
-    }
-    .cov-double-ukir {
-      color: #fff; padding: 38px 24px;
-      border: 4px double var(--accent-color); outline: 2px solid var(--accent-color); outline-offset: -11px;
-      background: rgba(24, 15, 8, 0.8);
-    }
-    .cov-editorial-split {
-      background: var(--surface-color); color: var(--text-color);
-      overflow: hidden; text-align: left; box-shadow: 0 25px 60px rgba(0,0,0,0.45);
-    }
-    .cov-leaf-asymmetric {
-      background: rgba(255,255,255,0.92); color: var(--text-color);
-      padding: 36px 24px; border-radius: 65px 8px 65px 8px; border: 2px solid var(--primary-color);
-    }
-    .cov-glass-floating {
-      color: #fff; padding: 36px 24px; border-radius: 26px;
-      background: rgba(255,255,255,0.14); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.35);
-    }
-    .cov-octagon-crest {
-      color: #fff; padding: 44px 26px; background: rgba(10,15,28,0.78);
-      clip-path: polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%);
-      border: 2px solid var(--accent-color);
-    }
-    .cov-polaroid-tilt {
-      background: #fff; color: #1e293b; padding: 16px 16px 28px;
-      transform: rotate(-2deg); box-shadow: 0 22px 50px rgba(0,0,0,0.45);
-    }
-    .cov-envelope-seal {
-      background: var(--surface-color); color: var(--text-color); padding: 36px 24px;
-      border: 2px solid var(--accent-color);
-    }
+    .cov-royal-arch { color: #fff; padding: 56px 24px 32px; border: 2px solid var(--accent-color); border-radius: 210px 210px 18px 18px; background: rgba(15, 12, 10, 0.62); backdrop-filter: blur(8px); }
+    .cov-double-ukir { color: #fff; padding: 38px 24px; border: 4px double var(--accent-color); outline: 2px solid var(--accent-color); outline-offset: -11px; background: rgba(24, 15, 8, 0.8); }
+    .cov-editorial-split { background: var(--surface-color); color: var(--text-color); overflow: hidden; text-align: left; box-shadow: 0 25px 60px rgba(0,0,0,0.45); }
+    .cov-leaf-asymmetric { background: rgba(255,255,255,0.92); color: var(--text-color); padding: 36px 24px; border-radius: 65px 8px 65px 8px; border: 2px solid var(--primary-color); }
+    .cov-glass-floating { color: #fff; padding: 36px 24px; border-radius: 26px; background: rgba(255,255,255,0.14); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.35); }
+    .cov-octagon-crest { color: #fff; padding: 44px 26px; background: rgba(10,15,28,0.78); clip-path: polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%); border: 2px solid var(--accent-color); }
+    .cov-polaroid-tilt { background: #fff; color: #1e293b; padding: 16px 16px 28px; transform: rotate(-2deg); box-shadow: 0 22px 50px rgba(0,0,0,0.45); }
+    .cov-envelope-seal { background: var(--surface-color); color: var(--text-color); padding: 36px 24px; border: 2px solid var(--accent-color); }
 
     .btn-open {
       position: relative; overflow: hidden;
       background-color: var(--primary-color); color: #fff; border: 1px solid var(--accent-color);
       padding: 12px 28px; border-radius: 999px; font-family: var(--font-body);
       font-size: 0.92rem; cursor: pointer; animation: pulseGlow 2.4s infinite; margin-top: 12px;
-      transition: transform 0.25s ease;
     }
-    .btn-open:hover { transform: scale(1.05); }
     .btn-open::after {
       content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
       animation: shimmerSweep 3.2s infinite;
     }
 
-    /* ================= 10 BINGKAI FOTO HERO & MEMPELAI ================= */
+    /* ================= AUTO PLAY PER SECTION ================= */
+    .section-stage {
+      display: none;
+      padding: 44px 20px;
+      min-height: calc(100vh - 108px);
+      text-align: center;
+      position: relative;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .section-stage.autoplay-current {
+      display: flex;
+      animation: sectionAutoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* ================= 10 BINGKAI FOTO & KARTU ================= */
     .hero-frame {
       width: 220px; height: 280px; margin: 0 auto 20px; overflow: hidden;
       border: 3px solid var(--accent-color); box-shadow: 0 14px 32px rgba(0,0,0,0.18);
     }
-    body.inv-opened .hero-frame { animation: heroEntrance 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
     .hero-frame img { width: 100%; height: 100%; object-fit: cover; }
 
     body.frame-circle-halo .hero-frame { border-radius: 50%; border: 5px solid #fff; box-shadow: 0 0 0 3px var(--accent-color); }
@@ -289,8 +268,6 @@
       padding: 22px 16px; margin-bottom: 16px;
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
-    .couple-card:hover, .event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
-
     body.frame-circle-halo .couple-card, body.frame-circle-halo .event-card { border-radius: 26px; }
     body.frame-arch-dome .couple-card, body.frame-arch-dome .event-card { border-radius: 115px 115px 18px 18px; padding-top: 32px; }
     body.frame-double-heritage .couple-card, body.frame-double-heritage .event-card { border-radius: 2px; border: 4px double var(--accent-color); }
@@ -308,9 +285,7 @@
     .couple-wrapper.side-by-side .couple-photo { width: 88px; height: 88px; }
     .couple-wrapper.side-by-side .couple-name { font-size: 1.55rem; }
 
-    section { padding: 44px 20px; text-align: center; position: relative; border-bottom: 1px solid rgba(128,128,128,0.14); }
     .ornament-divider { margin-top: 24px; display: flex; justify-content: center; opacity: 0.92; }
-
     .section-tag { font-size: 0.74rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent-color); font-weight: 600; margin-bottom: 6px; display: block; }
     .section-title { font-family: var(--font-title); font-size: 2.6rem; color: var(--primary-color); font-weight: 400; margin-bottom: 16px; line-height: 1.2; }
     .couple-name { font-family: var(--font-title); font-size: 2.1rem; color: var(--primary-color); margin-bottom: 6px; }
@@ -331,11 +306,10 @@
     .event-card p { font-size: 0.86rem; line-height: 1.55; margin-bottom: 5px; }
 
     .btn-outline { display: inline-block; margin-top: 10px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--primary-color); color: var(--primary-color); text-decoration: none; font-size: 0.8rem; cursor: pointer; background: transparent; transition: all 0.25s ease; }
-    .btn-outline:hover { background: var(--primary-color); color: #fff; transform: translateY(-2px); }
+    .btn-outline:hover { background: var(--primary-color); color: #fff; }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .gallery-grid img { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease; }
-    .gallery-grid img:hover { transform: scale(1.05); box-shadow: 0 10px 22px rgba(0,0,0,0.22); }
+    .gallery-grid img { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; }
     .gallery-grid.featured-top img:first-child { grid-column: span 2; height: 225px; }
     .gallery-grid.editorial-strip img { grid-column: span 2; height: 215px; border-radius: 0; }
     .gallery-grid.masonry img:nth-child(3n+1) { grid-row: span 2; height: 330px; }
@@ -346,15 +320,24 @@
 
     .rsvp-form { text-align: left; background: rgba(128,128,128,0.05); padding: 18px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.18); margin-bottom: 18px; }
     .rsvp-form input, .rsvp-form select, .rsvp-form textarea { width: 100%; padding: 10px 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.3); background: var(--surface-color); color: var(--text-color); font-family: inherit; font-size: 0.85rem; }
-    .wish-list { max-height: 260px; overflow-y: auto; text-align: left; display: flex; flex-direction: column; gap: 10px; }
+    .wish-list { max-height: 240px; overflow-y: auto; text-align: left; display: flex; flex-direction: column; gap: 10px; }
     .wish-item { background: rgba(128,128,128,0.06); padding: 12px 14px; border-radius: 12px; border-left: 3px solid var(--primary-color); font-size: 0.84rem; }
     .wish-badge { display: inline-block; font-size: 0.68rem; padding: 2px 8px; border-radius: 999px; background: var(--primary-color); color: #fff; margin-left: 6px; }
-
     .gift-card { padding: 16px; border-radius: 14px; border: 1px dashed var(--accent-color); margin-bottom: 12px; background: rgba(128,128,128,0.04); }
 
-    .bottom-nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 880; display: flex; gap: 4px; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(10px); padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); }
-    .bottom-nav a { color: #f8fafc; text-decoration: none; font-size: 0.72rem; padding: 6px 10px; border-radius: 999px; transition: background 0.25s ease, transform 0.2s ease; }
-    .bottom-nav a:hover { background: var(--primary-color); transform: translateY(-2px); }
+    /* ================= BAR KONTROL AUTO PLAY PER SECTION ================= */
+    .bottom-nav {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 880;
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px);
+      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .bottom-nav button {
+      color: #f8fafc; background: transparent; border: none;
+      font-size: 0.74rem; font-weight: 600; padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .bottom-nav button:hover { background: var(--primary-color); }
+    .bottom-nav button.is-playing { background: var(--accent-color); color: #0f172a; }
 
     .music-btn { position: fixed; bottom: 14px; right: 16px; z-index: 900; width: 44px; height: 44px; border-radius: 50%; background: var(--primary-color); color: #fff; border: 2px solid var(--accent-color); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
     .spin { animation: spinRing 4s linear infinite; }
@@ -362,24 +345,14 @@
     .tpl-badge { position: fixed; top: 12px; left: 12px; z-index: 800; background: rgba(0,0,0,0.78); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.72rem; text-decoration: none; }
     #yt-audio-container { position: fixed; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; bottom: 0; left: 0; }
 
-    /* ================= 5 GAYA ANIMASI SCROLL BERBEDA TIAP TEMA ================= */
-    .anim-el { opacity: 0; transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-
-    /* Gaya 1: Float Glide */
-    body.anim-float-glide .anim-el { transform: translateY(36px); filter: blur(4px); }
-
-    /* Gaya 2: Spring Side (Kiri/Kanan Bergantian) */
-    body.anim-spring-side .anim-el:nth-child(odd) { transform: translateX(-44px); }
-    body.anim-spring-side .anim-el:nth-child(even) { transform: translateX(44px); }
-
-    /* Gaya 3: 3D Flip */
-    body.anim-card-3d .anim-el { transform: perspective(900px) rotateX(26deg) translateY(28px); }
-
-    /* Gaya 4: Zoom Pop Elastis */
-    body.anim-zoom-pop .anim-el { transform: scale(0.82); transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
-
-    /* Gaya 5: Editorial Wipe */
-    body.anim-editorial-wipe .anim-el { transform: translateY(22px) scaleX(0.95); }
+    /* ================= 5 GAYA ANIMASI ELEMEN PER TEMA ================= */
+    .anim-el { opacity: 0; transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    body.anim-float-glide .anim-el { transform: translateY(32px); filter: blur(4px); }
+    body.anim-spring-side .anim-el:nth-child(odd) { transform: translateX(-40px); }
+    body.anim-spring-side .anim-el:nth-child(even) { transform: translateX(40px); }
+    body.anim-card-3d .anim-el { transform: perspective(900px) rotateX(24deg) translateY(24px); }
+    body.anim-zoom-pop .anim-el { transform: scale(0.84); transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    body.anim-editorial-wipe .anim-el { transform: translateY(20px) scaleX(0.95); }
 
     .delay-1 { transition-delay: 0.08s; }
     .delay-2 { transition-delay: 0.18s; }
@@ -392,7 +365,7 @@
   </style>
 </head>
 <body>
-  <div id="scroll-progress"></div>
+  <div id="auto-progress"></div>
   <canvas id="particle-canvas"></canvas>
   <div id="yt-audio-container"><div id="yt-player"></div></div>
   <a href="katalog.html" class="tpl-badge" id="tpl-badge">🎨 Ganti Desain</a>
@@ -415,13 +388,11 @@
     </main>
   </div>
 
+  <!-- Kontrol Auto Play Per Section -->
   <nav class="bottom-nav">
-    <a href="#sec-hero">🏠</a>
-    <a href="#sec-couple">💑 Mempelai</a>
-    <a href="#sec-story">💕 Kisah</a>
-    <a href="#sec-events">📅 Acara</a>
-    <a href="#sec-gallery">🖼️ Galeri</a>
-    <a href="#sec-rsvp">💌 Ucapan</a>
+    <button type="button" onclick="stepSection(-1)" title="Section Sebelumnya">◀ Prev</button>
+    <button type="button" class="is-playing" id="btn-autoplay-toggle" onclick="toggleAutoPlay()">⏸ Pause Auto</button>
+    <button type="button" onclick="stepSection(1)" title="Section Berikutnya">Next ▶</button>
   </nav>
 
   <audio id="bg-music" loop></audio>
@@ -575,6 +546,81 @@
     const audioEl = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
 
+    /* ================= MESIN AUTO PLAY PER SECTION ================= */
+    const SECTION_DURATION_MS = 4500;
+    let isAutoPlaying = true;
+    let autoPlayInterval = null;
+    let autoProgressTimer = null;
+    let autoElapsed = 0;
+    let activeStageIdx = 0;
+
+    function getStages() {
+      return Array.from(document.querySelectorAll(".section-stage"));
+    }
+
+    function showSectionAt(index) {
+      const stages = getStages();
+      if (!stages.length) return;
+      activeStageIdx = ((index % stages.length) + stages.length) % stages.length;
+      autoElapsed = 0;
+      document.getElementById("auto-progress").style.width = "0%";
+
+      stages.forEach((st, i) => {
+        const isCurrent = i === activeStageIdx;
+        st.classList.toggle("autoplay-current", isCurrent);
+        if (isCurrent) {
+          st.querySelectorAll(".anim-el").forEach((el) => {
+            el.classList.remove("active");
+            void el.offsetWidth;
+            el.classList.add("active");
+          });
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepSection(delta) {
+      showSectionAt(activeStageIdx + delta);
+    }
+
+    function stopAutoPlayLoop() {
+      if (autoPlayInterval) { clearInterval(autoPlayInterval); autoPlayInterval = null; }
+      if (autoProgressTimer) { clearInterval(autoProgressTimer); autoProgressTimer = null; }
+    }
+
+    function startAutoPlayLoop() {
+      stopAutoPlayLoop();
+      const btn = document.getElementById("btn-autoplay-toggle");
+      if (btn) {
+        btn.textContent = "⏸ Pause Auto";
+        btn.classList.add("is-playing");
+      }
+
+      autoProgressTimer = setInterval(() => {
+        autoElapsed += 80;
+        const pct = Math.min(100, (autoElapsed / SECTION_DURATION_MS) * 100);
+        document.getElementById("auto-progress").style.width = pct + "%";
+      }, 80);
+
+      autoPlayInterval = setInterval(() => {
+        stepSection(1);
+      }, SECTION_DURATION_MS);
+    }
+
+    function toggleAutoPlay() {
+      isAutoPlaying = !isAutoPlaying;
+      const btn = document.getElementById("btn-autoplay-toggle");
+      if (isAutoPlaying) {
+        startAutoPlayLoop();
+      } else {
+        stopAutoPlayLoop();
+        if (btn) {
+          btn.textContent = "▶ Auto Play";
+          btn.classList.remove("is-playing");
+        }
+      }
+    }
+
     function decodeInlineData(str) {
       try {
         const binStr = atob(decodeURIComponent(str));
@@ -605,6 +651,8 @@
       musicBtn.classList.add("spin");
       if (ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
       else if (audioEl.src) audioEl.play().catch(() => {});
+      showSectionAt(0);
+      if (isAutoPlaying) startAutoPlayLoop();
     }
 
     function toggleMusic() {
@@ -698,14 +746,6 @@
       draw();
     }
 
-    window.addEventListener("scroll", () => {
-      const scrolled = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (maxScroll > 0) {
-        document.getElementById("scroll-progress").style.width = ((scrolled / maxScroll) * 100) + "%";
-      }
-    });
-
     async function initApp() {
       const bust = "?v=" + Date.now();
       let dataRes = null;
@@ -735,7 +775,7 @@
 
       const fontQuery = `family=${tpl.fonts.title.replace(/ /g, "+")}&family=${tpl.fonts.body.replace(/ /g, "+")}:wght@400;600`;
       document.getElementById("dynamic-fonts").href = `https://fonts.googleapis.com/css2?${fontQuery}&display=swap`;
-      document.getElementById("tpl-badge").textContent = `🎨 ${tpl.name} • ${tpl.animStyle.label} • ${tpl.cover.exit}`;
+      document.getElementById("tpl-badge").textContent = `🎨 ${tpl.name} • Auto Play`;
 
       const gNick = dataRes.groom.nickname;
       const bNick = dataRes.bride.nickname;
@@ -799,7 +839,7 @@
 
       const sectionBlocks = {
         hero: `
-          <section id="sec-hero">
+          <section class="section-stage" id="sec-hero">
             <span class="section-tag anim-el">Walimatul Ursy</span>
             <div class="hero-frame"><img src="${coverImg}" alt="${pairTitle}" /></div>
             <h2 class="section-title anim-el delay-1">${pairTitle}</h2>
@@ -809,14 +849,14 @@
           </section>
         `,
         quote: `
-          <section id="sec-quote">
+          <section class="section-stage" id="sec-quote">
             <span class="section-tag anim-el">Firman Allah SWT</span>
             <p class="anim-el delay-1" style="font-style:italic; font-size:0.94rem; line-height:1.75; opacity:0.9;">"${dataRes.quote}"</p>
             ${dividerHtml}
           </section>
         `,
         couple: `
-          <section id="sec-couple">
+          <section class="section-stage" id="sec-couple">
             <span class="section-tag anim-el">Mempelai</span>
             <h2 class="section-title anim-el delay-1">Assalamu'alaikum Wr. Wb.</h2>
             <p class="anim-el delay-2" style="font-size:0.86rem; opacity:0.85; margin-bottom:18px;">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
@@ -839,7 +879,7 @@
           </section>
         `,
         story: `
-          <section id="sec-story">
+          <section class="section-stage" id="sec-story">
             <span class="section-tag anim-el">Perjalanan Cinta</span>
             <h2 class="section-title anim-el delay-1">Kisah Cinta Kami</h2>
             <div class="timeline">
@@ -855,7 +895,7 @@
           </section>
         `,
         countdown: `
-          <section id="sec-countdown">
+          <section class="section-stage" id="sec-countdown">
             <span class="section-tag anim-el">Menuju Hari Bahagia</span>
             <h2 class="section-title anim-el delay-1">Hitung Mundur Acara</h2>
             <div class="countdown-grid">
@@ -868,7 +908,7 @@
           </section>
         `,
         events: `
-          <section id="sec-events">
+          <section class="section-stage" id="sec-events">
             <span class="section-tag anim-el">Rangkaian Acara</span>
             <h2 class="section-title anim-el delay-1">Waktu &amp; Lokasi</h2>
             ${(dataRes.events || []).map((ev, i) => `
@@ -884,7 +924,7 @@
           </section>
         `,
         turut: `
-          <section id="sec-turut">
+          <section class="section-stage" id="sec-turut">
             <span class="section-tag anim-el">Kehormatan Kami</span>
             <h2 class="section-title anim-el delay-1">Turut Mengundang</h2>
             <ul class="turut-list anim-el delay-2">
@@ -894,7 +934,7 @@
           </section>
         `,
         gallery: `
-          <section id="sec-gallery">
+          <section class="section-stage" id="sec-gallery">
             <span class="section-tag anim-el">Momen Bahagia</span>
             <h2 class="section-title anim-el delay-1">Galeri Prewedding</h2>
             <div class="gallery-grid ${tpl.galleryMode}">
@@ -904,7 +944,7 @@
           </section>
         `,
         video: `
-          <section id="sec-video">
+          <section class="section-stage" id="sec-video">
             <span class="section-tag anim-el">Cuplikan Momen</span>
             <h2 class="section-title anim-el delay-1">Video Prewedding</h2>
             <div class="anim-el delay-2" style="border-radius:16px; overflow:hidden; border:2px solid var(--accent-color);">
@@ -914,7 +954,7 @@
           </section>
         `,
         gift: `
-          <section id="sec-gift">
+          <section class="section-stage" id="sec-gift">
             <span class="section-tag anim-el">Tanda Kasih</span>
             <h2 class="section-title anim-el delay-1">Amplop Digital &amp; Kado</h2>
             ${(dataRes.gifts || []).map((g, idx) => `
@@ -936,7 +976,7 @@
           </section>
         `,
         rsvp: `
-          <section id="sec-rsvp">
+          <section class="section-stage" id="sec-rsvp">
             <span class="section-tag anim-el">Konfirmasi &amp; Doa</span>
             <h2 class="section-title anim-el delay-1">Buku Tamu &amp; RSVP</h2>
             <form class="rsvp-form anim-el delay-2" onsubmit="addWish(event)">
@@ -957,7 +997,7 @@
       };
 
       const footerHtml = `
-        <section style="padding:36px 20px; border-bottom:none;">
+        <section class="section-stage" id="sec-closing">
           <p class="anim-el" style="font-size:0.85rem; opacity:0.8;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.</p>
           <h3 class="section-title anim-el delay-1" style="margin-top:14px; font-size:2.3rem;">${pairTitle}</h3>
         </section>
@@ -971,11 +1011,6 @@
       const finalYt = ytVideoId || dataRes.youtube_id;
       if (finalYt) loadYouTubeAPI(finalYt);
       else if (dataRes.music_url) audioEl.src = dataRes.music_url;
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("active"); });
-      }, { threshold: 0.08 });
-      document.querySelectorAll(".anim-el").forEach((el) => observer.observe(el));
 
       initParticles(tpl.particle, tpl.colors.accent);
     }
