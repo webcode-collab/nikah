@@ -104,7 +104,7 @@
       body.layout-modern-magazine .right-panel { margin: 0 auto; max-width: 520px; }
     }
 
-    /* ==================== VARIASI GAYA COVER ==================== */
+    /* VARIASI GAYA COVER */
     .cover-screen {
       position: fixed;
       inset: 0;
@@ -126,7 +126,6 @@
       pointer-events: none;
     }
 
-    /* Gaya 1: Watercolor Floral & Monogram (Persis Referensi Mehnikah) */
     .cover-screen.style-watercolor {
       background-image: none !important;
       background-color: var(--surface-color);
@@ -176,9 +175,10 @@
       animation: floatSlow 5s ease-in-out infinite;
     }
 
-    /* Gaya 2: Glass Card & Kubah */
     .cover-screen.style-glass::before,
-    .cover-screen.style-arch::before {
+    .cover-screen.style-arch::before,
+    .cover-screen.style-ornate-border::before,
+    .cover-screen.style-magazine-split::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -215,7 +215,7 @@
       margin-top: 10px;
     }
 
-    /* ==================== SECTION STYLES ==================== */
+    /* SECTION STYLES */
     section {
       padding: 54px 24px;
       text-align: center;
@@ -254,7 +254,6 @@
       line-height: 1.2;
     }
 
-    /* Hero Frame Variasi */
     .hero-frame {
       width: 215px;
       height: 280px;
@@ -270,7 +269,6 @@
 
     .hero-frame img { width: 100%; height: 100%; object-fit: cover; animation: kenBurns 16s ease-in-out infinite; }
 
-    /* Variasi Layout Mempelai */
     .couple-wrapper.side-by-side {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -302,7 +300,6 @@
     .couple-parents { font-size: 0.83rem; line-height: 1.5; opacity: 0.85; }
     .ampersand { font-family: var(--font-title); font-size: 2.8rem; color: var(--accent-color); margin: 4px 0; }
 
-    /* Love Story Timeline */
     .timeline {
       position: relative;
       text-align: left;
@@ -343,7 +340,6 @@
       margin-bottom: 6px;
     }
 
-    /* Countdown */
     .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
     .count-box {
       background: var(--primary-color);
@@ -355,7 +351,6 @@
     .count-box span { display: block; font-size: 1.45rem; font-weight: 600; }
     .count-box small { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
-    /* Event Cards */
     .event-card {
       background: rgba(128,128,128,0.05);
       border: 1px solid var(--accent-color);
@@ -381,7 +376,6 @@
     }
     .btn-outline:hover { background: var(--primary-color); color: #fff; }
 
-    /* Gallery Variasi */
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .gallery-grid img {
       width: 100%;
@@ -396,7 +390,6 @@
     .gallery-grid.featured-top img:first-child { grid-column: span 2; height: 230px; }
     .gallery-grid.masonry img:nth-child(3n+1) { grid-row: span 2; height: 340px; }
 
-    /* Turut Mengundang */
     .turut-list {
       list-style: none;
       background: rgba(128,128,128,0.05);
@@ -411,7 +404,6 @@
     }
     .turut-list li:last-child { border-bottom: none; }
 
-    /* RSVP & Ucapan */
     .rsvp-form {
       text-align: left;
       background: rgba(128,128,128,0.05);
@@ -456,7 +448,6 @@
       margin-left: 6px;
     }
 
-    /* Gift */
     .gift-card {
       padding: 16px;
       border-radius: 14px;
@@ -465,7 +456,6 @@
       background: rgba(128,128,128,0.04);
     }
 
-    /* Bottom Nav & Music */
     .bottom-nav {
       position: fixed;
       bottom: 14px;
@@ -523,7 +513,6 @@
 
     #yt-audio-container { position: fixed; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; bottom: 0; left: 0; }
 
-    /* Reveal Transitions */
     .reveal { opacity: 0; transform: translateY(36px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
     .reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
     .reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -538,7 +527,6 @@
   <div id="yt-audio-container"><div id="yt-player"></div></div>
   <a href="katalog.html" class="tpl-badge" id="tpl-badge">🎨 Ganti Template</a>
 
-  <!-- Dynamic Cover Screen -->
   <div class="cover-screen" id="cover-screen"></div>
 
   <div class="app-wrapper">
@@ -572,6 +560,7 @@
     const guestParam = params.get("to") || "Nama Tamu";
     const overrideYt = params.get("yt");
     const inlineDataParam = params.get("d");
+    const isPreview = params.get("preview") === "1";
 
     let isPlaying = false;
     let ytPlayer = null;
@@ -710,7 +699,18 @@
       const bust = "?v=" + Date.now();
       const tplRes = await fetch(`data/templates.json${bust}`).then((r) => r.json());
 
-      let dataRes = inlineDataParam ? decodeInlineData(inlineDataParam) : null;
+      // Prioritas 1: Baca foto & data langsung dari localStorage jika ?preview=1
+      let dataRes = null;
+      if (isPreview && localStorage.getItem("nikah_preview_data")) {
+        try {
+          dataRes = JSON.parse(localStorage.getItem("nikah_preview_data"));
+        } catch (e) { dataRes = null; }
+      }
+      // Prioritas 2: Baca dari URL ?d=
+      if (!dataRes && inlineDataParam) {
+        dataRes = decodeInlineData(inlineDataParam);
+      }
+      // Prioritas 3: Baca dari file JSON klien atau demo.json
       if (!dataRes) {
         const cleanSlug = clientSlug ? clientSlug.trim().replace(/\s+/g, "-") : "";
         const dataUrl = cleanSlug ? `clients/${cleanSlug}.json${bust}` : `data/demo.json${bust}`;
@@ -740,13 +740,15 @@
       const gNick = dataRes.groom.nickname;
       const bNick = dataRes.bride.nickname;
       const pairTitle = `${gNick} & ${bNick}`;
-      const coverImg = (!inlineDataParam && !clientSlug && tpl.sample_cover) ? tpl.sample_cover : dataRes.photos.cover;
+
+      // Gunakan foto upload user jika isPreview / inlineDataParam / clientSlug aktif
+      const hasCustomPhotos = isPreview || inlineDataParam || clientSlug;
+      const coverImg = (!hasCustomPhotos && tpl.sample_cover) ? tpl.sample_cover : dataRes.photos.cover;
 
       document.title = `Undangan Pernikahan ${pairTitle}`;
       document.getElementById("left-names").textContent = pairTitle;
       document.getElementById("left-panel").style.backgroundImage = `url('${coverImg}')`;
 
-      // Render Cover sesuai Gaya Template (Watercolor Monogram vs Glass vs Arch)
       const coverEl = document.getElementById("cover-screen");
       if (coverStyle === "watercolor") {
         coverEl.className = "cover-screen style-watercolor";
@@ -790,7 +792,6 @@
         `;
       }
 
-      // Kumpulan 11 Section Lengkap yang Urutannya Berubah Sesuai Template
       const eventDate = (dataRes.events && dataRes.events[0]) ? dataRes.events[0].date : "2026-12-27";
       const eventDateDisplay = (dataRes.events && dataRes.events[0]) ? dataRes.events[0].date_display : "Minggu, 27 Desember 2026";
       const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Pernikahan " + pairTitle)}&dates=${eventDate.replace(/-/g, "")}/${eventDate.replace(/-/g, "")}`;
