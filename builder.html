@@ -1,5 +1,382 @@
 <!DOCTYPE html>
 <html lang="id">
-<head><meta charset="UTF-8"><title>Builder Undangan</title></head>
-<body><h1>Builder Undangan Siap</h1></body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Builder Undangan & Generator Link Tamu</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px 16px 80px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .top-bar h1 { font-size: 1.5rem; }
+    .btn-back {
+      background: #1e293b;
+      color: #eab308;
+      border: 1px solid #334155;
+      padding: 9px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      color: #eab308;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .field input, .field textarea, .field select {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .field input:focus, .field textarea:focus, .field select:focus {
+      outline: none;
+      border-color: #eab308;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary { background: #eab308; color: #0f172a; }
+    .btn-secondary { background: #334155; color: #f8fafc; }
+    .btn-success { background: #16a34a; color: #fff; }
+
+    .output-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      word-break: break-all;
+    }
+
+    .guest-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .guest-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1>🛠️ Builder Undangan &amp; Link Tamu</h1>
+      <a href="katalog.html" class="btn-back">🎨 Buka Katalog 2.400 Template</a>
+    </div>
+
+    <!-- 1. Pengaturan URL & Template -->
+    <div class="card">
+      <h2>1. Pengaturan Link &amp; Pilihan Template</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label>Slug URL Klien (huruf kecil tanpa spasi, misal: budi-ayu)</label>
+          <input type="text" id="slug" value="andi-siti" />
+        </div>
+        <div class="field">
+          <label>ID Template Pilihan (otomatis terisi jika dari Katalog)</label>
+          <input type="text" id="template_id" value="maroon-gold-floral-corner-0001" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Data Mempelai -->
+    <div class="card">
+      <h2>2. Data Kedua Mempelai</h2>
+      <div class="grid-2">
+        <div>
+          <div class="field"><label>Nama Panggilan Pria</label><input type="text" id="groom_nick" value="Andi" /></div>
+          <div class="field"><label>Nama Lengkap &amp; Gelar Pria</label><input type="text" id="groom_full" value="Andi Pratama, S.Kom." /></div>
+          <div class="field"><label>Nama Orang Tua Pria</label><input type="text" id="groom_parents" value="Putra pertama dari Bapak H. Sudirman & Ibu Hj. Aminah" /></div>
+        </div>
+        <div>
+          <div class="field"><label>Nama Panggilan Wanita</label><input type="text" id="bride_nick" value="Siti" /></div>
+          <div class="field"><label>Nama Lengkap &amp; Gelar Wanita</label><input type="text" id="bride_full" value="Siti Rahmawati, S.Pd." /></div>
+          <div class="field"><label>Nama Orang Tua Wanita</label><input type="text" id="bride_parents" value="Putri kedua dari Bapak Drs. Ahmad Fauzi & Ibu Nurhayati" /></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Kutipan / Ayat Suci</label>
+        <textarea id="quote" rows="2">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya. (QS. Ar-Rum: 21)</textarea>
+      </div>
+    </div>
+
+    <!-- 3. Waktu & Tempat Acara -->
+    <div class="card">
+      <h2>3. Waktu &amp; Lokasi Acara</h2>
+      <div class="grid-2">
+        <div>
+          <div class="field"><label>Tanggal Hitung Mundur (YYYY-MM-DD)</label><input type="date" id="akad_date" value="2026-12-27" /></div>
+          <div class="field"><label>Teks Hari &amp; Tanggal Akad</label><input type="text" id="akad_display" value="Minggu, 27 Desember 2026" /></div>
+          <div class="field"><label>Jam Akad</label><input type="text" id="akad_time" value="08.00 - 10.00 WIB" /></div>
+          <div class="field"><label>Tempat Akad</label><input type="text" id="akad_venue" value="Masjid Agung Al-Falah" /></div>
+          <div class="field"><label>Alamat Akad</label><input type="text" id="akad_addr" value="Jl. Merdeka No. 45, Kota Pusat" /></div>
+        </div>
+        <div>
+          <div class="field"><label>Teks Hari &amp; Tanggal Resepsi</label><input type="text" id="resepsi_display" value="Minggu, 27 Desember 2026" /></div>
+          <div class="field"><label>Jam Resepsi</label><input type="text" id="resepsi_time" value="11.00 - 15.00 WIB" /></div>
+          <div class="field"><label>Tempat Resepsi</label><input type="text" id="resepsi_venue" value="Grand Ballroom Hotel Nusantara" /></div>
+          <div class="field"><label>Alamat Resepsi</label><input type="text" id="resepsi_addr" value="Jl. Jenderal Sudirman Kav. 12" /></div>
+          <div class="field"><label>Link Google Maps</label><input type="text" id="maps_url" value="https://maps.google.com/?q=-6.200000,106.816666" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Foto, Musik & Amplop Digital -->
+    <div class="card">
+      <h2>4. Media Foto, Musik &amp; Amplop Digital</h2>
+      <div class="grid-2">
+        <div class="field"><label>URL Foto Sampul / Utama</label><input type="text" id="photo_cover" value="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" /></div>
+        <div class="field"><label>URL Lagu Latar (.mp3)</label><input type="text" id="music_url" value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" /></div>
+        <div class="field"><label>URL Foto Mempelai Pria</label><input type="text" id="photo_groom" value="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" /></div>
+        <div class="field"><label>URL Foto Mempelai Wanita</label><input type="text" id="photo_bride" value="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" /></div>
+      </div>
+      <div class="field">
+        <label>Daftar URL Foto Galeri (pisahkan dengan koma)</label>
+        <textarea id="photo_gallery" rows="2">https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80, https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80</textarea>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Nama Bank / E-Wallet</label><input type="text" id="gift_bank" value="Bank BCA" /></div>
+        <div class="field"><label>Nomor Rekening</label><input type="text" id="gift_num" value="1234567890" /></div>
+        <div class="field"><label>Atas Nama Rekening</label><input type="text" id="gift_holder" value="Andi Pratama" /></div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="downloadClientJson()">⬇️ Download File JSON Klien</button>
+        <button class="btn btn-secondary" onclick="copyJsonCode()">📋 Salin Isi JSON</button>
+      </div>
+      <div class="output-box" id="publish-guide">
+        <strong>Cara Mengaktifkan Link Klien di GitHub:</strong><br/>
+        1. Klik <strong>Download File JSON Klien</strong> (akan terunduh file <code><span id="file-label">andi-siti.json</span></code>).<br/>
+        2. Upload file tersebut ke folder <code>clients/</code> di repositori GitHub Anda.<br/>
+        3. Link undangan langsung aktif di: <code id="live-url-preview"></code>
+      </div>
+    </div>
+
+    <!-- 5. Generator Massal Link Nama Tamu WhatsApp -->
+    <div class="card">
+      <h2>5. Generator Link Nama Tamu &amp; Sebar WhatsApp</h2>
+      <div class="field">
+        <label>Masukkan Daftar Nama Tamu (1 nama per baris):</label>
+        <textarea id="guest-list-input" rows="4" placeholder="Bapak H. Ahmad Fauzi&#10;Ibu Hj. Siti Aminah &amp; Keluarga&#10;Rekan Kerja Divisi IT">Bapak H. Ahmad Fauzi
+Ibu Hj. Siti Aminah &amp; Keluarga
+Rekan Kerja Divisi IT</textarea>
+      </div>
+      <button class="btn btn-success" onclick="generateGuestLinks()">🔗 Buat Semua Link Tamu</button>
+      <div id="guest-links-output" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("tpl")) {
+      document.getElementById("template_id").value = urlParams.get("tpl");
+    }
+
+    function getBaseUrl() {
+      return window.location.origin + window.location.pathname.replace("builder.html", "index.html");
+    }
+
+    function updatePreviewInfo() {
+      const slug = document.getElementById("slug").value.trim() || "andi-siti";
+      const tpl = document.getElementById("template_id").value.trim();
+      document.getElementById("file-label").textContent = `${slug}.json`;
+      document.getElementById("live-url-preview").textContent = `${getBaseUrl()}?u=${slug}&tpl=${tpl}`;
+    }
+
+    document.getElementById("slug").addEventListener("input", updatePreviewInfo);
+    document.getElementById("template_id").addEventListener("input", updatePreviewInfo);
+    updatePreviewInfo();
+
+    function buildJsonObject() {
+      const galleryRaw = document.getElementById("photo_gallery").value;
+      const galleryList = galleryRaw.split(",").map((s) => s.trim()).filter(Boolean);
+
+      return {
+        template_id: document.getElementById("template_id").value.trim(),
+        groom: {
+          nickname: document.getElementById("groom_nick").value.trim(),
+          fullname: document.getElementById("groom_full").value.trim(),
+          parents: document.getElementById("groom_parents").value.trim()
+        },
+        bride: {
+          nickname: document.getElementById("bride_nick").value.trim(),
+          fullname: document.getElementById("bride_full").value.trim(),
+          parents: document.getElementById("bride_parents").value.trim()
+        },
+        quote: document.getElementById("quote").value.trim(),
+        events: [
+          {
+            title: "Akad Nikah",
+            date: document.getElementById("akad_date").value,
+            date_display: document.getElementById("akad_display").value.trim(),
+            time: document.getElementById("akad_time").value.trim(),
+            venue: document.getElementById("akad_venue").value.trim(),
+            address: document.getElementById("akad_addr").value.trim(),
+            maps_url: document.getElementById("maps_url").value.trim()
+          },
+          {
+            title: "Resepsi Pernikahan",
+            date: document.getElementById("akad_date").value,
+            date_display: document.getElementById("resepsi_display").value.trim(),
+            time: document.getElementById("resepsi_time").value.trim(),
+            venue: document.getElementById("resepsi_venue").value.trim(),
+            address: document.getElementById("resepsi_addr").value.trim(),
+            maps_url: document.getElementById("maps_url").value.trim()
+          }
+        ],
+        photos: {
+          cover: document.getElementById("photo_cover").value.trim(),
+          groom: document.getElementById("photo_groom").value.trim(),
+          bride: document.getElementById("photo_bride").value.trim(),
+          gallery: galleryList
+        },
+        gifts: [
+          {
+            bank: document.getElementById("gift_bank").value.trim(),
+            number: document.getElementById("gift_num").value.trim(),
+            holder: document.getElementById("gift_holder").value.trim()
+          }
+        ],
+        music_url: document.getElementById("music_url").value.trim()
+      };
+    }
+
+    function downloadClientJson() {
+      const slug = document.getElementById("slug").value.trim() || "klien";
+      const dataStr = JSON.stringify(buildJsonObject(), null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${slug}.json`;
+      a.click();
+    }
+
+    function copyJsonCode() {
+      navigator.clipboard.writeText(JSON.stringify(buildJsonObject(), null, 2));
+      alert("Isi JSON berhasil disalin! Anda bisa langsung tempel ke file baru di folder clients/ GitHub.");
+    }
+
+    function generateGuestLinks() {
+      const slug = document.getElementById("slug").value.trim() || "andi-siti";
+      const tpl = document.getElementById("template_id").value.trim();
+      const groom = document.getElementById("groom_nick").value.trim();
+      const bride = document.getElementById("bride_nick").value.trim();
+      const names = document.getElementById("guest-list-input").value
+        .split("\n")
+        .map((n) => n.trim())
+        .filter(Boolean);
+
+      const base = getBaseUrl();
+      const container = document.getElementById("guest-links-output");
+
+      container.innerHTML = names.map((guest) => {
+        const inviteUrl = `${base}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}&to=${encodeURIComponent(guest)}`;
+        const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. *${guest}*,\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami *${groom} & ${bride}*.\n\nBuka undangan digital:\n${inviteUrl}\n\nTerima kasih.`;
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+
+        return `
+          <div class="guest-row">
+            <div>
+              <strong>${guest}</strong><br/>
+              <small style="color:#94a3b8;">${inviteUrl}</small>
+            </div>
+            <div class="guest-actions">
+              <button class="btn-sm" style="background:#334155; color:#fff;" onclick="navigator.clipboard.writeText('${inviteUrl}'); this.textContent='✓ Tersalin'">Salin Link</button>
+              <a class="btn-sm" style="background:#16a34a; color:#fff;" href="${waUrl}" target="_blank">Kirim WA</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
+</body>
 </html>
