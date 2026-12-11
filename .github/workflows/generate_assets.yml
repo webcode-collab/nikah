@@ -1,4 +1,4 @@
-name: Generate Folder & Aset PNG Undangan
+name: Hapus Folder Lama & Download Aset Baru
 
 on:
   workflow_dispatch:
@@ -7,253 +7,174 @@ permissions:
   contents: write
 
 jobs:
-  generate-png-assets:
+  reset-and-download-assets:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
 
-      - name: Buat Folder Otomatis
+      - name: Hapus Folder Lama & Buat Folder Baru Otomatis
         run: |
+          rm -rf assets/bg assets/png assets/backgrounds assets/ornaments assets/photos assets/music
           mkdir -p assets/bg assets/png
           touch assets/bg/.gitkeep assets/png/.gitkeep
 
-      - name: Setup Python & Pillow
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install Library Pillow
-        run: pip install pillow
+      - name: Install Pillow & Requests
+        run: pip install pillow requests
 
-      - name: Generate Semua Aset PNG (Background & Ornamen)
+      - name: Download Foto Original BG & Generate Ornamen PNG
         run: |
-          cat << 'EOF' > generate_png_assets.py
-          import os, math, random
+          cat << 'EOF' > fetch_assets.py
+          import os, math, random, requests
+          from io import BytesIO
           from PIL import Image, ImageDraw, ImageFilter
 
           os.makedirs("assets/bg", exist_ok=True)
           os.makedirs("assets/png", exist_ok=True)
 
-          def hex_to_rgba(hex_str, alpha=255):
-              h = hex_str.lstrip("#")
-              return tuple(int(h[i:i+2], 16) for i in (0, 2, 4)) + (alpha,)
+          # 1. DOWNLOAD FOTO ORIGINAL DARI UNSPLASH (assets/bg/<bgKey>.jpg)
+          ORIGINAL_BG_SOURCES = {
+              "floral-burgundy": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1080&q=85",
+              "royal-midnight": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1080&q=85",
+              "adat-sogan": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1080&q=85",
+              "botanical-sage": "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1080&q=85",
+              "editorial-mono": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1080&q=85",
+              "royal-emerald": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1080&q=85",
+              "floral-blue": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1080&q=85",
+              "botanical-terracotta": "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1080&q=85",
+              "editorial-ivory": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1080&q=85",
+              "floral-lavender": "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=1080&q=85",
+              "adat-keraton": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1080&q=85",
+              "botanical-olive": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1080&q=85",
+              "floral-peach": "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1080&q=85",
+              "modern-teal": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1080&q=85",
+              "modern-obsidian": "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1080&q=85",
+              "adat-minang": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1080&q=85",
+              "royal-sapphire": "https://images.unsplash.com/photo-1505932794465-147d1f1b2c97?auto=format&fit=crop&w=1080&q=85",
+              "modern-violet": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1080&q=85",
+              "adat-sundanese": "https://images.unsplash.com/photo-1513278974582-3e1b4a4fa21e?auto=format&fit=crop&w=1080&q=85",
+              "royal-bronze": "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1080&q=85",
+          }
 
-          # 1. GENERATE 20 BACKGROUND TEXTURE (assets/bg/<bgKey>.png)
-          BG_PALETTES = [
-              ("floral-burgundy", "#5A1829", "#D98A96", "floral"),
-              ("royal-midnight", "#0E1726", "#D4AF37", "royal"),
-              ("adat-sogan", "#2A180D", "#C59B5F", "adat"),
-              ("botanical-sage", "#18291E", "#C9A961", "botanical"),
-              ("editorial-mono", "#111111", "#9CA3AF", "editorial"),
-              ("royal-emerald", "#08291E", "#D4AF37", "royal"),
-              ("floral-blue", "#274156", "#8DB4D2", "floral"),
-              ("botanical-terracotta", "#6E2C1B", "#E08E79", "botanical"),
-              ("editorial-ivory", "#4A4238", "#C9B99A", "editorial"),
-              ("floral-lavender", "#3E2C54", "#B49FCC", "floral"),
-              ("adat-keraton", "#380B12", "#D4AF37", "adat"),
-              ("botanical-olive", "#3B4227", "#A4B07E", "botanical"),
-              ("floral-peach", "#6B3832", "#E8B4AD", "floral"),
-              ("modern-teal", "#123C42", "#6DB8C2", "modern"),
-              ("modern-obsidian", "#141214", "#E09F95", "modern"),
-              ("adat-minang", "#450A0A", "#EAB308", "adat"),
-              ("royal-sapphire", "#102142", "#8FA8D6", "royal"),
-              ("modern-violet", "#1E1035", "#C084FC", "modern"),
-              ("adat-sundanese", "#163828", "#C9A24B", "adat"),
-              ("royal-bronze", "#2B1E16", "#C99E7D", "royal"),
-          ]
+          headers = {"User-Agent": "Mozilla/5.0"}
+          for key, url in ORIGINAL_BG_SOURCES.items():
+              try:
+                  r = requests.get(url, headers=headers, timeout=25)
+                  r.raise_for_status()
+                  im = Image.open(BytesIO(r.content)).convert("RGB")
+                  im.save(f"assets/bg/{key}.jpg", "JPEG", quality=85, optimize=True)
+                  print(f"Downloaded BG: {key}.jpg")
+              except Exception as e:
+                  print(f"Skip {key}: {e}")
 
-          for key, base_hex, acc_hex, cat in BG_PALETTES:
-              W, H = 900, 1400
-              img = Image.new("RGBA", (W, H), hex_to_rgba(base_hex, 255))
-              draw = ImageDraw.Draw(img, "RGBA")
-              rng = random.Random(key)
+          # 2. ORNAMEN CAT AIR & GARIS MINIMALIS HALUS (assets/png/*.png)
+          def hex_rgba(h, a=255):
+              h = h.lstrip("#")
+              return tuple(int(h[i:i+2], 16) for i in (0, 2, 4)) + (a,)
 
-              # Radial glow lembut
-              glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-              gdraw = ImageDraw.Draw(glow, "RGBA")
-              for r in range(520, 40, -25):
-                  a = int(38 * (1 - r / 520))
-                  gdraw.ellipse((W//2 - r, H//2 - r, W//2 + r, H//2 + r), fill=hex_to_rgba(acc_hex, a))
-              img = Image.alpha_composite(img, glow)
-              draw = ImageDraw.Draw(img, "RGBA")
-
-              # Motif geometris / organik halus sesuai kategori
-              line_col = hex_to_rgba(acc_hex, 36)
-              if cat in ("royal", "adat"):
-                  step = 110
-                  for y in range(0, H + step, step):
-                      for x in range(0, W + step, step):
-                          draw.polygon([
-                              (x, y - 36), (x + 36, y),
-                              (x, y + 36), (x - 36, y)
-                          ], outline=line_col)
-                          draw.ellipse((x - 10, y - 10, x + 10, y + 10), outline=line_col)
-              elif cat in ("floral", "botanical"):
-                  for _ in range(28):
-                      cx, cy = rng.randint(40, W - 40), rng.randint(40, H - 40)
-                      rad = rng.randint(35, 95)
-                      draw.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), outline=line_col, width=2)
-              else:
-                  for x in range(60, W, 90):
-                      draw.line([(x, 0), (x, H)], fill=line_col, width=1)
-                  for y in range(60, H, 90):
-                      draw.line([(0, y), (W, y)], fill=line_col, width=1)
-
-              img.save(f"assets/bg/{key}.png", "PNG")
-
-          # 2. HELPER BUNGA CAT AIR REALISTIS
-          def draw_watercolor_floral(filename, mode, petals, center, leaves):
-              W, H = (720, 320) if mode == "top" else (560, 560)
-              img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+          def make_soft_floral_png(filename, mode, petals, center, leaves):
+              W, H = (760, 320) if mode == "top" else (580, 580)
+              canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
               rng = random.Random(filename)
+              paint = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+              pdraw = ImageDraw.Draw(paint, "RGBA")
 
-              # Wash lembut di belakang
-              wash = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-              wdraw = ImageDraw.Draw(wash, "RGBA")
-              for i in range(7):
-                  wx = int(W * (0.22 + i * 0.09)) if mode == "top" else rng.randint(70, 230)
-                  wy = rng.randint(45, 115) if mode == "top" else rng.randint(70, 230)
-                  rad = rng.randint(60, 105)
-                  wdraw.ellipse((wx - rad, wy - rad, wx + rad, wy + rad), fill=hex_to_rgba(petals[i % len(petals)], 45))
-              wash = wash.filter(ImageFilter.GaussianBlur(18))
-              img = Image.alpha_composite(img, wash)
-
-              layer_draw = ImageDraw.Draw(img, "RGBA")
-
-              def draw_leaf(cx, cy, angle, length, width, col):
+              def organic_petal(cx, cy, ang, length, width, col):
                   pts = []
-                  steps = 20
-                  for s in range(steps + 1):
-                      t = s / steps
+                  for step in range(25):
+                      t = step / 24
+                      w_prof = math.sin(t * math.pi) ** 0.75 * width
                       lx = t * length
-                      ly = math.sin(t * math.pi) * (width * 0.5)
-                      rx = cx + lx * math.cos(angle) - ly * math.sin(angle)
-                      ry = cy + lx * math.sin(angle) + ly * math.cos(angle)
-                      pts.append((rx, ry))
-                  for s in range(steps, -1, -1):
-                      t = s / steps
+                      ly = w_prof * 0.5
+                      pts.append((cx + lx * math.cos(ang) - ly * math.sin(ang),
+                                  cy + lx * math.sin(ang) + ly * math.cos(ang)))
+                  for step in range(24, -1, -1):
+                      t = step / 24
+                      w_prof = math.sin(t * math.pi) ** 0.75 * width
                       lx = t * length
-                      ly = -math.sin(t * math.pi) * (width * 0.5)
-                      rx = cx + lx * math.cos(angle) - ly * math.sin(angle)
-                      ry = cy + lx * math.sin(angle) + ly * math.cos(angle)
-                      pts.append((rx, ry))
-                  layer_draw.polygon(pts, fill=hex_to_rgba(col, 195))
+                      ly = -w_prof * 0.5
+                      pts.append((cx + lx * math.cos(ang) - ly * math.sin(ang),
+                                  cy + lx * math.sin(ang) + ly * math.cos(ang)))
+                  pdraw.polygon(pts, fill=col)
 
-              def draw_branch(sx, sy, base_ang, length, count):
-                  ex = sx + length * math.cos(base_ang)
-                  ey = sy + length * math.sin(base_ang)
-                  layer_draw.line([(sx, sy), (ex, ey)], fill=hex_to_rgba(leaves[1], 180), width=3)
-                  for i in range(1, count + 1):
-                      t = i / (count + 0.4)
-                      bx = sx + length * t * math.cos(base_ang)
-                      by = sy + length * t * math.sin(base_ang)
+              branches = [(W*0.5, 22, 0.22, 290), (W*0.5, 22, math.pi - 0.22, 290)] if mode == "top" else [
+                  (24, 24, 0.14, 390), (24, 24, 1.43, 390), (24, 24, 0.78, 310)
+              ]
+              for sx, sy, bang, blen in branches:
+                  for i in range(1, 10):
+                      t = i / 10.5
+                      bx = sx + blen * t * math.cos(bang)
+                      by = sy + blen * t * math.sin(bang)
                       side = 1 if i % 2 == 0 else -1
-                      l_len = (1 - t * 0.35) * 48 + 20
-                      draw_leaf(bx, by, base_ang + side * 0.65, l_len, l_len * 0.55, leaves[i % len(leaves)])
+                      llen = (1 - t * 0.35) * 58 + 22
+                      organic_petal(bx, by, bang + side * 0.62, llen, llen * 0.48, hex_rgba(leaves[i % len(leaves)], 165))
 
-              def draw_bloom(cx, cy, radius):
-                  for layer in range(3, -1, -1):
-                      r = radius * (0.32 + layer * 0.22)
-                      p_count = 6 + layer * 2
-                      col = petals[layer % len(petals)]
-                      for p in range(p_count):
-                          ang = (p / p_count) * math.pi * 2 + layer * 0.4
-                          px = cx + math.cos(ang) * (r * 0.42)
-                          py = cy + math.sin(ang) * (r * 0.42)
-                          pr = r * 0.56
-                          layer_draw.ellipse((px - pr, py - pr, px + pr, py + pr), fill=hex_to_rgba(col, 175))
-                  layer_draw.ellipse((cx - radius * 0.16, cy - radius * 0.16, cx + radius * 0.16, cy + radius * 0.16), fill=hex_to_rgba(center, 225))
-                  for d in range(10):
-                      a = (d / 10) * math.pi * 2
-                      dx = cx + math.cos(a) * (radius * 0.24)
-                      dy = cy + math.sin(a) * (radius * 0.24)
-                      layer_draw.ellipse((dx - 3, dy - 3, dx + 3, dy + 3), fill=hex_to_rgba(center, 200))
+              blooms = [(W*0.5, 65, 72), (W*0.5 - 82, 54, 52), (W*0.5 + 82, 54, 52)] if mode == "top" else [
+                  (92, 92, 86), (185, 64, 62), (64, 185, 62), (156, 156, 52)
+              ]
+              for bx, by, brad in blooms:
+                  for layer in range(3):
+                      r_len = brad * (0.95 - layer * 0.22)
+                      count = 7 - layer
+                      col = hex_rgba(petals[layer % len(petals)], 145 + layer * 25)
+                      for k in range(count):
+                          a = (k / count) * math.pi * 2 + layer * 0.55 + rng.uniform(-0.12, 0.12)
+                          organic_petal(bx, by, a, r_len, r_len * 0.68, col)
+                  pdraw.ellipse((bx - 10, by - 10, bx + 10, by + 10), fill=hex_rgba(center, 210))
 
-              if mode == "top":
-                  draw_branch(W * 0.5, 28, 0.16, 280, 8)
-                  draw_branch(W * 0.5, 28, math.pi - 0.16, 280, 8)
-                  draw_bloom(W * 0.5, 68, 62)
-                  draw_bloom(W * 0.5 - 74, 58, 45)
-                  draw_bloom(W * 0.5 + 74, 58, 45)
-                  draw_bloom(W * 0.5 - 135, 48, 32)
-                  draw_bloom(W * 0.5 + 135, 48, 32)
-              else:
-                  draw_branch(32, 32, 0.12, 380, 9)
-                  draw_branch(32, 32, 1.42, 380, 9)
-                  draw_branch(32, 32, 0.78, 300, 7)
-                  draw_bloom(88, 88, 74)
-                  draw_bloom(175, 62, 54)
-                  draw_bloom(62, 175, 54)
-                  draw_bloom(148, 148, 44)
+              paint = paint.filter(ImageFilter.GaussianBlur(1.2))
+              canvas = Image.alpha_composite(canvas, paint)
+              canvas.save(f"assets/png/{filename}", "PNG")
 
-              img.save(f"assets/png/{filename}", "PNG")
-
-          # 3. HELPER DEKORASI GARIS BERSIH (CLEAN / MINIMALIST)
-          def draw_clean_corner(filename, style):
+          def make_clean_ornament_png(filename, style):
               W, H = 560, 560
               img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
               draw = ImageDraw.Draw(img, "RGBA")
-              gold = (212, 175, 55, 210)
-              soft_gold = (212, 175, 55, 115)
+              gold = (212, 175, 55, 195)
+              soft = (212, 175, 55, 95)
 
               if style == "gold-hairline":
-                  draw.line([(28, 28), (440, 28)], fill=gold, width=3)
-                  draw.line([(28, 28), (28, 440)], fill=gold, width=3)
-                  draw.line([(44, 44), (360, 44)], fill=soft_gold, width=2)
-                  draw.line([(44, 44), (44, 360)], fill=soft_gold, width=2)
-                  draw.polygon([(28, 18), (38, 28), (28, 38), (18, 28)], fill=gold)
+                  draw.line([(26, 26), (420, 26)], fill=gold, width=2)
+                  draw.line([(26, 26), (26, 420)], fill=gold, width=2)
+                  draw.line([(40, 40), (340, 40)], fill=soft, width=1)
+                  draw.line([(40, 40), (40, 340)], fill=soft, width=1)
               elif style == "royal-arch-line":
-                  draw.arc((24, 24, 520, 520), start=180, end=270, fill=gold, width=3)
-                  draw.arc((44, 44, 500, 500), start=180, end=270, fill=soft_gold, width=2)
-                  draw.ellipse((24, 24, 36, 36), fill=gold)
+                  draw.arc((24, 24, 520, 520), start=180, end=270, fill=gold, width=2)
+                  draw.arc((40, 40, 504, 504), start=180, end=270, fill=soft, width=1)
               elif style == "glass-luxe":
-                  draw.rounded_rectangle((24, 24, 420, 420), radius=48, outline=(255, 255, 255, 150), width=2)
-                  draw.rounded_rectangle((38, 38, 390, 390), radius=38, outline=soft_gold, width=2)
+                  draw.rounded_rectangle((24, 24, 420, 420), radius=46, outline=(255, 255, 255, 140), width=2)
               elif style == "editorial-swiss":
-                  draw.line([(24, 24), (260, 24)], fill=(156, 163, 175, 200), width=3)
-                  draw.line([(24, 24), (24, 260)], fill=(156, 163, 175, 200), width=3)
-              else:  # minimal-single
-                  draw.line([(28, 28), (190, 28)], fill=soft_gold, width=2)
-                  draw.line([(28, 28), (28, 190)], fill=soft_gold, width=2)
+                  draw.line([(24, 24), (240, 24)], fill=(156, 163, 175, 180), width=2)
+                  draw.line([(24, 24), (24, 240)], fill=(156, 163, 175, 180), width=2)
+              else:
+                  draw.line([(26, 26), (160, 26)], fill=soft, width=1)
+                  draw.line([(26, 26), (26, 160)], fill=soft, width=1)
 
               img.save(f"assets/png/{filename}", "PNG")
 
-          # Generate 5 Tema Bunga (Dropdown Bunga)
-          draw_watercolor_floral("rose-blush-corner.png", "corner", ["#F7C6CF", "#E89AA8", "#FADDE2", "#D47A8B"], "#B85668", ["#7A9B83", "#5F8068", "#96B59E"])
-          draw_watercolor_floral("burgundy-peony-corner.png", "corner", ["#8C1D35", "#6B1226", "#C45D72", "#A82844"], "#F0C869", ["#35523D", "#4A6B53", "#263D2D"])
-          draw_watercolor_floral("eucalyptus-sage-top.png", "top", ["#FFFFFF", "#F4F7F4", "#E6EDE7", "#DCE6DD"], "#C9B97A", ["#698B74", "#86A690", "#51705B"])
-          draw_watercolor_floral("keraton-melati-corner.png", "corner", ["#FFFDF7", "#F7F1E1", "#EDE2C8", "#FFFFFF"], "#D4AF37", ["#4B6338", "#65804E", "#8A7236"])
-          draw_watercolor_floral("tropical-orchid-top.png", "top", ["#FDE8EE", "#F7C8D6", "#FFFFFF", "#EBB0C2"], "#D9778F", ["#2E6B4E", "#3F8765", "#1F4F38"])
+          make_soft_floral_png("rose-blush-corner.png", "corner", ["#F7C6CF", "#E89AA8", "#FADDE2"], "#B85668", ["#7A9B83", "#5F8068"])
+          make_soft_floral_png("burgundy-peony-corner.png", "corner", ["#8C1D35", "#C45D72", "#A82844"], "#F0C869", ["#35523D", "#4A6B53"])
+          make_soft_floral_png("eucalyptus-sage-top.png", "top", ["#FFFFFF", "#F4F7F4", "#E6EDE7"], "#C9B97A", ["#698B74", "#86A690"])
+          make_soft_floral_png("keraton-melati-corner.png", "corner", ["#FFFDF7", "#F7F1E1", "#EDE2C8"], "#D4AF37", ["#4B6338", "#65804E"])
+          make_soft_floral_png("tropical-orchid-top.png", "top", ["#FDE8EE", "#F7C8D6", "#FFFFFF"], "#D9778F", ["#2E6B4E", "#3F8765"])
 
-          # Generate 5 Tema Bersih (Dropdown Bersih)
-          for clean_id in ["gold-hairline", "royal-arch-line", "glass-luxe", "editorial-swiss", "minimal-single"]:
-              draw_clean_corner(f"{clean_id}-corner.png", clean_id)
+          for cid in ["gold-hairline", "royal-arch-line", "glass-luxe", "editorial-swiss", "minimal-single"]:
+              make_clean_ornament_png(f"{cid}-corner.png", cid)
 
-          # 4. GENERATE AKTOR KUPU-KUPU & BURUNG (assets/png/actor-*.png)
-          bf = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
-          bdraw = ImageDraw.Draw(bf, "RGBA")
-          bdraw.ellipse((14, 18, 62, 72), fill=(212, 175, 55, 225))
-          bdraw.ellipse((66, 18, 114, 72), fill=(212, 175, 55, 225))
-          bdraw.ellipse((24, 64, 60, 108), fill=(243, 229, 171, 205))
-          bdraw.ellipse((68, 64, 104, 108), fill=(243, 229, 171, 205))
-          bdraw.rectangle((61, 24, 67, 104), fill=(90, 65, 20, 240))
-          bf.save("assets/png/actor-butterfly.png", "PNG")
-
-          bd = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
-          bddraw = ImageDraw.Draw(bd, "RGBA")
-          bddraw.polygon([(8, 68), (44, 34), (64, 60), (84, 34), (120, 68), (82, 58), (64, 78), (46, 58)], fill=(212, 175, 55, 230))
-          bd.save("assets/png/actor-bird.png", "PNG")
-
-          print("Selesai generate 20 BG + 12 PNG Ornamen & Aktor!")
+          print("Selesai reset folder lama & download foto original!")
           EOF
-          python generate_png_assets.py
-          rm -f generate_png_assets.py
+          python fetch_assets.py
+          rm -f fetch_assets.py
 
-      - name: Commit & Push Aset PNG ke Repo
+      - name: Commit & Push Perubahan ke Repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/bg assets/png
-          git commit -m "Auto-generate folder & aset PNG background serta ornamen" || exit 0
+          git add -A assets/
+          git commit -m "Reset folder lama & ganti ke foto background original" || exit 0
           git push
