@@ -313,12 +313,13 @@
       covSel.innerHTML += `<option value="${c.id}">${c.label}</option>`;
     });
 
-    function buildCoverPreviewHtml(t) {
+    function buildCoverPreviewHtml(t, demoSuffix) {
       const c = t.colors;
       const covId = t.cover.id;
       const photo = t.coverPhoto;
       const vars = `--pri:${c.primary}; --acc:${c.accent}; --surf:${c.surface}; --txt:${c.text};`;
       const bgStyle = photo ? `background-image:url('${photo}');` : `background: linear-gradient(135deg, ${c.bg}, ${c.primary});`;
+      const demoHref = `index.html?tpl=${t.id}${demoSuffix}`;
 
       if (covId === "oval-monogram" || covId === "ring-halo") {
         const isRing = covId === "ring-halo";
@@ -330,7 +331,7 @@
               <div style="font-size:1.45rem; font-weight:700; color:${c.primary}; line-height:1;">${pairMonogram}</div>
               <div style="font-size:0.85rem; font-weight:700; margin:3px 0;">${pairNames}</div>
               <div style="font-size:0.65rem; opacity:0.75;">Kepada Yth: Nama Tamu</div>
-              <a href="index.html?tpl=${t.id}" target="_blank" class="mc-btn">📖 Buka Undangan</a>
+              <a href="${demoHref}" target="_blank" class="mc-btn">📖 Buka Undangan</a>
             </div>
           </div>
         `;
@@ -347,7 +348,7 @@
                 <div style="font-size:0.58rem; letter-spacing:2px; font-weight:700; color:${c.primary};">THE WEDDING OF</div>
                 <div class="mc-names" style="font-size:1.85rem; margin:2px 0;">${pairNames}</div>
                 <div style="font-size:0.66rem; opacity:0.75;">Kepada Yth: <strong>Nama Tamu</strong></div>
-                <a href="index.html?tpl=${t.id}" target="_blank" class="mc-btn" style="border-radius:3px;">BUKA UNDANGAN →</a>
+                <a href="${demoHref}" target="_blank" class="mc-btn" style="border-radius:3px;">BUKA UNDANGAN →</a>
               </div>
             </div>
           </div>
@@ -372,7 +373,7 @@
             <div class="mc-names">${pairNames}</div>
             <div style="font-size:0.65rem; opacity:0.85;">Kepada Yth:</div>
             <div style="font-size:0.8rem; font-weight:700; margin:2px 0 6px;">Bapak/Ibu/Saudara/i</div>
-            <a href="index.html?tpl=${t.id}" target="_blank" class="mc-btn">✉️ Buka Undangan</a>
+            <a href="${demoHref}" target="_blank" class="mc-btn">✉️ Buka Undangan</a>
           </div>
         </div>
       `;
@@ -401,17 +402,19 @@
       const totalPages = Math.max(1, Math.ceil(filteredList.length / PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
       const slice = filteredList.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+      const hasDraft = Boolean(localStorage.getItem("nikah_preview_data"));
+      const demoSuffix = hasDraft ? "&preview=1" : "";
 
       document.getElementById("catalog-grid").innerHTML = slice.map((t) => `
         <div class="tpl-card">
-          ${buildCoverPreviewHtml(t)}
+          ${buildCoverPreviewHtml(t, demoSuffix)}
           <div class="tpl-body">
             <div>
               <div class="tpl-title">${t.name}</div>
               <div class="tpl-meta">${t.category} • Frame: ${t.frameLabel}</div>
             </div>
             <div class="actions">
-              <a class="btn btn-prev" href="index.html?tpl=${t.id}" target="_blank">👁️ Demo Penuh</a>
+              <a class="btn btn-prev" href="index.html?tpl=${t.id}${demoSuffix}" target="_blank">👁️ Demo Penuh</a>
               <a class="btn btn-use" href="builder.html?tpl=${t.id}">✏️ Pakai Desain</a>
             </div>
           </div>
@@ -429,7 +432,6 @@
 
     async function initCatalog() {
       try {
-        // Ambil foto asli dari preview localStorage atau data/demo.json
         let dataRes = null;
         if (localStorage.getItem("nikah_preview_data")) {
           try { dataRes = JSON.parse(localStorage.getItem("nikah_preview_data")); } catch (e) {}
