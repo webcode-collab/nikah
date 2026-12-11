@@ -88,126 +88,36 @@
 
     .mc-inner { position: relative; z-index: 2; width: 100%; }
 
-    .mc-arch {
-      color: #fff;
-      padding: 36px 14px 20px;
-      border: 2px solid var(--acc);
-      border-radius: 140px 140px 12px 12px;
-      background: rgba(12, 10, 8, 0.52);
-      backdrop-filter: blur(4px);
-    }
-    .mc-ukir {
-      color: #fff;
-      padding: 24px 14px;
-      border: 3px double var(--acc);
-      outline: 1px solid var(--acc);
-      outline-offset: -7px;
-      background: rgba(24, 14, 8, 0.72);
-    }
-    .mc-editorial {
-      background: var(--surf);
-      color: var(--txt);
-      width: 100%;
-      text-align: left;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
-    }
-    .mc-leaf {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--txt);
-      padding: 22px 14px;
-      border-radius: 44px 6px 44px 6px;
-      border: 2px solid var(--pri);
-    }
-    .mc-glass {
-      color: #fff;
-      padding: 22px 14px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.38);
-    }
-    .mc-octagon {
-      color: #fff;
-      padding: 26px 14px;
-      background: rgba(10, 15, 28, 0.72);
-      clip-path: polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%);
-    }
-    .mc-polaroid {
-      background: #fff;
-      color: #1e293b;
-      padding: 10px 10px 16px;
-      transform: rotate(-2.5deg);
-      box-shadow: 0 14px 28px rgba(0,0,0,0.4);
-    }
+    .mc-arch { color: #fff; padding: 36px 14px 20px; border: 2px solid var(--acc); border-radius: 140px 140px 12px 12px; background: rgba(12, 10, 8, 0.52); backdrop-filter: blur(4px); }
+    .mc-ukir { color: #fff; padding: 24px 14px; border: 3px double var(--acc); outline: 1px solid var(--acc); outline-offset: -7px; background: rgba(24, 14, 8, 0.72); }
+    .mc-editorial { background: var(--surf); color: var(--txt); width: 100%; text-align: left; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
+    .mc-leaf { background: rgba(255, 255, 255, 0.92); color: var(--txt); padding: 22px 14px; border-radius: 44px 6px 44px 6px; border: 2px solid var(--pri); }
+    .mc-glass { color: #fff; padding: 22px 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.38); }
+    .mc-octagon { color: #fff; padding: 26px 14px; background: rgba(10, 15, 28, 0.72); clip-path: polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%); }
+    .mc-polaroid { background: #fff; color: #1e293b; padding: 10px 10px 16px; transform: rotate(-2.5deg); box-shadow: 0 14px 28px rgba(0,0,0,0.4); }
 
-    .mc-names {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.05rem;
-      line-height: 1.1;
-      margin: 6px 0;
-    }
-    .mc-btn {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      background: var(--pri);
-      color: #fff;
-      border: 1px solid var(--acc);
-      text-decoration: none;
-    }
+    .mc-names { font-family: 'Great Vibes', cursive; font-size: 2.05rem; line-height: 1.1; margin: 6px 0; }
+    .mc-btn { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: var(--pri); color: #fff; border: 1px solid var(--acc); text-decoration: none; }
 
-    .tpl-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      background: #1e293b;
-    }
+    .tpl-body { padding: 14px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; background: #1e293b; }
     .tpl-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 3px; color: #f8fafc; }
     .tpl-meta { font-size: 0.74rem; color: #94a3b8; line-height: 1.4; margin-bottom: 12px; }
 
     .actions { display: flex; gap: 8px; }
-    .btn {
-      flex: 1;
-      text-align: center;
-      padding: 9px 10px;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
+    .btn { flex: 1; text-align: center; padding: 9px 10px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; text-decoration: none; }
     .btn-prev { background: #334155; color: #fff; }
     .btn-use { background: #eab308; color: #0f172a; }
 
-    .pagination {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin-top: 30px;
-      flex-wrap: wrap;
-    }
-    .page-btn {
-      background: #1e293b;
-      color: #eab308;
-      border: 1px solid #334155;
-      padding: 10px 18px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-    }
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+    .page-btn { background: #1e293b; color: #eab308; border: 1px solid #334155; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-weight: 700; }
     .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>💍 Katalog <span style="color:#eab308;">5.000</span> Cover Undangan Digital</h1>
-      <p>Pilih tampilan sampul undangan favorit Anda — klik <strong>Demo Penuh</strong> atau <strong>Pakai Desain</strong>.</p>
+      <h1>💍 Katalog <span style="color:#eab308;">5.000</span> Desain &amp; Struktur Undangan</h1>
+      <p>Setiap desain memiliki kerangka layout, transisi slide, dan animasi yang unik — klik <strong>Demo Penuh</strong> untuk mencoba.</p>
     </div>
 
     <div class="controls">
@@ -272,19 +182,37 @@
       { id: "envelope-seal", label: "Segel Amplop Klasik" }
     ];
 
-    const FRAME_LABELS = [
-      "Lingkaran Halo", "Kubah Melengkung", "Ukir Ganda Klasik", "Kotak Tajam Editorial",
-      "Kelopak Asimetris", "Potongan Segi Delapan", "Kapsul Tinggi", "Bayangan Berlapis",
-      "Perisai Bangsawan", "Squircle Modern"
+    const ARCH_LABELS = [
+      "Editorial Majalah",
+      "Poster Full-Bleed",
+      "Split Mempelai 2 Kolom",
+      "Monogram Minimalis",
+      "Kartu Berlapis Klasik",
+      "Glass Floating Modern"
+    ];
+
+    const TRANS_LABELS = [
+      "Curved Rise",
+      "Slide Horizontal",
+      "Zoom Blur",
+      "3D Flip Card",
+      "Curtain Wipe",
+      "Bounce Drop"
+    ];
+
+    const DEMO_PAIRS = [
+      { names: "Raka & Nadia", mono: "R & N", photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" },
+      { names: "Bagas & Sekar", mono: "B & S", photo: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80" },
+      { names: "Farhan & Aisyah", mono: "F & A", photo: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80" },
+      { names: "Kevin & Clarissa", mono: "K & C", photo: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80" },
+      { names: "Hafiz & Intan", mono: "H & I", photo: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80" }
     ];
 
     const TOTAL_THEMES = 5000;
     const catParams = new URLSearchParams(window.location.search);
     const activeClientSlug = (catParams.get("u") || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-    let defaultPhotos = [];
-    let pairNames = "Mamang & Yuni";
-    let pairMonogram = "M & Y";
+    let customClientPair = null;
 
     function hashNum(n, seed) {
       let x = (n * 2654435761 + seed * 1013904223) >>> 0;
@@ -297,16 +225,18 @@
     function getTheme(safeNum) {
       const pal = PALETTES[hashNum(safeNum, 1) % PALETTES.length];
       const cov = COVER_STYLES[hashNum(safeNum, 3) % COVER_STYLES.length];
-      const frm = FRAME_LABELS[hashNum(safeNum, 4) % FRAME_LABELS.length];
+      const archLabel = ARCH_LABELS[hashNum(safeNum, 8) % ARCH_LABELS.length];
+      const transLabel = TRANS_LABELS[hashNum(safeNum, 12) % TRANS_LABELS.length];
+      const demoPair = DEMO_PAIRS[hashNum(safeNum, 14) % DEMO_PAIRS.length];
       const numStr = String(safeNum).padStart(4, "0");
-      const photo = defaultPhotos.length > 0 ? defaultPhotos[safeNum % defaultPhotos.length] : "";
       return {
         id: `design-${numStr}`,
         name: `${pal.name} #${numStr}`,
         category: pal.cat,
-        coverPhoto: photo,
         cover: cov,
-        frameLabel: frm,
+        archLabel: archLabel,
+        transLabel: transLabel,
+        pair: customClientPair || demoPair,
         colors: pal
       };
     }
@@ -319,7 +249,9 @@
     function buildCoverPreviewHtml(t, demoSuffix) {
       const c = t.colors;
       const covId = t.cover.id;
-      const photo = t.coverPhoto;
+      const photo = t.pair.photo;
+      const pairNames = t.pair.names;
+      const pairMonogram = t.pair.mono;
       const vars = `--pri:${c.primary}; --acc:${c.accent}; --surf:${c.surface}; --txt:${c.text};`;
       const bgStyle = photo ? `background-image:url('${photo}');` : `background: linear-gradient(135deg, ${c.bg}, ${c.primary});`;
       const demoHref = `index.html?tpl=${t.id}${demoSuffix}`;
@@ -405,29 +337,26 @@
       const totalPages = Math.max(1, Math.ceil(filteredList.length / PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
       const slice = filteredList.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
-      const hasDraft = Boolean(localStorage.getItem("nikah_preview_data"));
       const slugPart = activeClientSlug ? `&u=${encodeURIComponent(activeClientSlug)}` : "";
-      const demoSuffix = `${slugPart}${hasDraft ? "&preview=1" : ""}`;
-      const builderSlugPart = activeClientSlug ? `&u=${encodeURIComponent(activeClientSlug)}` : "";
 
       document.getElementById("catalog-grid").innerHTML = slice.map((t) => `
         <div class="tpl-card">
-          ${buildCoverPreviewHtml(t, demoSuffix)}
+          ${buildCoverPreviewHtml(t, slugPart)}
           <div class="tpl-body">
             <div>
               <div class="tpl-title">${t.name}</div>
-              <div class="tpl-meta">${t.category} • Frame: ${t.frameLabel}</div>
+              <div class="tpl-meta">Layout: ${t.archLabel} • Transisi: ${t.transLabel}</div>
             </div>
             <div class="actions">
-              <a class="btn btn-prev" href="index.html?tpl=${t.id}${demoSuffix}" target="_blank">👁️ Demo Penuh</a>
-              <a class="btn btn-use" href="builder.html?tpl=${t.id}${builderSlugPart}">✏️ Pakai Desain</a>
+              <a class="btn btn-prev" href="index.html?tpl=${t.id}${slugPart}" target="_blank">👁️ Demo Penuh</a>
+              <a class="btn btn-use" href="builder.html?tpl=${t.id}${slugPart}">✏️ Pakai Desain</a>
             </div>
           </div>
         </div>
       `).join("");
 
       document.getElementById("page-info").textContent =
-        `Halaman ${currentPage} dari ${totalPages} (${filteredList.length.toLocaleString("id-ID")} cover undangan)`;
+        `Halaman ${currentPage} dari ${totalPages} (${filteredList.length.toLocaleString("id-ID")} desain undangan)`;
       document.getElementById("prev-btn").disabled = currentPage <= 1;
       document.getElementById("next-btn").disabled = currentPage >= totalPages;
     }
@@ -437,38 +366,26 @@
 
     async function initCatalog() {
       const ts = Date.now();
-      try {
-        let dataRes = null;
-        if (activeClientSlug) {
+      if (activeClientSlug) {
+        try {
+          let dataRes = null;
           try {
             const rawResp = await fetch(`https://raw.githubusercontent.com/webcode-collab/nikah/main/clients/${activeClientSlug}.json?t=${ts}`, { cache: "no-store" });
             if (rawResp.ok) dataRes = await rawResp.json();
           } catch (e) {}
           if (!dataRes) {
-            try {
-              const resp = await fetch(`clients/${activeClientSlug}.json?v=${ts}`, { cache: "no-store" });
-              if (resp.ok) dataRes = await resp.json();
-            } catch (e) {}
+            const resp = await fetch(`clients/${activeClientSlug}.json?v=${ts}`, { cache: "no-store" });
+            if (resp.ok) dataRes = await resp.json();
           }
-          if (!dataRes && localStorage.getItem(`nikah_client_${activeClientSlug}`)) {
-            try { dataRes = JSON.parse(localStorage.getItem(`nikah_client_${activeClientSlug}`)); } catch (e) {}
+          if (dataRes && dataRes.groom && dataRes.bride) {
+            customClientPair = {
+              names: `${dataRes.groom.nickname} & ${dataRes.bride.nickname}`,
+              mono: `${dataRes.groom.nickname[0]} & ${dataRes.bride.nickname[0]}`,
+              photo: (dataRes.photos && dataRes.photos.cover) || DEMO_PAIRS[0].photo
+            };
           }
-        }
-        if (!dataRes && localStorage.getItem("nikah_preview_data")) {
-          try { dataRes = JSON.parse(localStorage.getItem("nikah_preview_data")); } catch (e) {}
-        }
-        if (!dataRes) {
-          dataRes = await fetch("data/demo.json?v=" + ts, { cache: "no-store" }).then((r) => r.json());
-        }
-        if (dataRes && dataRes.photos) {
-          const pool = [dataRes.photos.cover, ...(dataRes.photos.gallery || [])].filter(Boolean);
-          defaultPhotos = pool;
-        }
-        if (dataRes && dataRes.groom && dataRes.bride) {
-          pairNames = `${dataRes.groom.nickname} & ${dataRes.bride.nickname}`;
-          pairMonogram = `${dataRes.groom.nickname[0]} & ${dataRes.bride.nickname[0]}`;
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
       resetAndRender();
     }
 
