@@ -95,7 +95,6 @@
     .btn-success { background: #16a34a; color: #fff; }
     .btn-yt { background: #dc2626; color: #fff; }
 
-    /* Hasil Pencarian YouTube */
     .yt-results {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -112,7 +111,6 @@
       flex-direction: column;
     }
 
-    .yt-item.selected { border-color: #eab308; box-shadow: 0 0 0 2px rgba(234,179,8,0.3); }
     .yt-item img { width: 100%; height: 125px; object-fit: cover; }
     .yt-info { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .yt-title { font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; line-height: 1.35; }
@@ -176,8 +174,8 @@
       <h2>1. Pengaturan Link &amp; Pilihan Template</h2>
       <div class="grid-2">
         <div class="field">
-          <label>Slug URL Klien (huruf kecil tanpa spasi, misal: budi-ayu)</label>
-          <input type="text" id="slug" value="andi-siti" />
+          <label>Slug URL Klien (huruf kecil tanpa spasi, misal: mamang-yuni)</label>
+          <input type="text" id="slug" value="mamang-yuni" />
         </div>
         <div class="field">
           <label>ID Template Pilihan</label>
@@ -189,10 +187,6 @@
     <!-- 2. Pilih Musik Latar Langsung dari YouTube -->
     <div class="card">
       <h2>2. Pilih Musik Latar dari YouTube</h2>
-      <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:12px;">
-        Cari judul lagu di YouTube, pilih lagu populer di bawah, atau langsung tempel link video YouTube apa saja.
-      </p>
-
       <div class="preset-chips">
         <button class="chip" onclick="selectYouTubeVideo('jfKfPfyJRdk', 'Lofi Relaxing Wedding')">🎵 Lofi Chill Instrumental</button>
         <button class="chip" onclick="selectYouTubeVideo('450p7goxZqg', 'John Legend - All of Me')">🎵 All of Me (Romantic)</button>
@@ -202,7 +196,7 @@
 
       <div class="grid-2">
         <div class="field">
-          <label>Cari Judul Lagu di YouTube ( butuh YouTube Data API Key )</label>
+          <label>Cari Judul Lagu di YouTube (butuh YouTube Data API Key)</label>
           <div class="search-row">
             <input type="text" id="yt-search-query" placeholder="Ketik judul lagu pernikahan..." />
             <button class="btn btn-yt" onclick="searchYouTube()">🔍 Cari</button>
@@ -232,13 +226,13 @@
       <h2>3. Data Kedua Mempelai</h2>
       <div class="grid-2">
         <div>
-          <div class="field"><label>Nama Panggilan Pria</label><input type="text" id="groom_nick" value="Andi" /></div>
-          <div class="field"><label>Nama Lengkap &amp; Gelar Pria</label><input type="text" id="groom_full" value="Andi Pratama, S.Kom." /></div>
+          <div class="field"><label>Nama Panggilan Pria</label><input type="text" id="groom_nick" value="Mamang" /></div>
+          <div class="field"><label>Nama Lengkap &amp; Gelar Pria</label><input type="text" id="groom_full" value="Mamang Suryana, S.Kom." /></div>
           <div class="field"><label>Nama Orang Tua Pria</label><input type="text" id="groom_parents" value="Putra pertama dari Bapak H. Sudirman & Ibu Hj. Aminah" /></div>
         </div>
         <div>
-          <div class="field"><label>Nama Panggilan Wanita</label><input type="text" id="bride_nick" value="Siti" /></div>
-          <div class="field"><label>Nama Lengkap &amp; Gelar Wanita</label><input type="text" id="bride_full" value="Siti Rahmawati, S.Pd." /></div>
+          <div class="field"><label>Nama Panggilan Wanita</label><input type="text" id="bride_nick" value="Yuni" /></div>
+          <div class="field"><label>Nama Lengkap &amp; Gelar Wanita</label><input type="text" id="bride_full" value="Yuni Kartika, S.Pd." /></div>
           <div class="field"><label>Nama Orang Tua Wanita</label><input type="text" id="bride_parents" value="Putri kedua dari Bapak Drs. Ahmad Fauzi & Ibu Nurhayati" /></div>
         </div>
       </div>
@@ -284,13 +278,13 @@
       <div class="grid-2">
         <div class="field"><label>Nama Bank / E-Wallet</label><input type="text" id="gift_bank" value="Bank BCA" /></div>
         <div class="field"><label>Nomor Rekening</label><input type="text" id="gift_num" value="1234567890" /></div>
-        <div class="field"><label>Atas Nama Rekening</label><input type="text" id="gift_holder" value="Andi Pratama" /></div>
+        <div class="field"><label>Atas Nama Rekening</label><input type="text" id="gift_holder" value="Mamang Suryana" /></div>
       </div>
 
       <div class="btn-group">
+        <button class="btn btn-success" onclick="openLiveInvite()">👁️ Tes Buka Link Undangan Sekarang</button>
         <button class="btn btn-primary" onclick="downloadClientJson()">⬇️ Download File JSON Klien</button>
         <button class="btn btn-secondary" onclick="copyJsonCode()">📋 Salin Isi JSON</button>
-        <a class="btn btn-success" id="btn-test-live" href="#" target="_blank" style="text-decoration:none;">👁️ Tes Buka Link Undangan</a>
       </div>
     </div>
 
@@ -316,7 +310,6 @@ Rekan Kerja Divisi IT</textarea>
 
     let selectedYoutubeId = "";
 
-    // Load saved API key if any
     const savedKey = localStorage.getItem("yt_api_key");
     if (savedKey) document.getElementById("yt-api-key").value = savedKey;
 
@@ -324,16 +317,12 @@ Rekan Kerja Divisi IT</textarea>
       return window.location.origin + window.location.pathname.replace("builder.html", "index.html");
     }
 
-    function updateLiveTestLink() {
-      const slug = document.getElementById("slug").value.trim() || "andi-siti";
-      const tpl = document.getElementById("template_id").value.trim();
-      const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
-      document.getElementById("btn-test-live").href = `${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}`;
+    function encodeInlineData(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let binStr = "";
+      bytes.forEach((b) => (binStr += String.fromCharCode(b)));
+      return encodeURIComponent(btoa(binStr));
     }
-
-    document.getElementById("slug").addEventListener("input", updateLiveTestLink);
-    document.getElementById("template_id").addEventListener("input", updateLiveTestLink);
-    updateLiveTestLink();
 
     function extractYoutubeId(input) {
       const trimmed = input.trim();
@@ -357,7 +346,6 @@ Rekan Kerja Divisi IT</textarea>
       document.getElementById("yt-preview-embed").innerHTML = `
         <iframe width="100%" height="120" src="https://www.youtube.com/embed/${videoId}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:10px;"></iframe>
       `;
-      updateLiveTestLink();
     }
 
     async function searchYouTube() {
@@ -366,7 +354,7 @@ Rekan Kerja Divisi IT</textarea>
       if (!query) return alert("Ketik judul lagu terlebih dahulu.");
       if (!apiKey) {
         window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, "_blank");
-        return alert("Karena YouTube API Key kosong, pencarian dibuka di tab YouTube baru. Salin link videonya lalu tempel di kotak sebelah kanan!");
+        return alert("Pencarian dibuka di tab YouTube baru. Salin link videonya lalu tempel di kotak sebelah kanan!");
       }
 
       localStorage.setItem("yt_api_key", apiKey);
@@ -454,8 +442,20 @@ Rekan Kerja Divisi IT</textarea>
       };
     }
 
+    function buildFullInviteUrl(guestName = "") {
+      const tpl = document.getElementById("template_id").value.trim();
+      const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
+      const toParam = guestName ? `&to=${encodeURIComponent(guestName)}` : "";
+      const encodedData = encodeInlineData(buildJsonObject());
+      return `${getBaseUrl()}?tpl=${encodeURIComponent(tpl)}${ytParam}${toParam}&d=${encodedData}`;
+    }
+
+    function openLiveInvite() {
+      window.open(buildFullInviteUrl(), "_blank");
+    }
+
     function downloadClientJson() {
-      const slug = document.getElementById("slug").value.trim() || "klien";
+      const slug = document.getElementById("slug").value.trim().replace(/\s+/g, "-") || "klien";
       const blob = new Blob([JSON.stringify(buildJsonObject(), null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -465,27 +465,23 @@ Rekan Kerja Divisi IT</textarea>
 
     function copyJsonCode() {
       navigator.clipboard.writeText(JSON.stringify(buildJsonObject(), null, 2));
-      alert("Isi JSON beserta lagu YouTube berhasil disalin!");
+      alert("Isi JSON berhasil disalin!");
     }
 
     function generateGuestLinks() {
-      const slug = document.getElementById("slug").value.trim() || "andi-siti";
-      const tpl = document.getElementById("template_id").value.trim();
       const groom = document.getElementById("groom_nick").value.trim();
       const bride = document.getElementById("bride_nick").value.trim();
-      const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
       const names = document.getElementById("guest-list-input").value.split("\n").map((n) => n.trim()).filter(Boolean);
-      const base = getBaseUrl();
 
       document.getElementById("guest-links-output").innerHTML = names.map((guest) => {
-        const inviteUrl = `${base}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}&to=${encodeURIComponent(guest)}`;
+        const inviteUrl = buildFullInviteUrl(guest);
         const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. *${guest}*,\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami *${groom} & ${bride}*.\n\nBuka undangan digital:\n${inviteUrl}\n\nTerima kasih.`;
         const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
         return `
           <div class="guest-row">
             <div>
               <strong>${guest}</strong><br/>
-              <small style="color:#94a3b8;">${inviteUrl}</small>
+              <small style="color:#94a3b8;">Link undangan siap kirim (${inviteUrl.length} karakter)</small>
             </div>
             <div class="guest-actions">
               <button class="btn-sm" style="background:#334155; color:#fff;" onclick="navigator.clipboard.writeText('${inviteUrl}'); this.textContent='✓ Tersalin'">Salin Link</button>
