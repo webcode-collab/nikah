@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Undangan Pernikahan Digital</title>
   <link id="dynamic-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" />
+  <script src="js/theme-engine.js"></script>
   <style>
     :root {
       --bg-color: #5A1829;
@@ -25,443 +26,213 @@
       overflow-x: hidden;
     }
 
-    /* ================= KEYFRAMES ANIMASI ================= */
     @keyframes kenBurns {
       0% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.1) translate(-1.5%, -1%); }
+      50% { transform: scale(1.09) translate(-1.5%, -1%); }
       100% { transform: scale(1) translate(0, 0); }
     }
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(1.5deg); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
-    @keyframes swayFloral {
-      0%, 100% { transform: rotate(-2deg) scale(1); }
-      50% { transform: rotate(2.5deg) scale(1.04); }
-    }
+    @keyframes spinRing { 100% { transform: rotate(360deg); } }
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(183, 110, 121, 0.55); transform: scale(1); }
-      50% { box-shadow: 0 0 0 14px rgba(183, 110, 121, 0); transform: scale(1.04); }
-    }
-    @keyframes spinSlow { 100% { transform: rotate(360deg); } }
-    @keyframes spinReverse { 100% { transform: rotate(-360deg); } }
-    @keyframes shimmerSweep {
-      0% { background-position: -200% center; }
-      100% { background-position: 200% center; }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(183, 110, 121, 0.5); transform: scale(1); }
+      50% { box-shadow: 0 0 0 12px rgba(183, 110, 121, 0); transform: scale(1.03); }
     }
 
-    /* ================= LAYOUT UTAMA ================= */
     .app-wrapper { display: flex; min-height: 100vh; width: 100%; }
-
-    .left-panel {
-      display: none;
-      flex: 1;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow: hidden;
-    }
-    .left-bg-img {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      animation: kenBurns 20s ease-in-out infinite;
-    }
-    .left-panel::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.2) 55%, rgba(0,0,0,0.45) 100%);
-    }
-    .left-caption {
-      position: absolute;
-      bottom: 48px; left: 48px; right: 48px;
-      z-index: 2;
-      color: #fff;
-      animation: floatSlow 6s ease-in-out infinite;
-    }
+    .left-panel { display: none; flex: 1; position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    .left-bg-img { position: absolute; inset: 0; background-size: cover; background-position: center; animation: kenBurns 20s ease-in-out infinite; }
+    .left-panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.45) 100%); }
+    .left-caption { position: absolute; bottom: 48px; left: 48px; right: 48px; z-index: 2; color: #fff; animation: floatSlow 6s ease-in-out infinite; }
     .left-caption p { letter-spacing: 3px; text-transform: uppercase; font-size: 0.85rem; color: var(--accent-color); margin-bottom: 8px; }
     .left-caption h1 { font-family: var(--font-title); font-size: 4.3rem; font-weight: 400; line-height: 1.1; }
 
     .right-panel {
-      width: 100%;
-      max-width: 490px;
-      margin: 0 auto;
-      background-color: var(--surface-color);
-      min-height: 100vh;
-      position: relative;
-      box-shadow: 0 0 45px rgba(0,0,0,0.45);
-      overflow: hidden;
-      padding-bottom: 90px;
+      width: 100%; max-width: 495px; margin: 0 auto;
+      background-color: var(--surface-color); min-height: 100vh;
+      position: relative; box-shadow: 0 0 45px rgba(0,0,0,0.45); overflow: hidden; padding-bottom: 90px;
     }
-
     @media (min-width: 960px) {
       .left-panel { display: block; }
-      .right-panel { margin: 0; width: 490px; flex-shrink: 0; }
-      body.arch-watercolor .left-panel,
-      body.arch-magazine .left-panel { display: none; }
-      body.arch-watercolor .right-panel,
-      body.arch-magazine .right-panel { margin: 0 auto; max-width: 520px; }
+      .right-panel { margin: 0; width: 495px; flex-shrink: 0; }
     }
 
-    /* ================= 6 ARSITEKTUR COVER BERBEDA ================= */
+    /* ================= 10 GAYA SAMPUL & TRANSISI PEMBUKA ================= */
     .cover-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      transition: all 1.15s cubic-bezier(0.77, 0, 0.175, 1);
-      background-size: cover;
-      background-position: center;
-    }
-    /* Transisi buka sampul berbeda tiap arsitektur */
-    .cover-screen.opened { opacity: 0; pointer-events: none; }
-    body.arch-watercolor .cover-screen.opened { transform: translateY(-100%); }
-    body.arch-royal-arch .cover-screen.opened { transform: scale(1.25); filter: blur(12px); }
-    body.arch-javanese .cover-screen.opened { transform: perspective(1200px) rotateY(-95deg); transform-origin: left center; }
-    body.arch-magazine .cover-screen.opened { transform: translateX(100%); }
-    body.arch-botanical .cover-screen.opened { transform: translateY(100%) scale(0.92); }
-    body.arch-glass-modern .cover-screen.opened { transform: scale(0.82); filter: blur(14px); }
-
-    /* 1. Arsitektur Watercolor Monogram */
-    .cover-watercolor-wrap {
-      background: var(--surface-color);
-      color: var(--text-color);
-      width: 100%; height: 100%;
-      position: absolute; inset: 0;
+      position: fixed; inset: 0; z-index: 999;
       display: flex; align-items: center; justify-content: center;
-      padding: 24px;
+      text-align: center; padding: 20px;
+      transition: all 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+      background-size: cover; background-position: center;
     }
-    .wc-splash-top {
-      position: absolute; top: 0; left: 0; right: 0; height: 38vh;
-      background: radial-gradient(ellipse at top, var(--primary-color) 0%, var(--accent-color) 52%, transparent 78%);
-      opacity: 0.88;
-    }
-    .oval-cover-photo {
-      width: 180px; height: 235px; border-radius: 50%;
-      object-fit: cover; border: 5px solid #fff;
-      box-shadow: 0 14px 32px rgba(0,0,0,0.22);
-      margin: 0 auto 12px; position: relative; z-index: 2;
-      animation: floatSlow 5s ease-in-out infinite;
-    }
-    .monogram-letters {
-      display: flex; justify-content: center; align-items: center; gap: 6px;
-      font-size: 2.7rem; font-weight: 700; color: var(--primary-color);
-    }
-    .monogram-letters span:last-child { margin-top: 20px; }
+    .cover-screen::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.58); }
+    .cover-screen.no-dark::before { display: none; }
 
-    /* 2. Arsitektur Royal Arch (Kubah Mewah & Cincin Berputar) */
-    .cover-dark-overlay::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.85) 100%);
-    }
-    .arch-door-box {
-      position: relative; z-index: 2; color: #fff;
-      max-width: 390px; width: 100%;
-      padding: 58px 26px 34px;
-      border: 2px solid var(--accent-color);
-      border-radius: 210px 210px 20px 20px;
-      background: rgba(15, 12, 10, 0.55);
-      backdrop-filter: blur(8px);
-      box-shadow: 0 0 0 8px rgba(0,0,0,0.25), inset 0 0 25px rgba(255,215,0,0.18);
-    }
+    .cover-screen.opened { opacity: 0; pointer-events: none; }
+    body.exit-slide-up .cover-screen.opened { transform: translateY(-100%); }
+    body.exit-zoom-blur .cover-screen.opened { transform: scale(1.28); filter: blur(14px); }
+    body.exit-book-flip .cover-screen.opened { transform: perspective(1200px) rotateY(-95deg); transform-origin: left center; }
+    body.exit-slide-left .cover-screen.opened { transform: translateX(-100%); }
+    body.exit-curtain-drop .cover-screen.opened { transform: translateY(100%); }
+    body.exit-shrink-blur .cover-screen.opened { transform: scale(0.78); filter: blur(14px); }
+    body.exit-rotate-zoom .cover-screen.opened { transform: scale(1.2) rotate(6deg); filter: blur(10px); }
 
-    /* 3. Arsitektur Javanese / Nusantara Ornament (Bingkai Ukir Ganda) */
-    .javanese-frame-box {
-      position: relative; z-index: 2; color: #fff;
-      max-width: 400px; width: 100%;
-      padding: 40px 26px;
-      border: 4px double var(--accent-color);
-      outline: 2px solid var(--accent-color);
-      outline-offset: -12px;
-      background: rgba(24, 15, 8, 0.78);
-    }
+    .cov-inner { position: relative; z-index: 2; max-width: 400px; width: 100%; }
 
-    /* 4. Arsitektur Modern Magazine Split (Editorial Poster) */
-    .magazine-cover-box {
-      position: relative; z-index: 2;
+    /* Variasi Wadah Sampul */
+    .cov-royal-arch {
+      color: #fff; padding: 56px 24px 32px;
+      border: 2px solid var(--accent-color); border-radius: 210px 210px 18px 18px;
+      background: rgba(15, 12, 10, 0.62); backdrop-filter: blur(8px);
+    }
+    .cov-double-ukir {
+      color: #fff; padding: 38px 24px;
+      border: 4px double var(--accent-color); outline: 2px solid var(--accent-color); outline-offset: -11px;
+      background: rgba(24, 15, 8, 0.8);
+    }
+    .cov-editorial-split {
       background: var(--surface-color); color: var(--text-color);
-      max-width: 420px; width: 100%;
-      padding: 0; overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
-      text-align: left;
+      overflow: hidden; text-align: left; box-shadow: 0 25px 60px rgba(0,0,0,0.45);
     }
-    .magazine-cover-box img { width: 100%; height: 270px; object-fit: cover; display: block; }
-    .magazine-cover-body { padding: 24px 26px 30px; border-top: 5px solid var(--primary-color); }
-
-    /* 5. Arsitektur Botanical Garden (Bingkai Daun & Sudut Lengkung) */
-    .botanical-cover-box {
-      position: relative; z-index: 2;
+    .cov-leaf-asymmetric {
       background: rgba(255,255,255,0.92); color: var(--text-color);
-      max-width: 400px; width: 100%;
-      padding: 36px 24px;
-      border-radius: 60px 8px 60px 8px;
-      border: 2px solid var(--primary-color);
-      box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+      padding: 36px 24px; border-radius: 65px 8px 65px 8px; border: 2px solid var(--primary-color);
     }
-
-    /* 6. Arsitektur Glassmorphism Modern */
-    .glass-cover-box {
-      position: relative; z-index: 2; color: #fff;
-      max-width: 400px; width: 100%;
-      padding: 38px 26px;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+    .cov-glass-floating {
+      color: #fff; padding: 36px 24px; border-radius: 26px;
+      background: rgba(255,255,255,0.14); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.35);
+    }
+    .cov-octagon-crest {
+      color: #fff; padding: 44px 26px; background: rgba(10,15,28,0.78);
+      clip-path: polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%);
+      border: 2px solid var(--accent-color);
+    }
+    .cov-polaroid-tilt {
+      background: #fff; color: #1e293b; padding: 16px 16px 28px;
+      transform: rotate(-2deg); box-shadow: 0 22px 50px rgba(0,0,0,0.45);
+    }
+    .cov-envelope-seal {
+      background: var(--surface-color); color: var(--text-color); padding: 36px 24px;
+      border: 2px solid var(--accent-color);
+      background-image: linear-gradient(135deg, rgba(183,110,121,0.08) 25%, transparent 25%);
     }
 
     .btn-open {
-      background-color: var(--primary-color);
-      color: #fff;
-      border: 1px solid var(--accent-color);
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      cursor: pointer;
-      animation: pulseGlow 2.4s infinite;
-      margin-top: 12px;
-    }
-    body.arch-magazine .btn-open,
-    body.arch-javanese .btn-open { border-radius: 4px; letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.8rem; }
-
-    /* ================= PERBEDAAN STRUKTUR DALAM HALAMAN ================= */
-    section {
-      padding: 54px 24px;
-      text-align: center;
-      position: relative;
-      border-bottom: 1px solid rgba(128,128,128,0.14);
+      background-color: var(--primary-color); color: #fff; border: 1px solid var(--accent-color);
+      padding: 12px 28px; border-radius: 999px; font-family: var(--font-body);
+      font-size: 0.92rem; cursor: pointer; animation: pulseGlow 2.4s infinite; margin-top: 12px;
     }
 
-    /* Pembatas Section Berbeda Per Arsitektur */
-    body.arch-watercolor section::after { content: "❀"; position: absolute; bottom: -11px; left: 50%; transform: translateX(-50%); background: var(--surface-color); color: var(--accent-color); padding: 0 12px; }
-    body.arch-royal-arch section::after { content: "❖"; position: absolute; bottom: -11px; left: 50%; transform: translateX(-50%); background: var(--surface-color); color: var(--accent-color); padding: 0 12px; }
-    body.arch-javanese section::after { content: "꧁༒꧂"; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); background: var(--surface-color); color: var(--primary-color); padding: 0 10px; font-size: 0.8rem; }
-    body.arch-magazine section { text-align: left; border-bottom: 2px solid var(--text-color); }
-    body.arch-magazine section::after { display: none; }
-    body.arch-botanical section::after { content: "🌿"; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); background: var(--surface-color); padding: 0 10px; font-size: 0.85rem; }
-
-    .section-tag {
-      font-size: 0.74rem;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--accent-color);
-      font-weight: 600;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .section-title {
-      font-family: var(--font-title);
-      font-size: 2.7rem;
-      color: var(--primary-color);
-      font-weight: 400;
-      margin-bottom: 18px;
-      line-height: 1.2;
-    }
-    body.arch-magazine .section-title { font-size: 2.3rem; border-left: 4px solid var(--primary-color); padding-left: 12px; }
-
-    /* BENTUK BINGKAI FOTO UTAMA (HERO FRAME) BERBEDA TIAP ARSITEKTUR */
+    /* ================= 10 GEOMETRI BINGKAI FOTO & KARTU ================= */
     .hero-frame {
-      width: 220px; height: 285px;
-      margin: 0 auto 22px;
-      overflow: hidden;
-      border: 3px solid var(--accent-color);
-      box-shadow: 0 14px 32px rgba(0,0,0,0.18);
-      position: relative;
+      width: 220px; height: 280px; margin: 0 auto 20px; overflow: hidden;
+      border: 3px solid var(--accent-color); box-shadow: 0 14px 32px rgba(0,0,0,0.18);
     }
-    body.arch-watercolor .hero-frame { border-radius: 50%; border: 6px solid #fff; box-shadow: 0 0 0 3px var(--accent-color), 0 16px 34px rgba(0,0,0,0.18); }
-    body.arch-royal-arch .hero-frame { border-radius: 140px 140px 14px 14px; border: 3px solid var(--accent-color); }
-    body.arch-javanese .hero-frame { border-radius: 12px; border: 5px double var(--accent-color); outline: 1px solid var(--primary-color); outline-offset: 4px; }
-    body.arch-magazine .hero-frame { width: 100%; height: 260px; border-radius: 0; border: none; border-bottom: 5px solid var(--primary-color); }
-    body.arch-botanical .hero-frame { border-radius: 90px 12px 90px 12px; border: 3px solid var(--primary-color); }
-    body.arch-glass-modern .hero-frame { border-radius: 26px; border: 2px solid rgba(255,255,255,0.4); }
-
     .hero-frame img { width: 100%; height: 100%; object-fit: cover; animation: kenBurns 16s ease-in-out infinite; }
 
-    /* STRUKTUR PROFIL MEMPELAI BERBEDA */
-    .couple-wrapper { display: flex; flex-direction: column; gap: 14px; }
-    body.arch-magazine .couple-wrapper,
-    body.arch-glass-modern .couple-wrapper {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    body.arch-magazine .ampersand,
-    body.arch-glass-modern .ampersand { display: none; }
+    body.frame-circle-halo .hero-frame { border-radius: 50%; border: 5px solid #fff; box-shadow: 0 0 0 3px var(--accent-color); }
+    body.frame-arch-dome .hero-frame { border-radius: 140px 140px 16px 16px; }
+    body.frame-double-heritage .hero-frame { border-radius: 8px; border: 5px double var(--accent-color); outline: 1px solid var(--primary-color); outline-offset: 4px; }
+    body.frame-sharp-editorial .hero-frame { width: 100%; height: 255px; border-radius: 0; border: none; border-bottom: 4px solid var(--primary-color); }
+    body.frame-organic-petal .hero-frame { border-radius: 90px 12px 90px 12px; }
+    body.frame-octagon-cut .hero-frame { clip-path: polygon(16% 0%, 84% 0%, 100% 16%, 100% 84%, 84% 100%, 16% 100%, 0% 84%, 0% 16%); border: none; }
+    body.frame-pill-capsule .hero-frame { border-radius: 120px; width: 195px; height: 295px; }
+    body.frame-offset-shadow .hero-frame { border-radius: 14px; box-shadow: 12px 12px 0 var(--accent-color); }
+    body.frame-shield-crest .hero-frame { clip-path: polygon(0 0, 100% 0, 100% 76%, 50% 100%, 0 76%); border: none; }
+    body.frame-soft-squircle .hero-frame { border-radius: 38px; }
 
-    .couple-card {
-      padding: 22px 16px;
+    /* Bingkai Foto Mempelai Mengikuti Geometri Tema */
+    .couple-photo { width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--accent-color); margin-bottom: 12px; animation: floatSlow 5s ease-in-out infinite; }
+    body.frame-circle-halo .couple-photo, body.frame-arch-dome .couple-photo { border-radius: 50%; }
+    body.frame-double-heritage .couple-photo { border-radius: 10px; border: 4px double var(--accent-color); }
+    body.frame-sharp-editorial .couple-photo { border-radius: 0; }
+    body.frame-organic-petal .couple-photo { border-radius: 40px 6px 40px 6px; }
+    body.frame-octagon-cut .couple-photo { clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%); border: none; }
+    body.frame-pill-capsule .couple-photo { border-radius: 60px; width: 104px; height: 136px; }
+    body.frame-offset-shadow .couple-photo { border-radius: 10px; box-shadow: 6px 6px 0 var(--accent-color); }
+    body.frame-shield-crest .couple-photo { clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%); border: none; }
+    body.frame-soft-squircle .couple-photo { border-radius: 28px; }
+
+    /* Kartu Acara & Mempelai Mengikuti Geometri Tema */
+    .couple-card, .event-card {
       background: rgba(128,128,128,0.05);
-      border: 1px solid rgba(128,128,128,0.18);
-    }
-    body.arch-watercolor .couple-card { border-radius: 28px; }
-    body.arch-royal-arch .couple-card { border-radius: 110px 110px 18px 18px; border: 1px solid var(--accent-color); padding-top: 32px; }
-    body.arch-javanese .couple-card { border-radius: 4px; border: 3px double var(--accent-color); }
-    body.arch-magazine .couple-card { border-radius: 0; padding: 14px 10px; border-top: 3px solid var(--primary-color); text-align: center; }
-    body.arch-botanical .couple-card { border-radius: 45px 8px 45px 8px; border: 1px solid var(--primary-color); }
-    body.arch-glass-modern .couple-card { border-radius: 22px; backdrop-filter: blur(8px); padding: 16px 10px; text-align: center; }
-
-    .couple-photo {
-      width: 122px; height: 122px;
-      object-fit: cover;
-      border: 3px solid var(--accent-color);
-      margin-bottom: 12px;
-      animation: floatSlow 5s ease-in-out infinite;
-    }
-    body.arch-watercolor .couple-photo,
-    body.arch-royal-arch .couple-photo { border-radius: 50%; }
-    body.arch-javanese .couple-photo { border-radius: 12px; transform: rotate(2deg); }
-    body.arch-magazine .couple-photo { width: 100%; height: 155px; border-radius: 0; animation: none; }
-    body.arch-botanical .couple-photo { border-radius: 40px 6px 40px 6px; }
-    body.arch-glass-modern .couple-photo { width: 98px; height: 98px; border-radius: 22px; }
-
-    .couple-name { font-family: var(--font-title); font-size: 2.15rem; color: var(--primary-color); margin-bottom: 6px; }
-    body.arch-magazine .couple-name,
-    body.arch-glass-modern .couple-name { font-size: 1.7rem; }
-    .couple-parents { font-size: 0.83rem; line-height: 1.5; opacity: 0.85; }
-    .ampersand { font-family: var(--font-title); font-size: 2.8rem; color: var(--accent-color); }
-
-    /* TIMELINE KISAH CINTA */
-    .timeline {
-      position: relative; text-align: left;
-      padding-left: 22px;
-      border-left: 2px solid var(--accent-color);
-      margin-top: 16px;
-    }
-    .timeline-item {
-      position: relative; margin-bottom: 18px;
-      background: rgba(128,128,128,0.05);
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(128,128,128,0.16);
-    }
-    body.arch-magazine .timeline-item,
-    body.arch-javanese .timeline-item { border-radius: 2px; }
-    .timeline-item::before {
-      content: "❤"; position: absolute; left: -32px; top: 14px;
-      width: 18px; height: 18px; background: var(--primary-color); color: #fff;
-      font-size: 0.65rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    }
-    .timeline-year {
-      display: inline-block; background: var(--primary-color); color: #fff;
-      font-size: 0.72rem; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px;
-    }
-
-    /* COUNTDOWN & KARTU ACARA BERBEDA */
-    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
-    .count-box {
-      background: var(--primary-color); color: #fff;
-      padding: 14px 6px; border-radius: 14px;
       border: 1px solid var(--accent-color);
-      text-align: center;
+      padding: 22px 16px;
+      margin-bottom: 16px;
     }
-    body.arch-magazine .count-box,
-    body.arch-javanese .count-box { border-radius: 2px; }
+    body.frame-circle-halo .couple-card, body.frame-circle-halo .event-card { border-radius: 26px; }
+    body.frame-arch-dome .couple-card, body.frame-arch-dome .event-card { border-radius: 115px 115px 18px 18px; padding-top: 32px; }
+    body.frame-double-heritage .couple-card, body.frame-double-heritage .event-card { border-radius: 2px; border: 4px double var(--accent-color); }
+    body.frame-sharp-editorial .couple-card, body.frame-sharp-editorial .event-card { border-radius: 0; border: none; border-left: 4px solid var(--primary-color); text-align: left; }
+    body.frame-organic-petal .couple-card, body.frame-organic-petal .event-card { border-radius: 44px 8px 44px 8px; }
+    body.frame-offset-shadow .couple-card, body.frame-offset-shadow .event-card { border-radius: 12px; box-shadow: 7px 7px 0 rgba(128,128,128,0.18); }
+    body.frame-soft-squircle .couple-card, body.frame-soft-squircle .event-card { border-radius: 24px; }
+
+    .couple-wrapper.side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+    .couple-wrapper.side-by-side .ampersand { display: none; }
+    .couple-wrapper.side-by-side .couple-card { padding: 14px 10px; text-align: center; }
+    .couple-wrapper.side-by-side .couple-photo { width: 92px; height: 92px; }
+    .couple-wrapper.side-by-side .couple-name { font-size: 1.65rem; }
+
+    section { padding: 52px 24px; text-align: center; position: relative; border-bottom: 1px solid rgba(128,128,128,0.14); }
+    .ornament-divider { margin-top: 26px; display: flex; justify-content: center; opacity: 0.9; }
+
+    .section-tag { font-size: 0.74rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent-color); font-weight: 600; margin-bottom: 6px; display: block; }
+    .section-title { font-family: var(--font-title); font-size: 2.65rem; color: var(--primary-color); font-weight: 400; margin-bottom: 16px; line-height: 1.2; }
+    .couple-name { font-family: var(--font-title); font-size: 2.15rem; color: var(--primary-color); margin-bottom: 6px; }
+    .couple-parents { font-size: 0.83rem; line-height: 1.5; opacity: 0.85; }
+    .ampersand { font-family: var(--font-title); font-size: 2.8rem; color: var(--accent-color); margin: 4px 0; }
+
+    .timeline { position: relative; text-align: left; padding-left: 22px; border-left: 2px solid var(--accent-color); margin-top: 16px; }
+    .timeline-item { position: relative; margin-bottom: 18px; background: rgba(128,128,128,0.05); padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(128,128,128,0.16); }
+    .timeline-item::before { content: "❤"; position: absolute; left: -32px; top: 14px; width: 18px; height: 18px; background: var(--primary-color); color: #fff; font-size: 0.65rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .timeline-year { display: inline-block; background: var(--primary-color); color: #fff; font-size: 0.72rem; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px; }
+
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+    .count-box { background: var(--primary-color); color: #fff; padding: 14px 6px; border-radius: 14px; border: 1px solid var(--accent-color); }
     .count-box span { display: block; font-size: 1.45rem; font-weight: 600; }
     .count-box small { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
-    .event-card {
-      background: rgba(128,128,128,0.05);
-      border: 1px solid var(--accent-color);
-      padding: 24px 18px;
-      margin-bottom: 16px;
-    }
-    body.arch-watercolor .event-card { border-radius: 26px; }
-    body.arch-royal-arch .event-card { border-radius: 120px 120px 18px 18px; padding-top: 34px; }
-    body.arch-javanese .event-card { border-radius: 2px; border: 4px double var(--accent-color); }
-    body.arch-magazine .event-card { border-radius: 0; border: none; border-left: 4px solid var(--primary-color); text-align: left; }
-    body.arch-botanical .event-card { border-radius: 40px 8px 40px 8px; border: 1px solid var(--primary-color); }
-    body.arch-glass-modern .event-card { border-radius: 22px; }
-
-    .event-card h3 { font-family: var(--font-title); font-size: 2.15rem; color: var(--primary-color); font-weight: 400; margin-bottom: 8px; }
+    .event-card h3 { font-family: var(--font-title); font-size: 2.1rem; color: var(--primary-color); font-weight: 400; margin-bottom: 8px; }
     .event-card p { font-size: 0.88rem; line-height: 1.55; margin-bottom: 5px; }
 
-    .btn-outline {
-      display: inline-block; margin-top: 10px;
-      padding: 8px 18px; border-radius: 999px;
-      border: 1px solid var(--primary-color); color: var(--primary-color);
-      text-decoration: none; font-size: 0.82rem; cursor: pointer; background: transparent;
-    }
-    body.arch-magazine .btn-outline,
-    body.arch-javanese .btn-outline { border-radius: 2px; }
+    .btn-outline { display: inline-block; margin-top: 10px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--primary-color); color: var(--primary-color); text-decoration: none; font-size: 0.82rem; cursor: pointer; background: transparent; }
     .btn-outline:hover { background: var(--primary-color); color: #fff; }
 
-    /* GALERI DENGAN 4 POLA SUSUNAN BERBEDA */
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .gallery-grid img { width: 100%; height: 165px; object-fit: cover; border-radius: 12px; transition: transform 0.4s ease; }
     .gallery-grid img:hover { transform: scale(1.04); }
+    .gallery-grid.featured-top img:first-child { grid-column: span 2; height: 230px; }
+    .gallery-grid.editorial-strip img { grid-column: span 2; height: 220px; border-radius: 0; }
+    .gallery-grid.masonry img:nth-child(3n+1) { grid-row: span 2; height: 340px; }
 
-    body.arch-watercolor .gallery-grid img:first-child,
-    body.arch-royal-arch .gallery-grid img:first-child { grid-column: span 2; height: 235px; }
-    body.arch-magazine .gallery-grid img { border-radius: 0; }
-    body.arch-magazine .gallery-grid img:nth-child(3n+1) { grid-column: span 2; height: 240px; }
-    body.arch-botanical .gallery-grid img { border-radius: 32px 6px 32px 6px; }
-
-    .turut-list {
-      list-style: none; background: rgba(128,128,128,0.05);
-      border-radius: 16px; padding: 18px; border: 1px solid rgba(128,128,128,0.15);
-    }
+    .turut-list { list-style: none; background: rgba(128,128,128,0.05); border-radius: 16px; padding: 18px; border: 1px solid rgba(128,128,128,0.15); }
     .turut-list li { padding: 8px 0; border-bottom: 1px dashed rgba(128,128,128,0.2); font-size: 0.88rem; }
     .turut-list li:last-child { border-bottom: none; }
 
-    .rsvp-form {
-      text-align: left; background: rgba(128,128,128,0.05);
-      padding: 18px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.18); margin-bottom: 18px;
-    }
-    .rsvp-form input, .rsvp-form select, .rsvp-form textarea {
-      width: 100%; padding: 10px 12px; margin-bottom: 10px; border-radius: 10px;
-      border: 1px solid rgba(128,128,128,0.3); background: var(--surface-color); color: var(--text-color);
-      font-family: inherit; font-size: 0.85rem;
-    }
+    .rsvp-form { text-align: left; background: rgba(128,128,128,0.05); padding: 18px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.18); margin-bottom: 18px; }
+    .rsvp-form input, .rsvp-form select, .rsvp-form textarea { width: 100%; padding: 10px 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.3); background: var(--surface-color); color: var(--text-color); font-family: inherit; font-size: 0.85rem; }
     .wish-list { max-height: 260px; overflow-y: auto; text-align: left; display: flex; flex-direction: column; gap: 10px; }
-    .wish-item {
-      background: rgba(128,128,128,0.06); padding: 12px 14px; border-radius: 12px;
-      border-left: 3px solid var(--primary-color); font-size: 0.84rem;
-    }
-    .wish-badge {
-      display: inline-block; font-size: 0.68rem; padding: 2px 8px;
-      border-radius: 999px; background: var(--primary-color); color: #fff; margin-left: 6px;
-    }
+    .wish-item { background: rgba(128,128,128,0.06); padding: 12px 14px; border-radius: 12px; border-left: 3px solid var(--primary-color); font-size: 0.84rem; }
+    .wish-badge { display: inline-block; font-size: 0.68rem; padding: 2px 8px; border-radius: 999px; background: var(--primary-color); color: #fff; margin-left: 6px; }
 
-    .gift-card {
-      padding: 16px; border-radius: 14px; border: 1px dashed var(--accent-color);
-      margin-bottom: 12px; background: rgba(128,128,128,0.04);
-    }
+    .gift-card { padding: 16px; border-radius: 14px; border: 1px dashed var(--accent-color); margin-bottom: 12px; background: rgba(128,128,128,0.04); }
 
-    .bottom-nav {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-      z-index: 880; display: flex; gap: 4px;
-      background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(10px);
-      padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18);
-    }
+    .bottom-nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 880; display: flex; gap: 4px; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(10px); padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18); }
     .bottom-nav a { color: #f8fafc; text-decoration: none; font-size: 0.72rem; padding: 6px 10px; border-radius: 999px; }
     .bottom-nav a:hover { background: var(--primary-color); }
 
-    .music-btn {
-      position: fixed; bottom: 14px; right: 16px; z-index: 900;
-      width: 44px; height: 44px; border-radius: 50%;
-      background: var(--primary-color); color: #fff; border: 2px solid var(--accent-color);
-      cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
-    }
-    .spin { animation: spinSlow 4s linear infinite; }
+    .music-btn { position: fixed; bottom: 14px; right: 16px; z-index: 900; width: 44px; height: 44px; border-radius: 50%; background: var(--primary-color); color: #fff; border: 2px solid var(--accent-color); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .spin { animation: spinRing 4s linear infinite; }
 
-    .tpl-badge {
-      position: fixed; top: 12px; left: 12px; z-index: 800;
-      background: rgba(0,0,0,0.75); color: #fff;
-      padding: 6px 12px; border-radius: 999px; font-size: 0.72rem; text-decoration: none;
-    }
-
+    .tpl-badge { position: fixed; top: 12px; left: 12px; z-index: 800; background: rgba(0,0,0,0.78); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.72rem; text-decoration: none; }
     #yt-audio-container { position: fixed; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; bottom: 0; left: 0; }
 
-    .reveal { opacity: 0; transform: translateY(36px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal { opacity: 0; transform: translateY(34px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-left { opacity: 0; transform: translateX(-38px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-right { opacity: 0; transform: translateX(38px); transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
     .reveal-zoom { opacity: 0; transform: scale(0.86); transition: all 0.85s cubic-bezier(0.34, 1.56, 0.64, 1); }
     .active { opacity: 1 !important; transform: translate(0, 0) scale(1) !important; }
 
@@ -471,7 +242,7 @@
 <body>
   <canvas id="particle-canvas"></canvas>
   <div id="yt-audio-container"><div id="yt-player"></div></div>
-  <a href="katalog.html" class="tpl-badge" id="tpl-badge">🎨 Ganti Template</a>
+  <a href="katalog.html" class="tpl-badge" id="tpl-badge">🎨 Ganti Desain</a>
 
   <div class="cover-screen" id="cover-screen"></div>
 
@@ -483,7 +254,6 @@
         <h1 id="left-names">Mempelai</h1>
       </div>
     </div>
-
     <main class="right-panel" id="dynamic-sections-container"></main>
   </div>
 
@@ -513,17 +283,6 @@
     let ytVideoId = overrideYt || "";
     const audioEl = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
-
-    // Deteksi otomatis arsitektur visual dari ID/Kategori Template agar setiap tema benar-benar berbeda struktur & animasinya
-    function detectArchitecture(tplId, tplObj) {
-      const id = (tplId + " " + (tplObj.category || "") + " " + (tplObj.name || "")).toLowerCase();
-      if (id.includes("watercolor") || id.includes("monogram")) return "watercolor";
-      if (id.includes("javanese") || id.includes("batik") || id.includes("adat") || id.includes("heritage") || id.includes("tradisional")) return "javanese";
-      if (id.includes("royal") || id.includes("luxury") || id.includes("gold") || id.includes("islami") || id.includes("arabian")) return "royal-arch";
-      if (id.includes("editorial") || id.includes("magazine") || id.includes("minimal") || id.includes("monochrome")) return "magazine";
-      if (id.includes("botanical") || id.includes("garden") || id.includes("rustic") || id.includes("floral") || id.includes("sage")) return "botanical";
-      return "glass-modern";
-    }
 
     function decodeInlineData(str) {
       try {
@@ -582,7 +341,6 @@
       const status = document.getElementById("w-status").value;
       const msg = document.getElementById("w-msg").value.trim();
       if (!name || !msg) return;
-
       const list = document.getElementById("wish-list");
       const item = document.createElement("div");
       item.className = "wish-item";
@@ -604,7 +362,7 @@
       }, 1000);
     }
 
-    function initParticles(arch, color) {
+    function initParticles(mode, color) {
       const canvas = document.getElementById("particle-canvas");
       const ctx = canvas.getContext("2d");
       let w = (canvas.width = window.innerWidth);
@@ -626,26 +384,16 @@
           ctx.translate(p.x, p.y);
           ctx.rotate(p.angle);
           ctx.globalAlpha = 0.6;
-          if (arch === "royal-arch" || arch === "javanese") {
-            // Bintang kilau emas
+          if (mode === "sparkles") {
             ctx.beginPath();
-            for (let i = 0; i < 4; i++) {
-              ctx.rotate(Math.PI / 2);
-              ctx.lineTo(0, -p.size);
-              ctx.lineTo(p.size * 0.28, -p.size * 0.28);
-            }
-            ctx.closePath();
-            ctx.fill();
-          } else if (arch === "glass-modern" || arch === "magazine") {
-            // Gelembung / lingkaran cahaya bokeh
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size * 0.75, 0, Math.PI * 2);
-            ctx.fill();
+            for (let i = 0; i < 4; i++) { ctx.rotate(Math.PI / 2); ctx.lineTo(0, -p.size); ctx.lineTo(p.size * 0.28, -p.size * 0.28); }
+            ctx.closePath(); ctx.fill();
+          } else if (mode === "bokeh") {
+            ctx.beginPath(); ctx.arc(0, 0, p.size * 0.75, 0, Math.PI * 2); ctx.fill();
+          } else if (mode === "diamonds") {
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
           } else {
-            // Kelopak bunga / daun jatuh
-            ctx.beginPath();
-            ctx.ellipse(0, 0, p.size, p.size * 0.5, 0, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.5, 0, 0, Math.PI * 2); ctx.fill();
           }
           ctx.restore();
           p.y += p.vy;
@@ -660,8 +408,6 @@
 
     async function initApp() {
       const bust = "?v=" + Date.now();
-      const tplRes = await fetch(`data/templates.json${bust}`).then((r) => r.json());
-
       let dataRes = null;
       if (isPreview && localStorage.getItem("nikah_preview_data")) {
         try { dataRes = JSON.parse(localStorage.getItem("nikah_preview_data")); } catch (e) { dataRes = null; }
@@ -673,10 +419,8 @@
         dataRes = await fetch(dataUrl).then((r) => (r.ok ? r.json() : fetch(`data/demo.json${bust}`).then((d) => d.json())));
       }
 
-      const tplKeys = Object.keys(tplRes);
-      const chosenTplId = overrideTpl && tplRes[overrideTpl] ? overrideTpl : (dataRes.template_id && tplRes[dataRes.template_id] ? dataRes.template_id : tplKeys[0]);
-      const tpl = tplRes[chosenTplId];
-      const arch = detectArchitecture(chosenTplId, tpl);
+      const chosenTplId = overrideTpl || dataRes.template_id || "design-0001";
+      const tpl = ThemeEngine.getThemeById(chosenTplId);
 
       const root = document.documentElement;
       root.style.setProperty("--bg-color", tpl.colors.bg);
@@ -687,105 +431,68 @@
       root.style.setProperty("--font-title", `'${tpl.fonts.title}', cursive`);
       root.style.setProperty("--font-body", `'${tpl.fonts.body}', serif`);
 
-      document.body.className = `arch-${arch}`;
+      document.body.className = `frame-${tpl.frame.id} exit-${tpl.cover.exit}`;
 
       const fontQuery = `family=${tpl.fonts.title.replace(/ /g, "+")}&family=${tpl.fonts.body.replace(/ /g, "+")}:wght@400;600`;
       document.getElementById("dynamic-fonts").href = `https://fonts.googleapis.com/css2?${fontQuery}&display=swap`;
-      document.getElementById("tpl-badge").textContent = `🎨 ${tpl.name} (${arch.toUpperCase()})`;
+      document.getElementById("tpl-badge").textContent = `🎨 ${tpl.name} • ${tpl.frame.label}`;
 
       const gNick = dataRes.groom.nickname;
       const bNick = dataRes.bride.nickname;
       const pairTitle = `${gNick} & ${bNick}`;
-      const hasCustomPhotos = isPreview || inlineDataParam || clientSlug;
-      const coverImg = (!hasCustomPhotos && tpl.sample_cover) ? tpl.sample_cover : dataRes.photos.cover;
+      const coverImg = dataRes.photos.cover;
 
       document.title = `Undangan Pernikahan ${pairTitle}`;
       document.getElementById("left-names").textContent = pairTitle;
       document.getElementById("left-panel").style.backgroundImage = `url('${coverImg}')`;
 
-      // RENDER 6 MODEL SAMPUL DEPAN YANG BERBEDA STRUKTUR
+      // RENDER SAMPUL BERDASARKAN COVER DNA
       const coverEl = document.getElementById("cover-screen");
-      if (arch === "watercolor") {
+      const covId = tpl.cover.id;
+
+      if (covId === "oval-monogram" || covId === "ring-halo") {
+        coverEl.classList.add("no-dark");
+        coverEl.style.background = `radial-gradient(circle at top, ${tpl.colors.primary} 0%, ${tpl.colors.surface} 55%)`;
         coverEl.innerHTML = `
-          <div class="cover-watercolor-wrap">
-            <div class="wc-splash-top"></div>
-            <div style="position:relative; z-index:2; max-width:400px; width:100%;">
-              <img class="oval-cover-photo" src="${coverImg}" alt="${pairTitle}" />
-              <div class="monogram-letters"><span>${gNick[0]}</span><span>${bNick[0]}</span></div>
-              <div style="font-size:1.15rem; font-weight:600; color:var(--primary-color); margin-bottom:14px;">${pairTitle}</div>
-              <p style="font-size:0.8rem; opacity:0.8;">Kepada Yth:</p>
-              <p style="font-size:1.1rem; font-weight:700; font-style:italic; margin:4px 0 12px;">${guestParam}</p>
-              <button class="btn-open" onclick="openInvitation()">📖 Buka Undangan</button>
-            </div>
+          <div class="cov-inner">
+            <img src="${coverImg}" style="width:${covId === 'ring-halo' ? '200px' : '175px'}; height:${covId === 'ring-halo' ? '200px' : '230px'}; border-radius:50%; object-fit:cover; border:5px solid #fff; box-shadow:0 0 0 4px var(--accent-color), 0 16px 34px rgba(0,0,0,0.22); margin-bottom:14px; animation:floatSlow 5s infinite;" />
+            <div style="font-size:2.4rem; font-weight:700; color:var(--primary-color);">${gNick[0]} &amp; ${bNick[0]}</div>
+            <div style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">${pairTitle}</div>
+            <p style="font-size:0.8rem; opacity:0.8;">Kepada Yth:</p>
+            <strong style="display:block; font-size:1.1rem; margin:4px 0 12px;">${guestParam}</strong>
+            <button class="btn-open" onclick="openInvitation()">📖 Buka Undangan</button>
           </div>
         `;
-      } else if (arch === "royal-arch") {
-        coverEl.classList.add("cover-dark-overlay");
+      } else if (covId === "editorial-split" || covId === "polaroid-tilt") {
         coverEl.style.backgroundImage = `url('${coverImg}')`;
         coverEl.innerHTML = `
-          <div class="arch-door-box">
-            <p style="font-size:0.75rem; letter-spacing:4px; text-transform:uppercase; color:var(--accent-color);">The Royal Wedding</p>
-            <h1 style="font-family:var(--font-title); font-size:3.5rem; margin:12px 0; font-weight:400;">${pairTitle}</h1>
-            <p style="font-size:0.8rem; opacity:0.85;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-            <strong style="display:block; font-size:1.1rem; margin:6px 0 16px; color:var(--accent-color);">${guestParam}</strong>
-            <button class="btn-open" onclick="openInvitation()">👑 Buka Undangan</button>
-          </div>
-        `;
-      } else if (arch === "javanese") {
-        coverEl.classList.add("cover-dark-overlay");
-        coverEl.style.backgroundImage = `url('${coverImg}')`;
-        coverEl.innerHTML = `
-          <div class="javanese-frame-box">
-            <p style="font-size:0.8rem; letter-spacing:3px; color:var(--accent-color);">PAWIWAHAN AGENG</p>
-            <h1 style="font-family:var(--font-title); font-size:3.3rem; margin:14px 0; font-weight:400;">${pairTitle}</h1>
-            <div style="border-top:1px solid var(--accent-color); border-bottom:1px solid var(--accent-color); padding:10px 0; margin:14px 0;">
-              <small style="display:block; font-size:0.75rem;">Katur Dhumateng / Kepada Yth:</small>
-              <strong style="font-size:1.08rem;">${guestParam}</strong>
-            </div>
-            <button class="btn-open" onclick="openInvitation()">🪷 Buka Serat Ulem</button>
-          </div>
-        `;
-      } else if (arch === "magazine") {
-        coverEl.classList.add("cover-dark-overlay");
-        coverEl.style.backgroundImage = `url('${coverImg}')`;
-        coverEl.innerHTML = `
-          <div class="magazine-cover-box">
-            <img src="${coverImg}" alt="${pairTitle}" />
-            <div class="magazine-cover-body">
-              <span style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--primary-color); font-weight:700;">SPECIAL WEDDING EDITION</span>
-              <h1 style="font-family:var(--font-title); font-size:3rem; margin:6px 0 12px; font-weight:400;">${pairTitle}</h1>
-              <p style="font-size:0.8rem; opacity:0.75;">Invited Guest: <strong>${guestParam}</strong></p>
+          <div class="cov-inner ${covId === 'polaroid-tilt' ? 'cov-polaroid-tilt' : 'cov-editorial-split'}">
+            <img src="${coverImg}" style="width:100%; height:250px; object-fit:cover; display:block;" />
+            <div style="padding:${covId === 'polaroid-tilt' ? '16px 8px 4px' : '22px 24px 28px'};">
+              <span style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--primary-color); font-weight:700;">THE WEDDING EDITION</span>
+              <h1 style="font-family:var(--font-title); font-size:3rem; margin:6px 0 10px; font-weight:400;">${pairTitle}</h1>
+              <p style="font-size:0.82rem;">Kepada Yth: <strong>${guestParam}</strong></p>
               <button class="btn-open" onclick="openInvitation()">OPEN INVITATION →</button>
             </div>
           </div>
         `;
-      } else if (arch === "botanical") {
-        coverEl.classList.add("cover-dark-overlay");
-        coverEl.style.backgroundImage = `url('${coverImg}')`;
-        coverEl.innerHTML = `
-          <div class="botanical-cover-box">
-            <span style="font-size:0.75rem; letter-spacing:3px; color:var(--primary-color); text-transform:uppercase;">🌿 Garden Wedding</span>
-            <h1 style="font-family:var(--font-title); font-size:3.4rem; color:var(--primary-color); margin:10px 0; font-weight:400;">${pairTitle}</h1>
-            <p style="font-size:0.8rem;">Kepada Yth:</p>
-            <strong style="display:block; font-size:1.1rem; margin:4px 0 14px;">${guestParam}</strong>
-            <button class="btn-open" onclick="openInvitation()">🍃 Buka Undangan</button>
-          </div>
-        `;
       } else {
-        coverEl.classList.add("cover-dark-overlay");
+        const boxClass = ["royal-arch", "double-ukir", "leaf-asymmetric", "glass-floating", "octagon-crest", "envelope-seal"].includes(covId)
+          ? `cov-${covId}` : "cov-royal-arch";
         coverEl.style.backgroundImage = `url('${coverImg}')`;
         coverEl.innerHTML = `
-          <div class="glass-cover-box">
-            <p style="font-size:0.78rem; letter-spacing:3px; text-transform:uppercase; color:var(--accent-color);">The Wedding Of</p>
-            <h1 style="font-family:var(--font-title); font-size:3.4rem; margin:12px 0 18px; font-weight:400;">${pairTitle}</h1>
-            <div style="background:rgba(255,255,255,0.12); border-radius:14px; padding:12px 16px; margin-bottom:16px;">
-              <small style="display:block; font-size:0.76rem; opacity:0.85;">Kepada Yth:</small>
-              <strong style="font-size:1.1rem;">${guestParam}</strong>
-            </div>
+          <div class="cov-inner ${boxClass}">
+            <p style="font-size:0.75rem; letter-spacing:3.5px; text-transform:uppercase; color:var(--accent-color);">The Wedding Of</p>
+            <h1 style="font-family:var(--font-title); font-size:3.4rem; margin:12px 0; font-weight:400;">${pairTitle}</h1>
+            <p style="font-size:0.8rem; opacity:0.85;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <strong style="display:block; font-size:1.1rem; margin:6px 0 16px;">${guestParam}</strong>
             <button class="btn-open" onclick="openInvitation()">✉️ Buka Undangan</button>
           </div>
         `;
       }
+
+      const ornSvg = ThemeEngine.renderOrnamentSvg(tpl.ornament.id, tpl.colors.primary, tpl.colors.accent);
+      const dividerHtml = `<div class="ornament-divider">${ornSvg}</div>`;
 
       const eventDate = (dataRes.events && dataRes.events[0]) ? dataRes.events[0].date : "2026-12-27";
       const eventDateDisplay = (dataRes.events && dataRes.events[0]) ? dataRes.events[0].date_display : "Minggu, 27 Desember 2026";
@@ -799,12 +506,14 @@
             <h2 class="section-title reveal">${pairTitle}</h2>
             <p class="reveal" style="font-weight:600; color:var(--primary-color);">${eventDateDisplay}</p>
             <a class="btn-outline reveal" href="${gCalUrl}" target="_blank">🗓️ Simpan ke Google Kalender</a>
+            ${dividerHtml}
           </section>
         `,
         quote: `
           <section id="sec-quote">
             <span class="section-tag reveal">Firman Allah SWT</span>
             <p class="reveal" style="font-style:italic; font-size:0.94rem; line-height:1.75; opacity:0.9;">"${dataRes.quote}"</p>
+            ${dividerHtml}
           </section>
         `,
         couple: `
@@ -812,7 +521,7 @@
             <span class="section-tag reveal">Mempelai</span>
             <h2 class="section-title reveal">Assalamu'alaikum Wr. Wb.</h2>
             <p class="reveal" style="font-size:0.86rem; opacity:0.85; margin-bottom:18px;">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
-            <div class="couple-wrapper">
+            <div class="couple-wrapper ${tpl.coupleGrid}">
               <div class="couple-card reveal-left">
                 <img class="couple-photo" src="${dataRes.photos.groom}" alt="Pria" />
                 <div class="couple-name">${dataRes.groom.fullname}</div>
@@ -827,6 +536,7 @@
                 ${dataRes.bride.instagram ? `<div style="margin-top:8px; font-size:0.78rem; color:var(--primary-color); font-weight:600;">📷 ${dataRes.bride.instagram}</div>` : ""}
               </div>
             </div>
+            ${dividerHtml}
           </section>
         `,
         story: `
@@ -842,6 +552,7 @@
                 </div>
               `).join("")}
             </div>
+            ${dividerHtml}
           </section>
         `,
         countdown: `
@@ -854,6 +565,7 @@
               <div class="count-box reveal-zoom"><span id="cd-mins">00</span><small>Menit</small></div>
               <div class="count-box reveal-zoom"><span id="cd-secs">00</span><small>Detik</small></div>
             </div>
+            ${dividerHtml}
           </section>
         `,
         events: `
@@ -869,6 +581,7 @@
                 <a class="btn-outline" href="${ev.maps_url}" target="_blank">📍 Petunjuk Arah Maps</a>
               </div>
             `).join("")}
+            ${dividerHtml}
           </section>
         `,
         turut: `
@@ -878,15 +591,17 @@
             <ul class="turut-list reveal">
               ${(dataRes.turut_mengundang || ["Keluarga Besar Kedua Mempelai"]).map((t) => `<li>${t}</li>`).join("")}
             </ul>
+            ${dividerHtml}
           </section>
         `,
         gallery: `
           <section id="sec-gallery">
             <span class="section-tag reveal">Momen Bahagia</span>
             <h2 class="section-title reveal">Galeri Prewedding</h2>
-            <div class="gallery-grid">
+            <div class="gallery-grid ${tpl.galleryMode}">
               ${(dataRes.photos.gallery || []).map((url) => `<img class="reveal-zoom" src="${url}" loading="lazy" alt="Galeri" />`).join("")}
             </div>
+            ${dividerHtml}
           </section>
         `,
         video: `
@@ -896,6 +611,7 @@
             <div class="reveal-zoom" style="border-radius:16px; overflow:hidden; border:2px solid var(--accent-color);">
               <iframe width="100%" height="230" src="https://www.youtube.com/embed/${ytVideoId || dataRes.youtube_id || 'rtOvBOTyX00'}" frameborder="0" allowfullscreen></iframe>
             </div>
+            ${dividerHtml}
           </section>
         `,
         gift: `
@@ -917,6 +633,7 @@
                 <button class="btn-outline" onclick="copyText('${dataRes.shipping_address}', this)">📋 Salin Alamat</button>
               </div>
             ` : ""}
+            ${dividerHtml}
           </section>
         `,
         rsvp: `
@@ -940,17 +657,6 @@
         `
       };
 
-      // URUTAN SECTION BERBEDA TIAP ARSITEKTUR
-      const archOrders = {
-        "watercolor": ["hero", "quote", "couple", "story", "countdown", "events", "turut", "gallery", "video", "gift", "rsvp"],
-        "royal-arch": ["hero", "countdown", "couple", "events", "quote", "gallery", "story", "turut", "video", "gift", "rsvp"],
-        "javanese":   ["hero", "quote", "couple", "events", "turut", "countdown", "story", "gallery", "gift", "rsvp"],
-        "magazine":   ["hero", "couple", "gallery", "story", "events", "countdown", "quote", "video", "gift", "rsvp"],
-        "botanical":  ["hero", "quote", "story", "couple", "gallery", "events", "countdown", "turut", "gift", "rsvp"],
-        "glass-modern": ["hero", "countdown", "couple", "events", "gallery", "video", "story", "gift", "rsvp"]
-      };
-
-      const order = tpl.sections_order || archOrders[arch];
       const footerHtml = `
         <section style="padding:36px 20px; border-bottom:none;">
           <p style="font-size:0.85rem; opacity:0.8;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.</p>
@@ -959,7 +665,7 @@
       `;
 
       document.getElementById("dynamic-sections-container").innerHTML =
-        order.map((key) => sectionBlocks[key] || "").join("") + footerHtml;
+        tpl.sectionsOrder.map((key) => sectionBlocks[key] || "").join("") + footerHtml;
 
       startCountdown(eventDate);
 
@@ -972,7 +678,7 @@
       }, { threshold: 0.08 });
       document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-zoom").forEach((el) => observer.observe(el));
 
-      initParticles(arch, tpl.colors.accent);
+      initParticles(tpl.particle, tpl.colors.accent);
     }
 
     initApp();
