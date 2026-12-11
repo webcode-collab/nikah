@@ -458,6 +458,21 @@ Rekan Kerja Divisi IT</textarea>
     if (urlParams.get("tpl")) {
       document.getElementById("template_id").value = urlParams.get("tpl");
     }
+    function updateDesignInfo() {
+      const val = document.getElementById("template_id").value.trim();
+      const infoEl = document.getElementById("design-dna-info");
+      if (window.ThemeEngine && infoEl) {
+        const t = ThemeEngine.getThemeById(val);
+        infoEl.textContent = `✨ ${t.name} — ${t.dnaSummary} (Efek: ${t.cover.exit})`;
+      }
+    }
+
+    function pickRandomDesign() {
+      const rnd = Math.floor(Math.random() * 5000) + 1;
+      document.getElementById("template_id").value = `design-${String(rnd).padStart(4, "0")}`;
+      updateDesignInfo();
+    }
+    updateDesignInfo();
 
     let selectedYoutubeId = "rtOvBOTyX00";
     let galleryUrls = [
