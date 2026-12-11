@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Builder Undangan & Generator Link Tamu</title>
+  <title>Builder Undangan & Pencari Lagu YouTube</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,10 +14,7 @@
       padding: 24px 16px 80px;
     }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
+    .container { max-width: 920px; margin: 0 auto; }
 
     .top-bar {
       display: flex;
@@ -63,14 +60,9 @@
     }
 
     .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin-bottom: 6px;
-    }
+    .field label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; }
 
-    .field input, .field textarea, .field select {
+    .field input, .field textarea {
       width: 100%;
       background: #0f172a;
       border: 1px solid #334155;
@@ -81,17 +73,12 @@
       font-family: inherit;
     }
 
-    .field input:focus, .field textarea:focus, .field select:focus {
-      outline: none;
-      border-color: #eab308;
-    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: #eab308; }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
+    .search-row { display: flex; gap: 8px; }
+    .search-row input { flex: 1; }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 
     .btn {
       padding: 11px 20px;
@@ -106,6 +93,41 @@
     .btn-primary { background: #eab308; color: #0f172a; }
     .btn-secondary { background: #334155; color: #f8fafc; }
     .btn-success { background: #16a34a; color: #fff; }
+    .btn-yt { background: #dc2626; color: #fff; }
+
+    /* Hasil Pencarian YouTube */
+    .yt-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .yt-item {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .yt-item.selected { border-color: #eab308; box-shadow: 0 0 0 2px rgba(234,179,8,0.3); }
+    .yt-item img { width: 100%; height: 125px; object-fit: cover; }
+    .yt-info { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .yt-title { font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; line-height: 1.35; }
+
+    .preset-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .chip {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: #eab308; color: #eab308; }
 
     .output-box {
       background: #0f172a;
@@ -130,11 +152,7 @@
       margin-top: 8px;
     }
 
-    .guest-actions {
-      display: flex;
-      gap: 8px;
-    }
-
+    .guest-actions { display: flex; gap: 8px; }
     .btn-sm {
       padding: 6px 12px;
       border-radius: 8px;
@@ -149,7 +167,7 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <h1>🛠️ Builder Undangan &amp; Link Tamu</h1>
+      <h1>🛠️ Builder Undangan &amp; Lagu YouTube</h1>
       <a href="katalog.html" class="btn-back">🎨 Buka Katalog 2.400 Template</a>
     </div>
 
@@ -162,15 +180,56 @@
           <input type="text" id="slug" value="andi-siti" />
         </div>
         <div class="field">
-          <label>ID Template Pilihan (otomatis terisi jika dari Katalog)</label>
+          <label>ID Template Pilihan</label>
           <input type="text" id="template_id" value="maroon-gold-floral-corner-0001" />
         </div>
       </div>
     </div>
 
-    <!-- 2. Data Mempelai -->
+    <!-- 2. Pilih Musik Latar Langsung dari YouTube -->
     <div class="card">
-      <h2>2. Data Kedua Mempelai</h2>
+      <h2>2. Pilih Musik Latar dari YouTube</h2>
+      <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:12px;">
+        Cari judul lagu di YouTube, pilih lagu populer di bawah, atau langsung tempel link video YouTube apa saja.
+      </p>
+
+      <div class="preset-chips">
+        <button class="chip" onclick="selectYouTubeVideo('jfKfPfyJRdk', 'Lofi Relaxing Wedding')">🎵 Lofi Chill Instrumental</button>
+        <button class="chip" onclick="selectYouTubeVideo('450p7goxZqg', 'John Legend - All of Me')">🎵 All of Me (Romantic)</button>
+        <button class="chip" onclick="selectYouTubeVideo('rtOvBOTyX00', 'Christina Perri - A Thousand Years')">🎵 A Thousand Years</button>
+        <button class="chip" onclick="selectYouTubeVideo('0yW7w8F2TVA', 'James Arthur - Say You Wont Let Go')">🎵 Say You Won't Let Go</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Cari Judul Lagu di YouTube ( butuh YouTube Data API Key )</label>
+          <div class="search-row">
+            <input type="text" id="yt-search-query" placeholder="Ketik judul lagu pernikahan..." />
+            <button class="btn btn-yt" onclick="searchYouTube()">🔍 Cari</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Atau Tempel Link / ID Video YouTube Langsung</label>
+          <input type="text" id="yt-direct-url" placeholder="https://www.youtube.com/watch?v=... atau ID video" oninput="handleDirectYtInput()" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>YouTube Data API v3 Key (Opsional untuk fitur pencarian langsung di halaman ini)</label>
+        <input type="password" id="yt-api-key" placeholder="AIzaSy... (tersimpan otomatis di browser Anda)" />
+      </div>
+
+      <div id="yt-results" class="yt-results"></div>
+
+      <div id="yt-selected-box" class="output-box" style="display:none; border-color:#eab308;">
+        <strong>🎶 Lagu YouTube Terpilih:</strong> <span id="yt-selected-title"></span> (ID: <code id="yt-selected-id"></code>)<br/>
+        <div id="yt-preview-embed" style="margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <!-- 3. Data Mempelai -->
+    <div class="card">
+      <h2>3. Data Kedua Mempelai</h2>
       <div class="grid-2">
         <div>
           <div class="field"><label>Nama Panggilan Pria</label><input type="text" id="groom_nick" value="Andi" /></div>
@@ -189,12 +248,12 @@
       </div>
     </div>
 
-    <!-- 3. Waktu & Tempat Acara -->
+    <!-- 4. Waktu & Tempat Acara -->
     <div class="card">
-      <h2>3. Waktu &amp; Lokasi Acara</h2>
+      <h2>4. Waktu &amp; Lokasi Acara</h2>
       <div class="grid-2">
         <div>
-          <div class="field"><label>Tanggal Hitung Mundur (YYYY-MM-DD)</label><input type="date" id="akad_date" value="2026-12-27" /></div>
+          <div class="field"><label>Tanggal Hitung Mundur</label><input type="date" id="akad_date" value="2026-12-27" /></div>
           <div class="field"><label>Teks Hari &amp; Tanggal Akad</label><input type="text" id="akad_display" value="Minggu, 27 Desember 2026" /></div>
           <div class="field"><label>Jam Akad</label><input type="text" id="akad_time" value="08.00 - 10.00 WIB" /></div>
           <div class="field"><label>Tempat Akad</label><input type="text" id="akad_venue" value="Masjid Agung Al-Falah" /></div>
@@ -210,12 +269,11 @@
       </div>
     </div>
 
-    <!-- 4. Foto, Musik & Amplop Digital -->
+    <!-- 5. Foto & Amplop Digital -->
     <div class="card">
-      <h2>4. Media Foto, Musik &amp; Amplop Digital</h2>
+      <h2>5. Foto &amp; Amplop Digital</h2>
       <div class="grid-2">
-        <div class="field"><label>URL Foto Sampul / Utama</label><input type="text" id="photo_cover" value="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" /></div>
-        <div class="field"><label>URL Lagu Latar (.mp3)</label><input type="text" id="music_url" value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" /></div>
+        <div class="field"><label>URL Foto Sampul</label><input type="text" id="photo_cover" value="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" /></div>
         <div class="field"><label>URL Foto Mempelai Pria</label><input type="text" id="photo_groom" value="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" /></div>
         <div class="field"><label>URL Foto Mempelai Wanita</label><input type="text" id="photo_bride" value="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" /></div>
       </div>
@@ -232,21 +290,16 @@
       <div class="btn-group">
         <button class="btn btn-primary" onclick="downloadClientJson()">⬇️ Download File JSON Klien</button>
         <button class="btn btn-secondary" onclick="copyJsonCode()">📋 Salin Isi JSON</button>
-      </div>
-      <div class="output-box" id="publish-guide">
-        <strong>Cara Mengaktifkan Link Klien di GitHub:</strong><br/>
-        1. Klik <strong>Download File JSON Klien</strong> (akan terunduh file <code><span id="file-label">andi-siti.json</span></code>).<br/>
-        2. Upload file tersebut ke folder <code>clients/</code> di repositori GitHub Anda.<br/>
-        3. Link undangan langsung aktif di: <code id="live-url-preview"></code>
+        <a class="btn btn-success" id="btn-test-live" href="#" target="_blank" style="text-decoration:none;">👁️ Tes Buka Link Undangan</a>
       </div>
     </div>
 
-    <!-- 5. Generator Massal Link Nama Tamu WhatsApp -->
+    <!-- 6. Generator Massal Link Nama Tamu WhatsApp -->
     <div class="card">
-      <h2>5. Generator Link Nama Tamu &amp; Sebar WhatsApp</h2>
+      <h2>6. Generator Link Nama Tamu &amp; Sebar WhatsApp</h2>
       <div class="field">
         <label>Masukkan Daftar Nama Tamu (1 nama per baris):</label>
-        <textarea id="guest-list-input" rows="4" placeholder="Bapak H. Ahmad Fauzi&#10;Ibu Hj. Siti Aminah &amp; Keluarga&#10;Rekan Kerja Divisi IT">Bapak H. Ahmad Fauzi
+        <textarea id="guest-list-input" rows="4">Bapak H. Ahmad Fauzi
 Ibu Hj. Siti Aminah &amp; Keluarga
 Rekan Kerja Divisi IT</textarea>
       </div>
@@ -261,27 +314,99 @@ Rekan Kerja Divisi IT</textarea>
       document.getElementById("template_id").value = urlParams.get("tpl");
     }
 
+    let selectedYoutubeId = "";
+
+    // Load saved API key if any
+    const savedKey = localStorage.getItem("yt_api_key");
+    if (savedKey) document.getElementById("yt-api-key").value = savedKey;
+
     function getBaseUrl() {
       return window.location.origin + window.location.pathname.replace("builder.html", "index.html");
     }
 
-    function updatePreviewInfo() {
+    function updateLiveTestLink() {
       const slug = document.getElementById("slug").value.trim() || "andi-siti";
       const tpl = document.getElementById("template_id").value.trim();
-      document.getElementById("file-label").textContent = `${slug}.json`;
-      document.getElementById("live-url-preview").textContent = `${getBaseUrl()}?u=${slug}&tpl=${tpl}`;
+      const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
+      document.getElementById("btn-test-live").href = `${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}`;
     }
 
-    document.getElementById("slug").addEventListener("input", updatePreviewInfo);
-    document.getElementById("template_id").addEventListener("input", updatePreviewInfo);
-    updatePreviewInfo();
+    document.getElementById("slug").addEventListener("input", updateLiveTestLink);
+    document.getElementById("template_id").addEventListener("input", updateLiveTestLink);
+    updateLiveTestLink();
+
+    function extractYoutubeId(input) {
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const match = trimmed.match(/(?:v=|\/embed\/|\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : "";
+    }
+
+    function handleDirectYtInput() {
+      const val = document.getElementById("yt-direct-url").value;
+      const id = extractYoutubeId(val);
+      if (id) selectYouTubeVideo(id, "Video YouTube Pilihan");
+    }
+
+    function selectYouTubeVideo(videoId, title) {
+      selectedYoutubeId = videoId;
+      document.getElementById("yt-direct-url").value = videoId;
+      document.getElementById("yt-selected-box").style.display = "block";
+      document.getElementById("yt-selected-title").textContent = title;
+      document.getElementById("yt-selected-id").textContent = videoId;
+      document.getElementById("yt-preview-embed").innerHTML = `
+        <iframe width="100%" height="120" src="https://www.youtube.com/embed/${videoId}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border-radius:10px;"></iframe>
+      `;
+      updateLiveTestLink();
+    }
+
+    async function searchYouTube() {
+      const query = document.getElementById("yt-search-query").value.trim();
+      const apiKey = document.getElementById("yt-api-key").value.trim();
+      if (!query) return alert("Ketik judul lagu terlebih dahulu.");
+      if (!apiKey) {
+        window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, "_blank");
+        return alert("Karena YouTube API Key kosong, pencarian dibuka di tab YouTube baru. Salin link videonya lalu tempel di kotak sebelah kanan!");
+      }
+
+      localStorage.setItem("yt_api_key", apiKey);
+      const resBox = document.getElementById("yt-results");
+      resBox.innerHTML = "<p style='color:#94a3b8;'>Mencari lagu di YouTube...</p>";
+
+      try {
+        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&q=${encodeURIComponent(query)}&key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+
+        if (data.error) {
+          resBox.innerHTML = `<p style='color:#f87171;'>Error YouTube API: ${data.error.message}</p>`;
+          return;
+        }
+
+        resBox.innerHTML = data.items.map((item) => {
+          const vid = item.id.videoId;
+          const title = item.snippet.title.replace(/'/g, "");
+          const thumb = item.snippet.thumbnails.medium.url;
+          return `
+            <div class="yt-item">
+              <img src="${thumb}" alt="${title}" />
+              <div class="yt-info">
+                <div class="yt-title">${title}</div>
+                <button class="btn-sm" style="background:#eab308; color:#0f172a; width:100%;" onclick="selectYouTubeVideo('${vid}', '${title}')">✓ Pilih Lagu Ini</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        resBox.innerHTML = "<p style='color:#f87171;'>Gagal menghubungi YouTube API.</p>";
+      }
+    }
 
     function buildJsonObject() {
-      const galleryRaw = document.getElementById("photo_gallery").value;
-      const galleryList = galleryRaw.split(",").map((s) => s.trim()).filter(Boolean);
-
+      const galleryList = document.getElementById("photo_gallery").value.split(",").map((s) => s.trim()).filter(Boolean);
       return {
         template_id: document.getElementById("template_id").value.trim(),
+        youtube_id: selectedYoutubeId,
         groom: {
           nickname: document.getElementById("groom_nick").value.trim(),
           fullname: document.getElementById("groom_full").value.trim(),
@@ -325,15 +450,13 @@ Rekan Kerja Divisi IT</textarea>
             number: document.getElementById("gift_num").value.trim(),
             holder: document.getElementById("gift_holder").value.trim()
           }
-        ],
-        music_url: document.getElementById("music_url").value.trim()
+        ]
       };
     }
 
     function downloadClientJson() {
       const slug = document.getElementById("slug").value.trim() || "klien";
-      const dataStr = JSON.stringify(buildJsonObject(), null, 2);
-      const blob = new Blob([dataStr], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(buildJsonObject(), null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `${slug}.json`;
@@ -342,7 +465,7 @@ Rekan Kerja Divisi IT</textarea>
 
     function copyJsonCode() {
       navigator.clipboard.writeText(JSON.stringify(buildJsonObject(), null, 2));
-      alert("Isi JSON berhasil disalin! Anda bisa langsung tempel ke file baru di folder clients/ GitHub.");
+      alert("Isi JSON beserta lagu YouTube berhasil disalin!");
     }
 
     function generateGuestLinks() {
@@ -350,19 +473,14 @@ Rekan Kerja Divisi IT</textarea>
       const tpl = document.getElementById("template_id").value.trim();
       const groom = document.getElementById("groom_nick").value.trim();
       const bride = document.getElementById("bride_nick").value.trim();
-      const names = document.getElementById("guest-list-input").value
-        .split("\n")
-        .map((n) => n.trim())
-        .filter(Boolean);
-
+      const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
+      const names = document.getElementById("guest-list-input").value.split("\n").map((n) => n.trim()).filter(Boolean);
       const base = getBaseUrl();
-      const container = document.getElementById("guest-links-output");
 
-      container.innerHTML = names.map((guest) => {
-        const inviteUrl = `${base}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}&to=${encodeURIComponent(guest)}`;
+      document.getElementById("guest-links-output").innerHTML = names.map((guest) => {
+        const inviteUrl = `${base}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}&to=${encodeURIComponent(guest)}`;
         const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. *${guest}*,\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami *${groom} & ${bride}*.\n\nBuka undangan digital:\n${inviteUrl}\n\nTerima kasih.`;
         const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
-
         return `
           <div class="guest-row">
             <div>
