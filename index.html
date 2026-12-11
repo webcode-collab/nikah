@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Undangan Pernikahan Digital</title>
   <link id="dynamic-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" />
-  <script src="js/theme-engine.js"></script>
   <style>
     :root {
       --bg-color: #5A1829;
@@ -59,7 +58,6 @@
       .right-panel { margin: 0; width: 495px; flex-shrink: 0; }
     }
 
-    /* ================= 10 GAYA SAMPUL & TRANSISI PEMBUKA ================= */
     .cover-screen {
       position: fixed; inset: 0; z-index: 999;
       display: flex; align-items: center; justify-content: center;
@@ -81,7 +79,6 @@
 
     .cov-inner { position: relative; z-index: 2; max-width: 400px; width: 100%; }
 
-    /* Variasi Wadah Sampul */
     .cov-royal-arch {
       color: #fff; padding: 56px 24px 32px;
       border: 2px solid var(--accent-color); border-radius: 210px 210px 18px 18px;
@@ -116,7 +113,6 @@
     .cov-envelope-seal {
       background: var(--surface-color); color: var(--text-color); padding: 36px 24px;
       border: 2px solid var(--accent-color);
-      background-image: linear-gradient(135deg, rgba(183,110,121,0.08) 25%, transparent 25%);
     }
 
     .btn-open {
@@ -125,7 +121,6 @@
       font-size: 0.92rem; cursor: pointer; animation: pulseGlow 2.4s infinite; margin-top: 12px;
     }
 
-    /* ================= 10 GEOMETRI BINGKAI FOTO & KARTU ================= */
     .hero-frame {
       width: 220px; height: 280px; margin: 0 auto 20px; overflow: hidden;
       border: 3px solid var(--accent-color); box-shadow: 0 14px 32px rgba(0,0,0,0.18);
@@ -143,7 +138,6 @@
     body.frame-shield-crest .hero-frame { clip-path: polygon(0 0, 100% 0, 100% 76%, 50% 100%, 0 76%); border: none; }
     body.frame-soft-squircle .hero-frame { border-radius: 38px; }
 
-    /* Bingkai Foto Mempelai Mengikuti Geometri Tema */
     .couple-photo { width: 120px; height: 120px; object-fit: cover; border: 3px solid var(--accent-color); margin-bottom: 12px; animation: floatSlow 5s ease-in-out infinite; }
     body.frame-circle-halo .couple-photo, body.frame-arch-dome .couple-photo { border-radius: 50%; }
     body.frame-double-heritage .couple-photo { border-radius: 10px; border: 4px double var(--accent-color); }
@@ -155,7 +149,6 @@
     body.frame-shield-crest .couple-photo { clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%); border: none; }
     body.frame-soft-squircle .couple-photo { border-radius: 28px; }
 
-    /* Kartu Acara & Mempelai Mengikuti Geometri Tema */
     .couple-card, .event-card {
       background: rgba(128,128,128,0.05);
       border: 1px solid var(--accent-color);
@@ -270,6 +263,128 @@
   <button class="music-btn" id="music-btn" onclick="toggleMusic()" title="Musik Latar">🎵</button>
 
   <script>
+    /* ================= MESIN TEMA MANDIRI (5.000 KOMBINASI) ================= */
+    const PALETTES = [
+      { name: "Burgundy Rose", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#B76E79", text: "#2D141B" },
+      { name: "Royal Midnight Gold", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
+      { name: "Javanese Sogan", bg: "#2A180D", surface: "#FBF6EE", primary: "#6B3A1E", accent: "#C59B5F", text: "#2C1810" },
+      { name: "Sage Botanical", bg: "#2E4034", surface: "#F7FAF7", primary: "#3E5646", accent: "#88A692", text: "#1E2A22" },
+      { name: "Monochrome Editorial", bg: "#111111", surface: "#FFFFFF", primary: "#1A1A1A", accent: "#737373", text: "#171717" },
+      { name: "Emerald Velvet", bg: "#08291E", surface: "#0E382A", primary: "#D4AF37", accent: "#A3D9C5", text: "#F4FBF8" },
+      { name: "Dusty Blue Mist", bg: "#274156", surface: "#F5F9FC", primary: "#3B6282", accent: "#8DB4D2", text: "#1B2E3C" },
+      { name: "Terracotta Sunset", bg: "#6E2C1B", surface: "#FFF9F5", primary: "#A8442A", accent: "#E08E79", text: "#38160E" },
+      { name: "Champagne Ivory", bg: "#4A4238", surface: "#FCFBF7", primary: "#8C7853", accent: "#C9B99A", text: "#2C2720" },
+      { name: "Lavender Dream", bg: "#3E2C54", surface: "#FAF7FC", primary: "#634685", accent: "#B49FCC", text: "#261A33" },
+      { name: "Maroon Keraton", bg: "#380B12", surface: "#FFFBF5", primary: "#7D1524", accent: "#D4AF37", text: "#2B0B10" },
+      { name: "Olive Tuscan", bg: "#3B4227", surface: "#F9FAF2", primary: "#5D693D", accent: "#A4B07E", text: "#232817" },
+      { name: "Blush Peach", bg: "#6B3832", surface: "#FFF9F8", primary: "#B5655B", accent: "#E8B4AD", text: "#3B1E1B" },
+      { name: "Teal Ocean Glass", bg: "#123C42", surface: "#F4FAFB", primary: "#1E6670", accent: "#6DB8C2", text: "#0E2D32" },
+      { name: "Obsidian Rose Gold", bg: "#141214", surface: "#1E1A1D", primary: "#E09F95", accent: "#F2C6BE", text: "#FAF5F5" },
+      { name: "Minang Crimson", bg: "#450A0A", surface: "#FFFDF7", primary: "#991B1B", accent: "#EAB308", text: "#290808" },
+      { name: "Sapphire Silver", bg: "#102142", surface: "#F6F8FC", primary: "#1E3F7D", accent: "#8FA8D6", text: "#0D1A33" },
+      { name: "Violet Aurora", bg: "#1E1035", surface: "#130A24", primary: "#C084FC", accent: "#F0ABFC", text: "#FAF5FF" },
+      { name: "Sundanese Emerald", bg: "#163828", surface: "#F7FBF8", primary: "#256346", accent: "#C9A24B", text: "#0F261B" },
+      { name: "Bronze Luxury", bg: "#2B1E16", surface: "#FAF6F2", primary: "#7A5238", accent: "#C99E7D", text: "#1F150F" }
+    ];
+
+    const FONTS = [
+      { title: "Great Vibes", body: "Playfair Display" },
+      { title: "Cinzel", body: "Plus Jakarta Sans" },
+      { title: "Alex Brush", body: "Lora" },
+      { title: "Cormorant Garamond", body: "Crimson Text" },
+      { title: "Sacramento", body: "Montserrat" },
+      { title: "Pinyon Script", body: "EB Garamond" },
+      { title: "Italiana", body: "DM Sans" },
+      { title: "Bodoni Moda", body: "Source Serif 4" }
+    ];
+
+    const COVER_STYLES = [
+      { id: "oval-monogram", exit: "slide-up" },
+      { id: "royal-arch", exit: "zoom-blur" },
+      { id: "double-ukir", exit: "book-flip" },
+      { id: "editorial-split", exit: "slide-left" },
+      { id: "leaf-asymmetric", exit: "curtain-drop" },
+      { id: "glass-floating", exit: "shrink-blur" },
+      { id: "octagon-crest", exit: "rotate-zoom" },
+      { id: "polaroid-tilt", exit: "slide-up" },
+      { id: "ring-halo", exit: "zoom-blur" },
+      { id: "envelope-seal", exit: "book-flip" }
+    ];
+
+    const FRAME_SHAPES = [
+      { id: "circle-halo", label: "Lingkaran Halo" },
+      { id: "arch-dome", label: "Kubah Melengkung" },
+      { id: "double-heritage", label: "Ukir Ganda Klasik" },
+      { id: "sharp-editorial", label: "Kotak Tajam Editorial" },
+      { id: "organic-petal", label: "Kelopak Asimetris" },
+      { id: "octagon-cut", label: "Potongan Segi Delapan" },
+      { id: "pill-capsule", label: "Kapsul Tinggi" },
+      { id: "offset-shadow", label: "Bayangan Berlapis" },
+      { id: "shield-crest", label: "Perisai Bangsawan" },
+      { id: "soft-squircle", label: "Squircle Modern" }
+    ];
+
+    const ORNAMENTS = ["floral-vine", "batik-kawung", "art-deco", "islamic-star", "botanical-twig"];
+    const PARTICLES = ["petals", "sparkles", "bokeh", "leaves", "diamonds"];
+    const SECTION_FLOWS = [
+      ["hero", "quote", "couple", "story", "countdown", "events", "turut", "gallery", "video", "gift", "rsvp"],
+      ["hero", "countdown", "couple", "events", "quote", "gallery", "story", "turut", "video", "gift", "rsvp"],
+      ["hero", "couple", "gallery", "story", "events", "countdown", "quote", "turut", "gift", "rsvp"],
+      ["hero", "quote", "story", "couple", "gallery", "events", "countdown", "video", "gift", "rsvp"],
+      ["hero", "events", "countdown", "couple", "quote", "turut", "gallery", "story", "gift", "rsvp"],
+      ["hero", "couple", "quote", "countdown", "events", "gallery", "video", "story", "gift", "rsvp"]
+    ];
+
+    function hashNum(n, seed) {
+      let x = (n * 2654435761 + seed * 1013904223) >>> 0;
+      x ^= x >>> 16;
+      x = Math.imul(x, 2246822507) >>> 0;
+      x ^= x >>> 13;
+      return x >>> 0;
+    }
+
+    function resolveTheme(idStr) {
+      const match = String(idStr || "1").match(/(\d+)/);
+      const safeNum = Math.max(1, Math.min(5000, parseInt(match ? match[1] : "1", 10) || 1));
+      const pal = PALETTES[hashNum(safeNum, 1) % PALETTES.length];
+      const fnt = FONTS[hashNum(safeNum, 2) % FONTS.length];
+      const cov = COVER_STYLES[hashNum(safeNum, 3) % COVER_STYLES.length];
+      const frm = FRAME_SHAPES[hashNum(safeNum, 4) % FRAME_SHAPES.length];
+      const orn = ORNAMENTS[hashNum(safeNum, 5) % ORNAMENTS.length];
+      const prt = PARTICLES[hashNum(safeNum, 6) % PARTICLES.length];
+      const flw = SECTION_FLOWS[hashNum(safeNum, 7) % SECTION_FLOWS.length];
+      const coupleGrid = (hashNum(safeNum, 8) % 3 === 0) ? "side-by-side" : "stacked";
+      const galleryMode = ["featured-top", "masonry", "grid-2", "editorial-strip"][hashNum(safeNum, 9) % 4];
+      const numStr = String(safeNum).padStart(4, "0");
+
+      return {
+        name: `${pal.name} #${numStr}`,
+        cover: cov,
+        frame: frm,
+        ornament: orn,
+        particle: prt,
+        coupleGrid: coupleGrid,
+        galleryMode: galleryMode,
+        sectionsOrder: flw,
+        colors: pal,
+        fonts: fnt
+      };
+    }
+
+    function renderOrnamentSvg(ornId, primary, accent) {
+      if (ornId === "batik-kawung") {
+        return `<svg width="160" height="26" viewBox="0 0 160 26"><circle cx="80" cy="13" r="8" fill="none" stroke="${primary}" stroke-width="1.5"/><circle cx="72" cy="13" r="4" fill="${accent}" opacity="0.6"/><circle cx="88" cy="13" r="4" fill="${accent}" opacity="0.6"/><line x1="10" y1="13" x2="62" y2="13" stroke="${accent}"/><line x1="98" y1="13" x2="150" y2="13" stroke="${accent}"/></svg>`;
+      }
+      if (ornId === "art-deco") {
+        return `<svg width="180" height="24" viewBox="0 0 180 24"><polygon points="90,2 100,12 90,22 80,12" fill="none" stroke="${primary}" stroke-width="1.5"/><line x1="10" y1="10" x2="74" y2="10" stroke="${accent}"/><line x1="25" y1="14" x2="74" y2="14" stroke="${primary}"/><line x1="106" y1="10" x2="170" y2="10" stroke="${accent}"/><line x1="106" y1="14" x2="155" y2="14" stroke="${primary}"/></svg>`;
+      }
+      if (ornId === "islamic-star") {
+        return `<svg width="160" height="26" viewBox="0 0 160 26"><rect x="73" y="6" width="14" height="14" fill="none" stroke="${primary}" stroke-width="1.5"/><rect x="73" y="6" width="14" height="14" transform="rotate(45 80 13)" fill="none" stroke="${accent}" stroke-width="1.5"/><line x1="15" y1="13" x2="65" y2="13" stroke="${accent}"/><line x1="95" y1="13" x2="145" y2="13" stroke="${accent}"/></svg>`;
+      }
+      return `<svg width="160" height="24" viewBox="0 0 160 24"><path d="M15 12 C45 2, 65 22, 80 12 C95 2, 115 22, 145 12" stroke="${accent}" fill="none" stroke-width="1.5"/><circle cx="80" cy="12" r="4" fill="${primary}"/></svg>`;
+    }
+
+    /* ================= LOGIKA UNDANGAN ================= */
     const params = new URLSearchParams(window.location.search);
     const clientSlug = params.get("u");
     const overrideTpl = params.get("tpl");
@@ -420,7 +535,7 @@
       }
 
       const chosenTplId = overrideTpl || dataRes.template_id || "design-0001";
-      const tpl = ThemeEngine.getThemeById(chosenTplId);
+      const tpl = resolveTheme(chosenTplId);
 
       const root = document.documentElement;
       root.style.setProperty("--bg-color", tpl.colors.bg);
@@ -446,7 +561,6 @@
       document.getElementById("left-names").textContent = pairTitle;
       document.getElementById("left-panel").style.backgroundImage = `url('${coverImg}')`;
 
-      // RENDER SAMPUL BERDASARKAN COVER DNA
       const coverEl = document.getElementById("cover-screen");
       const covId = tpl.cover.id;
 
@@ -491,7 +605,7 @@
         `;
       }
 
-      const ornSvg = ThemeEngine.renderOrnamentSvg(tpl.ornament.id, tpl.colors.primary, tpl.colors.accent);
+      const ornSvg = renderOrnamentSvg(tpl.ornament, tpl.colors.primary, tpl.colors.accent);
       const dividerHtml = `<div class="ornament-divider">${ornSvg}</div>`;
 
       const eventDate = (dataRes.events && dataRes.events[0]) ? dataRes.events[0].date : "2026-12-27";
