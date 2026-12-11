@@ -1,18 +1,35 @@
 {
-  "template_id": "maroon-gold-floral-corner-0001",
+  "template_id": "royal-arch-luxury-navy-champagne-0001",
   "groom": {
-    "nickname": "Andi",
-    "fullname": "Andi Pratama, S.Kom.",
+    "nickname": "Mamang",
+    "fullname": "Mamang Suryana, S.Kom.",
     "parents": "Putra pertama dari Bapak H. Sudirman & Ibu Hj. Aminah",
-    "instagram": "@andipratama"
+    "instagram": "@mamangsuryana"
   },
   "bride": {
-    "nickname": "Siti",
-    "fullname": "Siti Rahmawati, S.Pd.",
+    "nickname": "Yuni",
+    "fullname": "Yuni Kartika, S.Pd.",
     "parents": "Putri kedua dari Bapak Drs. Ahmad Fauzi & Ibu Nurhayati",
-    "instagram": "@sitirahmawati"
+    "instagram": "@yunikartika"
   },
-  "quote": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya. (QS. Ar-Rum: 21)",
+  "quote": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)",
+  "love_story": [
+    {
+      "year": "2022",
+      "title": "Pertama Bertemu",
+      "desc": "Pertemuan pertama kami berawal dari kegiatan seminar teknologi di kampus yang mempertemukan dua langkah menuju satu tujuan."
+    },
+    {
+      "year": "2024",
+      "title": "Menjalin Komitmen",
+      "desc": "Setelah saling mengenal karakter dan keluarga masing-masing, kami memantapkan hati untuk melangkah ke jenjang yang lebih serius."
+    },
+    {
+      "year": "2026",
+      "title": "Lamaran & Menuju Halal",
+      "desc": "Atas restu kedua orang tua, kami melangsungkan khitbah dan insyaAllah menyempurnakan separuh agama di hari pernikahan kami."
+    }
+  ],
   "events": [
     {
       "title": "Akad Nikah",
@@ -31,7 +48,22 @@
       "venue": "Grand Ballroom Hotel Nusantara",
       "address": "Jl. Jenderal Sudirman Kav. 12",
       "maps_url": "https://maps.google.com/?q=-6.200000,106.816666"
+    },
+    {
+      "title": "Ngunduh Mantu",
+      "date": "2026-12-29",
+      "date_display": "Selasa, 29 Desember 2026",
+      "time": "10.00 - 14.00 WIB",
+      "venue": "Kediaman Mempelai Pria",
+      "address": "Jl. Melati Indah Blok C No. 8",
+      "maps_url": "https://maps.google.com/?q=-6.200000,106.816666"
     }
+  ],
+  "turut_mengundang": [
+    "Keluarga Besar Bpk. H. Sulaiman (Pontianak)",
+    "Keluarga Besar Bpk. Drs. H. Rahmat Hidayat (Sambas)",
+    "Rekan Guru & Staf SMKN 1 Semparuk",
+    "Ikatan Alumni Informatika"
   ],
   "photos": {
     "cover": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
@@ -41,20 +73,23 @@
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80",
       "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80",
       "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80"
+      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80"
     ]
   },
   "gifts": [
     {
       "bank": "Bank BCA",
       "number": "1234567890",
-      "holder": "Andi Pratama"
+      "holder": "Mamang Suryana"
     },
     {
       "bank": "Bank Mandiri",
       "number": "0987654321",
-      "holder": "Siti Rahmawati"
+      "holder": "Yuni Kartika"
     }
   ],
-  "music_url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+  "shipping_address": "Jl. Melati Indah Blok C No. 8, Kec. Semparuk, Kab. Sambas (Penerima: Mamang / Yuni - 081234567890)",
+  "youtube_id": "rtOvBOTyX00"
 }
