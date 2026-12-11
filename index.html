@@ -27,20 +27,20 @@
     /* ================= KEYFRAMES FOTO & EFEK ================= */
     @keyframes pKenBurns {
       0% { transform: scale(1) translate(0, 0); }
-      50% { transform: scale(1.11) translate(-1.8%, -1.2%); }
+      50% { transform: scale(1.12) translate(-2%, -1.5%); }
       100% { transform: scale(1) translate(0, 0); }
     }
     @keyframes pBreath {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
+      50% { transform: scale(1.07); }
     }
     @keyframes pSway {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(1.2deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
     }
     @keyframes pTiltGlide {
       0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-6px) scale(1.03); }
+      50% { transform: translateY(-7px) scale(1.04); }
     }
     @keyframes spinRing { 100% { transform: rotate(360deg); } }
     @keyframes pulseGlow {
@@ -51,9 +51,32 @@
       0% { transform: translateX(-140%) skewX(-20deg); }
       100% { transform: translateX(240%) skewX(-20deg); }
     }
-    @keyframes sectionAutoIn {
-      0% { opacity: 0; transform: translateY(28px) scale(0.97); filter: blur(4px); }
+
+    /* 6 TRANSISI ANTAR-SECTION YANG KONTRAS PER TEMA */
+    @keyframes stRiseCurve {
+      0% { opacity: 0; transform: translateY(45px) scale(0.94); filter: blur(6px); }
       100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes stSlideX {
+      0% { opacity: 0; transform: translateX(85px) skewX(-3deg); }
+      100% { opacity: 1; transform: translateX(0) skewX(0); }
+    }
+    @keyframes stZoomFade {
+      0% { opacity: 0; transform: scale(1.22); filter: blur(10px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+    @keyframes stFlip3D {
+      0% { opacity: 0; transform: perspective(1000px) rotateY(-38deg) translateX(40px); }
+      100% { opacity: 1; transform: perspective(1000px) rotateY(0deg) translateX(0); }
+    }
+    @keyframes stWipeReveal {
+      0% { opacity: 0; clip-path: inset(25% 0 25% 0); transform: scale(0.95); }
+      100% { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
+    }
+    @keyframes stDropBounce {
+      0% { opacity: 0; transform: translateY(-55px) scale(0.96); }
+      70% { opacity: 1; transform: translateY(6px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     body.p-kenburns .hero-frame img,
@@ -102,60 +125,16 @@
 
     /* ================= 10 VARIASI FRAME UTAMA HALAMAN UNDANGAN ================= */
     .invitation-page-frame { position: relative; margin: 12px; min-height: calc(100vh - 24px); }
-
-    body.frame-double-heritage .invitation-page-frame {
-      border: 4px double var(--accent-color); outline: 1.5px solid var(--primary-color); outline-offset: 4px;
-    }
-    body.frame-double-heritage .invitation-page-frame::before,
-    body.frame-double-heritage .invitation-page-frame::after {
-      content: "❖"; position: fixed; font-size: 1.25rem; color: var(--primary-color); z-index: 20; pointer-events: none;
-    }
-    body.frame-double-heritage .invitation-page-frame::before { top: 44px; right: 18px; }
-    body.frame-double-heritage .invitation-page-frame::after { bottom: 72px; right: 18px; }
-
-    body.frame-arch-dome .invitation-page-frame {
-      border: 2.5px solid var(--accent-color); border-radius: 230px 230px 24px 24px; padding-top: 28px;
-      box-shadow: inset 0 0 0 6px var(--surface-color), inset 0 0 0 7.5px var(--primary-color);
-    }
-    body.frame-circle-halo .invitation-page-frame {
-      border: 2px solid var(--accent-color); border-radius: 36px;
-      box-shadow: 0 0 0 5px var(--surface-color), 0 0 0 6.5px var(--accent-color);
-    }
-    body.frame-sharp-editorial .invitation-page-frame {
-      margin: 14px; border-left: 5px solid var(--primary-color); border-right: 1px solid var(--accent-color);
-      border-top: 1px solid var(--accent-color); border-bottom: 5px solid var(--primary-color);
-    }
-    body.frame-organic-petal .invitation-page-frame {
-      border: 2.5px solid var(--primary-color); border-radius: 75px 14px 75px 14px;
-      box-shadow: inset 0 0 24px rgba(183, 110, 121, 0.14);
-    }
-    body.frame-octagon-cut .invitation-page-frame {
-      border: 3px solid var(--accent-color);
-      background-image:
-        linear-gradient(135deg, var(--primary-color) 14px, transparent 14px),
-        linear-gradient(225deg, var(--primary-color) 14px, transparent 14px),
-        linear-gradient(315deg, var(--primary-color) 14px, transparent 14px),
-        linear-gradient(45deg, var(--primary-color) 14px, transparent 14px);
-      background-position: top left, top right, bottom right, bottom left;
-      background-size: 28px 28px; background-repeat: no-repeat;
-    }
-    body.frame-pill-capsule .invitation-page-frame {
-      border-left: 4px double var(--primary-color); border-right: 4px double var(--primary-color);
-      border-top: 2px solid var(--accent-color); border-bottom: 2px solid var(--accent-color);
-      border-radius: 90px 90px 30px 30px; padding-top: 18px;
-    }
-    body.frame-offset-shadow .invitation-page-frame {
-      margin: 14px 18px 18px 12px; border: 2px solid var(--primary-color); border-radius: 16px;
-      box-shadow: 7px 7px 0 var(--accent-color);
-    }
-    body.frame-shield-crest .invitation-page-frame {
-      border: 2px solid var(--accent-color); border-top: 8px solid var(--primary-color);
-      border-bottom: 8px solid var(--primary-color); border-radius: 12px 12px 48px 48px;
-    }
-    body.frame-soft-squircle .invitation-page-frame {
-      border: 2px solid rgba(183, 110, 121, 0.45); border-radius: 42px;
-      box-shadow: inset 0 0 0 8px rgba(128, 128, 128, 0.04);
-    }
+    body.frame-double-heritage .invitation-page-frame { border: 4px double var(--accent-color); outline: 1.5px solid var(--primary-color); outline-offset: 4px; }
+    body.frame-arch-dome .invitation-page-frame { border: 2.5px solid var(--accent-color); border-radius: 230px 230px 24px 24px; padding-top: 28px; box-shadow: inset 0 0 0 6px var(--surface-color), inset 0 0 0 7.5px var(--primary-color); }
+    body.frame-circle-halo .invitation-page-frame { border: 2px solid var(--accent-color); border-radius: 36px; box-shadow: 0 0 0 5px var(--surface-color), 0 0 0 6.5px var(--accent-color); }
+    body.frame-sharp-editorial .invitation-page-frame { margin: 14px; border-left: 5px solid var(--primary-color); border-right: 1px solid var(--accent-color); border-top: 1px solid var(--accent-color); border-bottom: 5px solid var(--primary-color); }
+    body.frame-organic-petal .invitation-page-frame { border: 2.5px solid var(--primary-color); border-radius: 75px 14px 75px 14px; box-shadow: inset 0 0 24px rgba(183, 110, 121, 0.14); }
+    body.frame-octagon-cut .invitation-page-frame { border: 3px solid var(--accent-color); }
+    body.frame-pill-capsule .invitation-page-frame { border-left: 4px double var(--primary-color); border-right: 4px double var(--primary-color); border-top: 2px solid var(--accent-color); border-bottom: 2px solid var(--accent-color); border-radius: 90px 90px 30px 30px; padding-top: 18px; }
+    body.frame-offset-shadow .invitation-page-frame { margin: 14px 18px 18px 12px; border: 2px solid var(--primary-color); border-radius: 16px; box-shadow: 7px 7px 0 var(--accent-color); }
+    body.frame-shield-crest .invitation-page-frame { border: 2px solid var(--accent-color); border-top: 8px solid var(--primary-color); border-bottom: 8px solid var(--primary-color); border-radius: 12px 12px 48px 48px; }
+    body.frame-soft-squircle .invitation-page-frame { border: 2px solid rgba(183, 110, 121, 0.45); border-radius: 42px; }
 
     /* ================= TRANSISI PEMBUKA COVER ================= */
     .cover-screen {
@@ -219,7 +198,7 @@
       animation: shimmerSweep 3.2s infinite;
     }
 
-    /* ================= AUTO PLAY PER SECTION ================= */
+    /* ================= AUTO PLAY PER SECTION + 6 TRANSISI ================= */
     .section-stage {
       display: none;
       padding: 44px 20px;
@@ -231,7 +210,46 @@
     }
     .section-stage.autoplay-current {
       display: flex;
-      animation: sectionAutoIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: stRiseCurve 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    body.st-slide-x .section-stage.autoplay-current { animation: stSlideX 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    body.st-zoom-fade .section-stage.autoplay-current { animation: stZoomFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    body.st-flip-3d .section-stage.autoplay-current { animation: stFlip3D 0.88s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    body.st-wipe-reveal .section-stage.autoplay-current { animation: stWipeReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    body.st-drop-bounce .section-stage.autoplay-current { animation: stDropBounce 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* ================= 6 ARSITEKTUR LAYOUT BERBEDA ================= */
+    /* Arch 1: Editorial Magazine (Rata Kiri, Garis Tegas, Foto Full-Bleed) */
+    body.arch-editorial .section-stage { text-align: left; padding: 36px 22px; }
+    body.arch-editorial .section-title { font-size: 2.35rem; letter-spacing: 1px; text-transform: uppercase; border-bottom: 2px solid var(--primary-color); padding-bottom: 8px; }
+    body.arch-editorial .hero-frame { width: 100%; height: 270px; border-radius: 0; border: none; border-bottom: 5px solid var(--primary-color); }
+    body.arch-editorial .couple-card, body.arch-editorial .event-card { border-radius: 0; border: none; border-left: 4px solid var(--primary-color); background: rgba(128,128,128,0.06); }
+
+    /* Arch 2: Royal Poster Full-Bleed Hero */
+    body.arch-poster .hero-poster-wrap { position: relative; border-radius: 22px; overflow: hidden; height: 420px; border: 2px solid var(--accent-color); box-shadow: 0 18px 38px rgba(0,0,0,0.28); }
+    body.arch-poster .hero-poster-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    body.arch-poster .hero-poster-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.15) 60%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 18px; color: #fff; }
+    body.arch-poster .hero-poster-overlay .section-title { color: #fff; margin-bottom: 6px; }
+
+    /* Arch 3: Horizontal Split Couple (Mempelai Berdampingan & Foto Kotak Tinggi) */
+    body.arch-split-duo .couple-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    body.arch-split-duo .couple-split-card { background: rgba(128,128,128,0.06); border: 1px solid var(--accent-color); border-radius: 18px; overflow: hidden; text-align: center; padding-bottom: 14px; }
+    body.arch-split-duo .couple-split-card img { width: 100%; height: 185px; object-fit: cover; display: block; margin-bottom: 10px; }
+
+    /* Arch 4: Monogram Crest & Minimalist Pill */
+    body.arch-monogram .monogram-badge { width: 88px; height: 88px; margin: 0 auto 14px; border-radius: 50%; border: 2px solid var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; color: var(--primary-color); background: rgba(128,128,128,0.05); }
+    body.arch-monogram .event-card { border-radius: 36px; border: 2px dashed var(--accent-color); }
+
+    /* Arch 5: Classic Kutipan & Card Berlapis */
+    body.arch-layered .quote-box-fancy { padding: 26px 20px; border-top: 3px double var(--primary-color); border-bottom: 3px double var(--primary-color); background: rgba(128,128,128,0.04); position: relative; }
+    body.arch-layered .event-card { box-shadow: 8px 8px 0 var(--accent-color); border-radius: 14px; }
+
+    /* Arch 6: Glass Floating Modern */
+    body.arch-glass .couple-card, body.arch-glass .event-card, body.arch-glass .timeline-item {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(183, 110, 121, 0.42);
+      border-radius: 24px;
     }
 
     /* ================= 10 BINGKAI FOTO & KARTU ================= */
@@ -279,12 +297,6 @@
     body.frame-shield-crest .couple-card, body.frame-shield-crest .event-card { border-radius: 8px 8px 34px 34px; border-top: 3px solid var(--primary-color); }
     body.frame-soft-squircle .couple-card, body.frame-soft-squircle .event-card { border-radius: 24px; }
 
-    .couple-wrapper.side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
-    .couple-wrapper.side-by-side .ampersand { display: none; }
-    .couple-wrapper.side-by-side .couple-card { padding: 14px 8px; text-align: center; }
-    .couple-wrapper.side-by-side .couple-photo { width: 88px; height: 88px; }
-    .couple-wrapper.side-by-side .couple-name { font-size: 1.55rem; }
-
     .ornament-divider { margin-top: 24px; display: flex; justify-content: center; opacity: 0.92; }
     .section-tag { font-size: 0.74rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent-color); font-weight: 600; margin-bottom: 6px; display: block; }
     .section-title { font-family: var(--font-title); font-size: 2.6rem; color: var(--primary-color); font-weight: 400; margin-bottom: 16px; line-height: 1.2; }
@@ -325,7 +337,6 @@
     .wish-badge { display: inline-block; font-size: 0.68rem; padding: 2px 8px; border-radius: 999px; background: var(--primary-color); color: #fff; margin-left: 6px; }
     .gift-card { padding: 16px; border-radius: 14px; border: 1px dashed var(--accent-color); margin-bottom: 12px; background: rgba(128,128,128,0.04); }
 
-    /* ================= BAR KONTROL AUTO PLAY PER SECTION ================= */
     .bottom-nav {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 880;
       display: flex; align-items: center; gap: 4px;
@@ -346,14 +357,15 @@
     body.is-preview-mode .tpl-badge { display: inline-block; position: fixed; top: 12px; left: 12px; z-index: 800; background: rgba(0,0,0,0.78); color: #fff; padding: 6px 12px; border-radius: 999px; font-size: 0.72rem; text-decoration: none; }
     #yt-audio-container { position: fixed; width: 1px; height: 1px; opacity: 0.01; pointer-events: none; bottom: 0; left: 0; }
 
-    /* ================= 5 GAYA ANIMASI ELEMEN PER TEMA ================= */
+    /* ================= 6 GAYA ANIMASI ELEMEN PER TEMA ================= */
     .anim-el { opacity: 0; transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
-    body.anim-float-glide .anim-el { transform: translateY(32px); filter: blur(4px); }
-    body.anim-spring-side .anim-el:nth-child(odd) { transform: translateX(-40px); }
-    body.anim-spring-side .anim-el:nth-child(even) { transform: translateX(40px); }
-    body.anim-card-3d .anim-el { transform: perspective(900px) rotateX(24deg) translateY(24px); }
-    body.anim-zoom-pop .anim-el { transform: scale(0.84); transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
-    body.anim-editorial-wipe .anim-el { transform: translateY(20px) scaleX(0.95); }
+    body.anim-float-glide .anim-el { transform: translateY(36px); filter: blur(4px); }
+    body.anim-spring-side .anim-el:nth-child(odd) { transform: translateX(-52px); }
+    body.anim-spring-side .anim-el:nth-child(even) { transform: translateX(52px); }
+    body.anim-card-3d .anim-el { transform: perspective(900px) rotateX(28deg) translateY(28px); }
+    body.anim-zoom-pop .anim-el { transform: scale(0.8); transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    body.anim-editorial-wipe .anim-el { transform: translateY(24px) scaleX(0.92); }
+    body.anim-rotate-in .anim-el { transform: rotate(-4deg) translateY(26px) scale(0.94); }
 
     .delay-1 { transition-delay: 0.08s; }
     .delay-2 { transition-delay: 0.18s; }
@@ -380,7 +392,7 @@
     <div class="left-panel">
       <div class="left-bg-img" id="left-panel"></div>
       <div class="left-caption">
-        <p>Undangan Pernikahan</p>
+        <p id="left-subtitle">Undangan Pernikahan</p>
         <h1 id="left-names">Mempelai</h1>
       </div>
     </div>
@@ -389,7 +401,6 @@
     </main>
   </div>
 
-  <!-- Kontrol Auto Play Per Section -->
   <nav class="bottom-nav">
     <button type="button" onclick="stepSection(-1)" title="Section Sebelumnya">◀ Prev</button>
     <button type="button" class="is-playing" id="btn-autoplay-toggle" onclick="toggleAutoPlay()">⏸ Pause Auto</button>
@@ -460,12 +471,179 @@
       { id: "soft-squircle", label: "Frame Squircle Modern" }
     ];
 
-    const ANIM_STYLES = [
-      { cls: "anim-float-glide", label: "Float Glide" },
-      { cls: "anim-spring-side", label: "Spring Side" },
-      { cls: "anim-card-3d", label: "3D Flip" },
-      { cls: "anim-zoom-pop", label: "Zoom Pop" },
-      { cls: "anim-editorial-wipe", label: "Editorial Wipe" }
+    const LAYOUT_ARCHS = ["arch-editorial", "arch-poster", "arch-split-duo", "arch-monogram", "arch-layered", "arch-glass"];
+    const ANIM_STYLES = ["anim-float-glide", "anim-spring-side", "anim-card-3d", "anim-zoom-pop", "anim-editorial-wipe", "anim-rotate-in"];
+    const STAGE_TRANSITIONS = ["st-rise-curve", "st-slide-x", "st-zoom-fade", "st-flip-3d", "st-wipe-reveal", "st-drop-bounce"];
+
+    const COPY_THEMES = [
+      {
+        coverSub: "The Wedding Of",
+        heroTag: "Walimatul Ursy",
+        quoteTag: "Firman Allah SWT",
+        coupleTag: "Mempelai",
+        coupleGreet: "Assalamu'alaikum Wr. Wb.",
+        coupleIntro: "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:",
+        storyTag: "Perjalanan Cinta",
+        storyTitle: "Kisah Cinta Kami",
+        countTag: "Menuju Hari Bahagia",
+        countTitle: "Hitung Mundur Acara",
+        eventTag: "Rangkaian Acara",
+        eventTitle: "Waktu & Lokasi",
+        turutTag: "Kehormatan Kami",
+        turutTitle: "Turut Mengundang",
+        galTag: "Momen Bahagia",
+        galTitle: "Galeri Prewedding",
+        vidTag: "Cuplikan Momen",
+        vidTitle: "Video Prewedding",
+        giftTag: "Tanda Kasih",
+        giftTitle: "Amplop Digital & Kado",
+        rsvpTag: "Konfirmasi & Doa",
+        rsvpTitle: "Buku Tamu & RSVP",
+        closingText: "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu."
+      },
+      {
+        coverSub: "Save The Date",
+        heroTag: "The Celebration of Love",
+        quoteTag: "Sacred Vows",
+        coupleTag: "The Bride & Groom",
+        coupleGreet: "Together With Their Families",
+        coupleIntro: "Request the honor of your presence at the marriage celebration of their beloved children:",
+        storyTag: "Our Chapter",
+        storyTitle: "How We Met",
+        countTag: "Counting Every Second",
+        countTitle: "Until We Say I Do",
+        eventTag: "Wedding Itinerary",
+        eventTitle: "Ceremony & Reception",
+        turutTag: "With Love From",
+        turutTitle: "Hosted By",
+        galTag: "Captured Memories",
+        galTitle: "Pre-Wedding Portraits",
+        vidTag: "Motion Film",
+        vidTitle: "Our Love Teaser",
+        giftTag: "Wedding Registry",
+        giftTitle: "Digital Gift & Token",
+        rsvpTag: "Kindly Respond",
+        rsvpTitle: "Wishes & Attendance",
+        closingText: "Your presence and warm blessings are the greatest gifts as we begin our forever together."
+      },
+      {
+        coverSub: "Pawiwahan Ageng",
+        heroTag: "Serat Ulem",
+        quoteTag: "Piwulang Luhur",
+        coupleTag: "Calon Temanten",
+        coupleGreet: "Sugeng Rawuh",
+        coupleIntro: "Kanthi nyuwun berkah saha ridho Gusti Ingkang Maha Agung, keparenga kami ngaturi rawuh ing pawiwahan putra-putri kami:",
+        storyTag: "Lampahing Tresna",
+        storyTitle: "Cariyos Katresnan",
+        countTag: "Ngantu Dinten Mulya",
+        countTitle: "Etangan Wekdal",
+        eventTag: "Adicara Pawiwahan",
+        eventTitle: "Wekdal & Papan",
+        turutTag: "Ingkang Ngaturi",
+        turutTitle: "Ndherek Mangayubagya",
+        galTag: "Kenangan Endah",
+        galTitle: "Foto Temanten",
+        vidTag: "Video Kenangan",
+        vidTitle: "Cuplikan Pawiwahan",
+        giftTag: "Tandha Tresna",
+        giftTitle: "Amplop Digital & Kado",
+        rsvpTag: "Serat Pangestu",
+        rsvpTitle: "Donga & Konfirmasi",
+        closingText: "Awit rawuh saha donga pangestu panjenengan sedaya, kami ngaturaken agunging panuwun."
+      },
+      {
+        coverSub: "Baralek Gadang",
+        heroTag: "Undangan Pernikahan",
+        quoteTag: "Kalam Ilahi",
+        coupleTag: "Marapulai & Anak Daro",
+        coupleGreet: "Assalamu'alaikum Wr. Wb.",
+        coupleIntro: "Jo raso syukur ka hadirat Allah SWT, kami mangundang Bapak/Ibu/Dunsanak kasadonyo pado acara pernikahan:",
+        storyTag: "Jejak Langkah",
+        storyTitle: "Kisah Pertemuan",
+        countTag: "Mananti Hari Nan Elok",
+        countTitle: "Hitung Mundur",
+        eventTag: "Susunan Alek",
+        eventTitle: "Waktu & Tampek",
+        turutTag: "Nan Turuik Mangundang",
+        turutTitle: "Niniak Mamak & Keluarga",
+        galTag: "Bingkai Kenangan",
+        galTitle: "Galeri Foto",
+        vidTag: "Video Momen",
+        vidTitle: "Cuplikan Bahagia",
+        giftTag: "Tando Kasiah",
+        giftTitle: "Amplop Digital",
+        rsvpTag: "Doa & Kehadiran",
+        rsvpTitle: "Buku Tamu",
+        closingText: "Kok jauah buliah dijalang, kok dakek buliah ditampuah. Terima kasih atas kehadiran dan doa restunya."
+      }
+    ];
+
+    const DEMO_COUPLES = [
+      {
+        groom: { nickname: "Raka", fullname: "Raka Pratama, S.T.", parents: "Putra pertama dari Bpk. H. Hendra Wijaya & Ibu Hj. Ratna Dewi", instagram: "@rakapratama" },
+        bride: { nickname: "Nadia", fullname: "Nadia Putri Larasati, S.E.", parents: "Putri bungsu dari Bpk. Drs. Bambang Sutrisno & Ibu Sri Wahyuni", instagram: "@nadiaputri" },
+        city: "Jakarta Selatan",
+        akadVenue: "Masjid Pondok Indah",
+        resepsiVenue: "The Tribrata Dharmawangsa",
+        date: "2026-12-20",
+        dateDisplay: "Minggu, 20 Desember 2026",
+        cover: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+        groomPhoto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80",
+        bridePhoto: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80",
+        quote: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu merasa tenteram di sampingnya. (QS. Ar-Rum: 21)"
+      },
+      {
+        groom: { nickname: "Bagas", fullname: "Raden Bagas Dananjaya, M.Ars.", parents: "Putra kedua dari Kanjeng Pangeran Suryo & Ibu R.Ay. Kusumawardhani", instagram: "@bagasdananjaya" },
+        bride: { nickname: "Sekar", fullname: "Sekar Ayu Ningtyas, S.Psi.", parents: "Putri pertama dari Bpk. Ir. Pranoto Hadi & Ibu Endang Sulistyowati", instagram: "@sekarayuning" },
+        city: "Yogyakarta",
+        akadVenue: "Masjid Gedhe Kauman",
+        resepsiVenue: "Pendopo Agung Royal Ambarrukmo",
+        date: "2027-01-10",
+        dateDisplay: "Minggu, 10 Januari 2027",
+        cover: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+        groomPhoto: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80",
+        bridePhoto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80",
+        quote: "Cinta sejati bukan hanya tentang saling memandang, melainkan melihat bersama ke arah tujuan yang sama dalam naungan ridho-Nya."
+      },
+      {
+        groom: { nickname: "Farhan", fullname: "Muhammad Farhan Al-Fatih, S.Ked.", parents: "Putra pertama dari dr. H. Zulkifli & Ibu Hj. Mardiah", instagram: "@farhanalfatih" },
+        bride: { nickname: "Aisyah", fullname: "Aisyah Humaira Zahra, S.Farm.", parents: "Putri kedua dari Bpk. H. Abdul Rahman & Ibu Fatimah Azzahra", instagram: "@aisyahhumaira" },
+        city: "Bandung",
+        akadVenue: "Masjid Raya Al-Jabbar",
+        resepsiVenue: "Gedong Putih Triniti Lembang",
+        date: "2027-01-24",
+        dateDisplay: "Minggu, 24 Januari 2027",
+        cover: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80",
+        groomPhoto: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80",
+        bridePhoto: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80",
+        quote: "Semoga Allah menghimpun yang terserak dari keduanya, memberkati mereka berdua, dan meningkatkan kualitas keturunan mereka."
+      },
+      {
+        groom: { nickname: "Kevin", fullname: "Kevin Alexander Tan, B.Sc.", parents: "Putra bungsu dari Bpk. Herman Tanuwijaya & Ibu Linda Susanto", instagram: "@kevinalexander" },
+        bride: { nickname: "Clarissa", fullname: "Clarissa Evelyn Wijaya, M.M.", parents: "Putri pertama dari Bpk. Antonius Wijaya & Ibu Veronica Lim", instagram: "@clarissaevelyn" },
+        city: "Bali",
+        akadVenue: "Tirtha Uluwatu Chapel",
+        resepsiVenue: "The Edge Cliffside Resort",
+        date: "2027-02-14",
+        dateDisplay: "Minggu, 14 Februari 2027",
+        cover: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80",
+        groomPhoto: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80",
+        bridePhoto: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80",
+        quote: "Two souls with but a single thought, two hearts that beat as one — today, tomorrow, and always."
+      },
+      {
+        groom: { nickname: "Hafiz", fullname: "Sutan Hafiz Maulana, S.H.", parents: "Putra pertama dari Bpk. H. Darwis Datuk Rajo & Ibu Hj. Rosmawati", instagram: "@hafizmaulana" },
+        bride: { nickname: "Intan", fullname: "Intan Permata Sari, S.Ak.", parents: "Putri kedua dari Bpk. H. Syamsul Bahri & Ibu Nurlela", instagram: "@intanpermata" },
+        city: "Pontianak",
+        akadVenue: "Masjid Raya Mujahidin",
+        resepsiVenue: "Qubu Resort Ballroom",
+        date: "2027-02-28",
+        dateDisplay: "Minggu, 28 Februari 2027",
+        cover: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80",
+        groomPhoto: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=500&q=80",
+        bridePhoto: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80",
+        quote: "Di antara tanda kebesaran-Nya ialah Dia menumbuhkan rasa mawaddah dan rahmah di antara dua insan yang bersatu dalam ikatan suci."
+      }
     ];
 
     const PHOTO_ANIMS = ["p-kenburns", "p-breath", "p-sway", "p-tilt-glide"];
@@ -498,25 +676,93 @@
       const orn = ORNAMENTS[hashNum(safeNum, 5) % ORNAMENTS.length];
       const prt = PARTICLES[hashNum(safeNum, 6) % PARTICLES.length];
       const flw = SECTION_FLOWS[hashNum(safeNum, 7) % SECTION_FLOWS.length];
-      const coupleGrid = (hashNum(safeNum, 8) % 3 === 0) ? "side-by-side" : "stacked";
+      const layoutArch = LAYOUT_ARCHS[hashNum(safeNum, 8) % LAYOUT_ARCHS.length];
       const galleryMode = ["featured-top", "masonry", "grid-2", "editorial-strip"][hashNum(safeNum, 9) % 4];
       const animStyle = ANIM_STYLES[hashNum(safeNum, 10) % ANIM_STYLES.length];
       const photoAnim = PHOTO_ANIMS[hashNum(safeNum, 11) % PHOTO_ANIMS.length];
+      const stageTrans = STAGE_TRANSITIONS[hashNum(safeNum, 12) % STAGE_TRANSITIONS.length];
+      const copyTheme = COPY_THEMES[hashNum(safeNum, 13) % COPY_THEMES.length];
+      const demoPreset = DEMO_COUPLES[hashNum(safeNum, 14) % DEMO_COUPLES.length];
       const numStr = String(safeNum).padStart(4, "0");
 
       return {
+        num: safeNum,
         name: `${pal.name} #${numStr}`,
         cover: cov,
         frame: frm,
         ornament: orn,
         particle: prt,
-        coupleGrid: coupleGrid,
+        layoutArch: layoutArch,
         galleryMode: galleryMode,
         animStyle: animStyle,
         photoAnim: photoAnim,
+        stageTrans: stageTrans,
+        copy: copyTheme,
+        demoPreset: demoPreset,
         sectionsOrder: flw,
         colors: pal,
         fonts: fnt
+      };
+    }
+
+    function buildDynamicDemoData(tpl) {
+      const p = tpl.demoPreset;
+      const galleryPool = [
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80"
+      ];
+      const rotatedGallery = galleryPool.map((_, i) => galleryPool[(i + tpl.num) % galleryPool.length]).slice(0, 4);
+
+      return {
+        template_id: `design-${String(tpl.num).padStart(4, "0")}`,
+        youtube_id: ["rtOvBOTyX00", "450p7goxZqg", "jfKfPfyJRdk", "0yW7w8F2TVA"][tpl.num % 4],
+        groom: p.groom,
+        bride: p.bride,
+        quote: p.quote,
+        love_story: [
+          { year: "2022", title: "Awal Perkenalan", desc: `Pertemuan tak terduga di ${p.city} menjadi titik awal cerita indah antara ${p.groom.nickname} dan ${p.bride.nickname}.` },
+          { year: "2024", title: "Melangkah Bersama", desc: "Menjalani hari penuh doa, saling menguatkan dalam suka maupun duka hingga yakin menyatukan dua keluarga." },
+          { year: "2026", title: "Ikatan Suci", desc: `Atas restu kedua orang tua, kami memantapkan hati menyempurnakan ibadah di ${p.akadVenue}.` }
+        ],
+        events: [
+          {
+            title: "Akad Nikah",
+            date: p.date,
+            date_display: p.dateDisplay,
+            time: "08.00 - 10.00 WIB",
+            venue: p.akadVenue,
+            address: `Kawasan Utama ${p.city}`,
+            maps_url: "https://maps.google.com"
+          },
+          {
+            title: "Resepsi Pernikahan",
+            date: p.date,
+            date_display: p.dateDisplay,
+            time: "11.00 - 15.00 WIB",
+            venue: p.resepsiVenue,
+            address: `Pusat Kota ${p.city}`,
+            maps_url: "https://maps.google.com"
+          }
+        ],
+        turut_mengundang: [
+          `Keluarga Besar ${p.groom.nickname} (${p.city})`,
+          `Keluarga Besar ${p.bride.nickname} (${p.city})`,
+          "Segenap Sahabat & Rekan Kerja"
+        ],
+        photos: {
+          cover: p.cover,
+          groom: p.groomPhoto,
+          bride: p.bridePhoto,
+          gallery: rotatedGallery
+        },
+        gifts: [
+          { bank: "Bank BCA", number: "8840129384", holder: p.groom.fullname },
+          { bank: "Bank Mandiri", number: "140009812734", holder: p.bride.fullname }
+        ],
+        shipping_address: `Kediaman Mempelai — ${p.city}`
       };
     }
 
@@ -591,7 +837,6 @@
       outEl.value = buildShortShareUrl(activeSlug, inputGuest.value, activeTpl);
     }
 
-    /* ================= MESIN AUTO PLAY PER SECTION ================= */
     const SECTION_DURATION_MS = 4500;
     let isAutoPlaying = true;
     let autoPlayInterval = null;
@@ -624,9 +869,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function stepSection(delta) {
-      showSectionAt(activeStageIdx + delta);
-    }
+    function stepSection(delta) { showSectionAt(activeStageIdx + delta); }
 
     function stopAutoPlayLoop() {
       if (autoPlayInterval) { clearInterval(autoPlayInterval); autoPlayInterval = null; }
@@ -803,14 +1046,12 @@
       }
 
       if (!dataRes && cleanSlug) {
-        // 1. Prioritaskan raw.githubusercontent.com dengan cache-buster agar update commit langsung terbaca tanpa menunggu CDN Pages
         try {
           const rawUrl = `https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/main/clients/${cleanSlug}.json?t=${ts}`;
           const rawResp = await fetch(rawUrl, { cache: "no-store" });
           if (rawResp.ok) dataRes = await rawResp.json();
         } catch (e) {}
 
-        // 2. Fallback ke folder lokal/GitHub Pages clients/<slug>.json
         if (!dataRes) {
           try {
             const resp = await fetch(`clients/${cleanSlug}.json${bust}`, { cache: "no-store" });
@@ -818,23 +1059,22 @@
           } catch (e) {}
         }
 
-        // 3. Fallback ke localStorage khusus slug di perangkat pembuat
         if (!dataRes && localStorage.getItem(`nikah_client_${cleanSlug}`)) {
           try { dataRes = JSON.parse(localStorage.getItem(`nikah_client_${cleanSlug}`)); } catch (e) {}
         }
       }
 
-      if (!dataRes && (isPreview || !cleanSlug) && localStorage.getItem("nikah_preview_data")) {
+      if (!dataRes && isPreview && localStorage.getItem("nikah_preview_data")) {
         try { dataRes = JSON.parse(localStorage.getItem("nikah_preview_data")); } catch (e) { dataRes = null; }
       }
 
-      if (!dataRes) {
-        dataRes = await fetch(`data/demo.json${bust}`, { cache: "no-store" }).then((r) => r.json());
-      }
+      const initialTplId = overrideTpl || (dataRes && dataRes.template_id) || "design-0001";
+      const tpl = resolveTheme(initialTplId);
+      activeTemplateId = initialTplId;
 
-      const chosenTplId = overrideTpl || dataRes.template_id || "design-0001";
-      activeTemplateId = chosenTplId;
-      const tpl = resolveTheme(chosenTplId);
+      if (!dataRes) {
+        dataRes = buildDynamicDemoData(tpl);
+      }
 
       const root = document.documentElement;
       root.style.setProperty("--bg-color", tpl.colors.bg);
@@ -845,19 +1085,22 @@
       root.style.setProperty("--font-title", `'${tpl.fonts.title}', cursive`);
       root.style.setProperty("--font-body", `'${tpl.fonts.body}', serif`);
 
-      document.body.className = `frame-${tpl.frame.id} exit-${tpl.cover.exit} ${tpl.animStyle.cls} ${tpl.photoAnim}${isPreview ? " is-preview-mode" : ""}`;
+      document.body.className = `${tpl.layoutArch} frame-${tpl.frame.id} exit-${tpl.cover.exit} ${tpl.animStyle} ${tpl.photoAnim} ${tpl.stageTrans}${isPreview ? " is-preview-mode" : ""}`;
 
       const fontQuery = `family=${tpl.fonts.title.replace(/ /g, "+")}&family=${tpl.fonts.body.replace(/ /g, "+")}:wght@400;600`;
       document.getElementById("dynamic-fonts").href = `https://fonts.googleapis.com/css2?${fontQuery}&display=swap`;
       document.getElementById("tpl-badge").href = cleanSlug ? `katalog.html?u=${encodeURIComponent(cleanSlug)}` : "katalog.html";
 
+      const tx = tpl.copy;
       const gNick = dataRes.groom.nickname;
       const bNick = dataRes.bride.nickname;
       const pairTitle = `${gNick} & ${bNick}`;
+      const monogram = `${gNick[0]} & ${bNick[0]}`;
       currentPairSlug = cleanSlug || toSlug(pairTitle);
       const coverImg = dataRes.photos.cover;
 
       document.title = `Undangan Pernikahan ${pairTitle}`;
+      document.getElementById("left-subtitle").textContent = tx.coverSub;
       document.getElementById("left-names").textContent = pairTitle;
       document.getElementById("left-panel").style.backgroundImage = `url('${coverImg}')`;
 
@@ -870,7 +1113,7 @@
         coverEl.innerHTML = `
           <div class="cov-inner">
             <img src="${coverImg}" style="width:${covId === 'ring-halo' ? '200px' : '175px'}; height:${covId === 'ring-halo' ? '200px' : '230px'}; border-radius:50%; object-fit:cover; border:5px solid #fff; box-shadow:0 0 0 4px var(--accent-color), 0 16px 34px rgba(0,0,0,0.22); margin-bottom:14px; animation:pSway 5s infinite;" />
-            <div style="font-size:2.4rem; font-weight:700; color:var(--primary-color);">${gNick[0]} &amp; ${bNick[0]}</div>
+            <div style="font-size:2.4rem; font-weight:700; color:var(--primary-color);">${monogram}</div>
             <div style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">${pairTitle}</div>
             <p style="font-size:0.8rem; opacity:0.8;">Kepada Yth:</p>
             <strong style="display:block; font-size:1.1rem; margin:4px 0 12px;">${guestParam}</strong>
@@ -883,10 +1126,10 @@
           <div class="cov-inner ${covId === 'polaroid-tilt' ? 'cov-polaroid-tilt' : 'cov-editorial-split'}">
             <img src="${coverImg}" style="width:100%; height:250px; object-fit:cover; display:block;" />
             <div style="padding:${covId === 'polaroid-tilt' ? '16px 8px 4px' : '22px 24px 28px'};">
-              <span style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--primary-color); font-weight:700;">THE WEDDING EDITION</span>
+              <span style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--primary-color); font-weight:700;">${tx.coverSub}</span>
               <h1 style="font-family:var(--font-title); font-size:3rem; margin:6px 0 10px; font-weight:400;">${pairTitle}</h1>
               <p style="font-size:0.82rem;">Kepada Yth: <strong>${guestParam}</strong></p>
-              <button class="btn-open" onclick="openInvitation()">OPEN INVITATION →</button>
+              <button class="btn-open" onclick="openInvitation()">BUKA UNDANGAN →</button>
             </div>
           </div>
         `;
@@ -896,7 +1139,7 @@
         coverEl.style.backgroundImage = `url('${coverImg}')`;
         coverEl.innerHTML = `
           <div class="cov-inner ${boxClass}">
-            <p style="font-size:0.75rem; letter-spacing:3.5px; text-transform:uppercase; color:var(--accent-color);">The Wedding Of</p>
+            <p style="font-size:0.75rem; letter-spacing:3.5px; text-transform:uppercase; color:var(--accent-color);">${tx.coverSub}</p>
             <h1 style="font-family:var(--font-title); font-size:3.4rem; margin:12px 0; font-weight:400;">${pairTitle}</h1>
             <p style="font-size:0.8rem; opacity:0.85;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
             <strong style="display:block; font-size:1.1rem; margin:6px 0 16px;">${guestParam}</strong>
@@ -912,51 +1155,91 @@
       const eventDateDisplay = (dataRes.events && dataRes.events[0]) ? dataRes.events[0].date_display : "Minggu, 27 Desember 2026";
       const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Pernikahan " + pairTitle)}&dates=${eventDate.replace(/-/g, "")}/${eventDate.replace(/-/g, "")}`;
 
+      /* ================= VARIASI KERANGKA KONTEN PER ARSITEKTUR ================= */
+      const heroHtml = tpl.layoutArch === "arch-poster" ? `
+        <section class="section-stage" id="sec-hero">
+          <div class="hero-poster-wrap anim-el">
+            <img src="${coverImg}" alt="${pairTitle}" />
+            <div class="hero-poster-overlay">
+              <span class="section-tag">${tx.heroTag}</span>
+              <h2 class="section-title">${pairTitle}</h2>
+              <p style="font-size:0.88rem; opacity:0.9;">${eventDateDisplay}</p>
+              <a class="btn-outline" style="color:#fff; border-color:#fff;" href="${gCalUrl}" target="_blank">🗓️ Save The Date</a>
+            </div>
+          </div>
+          ${dividerHtml}
+        </section>
+      ` : `
+        <section class="section-stage" id="sec-hero">
+          ${tpl.layoutArch === "arch-monogram" ? `<div class="monogram-badge anim-el">${monogram}</div>` : ""}
+          <span class="section-tag anim-el">${tx.heroTag}</span>
+          <div class="hero-frame"><img src="${coverImg}" alt="${pairTitle}" /></div>
+          <h2 class="section-title anim-el delay-1">${pairTitle}</h2>
+          <p class="anim-el delay-2" style="font-weight:600; color:var(--primary-color);">${eventDateDisplay}</p>
+          <a class="btn-outline anim-el delay-3" href="${gCalUrl}" target="_blank">🗓️ Simpan ke Google Kalender</a>
+          ${dividerHtml}
+        </section>
+      `;
+
+      const coupleHtml = tpl.layoutArch === "arch-split-duo" ? `
+        <section class="section-stage" id="sec-couple">
+          <span class="section-tag anim-el">${tx.coupleTag}</span>
+          <h2 class="section-title anim-el delay-1">${tx.coupleGreet}</h2>
+          <p class="anim-el delay-2" style="font-size:0.84rem; opacity:0.85; margin-bottom:16px;">${tx.coupleIntro}</p>
+          <div class="couple-split-grid">
+            <div class="couple-split-card anim-el delay-1">
+              <img src="${dataRes.photos.groom}" alt="Pria" />
+              <div class="couple-name" style="font-size:1.55rem;">${dataRes.groom.fullname}</div>
+              <div class="couple-parents" style="padding:0 8px;">${dataRes.groom.parents}</div>
+            </div>
+            <div class="couple-split-card anim-el delay-2">
+              <img src="${dataRes.photos.bride}" alt="Wanita" />
+              <div class="couple-name" style="font-size:1.55rem;">${dataRes.bride.fullname}</div>
+              <div class="couple-parents" style="padding:0 8px;">${dataRes.bride.parents}</div>
+            </div>
+          </div>
+          ${dividerHtml}
+        </section>
+      ` : `
+        <section class="section-stage" id="sec-couple">
+          <span class="section-tag anim-el">${tx.coupleTag}</span>
+          <h2 class="section-title anim-el delay-1">${tx.coupleGreet}</h2>
+          <p class="anim-el delay-2" style="font-size:0.86rem; opacity:0.85; margin-bottom:18px;">${tx.coupleIntro}</p>
+          <div class="couple-wrapper">
+            <div class="couple-card anim-el delay-1">
+              <img class="couple-photo" src="${dataRes.photos.groom}" alt="Pria" />
+              <div class="couple-name">${dataRes.groom.fullname}</div>
+              <div class="couple-parents">${dataRes.groom.parents}</div>
+              ${dataRes.groom.instagram ? `<div style="margin-top:8px; font-size:0.78rem; color:var(--primary-color); font-weight:600;">📷 ${dataRes.groom.instagram}</div>` : ""}
+            </div>
+            <div class="ampersand anim-el delay-2">&amp;</div>
+            <div class="couple-card anim-el delay-3">
+              <img class="couple-photo" src="${dataRes.photos.bride}" alt="Wanita" />
+              <div class="couple-name">${dataRes.bride.fullname}</div>
+              <div class="couple-parents">${dataRes.bride.parents}</div>
+              ${dataRes.bride.instagram ? `<div style="margin-top:8px; font-size:0.78rem; color:var(--primary-color); font-weight:600;">📷 ${dataRes.bride.instagram}</div>` : ""}
+            </div>
+          </div>
+          ${dividerHtml}
+        </section>
+      `;
+
       const sectionBlocks = {
-        hero: `
-          <section class="section-stage" id="sec-hero">
-            <span class="section-tag anim-el">Walimatul Ursy</span>
-            <div class="hero-frame"><img src="${coverImg}" alt="${pairTitle}" /></div>
-            <h2 class="section-title anim-el delay-1">${pairTitle}</h2>
-            <p class="anim-el delay-2" style="font-weight:600; color:var(--primary-color);">${eventDateDisplay}</p>
-            <a class="btn-outline anim-el delay-3" href="${gCalUrl}" target="_blank">🗓️ Simpan ke Google Kalender</a>
-            ${dividerHtml}
-          </section>
-        `,
+        hero: heroHtml,
         quote: `
           <section class="section-stage" id="sec-quote">
-            <span class="section-tag anim-el">Firman Allah SWT</span>
-            <p class="anim-el delay-1" style="font-style:italic; font-size:0.94rem; line-height:1.75; opacity:0.9;">"${dataRes.quote}"</p>
-            ${dividerHtml}
-          </section>
-        `,
-        couple: `
-          <section class="section-stage" id="sec-couple">
-            <span class="section-tag anim-el">Mempelai</span>
-            <h2 class="section-title anim-el delay-1">Assalamu'alaikum Wr. Wb.</h2>
-            <p class="anim-el delay-2" style="font-size:0.86rem; opacity:0.85; margin-bottom:18px;">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
-            <div class="couple-wrapper ${tpl.coupleGrid}">
-              <div class="couple-card anim-el delay-1">
-                <img class="couple-photo" src="${dataRes.photos.groom}" alt="Pria" />
-                <div class="couple-name">${dataRes.groom.fullname}</div>
-                <div class="couple-parents">${dataRes.groom.parents}</div>
-                ${dataRes.groom.instagram ? `<div style="margin-top:8px; font-size:0.78rem; color:var(--primary-color); font-weight:600;">📷 ${dataRes.groom.instagram}</div>` : ""}
-              </div>
-              <div class="ampersand anim-el delay-2">&amp;</div>
-              <div class="couple-card anim-el delay-3">
-                <img class="couple-photo" src="${dataRes.photos.bride}" alt="Wanita" />
-                <div class="couple-name">${dataRes.bride.fullname}</div>
-                <div class="couple-parents">${dataRes.bride.parents}</div>
-                ${dataRes.bride.instagram ? `<div style="margin-top:8px; font-size:0.78rem; color:var(--primary-color); font-weight:600;">📷 ${dataRes.bride.instagram}</div>` : ""}
-              </div>
+            <div class="quote-box-fancy anim-el">
+              <span class="section-tag">${tx.quoteTag}</span>
+              <p style="font-style:italic; font-size:0.95rem; line-height:1.8; opacity:0.92; margin-top:8px;">"${dataRes.quote}"</p>
             </div>
             ${dividerHtml}
           </section>
         `,
+        couple: coupleHtml,
         story: `
           <section class="section-stage" id="sec-story">
-            <span class="section-tag anim-el">Perjalanan Cinta</span>
-            <h2 class="section-title anim-el delay-1">Kisah Cinta Kami</h2>
+            <span class="section-tag anim-el">${tx.storyTag}</span>
+            <h2 class="section-title anim-el delay-1">${tx.storyTitle}</h2>
             <div class="timeline">
               ${(dataRes.love_story || []).map((st, idx) => `
                 <div class="timeline-item anim-el delay-${(idx % 4) + 1}">
@@ -971,8 +1254,8 @@
         `,
         countdown: `
           <section class="section-stage" id="sec-countdown">
-            <span class="section-tag anim-el">Menuju Hari Bahagia</span>
-            <h2 class="section-title anim-el delay-1">Hitung Mundur Acara</h2>
+            <span class="section-tag anim-el">${tx.countTag}</span>
+            <h2 class="section-title anim-el delay-1">${tx.countTitle}</h2>
             <div class="countdown-grid">
               <div class="count-box anim-el delay-1"><span id="cd-days">00</span><small>Hari</small></div>
               <div class="count-box anim-el delay-2"><span id="cd-hours">00</span><small>Jam</small></div>
@@ -984,8 +1267,8 @@
         `,
         events: `
           <section class="section-stage" id="sec-events">
-            <span class="section-tag anim-el">Rangkaian Acara</span>
-            <h2 class="section-title anim-el delay-1">Waktu &amp; Lokasi</h2>
+            <span class="section-tag anim-el">${tx.eventTag}</span>
+            <h2 class="section-title anim-el delay-1">${tx.eventTitle}</h2>
             ${(dataRes.events || []).map((ev, i) => `
               <div class="event-card anim-el delay-${(i % 3) + 1}">
                 <h3>${ev.title}</h3>
@@ -1000,8 +1283,8 @@
         `,
         turut: `
           <section class="section-stage" id="sec-turut">
-            <span class="section-tag anim-el">Kehormatan Kami</span>
-            <h2 class="section-title anim-el delay-1">Turut Mengundang</h2>
+            <span class="section-tag anim-el">${tx.turutTag}</span>
+            <h2 class="section-title anim-el delay-1">${tx.turutTitle}</h2>
             <ul class="turut-list anim-el delay-2">
               ${(dataRes.turut_mengundang || ["Keluarga Besar Kedua Mempelai"]).map((t) => `<li>${t}</li>`).join("")}
             </ul>
@@ -1010,8 +1293,8 @@
         `,
         gallery: `
           <section class="section-stage" id="sec-gallery">
-            <span class="section-tag anim-el">Momen Bahagia</span>
-            <h2 class="section-title anim-el delay-1">Galeri Prewedding</h2>
+            <span class="section-tag anim-el">${tx.galTag}</span>
+            <h2 class="section-title anim-el delay-1">${tx.galTitle}</h2>
             <div class="gallery-grid ${tpl.galleryMode}">
               ${(dataRes.photos.gallery || []).map((url, idx) => `<img class="anim-el delay-${(idx % 4) + 1}" src="${url}" loading="lazy" alt="Galeri" />`).join("")}
             </div>
@@ -1020,8 +1303,8 @@
         `,
         video: `
           <section class="section-stage" id="sec-video">
-            <span class="section-tag anim-el">Cuplikan Momen</span>
-            <h2 class="section-title anim-el delay-1">Video Prewedding</h2>
+            <span class="section-tag anim-el">${tx.vidTag}</span>
+            <h2 class="section-title anim-el delay-1">${tx.vidTitle}</h2>
             <div class="anim-el delay-2" style="border-radius:16px; overflow:hidden; border:2px solid var(--accent-color);">
               <iframe width="100%" height="230" src="https://www.youtube.com/embed/${ytVideoId || dataRes.youtube_id || 'rtOvBOTyX00'}" frameborder="0" allowfullscreen></iframe>
             </div>
@@ -1030,8 +1313,8 @@
         `,
         gift: `
           <section class="section-stage" id="sec-gift">
-            <span class="section-tag anim-el">Tanda Kasih</span>
-            <h2 class="section-title anim-el delay-1">Amplop Digital &amp; Kado</h2>
+            <span class="section-tag anim-el">${tx.giftTag}</span>
+            <h2 class="section-title anim-el delay-1">${tx.giftTitle}</h2>
             ${(dataRes.gifts || []).map((g, idx) => `
               <div class="gift-card anim-el delay-${(idx % 3) + 1}">
                 <strong>${g.bank}</strong>
@@ -1052,8 +1335,8 @@
         `,
         rsvp: `
           <section class="section-stage" id="sec-rsvp">
-            <span class="section-tag anim-el">Konfirmasi &amp; Doa</span>
-            <h2 class="section-title anim-el delay-1">Buku Tamu &amp; RSVP</h2>
+            <span class="section-tag anim-el">${tx.rsvpTag}</span>
+            <h2 class="section-title anim-el delay-1">${tx.rsvpTitle}</h2>
             <form class="rsvp-form anim-el delay-2" onsubmit="addWish(event)">
               <input type="text" id="w-name" value="${guestParam !== 'Nama Tamu' ? guestParam : ''}" placeholder="Nama Anda" required />
               <select id="w-status">
@@ -1079,7 +1362,7 @@
 
       const footerHtml = `
         <section class="section-stage" id="sec-closing">
-          <p class="anim-el" style="font-size:0.85rem; opacity:0.8;">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.</p>
+          <p class="anim-el" style="font-size:0.85rem; opacity:0.8;">${tx.closingText}</p>
           <h3 class="section-title anim-el delay-1" style="margin-top:14px; font-size:2.3rem;">${pairTitle}</h3>
         </section>
       `;
