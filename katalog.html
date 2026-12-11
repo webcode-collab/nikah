@@ -68,7 +68,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.75) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.78) 100%);
     }
 
     .stage-badge {
@@ -179,9 +179,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       text-decoration: none;
-      transition: opacity 0.2s;
     }
-    .btn:hover { opacity: 0.9; }
     .btn-prev { background: #334155; color: #fff; }
     .btn-use { background: #eab308; color: #0f172a; }
 
@@ -208,8 +206,8 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>💍 Katalog <span id="total-count" style="color:#eab308;">5.000</span> Cover Undangan Digital</h1>
-      <p>Pilih tampilan sampul undangan favorit Anda — klik <strong>Demo Penuh</strong> untuk melihat animasi atau <strong>Pakai Desain</strong>.</p>
+      <h1>💍 Katalog <span style="color:#eab308;">5.000</span> Cover Undangan Digital</h1>
+      <p>Pilih tampilan sampul undangan favorit Anda — klik <strong>Demo Penuh</strong> atau <strong>Pakai Desain</strong>.</p>
     </div>
 
     <div class="controls">
@@ -238,45 +236,6 @@
   </div>
 
   <script>
-    function makeCoupleArtSvg(bgTop, bgBot, suitColor, dressColor, flowerColor) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${bgTop}"/>
-            <stop offset="100%" stop-color="${bgBot}"/>
-          </linearGradient>
-        </defs>
-        <rect width="400" height="500" fill="url(#g)"/>
-        <circle cx="200" cy="185" r="135" fill="${flowerColor}" opacity="0.18"/>
-        <circle cx="70" cy="90" r="65" fill="${flowerColor}" opacity="0.22"/>
-        <circle cx="335" cy="110" r="75" fill="${flowerColor}" opacity="0.22"/>
-        <path d="M95 500 C95 365, 130 330, 165 330 C200 330, 225 365, 225 500 Z" fill="${suitColor}"/>
-        <polygon points="165,335 152,395 165,410 178,395" fill="#ffffff" opacity="0.9"/>
-        <circle cx="165" cy="272" r="36" fill="#e8be9e"/>
-        <path d="M129 266 C129 232, 201 232, 201 266 C195 250, 140 250, 129 266 Z" fill="#1e1b18"/>
-        <path d="M185 500 C185 370, 215 335, 248 335 C282 335, 315 370, 315 500 Z" fill="${dressColor}"/>
-        <path d="M210 278 C210 236, 286 236, 286 278 C286 322, 272 355, 248 355 C224 355, 210 322, 210 278 Z" fill="${flowerColor}"/>
-        <circle cx="248" cy="280" r="33" fill="#f1cbb0"/>
-        <circle cx="205" cy="395" r="24" fill="${flowerColor}"/>
-        <circle cx="192" cy="388" r="12" fill="#ffffff" opacity="0.85"/>
-        <circle cx="218" cy="390" r="12" fill="#ffffff" opacity="0.85"/>
-        <circle cx="205" cy="404" r="12" fill="#ffffff" opacity="0.85"/>
-        <circle cx="110" cy="180" r="5" fill="#ffffff" opacity="0.6"/>
-        <circle cx="295" cy="195" r="4" fill="#ffffff" opacity="0.6"/>
-        <circle cx="200" cy="95" r="6" fill="#ffffff" opacity="0.5"/>
-      </svg>`;
-      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-    }
-
-    const CATEGORY_PHOTOS = {
-      "Floral & Watercolor": makeCoupleArtSvg("#7A1C33", "#2D141B", "#1E293B", "#FFF1F2", "#FDA4AF"),
-      "Royal & Luxury": makeCoupleArtSvg("#1E293B", "#090D16", "#0F172A", "#FEF3C7", "#D4AF37"),
-      "Adat & Nusantara": makeCoupleArtSvg("#6B3A1E", "#241208", "#3B1D0E", "#FDE68A", "#C59B5F"),
-      "Botanical & Rustic": makeCoupleArtSvg("#3E5646", "#18241C", "#29382E", "#ECFDF5", "#86EFAC"),
-      "Editorial & Minimal": makeCoupleArtSvg("#334155", "#0F172A", "#111827", "#F8FAFC", "#CBD5E1"),
-      "Modern & Glass": makeCoupleArtSvg("#1E3A8A", "#0F172A", "#172554", "#E0F2FE", "#7DD3FC")
-    };
-
     const PALETTES = [
       { name: "Burgundy Rose", cat: "Floral & Watercolor", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#B76E79", text: "#2D141B" },
       { name: "Royal Midnight Gold", cat: "Royal & Luxury", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
@@ -320,6 +279,9 @@
     ];
 
     const TOTAL_THEMES = 5000;
+    let defaultPhotos = [];
+    let pairNames = "Mamang & Yuni";
+    let pairMonogram = "M & Y";
 
     function hashNum(n, seed) {
       let x = (n * 2654435761 + seed * 1013904223) >>> 0;
@@ -334,11 +296,12 @@
       const cov = COVER_STYLES[hashNum(safeNum, 3) % COVER_STYLES.length];
       const frm = FRAME_LABELS[hashNum(safeNum, 4) % FRAME_LABELS.length];
       const numStr = String(safeNum).padStart(4, "0");
+      const photo = defaultPhotos.length > 0 ? defaultPhotos[safeNum % defaultPhotos.length] : "";
       return {
         id: `design-${numStr}`,
         name: `${pal.name} #${numStr}`,
         category: pal.cat,
-        coverPhoto: CATEGORY_PHOTOS[pal.cat],
+        coverPhoto: photo,
         cover: cov,
         frameLabel: frm,
         colors: pal
@@ -355,6 +318,7 @@
       const covId = t.cover.id;
       const photo = t.coverPhoto;
       const vars = `--pri:${c.primary}; --acc:${c.accent}; --surf:${c.surface}; --txt:${c.text};`;
+      const bgStyle = photo ? `background-image:url('${photo}');` : `background: linear-gradient(135deg, ${c.bg}, ${c.primary});`;
 
       if (covId === "oval-monogram" || covId === "ring-halo") {
         const isRing = covId === "ring-halo";
@@ -362,9 +326,9 @@
           <div class="cover-stage" style="${vars} background: radial-gradient(circle at top, ${c.primary} 0%, ${c.surface} 62%); color:${c.text};">
             <span class="stage-badge">${t.cover.label}</span>
             <div class="mc-inner">
-              <img src="${photo}" style="width:${isRing ? '132px' : '118px'}; height:${isRing ? '132px' : '152px'}; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 0 0 3px ${c.accent}, 0 10px 22px rgba(0,0,0,0.2); margin-bottom:8px;" />
-              <div style="font-size:1.45rem; font-weight:700; color:${c.primary}; line-height:1;">M &amp; Y</div>
-              <div style="font-size:0.85rem; font-weight:700; margin:3px 0;">Mamang &amp; Yuni</div>
+              ${photo ? `<img src="${photo}" style="width:${isRing ? '132px' : '118px'}; height:${isRing ? '132px' : '152px'}; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 0 0 3px ${c.accent}, 0 10px 22px rgba(0,0,0,0.2); margin-bottom:8px;" />` : ""}
+              <div style="font-size:1.45rem; font-weight:700; color:${c.primary}; line-height:1;">${pairMonogram}</div>
+              <div style="font-size:0.85rem; font-weight:700; margin:3px 0;">${pairNames}</div>
               <div style="font-size:0.65rem; opacity:0.75;">Kepada Yth: Nama Tamu</div>
               <a href="index.html?tpl=${t.id}" target="_blank" class="mc-btn">📖 Buka Undangan</a>
             </div>
@@ -375,13 +339,13 @@
       if (covId === "editorial-split" || covId === "polaroid-tilt") {
         const isPol = covId === "polaroid-tilt";
         return `
-          <div class="cover-stage dark-bg" style="${vars} background-image:url('${photo}');">
+          <div class="cover-stage dark-bg" style="${vars} ${bgStyle}">
             <span class="stage-badge">${t.cover.label}</span>
             <div class="mc-inner ${isPol ? 'mc-polaroid' : 'mc-editorial'}">
-              <img src="${photo}" style="width:100%; height:155px; object-fit:cover; display:block;" />
+              ${photo ? `<img src="${photo}" style="width:100%; height:155px; object-fit:cover; display:block;" />` : ""}
               <div style="padding:${isPol ? '10px 4px 2px' : '14px 16px 16px'};">
                 <div style="font-size:0.58rem; letter-spacing:2px; font-weight:700; color:${c.primary};">THE WEDDING OF</div>
-                <div class="mc-names" style="font-size:1.85rem; margin:2px 0;">Mamang &amp; Yuni</div>
+                <div class="mc-names" style="font-size:1.85rem; margin:2px 0;">${pairNames}</div>
                 <div style="font-size:0.66rem; opacity:0.75;">Kepada Yth: <strong>Nama Tamu</strong></div>
                 <a href="index.html?tpl=${t.id}" target="_blank" class="mc-btn" style="border-radius:3px;">BUKA UNDANGAN →</a>
               </div>
@@ -401,11 +365,11 @@
       const cls = mapClass[covId] || "mc-arch";
 
       return `
-        <div class="cover-stage dark-bg" style="${vars} background-image:url('${photo}');">
+        <div class="cover-stage dark-bg" style="${vars} ${bgStyle}">
           <span class="stage-badge">${t.cover.label}</span>
           <div class="mc-inner ${cls}">
             <div style="font-size:0.6rem; letter-spacing:2.5px; text-transform:uppercase; opacity:0.88;">The Wedding Of</div>
-            <div class="mc-names">Mamang &amp; Yuni</div>
+            <div class="mc-names">${pairNames}</div>
             <div style="font-size:0.65rem; opacity:0.85;">Kepada Yth:</div>
             <div style="font-size:0.8rem; font-weight:700; margin:2px 0 6px;">Bapak/Ibu/Saudara/i</div>
             <a href="index.html?tpl=${t.id}" target="_blank" class="mc-btn">✉️ Buka Undangan</a>
@@ -463,7 +427,29 @@
     function resetAndRender() { currentPage = 1; buildFilteredList(); renderPage(); }
     function changePage(d) { currentPage += d; renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
-    resetAndRender();
+    async function initCatalog() {
+      try {
+        // Ambil foto asli dari preview localStorage atau data/demo.json
+        let dataRes = null;
+        if (localStorage.getItem("nikah_preview_data")) {
+          try { dataRes = JSON.parse(localStorage.getItem("nikah_preview_data")); } catch (e) {}
+        }
+        if (!dataRes) {
+          dataRes = await fetch("data/demo.json?v=" + Date.now()).then((r) => r.json());
+        }
+        if (dataRes && dataRes.photos) {
+          const pool = [dataRes.photos.cover, ...(dataRes.photos.gallery || [])].filter(Boolean);
+          defaultPhotos = pool;
+        }
+        if (dataRes && dataRes.groom && dataRes.bride) {
+          pairNames = `${dataRes.groom.nickname} & ${dataRes.bride.nickname}`;
+          pairMonogram = `${dataRes.groom.nickname[0]} & ${dataRes.bride.nickname[0]}`;
+        }
+      } catch (e) {}
+      resetAndRender();
+    }
+
+    initCatalog();
   </script>
 </body>
 </html>
