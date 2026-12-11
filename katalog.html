@@ -68,20 +68,55 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.78) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.78) 100%);
     }
 
-    .card-floral-overlay {
+    .mini-floral-tl {
       position: absolute;
-      inset: 0;
+      top: -12px;
+      left: -12px;
+      width: 125px;
+      height: 125px;
+      object-fit: contain;
       z-index: 4;
       pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
     }
-    .card-floral-overlay svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.32));
+    .mini-floral-br {
+      position: absolute;
+      bottom: -12px;
+      right: -12px;
+      width: 125px;
+      height: 125px;
+      object-fit: contain;
+      z-index: 4;
+      pointer-events: none;
+      transform: rotate(180deg);
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+    }
+    .mini-floral-top {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 165px;
+      height: 75px;
+      object-fit: contain;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28));
+    }
+    .mini-floral-bot {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(180deg);
+      width: 165px;
+      height: 75px;
+      object-fit: contain;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.28));
     }
 
     .stage-badge {
@@ -91,23 +126,23 @@
       z-index: 5;
       background: rgba(15, 23, 42, 0.85);
       backdrop-filter: blur(4px);
-      color: #fde047;
-      font-size: 0.64rem;
+      color: #f8fafc;
+      font-size: 0.62rem;
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 999px;
-      border: 1px solid rgba(253, 224, 71, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .mc-inner { position: relative; z-index: 2; width: 100%; }
 
-    .mc-arch { color: #fff; padding: 36px 14px 20px; border: 2px solid var(--acc); border-radius: 140px 140px 12px 12px; background: rgba(12, 10, 8, 0.52); backdrop-filter: blur(4px); }
+    .mc-arch { color: #fff; padding: 36px 14px 20px; border: 1.5px solid var(--acc); border-radius: 140px 140px 12px 12px; background: rgba(12, 10, 8, 0.5); backdrop-filter: blur(4px); }
     .mc-ukir { color: #fff; padding: 24px 14px; border: 3px double var(--acc); outline: 1px solid var(--acc); outline-offset: -7px; background: rgba(24, 14, 8, 0.72); }
     .mc-editorial { background: var(--surf); color: var(--txt); width: 100%; text-align: left; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
-    .mc-leaf { background: rgba(255, 255, 255, 0.92); color: var(--txt); padding: 22px 14px; border-radius: 44px 6px 44px 6px; border: 2px solid var(--pri); }
-    .mc-glass { color: #fff; padding: 22px 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.38); }
+    .mc-leaf { background: rgba(255, 255, 255, 0.92); color: var(--txt); padding: 22px 14px; border-radius: 44px 6px 44px 6px; border: 1.5px solid var(--pri); }
+    .mc-glass { color: #fff; padding: 22px 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.35); }
     .mc-octagon { color: #fff; padding: 26px 14px; background: rgba(10, 15, 28, 0.72); clip-path: polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%); }
-    .mc-polaroid { background: #fff; color: #1e293b; padding: 10px 10px 16px; transform: rotate(-2.5deg); box-shadow: 0 14px 28px rgba(0,0,0,0.4); }
+    .mc-polaroid { background: #fff; color: #1e293b; padding: 10px 10px 16px; transform: rotate(-2deg); box-shadow: 0 14px 28px rgba(0,0,0,0.4); }
 
     .mc-names { font-family: 'Great Vibes', cursive; font-size: 2.05rem; line-height: 1.1; margin: 6px 0; }
     .mc-btn { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: var(--pri); color: #fff; border: 1px solid var(--acc); text-decoration: none; }
@@ -130,13 +165,13 @@
   <div class="container">
     <div class="header">
       <h1>💍 Katalog <span style="color:#eab308;">5.000</span> Desain &amp; Struktur Undangan</h1>
-      <p>8 tata letak &amp; bentuk aksesori bunga/ornamen berbeda: Lengkungan Sakura, Daun Samping, Gunungan Puncak, Matahari Diagonal, Tirai Anggrek, Kipas Art-Deco, Karangan Lingkaran, &amp; Taman Bawah.</p>
+      <p>Kombinasi gambar bunga cat air asli &amp; desain editorial bersih tanpa ornamen kaku.</p>
     </div>
 
     <div class="controls">
       <input type="text" id="search-input" placeholder="Cari tema / nomor (misal: Gold, 0088)..." oninput="resetAndRender()" />
-      <select id="floral-filter" onchange="resetAndRender()">
-        <option value="ALL">Semua Bentuk &amp; Posisi Aksesori</option>
+      <select id="deco-filter" onchange="resetAndRender()">
+        <option value="ALL">Semua Gaya Dekorasi (Floral &amp; Bersih)</option>
       </select>
       <select id="cover-filter" onchange="resetAndRender()">
         <option value="ALL">Semua Bentuk Sampul Cover</option>
@@ -153,38 +188,57 @@
   </div>
 
   <script>
-    const PALETTES = [
-      { name: "Burgundy Rose", leaf: "#3E5646", cat: "Floral & Watercolor", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#D98A96", text: "#2D141B" },
-      { name: "Royal Midnight Gold", leaf: "#2D4A3E", cat: "Royal & Luxury", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
-      { name: "Javanese Sogan", leaf: "#4B5D3A", cat: "Adat & Nusantara", bg: "#2A180D", surface: "#FBF6EE", primary: "#6B3A1E", accent: "#C59B5F", text: "#2C1810" },
-      { name: "Sage Botanical", leaf: "#2F4F3E", cat: "Botanical & Rustic", bg: "#2E4034", surface: "#F7FAF7", primary: "#3E5646", accent: "#88A692", text: "#1E2A22" },
-      { name: "Monochrome Editorial", leaf: "#525252", cat: "Editorial & Minimal", bg: "#111111", surface: "#FFFFFF", primary: "#1A1A1A", accent: "#9CA3AF", text: "#171717" },
-      { name: "Emerald Velvet", leaf: "#1F5E48", cat: "Royal & Luxury", bg: "#08291E", surface: "#0E382A", primary: "#D4AF37", accent: "#A3D9C5", text: "#F4FBF8" },
-      { name: "Dusty Blue Mist", leaf: "#3B6258", cat: "Floral & Watercolor", bg: "#274156", surface: "#F5F9FC", primary: "#3B6282", accent: "#8DB4D2", text: "#1B2E3C" },
-      { name: "Terracotta Sunset", leaf: "#4D6344", cat: "Botanical & Rustic", bg: "#6E2C1B", surface: "#FFF9F5", primary: "#A8442A", accent: "#E08E79", text: "#38160E" },
-      { name: "Champagne Ivory", leaf: "#5C6B50", cat: "Editorial & Minimal", bg: "#4A4238", surface: "#FCFBF7", primary: "#8C7853", accent: "#C9B99A", text: "#2C2720" },
-      { name: "Lavender Dream", leaf: "#446352", cat: "Floral & Watercolor", bg: "#3E2C54", surface: "#FAF7FC", primary: "#634685", accent: "#B49FCC", text: "#261A33" },
-      { name: "Maroon Keraton", leaf: "#3B5239", cat: "Adat & Nusantara", bg: "#380B12", surface: "#FFFBF5", primary: "#7D1524", accent: "#D4AF37", text: "#2B0B10" },
-      { name: "Olive Tuscan", leaf: "#3B4A28", cat: "Botanical & Rustic", bg: "#3B4227", surface: "#F9FAF2", primary: "#5D693D", accent: "#A4B07E", text: "#232817" },
-      { name: "Blush Peach", leaf: "#46634E", cat: "Floral & Watercolor", bg: "#6B3832", surface: "#FFF9F8", primary: "#B5655B", accent: "#E8B4AD", text: "#3B1E1B" },
-      { name: "Teal Ocean Glass", leaf: "#245C56", cat: "Modern & Glass", bg: "#123C42", surface: "#F4FAFB", primary: "#1E6670", accent: "#6DB8C2", text: "#0E2D32" },
-      { name: "Obsidian Rose Gold", leaf: "#3F594C", cat: "Modern & Glass", bg: "#141214", surface: "#1E1A1D", primary: "#E09F95", accent: "#F2C6BE", text: "#FAF5F5" },
-      { name: "Minang Crimson", leaf: "#2F543D", cat: "Adat & Nusantara", bg: "#450A0A", surface: "#FFFDF7", primary: "#991B1B", accent: "#EAB308", text: "#290808" },
-      { name: "Sapphire Silver", leaf: "#345952", cat: "Royal & Luxury", bg: "#102142", surface: "#F6F8FC", primary: "#1E3F7D", accent: "#8FA8D6", text: "#0D1A33" },
-      { name: "Violet Aurora", leaf: "#37594D", cat: "Modern & Glass", bg: "#1E1035", surface: "#130A24", primary: "#C084FC", accent: "#F0ABFC", text: "#FAF5FF" },
-      { name: "Sundanese Emerald", leaf: "#1D4D37", cat: "Adat & Nusantara", bg: "#163828", surface: "#F7FBF8", primary: "#256346", accent: "#C9A24B", text: "#0F261B" },
-      { name: "Bronze Luxury", leaf: "#49593B", cat: "Royal & Luxury", bg: "#2B1E16", surface: "#FAF6F2", primary: "#7A5238", accent: "#C99E7D", text: "#1F150F" }
+    const FLORAL_ASSETS = {
+      "rose-blush": {
+        mode: "corner",
+        img: "https://png.pngtree.com/png-clipart/20230418/original/pngtree-watercolor-pink-roses-floral-corner-arrangement-png-image_9065571.png"
+      },
+      "eucalyptus-sage": {
+        mode: "top-bottom",
+        img: "https://png.pngtree.com/png-clipart/20230417/original/pngtree-watercolor-greenery-eucalyptus-leaves-border-png-image_9063421.png"
+      },
+      "peony-botanical": {
+        mode: "corner",
+        img: "https://png.pngtree.com/png-clipart/20230502/original/pngtree-watercolor-peach-peony-floral-corner-frame-png-image_9133587.png"
+      },
+      "sakura-petal": {
+        mode: "top-bottom",
+        img: "https://png.pngtree.com/png-clipart/20220124/original/pngtree-watercolor-cherry-blossom-branch-png-image_7185461.png"
+      }
+    };
+
+    const DECO_TYPES = [
+      { id: "rose-blush", label: "Watercolor Rose (Bunga Asli)" },
+      { id: "gold-hairline", label: "Minimalist Gold Line (Bersih)" },
+      { id: "eucalyptus-sage", label: "Eucalyptus Greenery (Daun Asli)" },
+      { id: "editorial-swiss", label: "Editorial Clean (Tanpa Bunga)" },
+      { id: "peony-botanical", label: "Peach Peony Floral (Bunga Asli)" },
+      { id: "glass-luxe", label: "Frosted Glass Modern (Bersih)" },
+      { id: "sakura-petal", label: "Cherry Blossom Sakura (Bunga Asli)" },
+      { id: "royal-arch-line", label: "Royal Arch Hairline (Bersih)" }
     ];
 
-    const FLORAL_TYPES = [
-      { id: "sakura-arch", label: "Lengkungan Sakura Atas-Bawah" },
-      { id: "tropical-frame", label: "Daun Monstera Samping Kiri-Kanan" },
-      { id: "royal-gunungan", label: "Gunungan Keraton Puncak Tengah" },
-      { id: "sunflower-crown", label: "Bunga Matahari Diagonal" },
-      { id: "orchid-drape", label: "Tirai Anggrek Menjuntai" },
-      { id: "artdeco-fan", label: "Kipas Geometris Art-Deco" },
-      { id: "wreath-ring", label: "Lingkaran Karangan Daun" },
-      { id: "wildflower-meadow", label: "Taman Lavender Dasar Bawah" }
+    const PALETTES = [
+      { name: "Burgundy Rose", cat: "Floral & Watercolor", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#D98A96", text: "#2D141B" },
+      { name: "Royal Midnight Gold", cat: "Royal & Luxury", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
+      { name: "Javanese Sogan", cat: "Adat & Nusantara", bg: "#2A180D", surface: "#FBF6EE", primary: "#6B3A1E", accent: "#C59B5F", text: "#2C1810" },
+      { name: "Sage Botanical", cat: "Botanical & Rustic", bg: "#2E4034", surface: "#F7FAF7", primary: "#3E5646", accent: "#88A692", text: "#1E2A22" },
+      { name: "Monochrome Editorial", cat: "Editorial & Minimal", bg: "#111111", surface: "#FFFFFF", primary: "#1A1A1A", accent: "#9CA3AF", text: "#171717" },
+      { name: "Emerald Velvet", cat: "Royal & Luxury", bg: "#08291E", surface: "#0E382A", primary: "#D4AF37", accent: "#A3D9C5", text: "#F4FBF8" },
+      { name: "Dusty Blue Mist", cat: "Floral & Watercolor", bg: "#274156", surface: "#F5F9FC", primary: "#3B6282", accent: "#8DB4D2", text: "#1B2E3C" },
+      { name: "Terracotta Sunset", cat: "Botanical & Rustic", bg: "#6E2C1B", surface: "#FFF9F5", primary: "#A8442A", accent: "#E08E79", text: "#38160E" },
+      { name: "Champagne Ivory", cat: "Editorial & Minimal", bg: "#4A4238", surface: "#FCFBF7", primary: "#8C7853", accent: "#C9B99A", text: "#2C2720" },
+      { name: "Lavender Dream", cat: "Floral & Watercolor", bg: "#3E2C54", surface: "#FAF7FC", primary: "#634685", accent: "#B49FCC", text: "#261A33" },
+      { name: "Maroon Keraton", cat: "Adat & Nusantara", bg: "#380B12", surface: "#FFFBF5", primary: "#7D1524", accent: "#D4AF37", text: "#2B0B10" },
+      { name: "Olive Tuscan", cat: "Botanical & Rustic", bg: "#3B4227", surface: "#F9FAF2", primary: "#5D693D", accent: "#A4B07E", text: "#232817" },
+      { name: "Blush Peach", cat: "Floral & Watercolor", bg: "#6B3832", surface: "#FFF9F8", primary: "#B5655B", accent: "#E8B4AD", text: "#3B1E1B" },
+      { name: "Teal Ocean Glass", cat: "Modern & Glass", bg: "#123C42", surface: "#F4FAFB", primary: "#1E6670", accent: "#6DB8C2", text: "#0E2D32" },
+      { name: "Obsidian Rose Gold", cat: "Modern & Glass", bg: "#141214", surface: "#1E1A1D", primary: "#E09F95", accent: "#F2C6BE", text: "#FAF5F5" },
+      { name: "Minang Crimson", cat: "Adat & Nusantara", bg: "#450A0A", surface: "#FFFDF7", primary: "#991B1B", accent: "#EAB308", text: "#290808" },
+      { name: "Sapphire Silver", cat: "Royal & Luxury", bg: "#102142", surface: "#F6F8FC", primary: "#1E3F7D", accent: "#8FA8D6", text: "#0D1A33" },
+      { name: "Violet Aurora", cat: "Modern & Glass", bg: "#1E1035", surface: "#130A24", primary: "#C084FC", accent: "#F0ABFC", text: "#FAF5FF" },
+      { name: "Sundanese Emerald", cat: "Adat & Nusantara", bg: "#163828", surface: "#F7FBF8", primary: "#256346", accent: "#C9A24B", text: "#0F261B" },
+      { name: "Bronze Luxury", cat: "Royal & Luxury", bg: "#2B1E16", surface: "#FAF6F2", primary: "#7A5238", accent: "#C99E7D", text: "#1F150F" }
     ];
 
     const COVER_STYLES = [
@@ -217,109 +271,19 @@
       { names: "Hafiz & Intan", mono: "H & I", photo: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80" }
     ];
 
-    function renderMiniOverlaySvg(floralType, primary, accent, leafColor) {
-      const sakuraBlossom = (x, y, s) => `
-        <g transform="translate(${x}, ${y}) scale(${s})">
-          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" fill="${accent}"/>
-          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(72)" fill="${primary}"/>
-          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(144)" fill="${accent}"/>
-          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(216)" fill="${primary}"/>
-          <path d="M0 -24 C9 -24 13 -10 0 0 C-13 -10 -9 -24 0 -24 Z" transform="rotate(288)" fill="${accent}"/>
-          <circle cx="0" cy="0" r="4.5" fill="#FFFBEB"/>
-        </g>
-      `;
-
-      switch (floralType) {
-        case "sakura-arch":
-          return `
-            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
-              <path d="M-10 35 C95 75, 195 10, 310 45" stroke="#4A2E2B" stroke-width="4.5"/>
-              <path d="M310 365 C205 325, 105 390, -10 355" stroke="#4A2E2B" stroke-width="4.5"/>
-              ${sakuraBlossom(55, 42, 0.9)}
-              ${sakuraBlossom(150, 48, 0.75)}
-              ${sakuraBlossom(245, 34, 0.9)}
-              ${sakuraBlossom(65, 362, 0.9)}
-              ${sakuraBlossom(235, 355, 0.9)}
-            </svg>
-          `;
-        case "tropical-frame":
-          return `
-            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
-              <path d="M-10 120 C55 95, 92 145, 74 185 C50 172, 42 178, 60 194 C36 205, 22 215, -10 210 Z" fill="${leafColor}"/>
-              <path d="M310 120 C245 95, 208 145, 226 185 C250 172, 258 178, 240 194 C264 205, 278 215, 310 210 Z" fill="${leafColor}"/>
-              <circle cx="35" cy="235" r="14" fill="${accent}"/>
-              <circle cx="265" cy="235" r="14" fill="${accent}"/>
-            </svg>
-          `;
-        case "royal-gunungan":
-          return `
-            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
-              <path d="M150 6 C180 35, 210 56, 222 84 L78 84 C90 56, 120 35, 150 6 Z" fill="${primary}" opacity="0.35" stroke="${accent}" stroke-width="2.5"/>
-              <polygon points="150,26 158,42 150,58 142,42" fill="${accent}"/>
-              <path d="M150 394 C180 365, 210 344, 222 316 L78 316 C90 344, 120 365, 150 394 Z" fill="${primary}" opacity="0.35" stroke="${accent}" stroke-width="2.5"/>
-            </svg>
-          `;
-        case "sunflower-crown":
-          return `
-            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
-              <g transform="translate(256, 44) scale(1.25)">
-                ${Array.from({ length: 12 }, (_, i) => `<polygon points="0,-30 6,-12 -6,-12" transform="rotate(${i * 30})" fill="${accent}"/>`).join("")}
-                <circle cx="0" cy="0" r="13" fill="${primary}"/>
-              </g>
-              <g transform="translate(44, 356) scale(1.25)">
-                ${Array.from({ length: 12 }, (_, i) => `<polygon points="0,-30 6,-12 -6,-12" transform="rotate(${i * 30})" fill="${accent}"/>`).join("")}
-                <circle cx="0" cy="0" r="13" fill="${primary}"/>
-              </g>
-            </svg>
-          `;
-        case "orchid-drape":
-          return `
-            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
-              <line x1="36" y1="0" x2="36" y2="155" stroke="${leafColor}" stroke-width="2.5"/>
-              <line x1="95" y1="0" x2="95" y2="105" stroke="${leafColor}" stroke-width="2"/>
-              <line x1="205" y1="0" x2="205" y2="105" stroke="${leafColor}" stroke-width="2"/>
-              <line x1="264" y1="0" x2="264" y2="155" stroke="${leafColor}" stroke-width="2.5"/>
-              ${[[36, 48], [36, 118], [95, 44], [205, 44], [264, 48], [264, 118]].map(([x, y]) => `
-                <g transform="translate(${x}, ${y}) scale(0.8)">
-                  <ellipse cx="-14" cy="0" rx="13" ry="8" fill="${primary}"/>
-                  <ellipse cx="14" cy="0" rx="13" ry="8" fill="${primary}"/>
-                  <ellipse cx="0" cy="-12" rx="7" ry="12" fill="${accent}"/>
-                  <circle cx="0" cy="2" r="5" fill="#FFFDF7"/>
-                </g>
-              `).join("")}
-            </svg>
-          `;
-        case "artdeco-fan":
-          return `
-            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
-              <rect x="10" y="10" width="280" height="380" stroke="${accent}" stroke-width="2"/>
-              <path d="M80 10 A70 70 0 0 0 220 10" stroke="${accent}" stroke-width="2.5"/>
-              <line x1="150" y1="10" x2="150" y2="80" stroke="${accent}" stroke-width="2"/>
-              <path d="M80 390 A70 70 0 0 1 220 390" stroke="${accent}" stroke-width="2.5"/>
-              <line x1="150" y1="390" x2="150" y2="320" stroke="${accent}" stroke-width="2"/>
-            </svg>
-          `;
-        case "wreath-ring":
-          return `
-            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
-              <circle cx="150" cy="200" r="128" stroke="${leafColor}" stroke-width="3" stroke-dasharray="12 6"/>
-              <circle cx="150" cy="200" r="120" stroke="${accent}" stroke-width="1.5"/>
-            </svg>
-          `;
-        default:
-          return `
-            <svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none">
-              ${[30, 75, 125, 175, 225, 270].map((x, idx) => {
-                const topY = 305 + (idx % 2) * 20;
-                return `
-                  <line x1="${x}" y1="400" x2="${x}" y2="${topY}" stroke="${leafColor}" stroke-width="2.8"/>
-                  <ellipse cx="${x}" cy="${topY}" rx="6" ry="11" fill="${primary}"/>
-                  <circle cx="${x}" cy="${topY + 26}" r="6" fill="#FFFDF7" stroke="${accent}" stroke-width="2"/>
-                `;
-              }).join("")}
-            </svg>
-          `;
+    function renderMiniDecoHtml(decoId) {
+      const asset = FLORAL_ASSETS[decoId];
+      if (!asset) return "";
+      if (asset.mode === "top-bottom") {
+        return `
+          <img class="mini-floral-top" src="${asset.img}" alt="" onerror="this.style.display='none'" />
+          <img class="mini-floral-bot" src="${asset.img}" alt="" onerror="this.style.display='none'" />
+        `;
       }
+      return `
+        <img class="mini-floral-tl" src="${asset.img}" alt="" onerror="this.style.display='none'" />
+        <img class="mini-floral-br" src="${asset.img}" alt="" onerror="this.style.display='none'" />
+      `;
     }
 
     const TOTAL_THEMES = 5000;
@@ -339,7 +303,7 @@
     function getTheme(safeNum) {
       const pal = PALETTES[hashNum(safeNum, 1) % PALETTES.length];
       const cov = COVER_STYLES[hashNum(safeNum, 3) % COVER_STYLES.length];
-      const flr = FLORAL_TYPES[hashNum(safeNum, 5) % FLORAL_TYPES.length];
+      const deco = DECO_TYPES[hashNum(safeNum, 5) % DECO_TYPES.length];
       const archLabel = ARCH_LABELS[hashNum(safeNum, 8) % ARCH_LABELS.length];
       const demoPair = DEMO_PAIRS[hashNum(safeNum, 14) % DEMO_PAIRS.length];
       const numStr = String(safeNum).padStart(4, "0");
@@ -348,7 +312,7 @@
         name: `${pal.name} #${numStr}`,
         category: pal.cat,
         cover: cov,
-        floral: flr,
+        deco: deco,
         archLabel: archLabel,
         pair: customClientPair || demoPair,
         colors: pal
@@ -358,8 +322,8 @@
     const covSel = document.getElementById("cover-filter");
     COVER_STYLES.forEach((c) => { covSel.innerHTML += `<option value="${c.id}">${c.label}</option>`; });
 
-    const flrSel = document.getElementById("floral-filter");
-    FLORAL_TYPES.forEach((f) => { flrSel.innerHTML += `<option value="${f.id}">${f.label}</option>`; });
+    const decoSel = document.getElementById("deco-filter");
+    DECO_TYPES.forEach((d) => { decoSel.innerHTML += `<option value="${d.id}">${d.label}</option>`; });
 
     function buildCoverPreviewHtml(t, demoSuffix) {
       const c = t.colors;
@@ -370,15 +334,14 @@
       const vars = `--pri:${c.primary}; --acc:${c.accent}; --surf:${c.surface}; --txt:${c.text};`;
       const bgStyle = photo ? `background-image:url('${photo}');` : `background: linear-gradient(135deg, ${c.bg}, ${c.primary});`;
       const demoHref = `index.html?tpl=${t.id}${demoSuffix}`;
-      const overlaySvg = renderMiniOverlaySvg(t.floral.id, c.primary, c.accent, c.leaf);
-      const cardOverlay = `<div class="card-floral-overlay">${overlaySvg}</div>`;
+      const decoHtml = renderMiniDecoHtml(t.deco.id);
 
       if (covId === "oval-monogram" || covId === "ring-halo") {
         const isRing = covId === "ring-halo";
         return `
           <div class="cover-stage" style="${vars} background: radial-gradient(circle at top, ${c.primary} 0%, ${c.surface} 62%); color:${c.text};">
-            ${cardOverlay}
-            <span class="stage-badge">${t.floral.label}</span>
+            ${decoHtml}
+            <span class="stage-badge">${t.deco.label}</span>
             <div class="mc-inner">
               ${photo ? `<img src="${photo}" style="width:${isRing ? '132px' : '118px'}; height:${isRing ? '132px' : '152px'}; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 0 0 3px ${c.accent}, 0 10px 22px rgba(0,0,0,0.2); margin-bottom:8px;" />` : ""}
               <div style="font-size:1.45rem; font-weight:700; color:${c.primary}; line-height:1;">${pairMonogram}</div>
@@ -394,8 +357,8 @@
         const isPol = covId === "polaroid-tilt";
         return `
           <div class="cover-stage dark-bg" style="${vars} ${bgStyle}">
-            ${cardOverlay}
-            <span class="stage-badge">${t.floral.label}</span>
+            ${decoHtml}
+            <span class="stage-badge">${t.deco.label}</span>
             <div class="mc-inner ${isPol ? 'mc-polaroid' : 'mc-editorial'}">
               ${photo ? `<img src="${photo}" style="width:100%; height:155px; object-fit:cover; display:block;" />` : ""}
               <div style="padding:${isPol ? '10px 4px 2px' : '14px 16px 16px'};">
@@ -421,8 +384,8 @@
 
       return `
         <div class="cover-stage dark-bg" style="${vars} ${bgStyle}">
-          ${cardOverlay}
-          <span class="stage-badge">${t.floral.label}</span>
+          ${decoHtml}
+          <span class="stage-badge">${t.deco.label}</span>
           <div class="mc-inner ${cls}">
             <div style="font-size:0.6rem; letter-spacing:2.5px; text-transform:uppercase; opacity:0.88;">The Wedding Of</div>
             <div class="mc-names">${pairNames}</div>
@@ -440,15 +403,15 @@
 
     function buildFilteredList() {
       const q = document.getElementById("search-input").value.trim().toLowerCase();
-      const flr = flrSel.value;
+      const dec = decoSel.value;
       const cov = covSel.value;
 
       filteredList = [];
       for (let i = 1; i <= TOTAL_THEMES; i++) {
         const t = getTheme(i);
-        if (flr !== "ALL" && t.floral.id !== flr) continue;
+        if (dec !== "ALL" && t.deco.id !== dec) continue;
         if (cov !== "ALL" && t.cover.id !== cov) continue;
-        if (q && !t.name.toLowerCase().includes(q) && !t.floral.label.toLowerCase().includes(q) && !t.id.includes(q)) continue;
+        if (q && !t.name.toLowerCase().includes(q) && !t.deco.label.toLowerCase().includes(q) && !t.id.includes(q)) continue;
         filteredList.push(t);
       }
     }
