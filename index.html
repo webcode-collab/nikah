@@ -541,6 +541,7 @@
     const isPreview = params.get("preview") === "1";
 
     let currentPairSlug = "";
+    let activeTemplateId = "";
     let isPlaying = false;
     let ytPlayer = null;
     let ytVideoId = overrideYt || "";
@@ -560,6 +561,7 @@
       const u = new URLSearchParams();
       if (slug) u.set("u", toSlug(slug));
       if (tplId) u.set("tpl", tplId);
+      if (ytVideoId) u.set("yt", ytVideoId);
       if (guestName && guestName.trim()) u.set("to", guestName.trim());
       const qs = u.toString();
       return qs ? `${base}?${qs}` : base;
@@ -570,7 +572,7 @@
       const outEl = document.getElementById("short-share-url");
       if (!inputGuest || !outEl) return;
       const activeSlug = clientSlug || currentPairSlug || "undangan";
-      const activeTpl = overrideTpl || "";
+      const activeTpl = overrideTpl || activeTemplateId || "";
       outEl.value = buildShortShareUrl(activeSlug, inputGuest.value, activeTpl);
     }
 
@@ -777,17 +779,27 @@
     async function initApp() {
       const bust = "?v=" + Date.now();
       let dataRes = null;
-      if (isPreview && localStorage.getItem("nikah_preview_data")) {
+      const cleanSlug = clientSlug ? toSlug(clientSlug.trim()) : "";
+
+      if (cleanSlug) {
+        try {
+          const resp = await fetch(`clients/${cleanSlug}.json${bust}`);
+          if (resp.ok) dataRes = await resp.json();
+        } catch (e) {}
+      }
+
+      if (!dataRes && (isPreview || !cleanSlug) && localStorage.getItem("nikah_preview_data")) {
         try { dataRes = JSON.parse(localStorage.getItem("nikah_preview_data")); } catch (e) { dataRes = null; }
       }
+
       if (!dataRes && inlineDataParam) dataRes = decodeInlineData(inlineDataParam);
+
       if (!dataRes) {
-        const cleanSlug = clientSlug ? clientSlug.trim().replace(/\s+/g, "-") : "";
-        const dataUrl = cleanSlug ? `clients/${cleanSlug}.json${bust}` : `data/demo.json${bust}`;
-        dataRes = await fetch(dataUrl).then((r) => (r.ok ? r.json() : fetch(`data/demo.json${bust}`).then((d) => d.json())));
+        dataRes = await fetch(`data/demo.json${bust}`).then((r) => r.json());
       }
 
       const chosenTplId = overrideTpl || dataRes.template_id || "design-0001";
+      activeTemplateId = chosenTplId;
       const tpl = resolveTheme(chosenTplId);
 
       const root = document.documentElement;
@@ -808,7 +820,7 @@
       const gNick = dataRes.groom.nickname;
       const bNick = dataRes.bride.nickname;
       const pairTitle = `${gNick} & ${bNick}`;
-      currentPairSlug = toSlug(pairTitle);
+      currentPairSlug = cleanSlug || toSlug(pairTitle);
       const coverImg = dataRes.photos.cover;
 
       document.title = `Undangan Pernikahan ${pairTitle}`;
@@ -1045,8 +1057,12 @@
       startCountdown(eventDate);
 
       const finalYt = ytVideoId || dataRes.youtube_id;
-      if (finalYt) loadYouTubeAPI(finalYt);
-      else if (dataRes.music_url) audioEl.src = dataRes.music_url;
+      if (finalYt) {
+        ytVideoId = finalYt;
+        loadYouTubeAPI(finalYt);
+      } else if (dataRes.music_url) {
+        audioEl.src = dataRes.music_url;
+      }
 
       initParticles(tpl.particle, tpl.colors.accent);
     }
