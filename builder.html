@@ -223,7 +223,7 @@
   <div class="container">
     <div class="top-bar">
       <h1>🛠️ Builder Undangan Lengkap &amp; Upload Foto</h1>
-      <a href="katalog.html" class="btn-back">🎨 Buka Katalog Template</a>
+      <a href="katalog.html" class="btn-back" id="link-katalog">🎨 Buka Katalog Template</a>
     </div>
 
     <!-- 1. Pengaturan URL & Template -->
@@ -232,7 +232,7 @@
       <div class="grid-2">
         <div class="field">
           <label>Slug URL Klien (huruf kecil tanpa spasi)</label>
-          <input type="text" id="slug" value="mamang-yuni" />
+          <input type="text" id="slug" value="mamang-yuni" oninput="syncKatalogHref()" />
         </div>
         <div class="field">
           <label>ID Desain Pilihan (ketik angka 1 - 5000 atau design-0001)</label>
@@ -263,7 +263,7 @@
           </div>
         </div>
         <small style="color:#94a3b8; font-size:0.74rem;">
-          Owner &amp; Repo terisi otomatis. Jika GitHub Token diisi, klik <strong>✨ Buat Undangan</strong> otomatis menyimpan <code>clients/&lt;slug&gt;.json</code> ke repo. Jika dikosongkan, tombol tetap menyimpan data lokal &amp; mengunduh file JSON siap taruh ke folder <code>clients/</code>.
+          Owner &amp; Repo terisi otomatis. Jika GitHub Token diisi, klik <strong>✨ Buat Undangan</strong> otomatis menyimpan <code>clients/&lt;slug&gt;.json</code> ke repo dan langsung terupdate di link share.
         </small>
       </div>
     </div>
@@ -331,10 +331,10 @@
     <div class="card">
       <h2>3. Pilih Musik Latar &amp; Video dari YouTube</h2>
       <div class="preset-chips">
-        <button class="chip" onclick="selectYouTubeVideo('rtOvBOTyX00', 'Christina Perri - A Thousand Years')">🎵 A Thousand Years</button>
-        <button class="chip" onclick="selectYouTubeVideo('450p7goxZqg', 'John Legend - All of Me')">🎵 All of Me</button>
-        <button class="chip" onclick="selectYouTubeVideo('jfKfPfyJRdk', 'Lofi Relaxing Wedding')">🎵 Lofi Chill Instrumental</button>
-        <button class="chip" onclick="selectYouTubeVideo('0yW7w8F2TVA', 'James Arthur - Say You Wont Let Go')">🎵 Say You Won't Let Go</button>
+        <button type="button" class="chip" onclick="selectYouTubeVideo('rtOvBOTyX00', 'Christina Perri - A Thousand Years')">🎵 A Thousand Years</button>
+        <button type="button" class="chip" onclick="selectYouTubeVideo('450p7goxZqg', 'John Legend - All of Me')">🎵 All of Me</button>
+        <button type="button" class="chip" onclick="selectYouTubeVideo('jfKfPfyJRdk', 'Lofi Relaxing Wedding')">🎵 Lofi Chill Instrumental</button>
+        <button type="button" class="chip" onclick="selectYouTubeVideo('0yW7w8F2TVA', 'James Arthur - Say You Wont Let Go')">🎵 Say You Won't Let Go</button>
       </div>
 
       <div class="grid-2">
@@ -342,7 +342,7 @@
           <label>Cari Judul Lagu di YouTube</label>
           <div class="search-row">
             <input type="text" id="yt-search-query" placeholder="Ketik judul lagu pernikahan..." />
-            <button class="btn btn-yt" onclick="searchYouTube()">🔍 Cari</button>
+            <button type="button" class="btn btn-yt" onclick="searchYouTube()">🔍 Cari</button>
           </div>
         </div>
         <div class="field">
@@ -478,6 +478,9 @@ Rekan Kerja Divisi IT</textarea>
     if (urlParams.get("tpl")) {
       document.getElementById("template_id").value = urlParams.get("tpl");
     }
+    if (urlParams.get("u")) {
+      document.getElementById("slug").value = urlParams.get("u");
+    }
 
     function detectGitRepoDefaults() {
       let owner = "webcode-collab";
@@ -511,6 +514,13 @@ Rekan Kerja Divisi IT</textarea>
     syncGitTargetLabel();
     ghOwnerInput.addEventListener("input", syncGitTargetLabel);
     ghRepoInput.addEventListener("input", syncGitTargetLabel);
+
+    function syncKatalogHref() {
+      const s = toSlugSafe(document.getElementById("slug").value.trim());
+      const a = document.getElementById("link-katalog");
+      if (a) a.href = s ? `katalog.html?u=${encodeURIComponent(s)}` : "katalog.html";
+    }
+    syncKatalogHref();
 
     function updateDesignInfo() {
       const val = document.getElementById("template_id").value.trim();
@@ -551,6 +561,7 @@ Rekan Kerja Divisi IT</textarea>
         || `${document.getElementById("groom_nick").value}-${document.getElementById("bride_nick").value}`;
       const clean = toSlugSafe(raw);
       document.getElementById("slug").value = clean;
+      syncKatalogHref();
       return clean;
     }
 
@@ -641,7 +652,7 @@ Rekan Kerja Divisi IT</textarea>
     }
 
     function getBaseUrl() {
-      return window.location.origin + window.location.pathname.replace("builder.html", "index.html");
+      return window.location.origin + window.location.pathname.replace(/builder\.html$/i, "index.html");
     }
 
     function extractYoutubeId(input) {
@@ -691,7 +702,7 @@ Rekan Kerja Divisi IT</textarea>
               <img src="${thumb}" alt="${title}" />
               <div class="yt-info">
                 <div class="yt-title">${title}</div>
-                <button class="btn-sm" style="background:#eab308; color:#0f172a; width:100%;" onclick="selectYouTubeVideo('${vid}', '${title}')">✓ Pilih Lagu</button>
+                <button type="button" class="btn-sm" style="background:#eab308; color:#0f172a; width:100%;" onclick="selectYouTubeVideo('${vid}', '${title}')">✓ Pilih Lagu</button>
               </div>
             </div>
           `;
@@ -703,6 +714,7 @@ Rekan Kerja Divisi IT</textarea>
 
     function buildJsonObject() {
       return {
+        updated_at: new Date().toISOString(),
         template_id: document.getElementById("template_id").value.trim(),
         youtube_id: selectedYoutubeId,
         groom: {
@@ -784,13 +796,14 @@ Rekan Kerja Divisi IT</textarea>
       }
     }
 
-    function buildInviteUrl(guestName = "", jsonObj = null, includeHashFallback = true) {
+    function buildInviteUrl(guestName = "", jsonObj = null, includeHashFallback = false, isPreviewMode = false) {
       const tpl = document.getElementById("template_id").value.trim() || "design-0001";
       const slug = getCleanSlug();
       const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
       const toParam = guestName ? `&to=${encodeURIComponent(guestName)}` : "";
+      const prevParam = isPreviewMode ? "&preview=1" : "";
       const hashPart = (includeHashFallback && jsonObj) ? encodeDataFragment(jsonObj) : "";
-      return `${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}${toParam}${hashPart}`;
+      return `${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}${toParam}${prevParam}${hashPart}`;
     }
 
     function saveLocalClientDraft(slug, jsonText) {
@@ -831,7 +844,7 @@ Rekan Kerja Divisi IT</textarea>
       };
 
       let sha = undefined;
-      const checkResp = await fetch(apiBase, { headers });
+      const checkResp = await fetch(`${apiBase}?t=${Date.now()}`, { headers, cache: "no-store" });
       if (checkResp.ok) {
         const existing = await checkResp.json();
         sha = existing.sha;
@@ -863,26 +876,33 @@ Rekan Kerja Divisi IT</textarea>
       const slug = getCleanSlug();
       const jsonObj = buildJsonObject();
       const jsonText = JSON.stringify(jsonObj, null, 2);
-      const inviteLink = buildInviteUrl("", jsonObj, false);
       const out = document.getElementById("buat-undangan-result");
       out.style.display = "block";
+      out.innerHTML = `<div style="color:#eab308;">⏳ Menyimpan data undangan <code>${slug}.json</code>...</div>`;
 
       saveLocalClientDraft(slug, jsonText);
-      triggerJsonDownload(slug, jsonText);
 
-      let ghStatusHtml = `<div>📁 File <code>${slug}.json</code> diunduh &amp; disimpan ke memori lokal. Upload ke <code>clients/${slug}.json</code> agar permanen di server.</div>`;
+      let hasGitHub = false;
+      let ghStatusHtml = "";
       try {
         const gh = await pushToGitHubClients(slug, jsonText);
         if (!gh.skipped) {
-          ghStatusHtml = `<div style="color:#4ade80;">✅ Tersimpan otomatis ke GitHub di <code>${gh.path}</code> (salinan <code>${slug}.json</code> juga diunduh).</div>`;
+          hasGitHub = true;
+          ghStatusHtml = `<div style="color:#4ade80;">✅ Tersimpan otomatis ke GitHub di <code>${gh.path}</code>! Link di bawah sudah langsung aktif &amp; terupdate.</div>`;
+        } else {
+          triggerJsonDownload(slug, jsonText);
+          ghStatusHtml = `<div style="color:#fbbf24;">📁 File <code>${slug}.json</code> diunduh. Upload ke folder <code>clients/${slug}.json</code> di GitHub (atau isi GitHub Token di bagian 1 agar tersimpan otomatis tanpa download manual).</div>`;
         }
       } catch (err) {
-        ghStatusHtml = `<div style="color:#fbbf24;">⚠️ Gagal auto-commit GitHub (${err.message}). File <code>${slug}.json</code> tetap diunduh &amp; link tetap membawa data terbaru Anda.</div>`;
+        triggerJsonDownload(slug, jsonText);
+        ghStatusHtml = `<div style="color:#f87171;">⚠️ Gagal auto-commit GitHub (${err.message}). File <code>${slug}.json</code> tetap diunduh &amp; tersimpan lokal.</div>`;
       }
+
+      const inviteLink = buildInviteUrl("", jsonObj, !hasGitHub, false);
 
       out.innerHTML = `
         ${ghStatusHtml}
-        <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-top:8px;">Link Undangan (otomatis membawa data mempelai terbaru):</label>
+        <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-top:8px;">Link Undangan Siap Sebar:</label>
         <input type="text" readonly value="${inviteLink}" style="width:100%; padding:8px 10px; margin:6px 0 8px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#f8fafc;" />
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn-sm" style="background:#334155; color:#fff;" onclick="navigator.clipboard.writeText('${inviteLink}'); this.textContent='✓ Tersalin'">📋 Salin Link</button>
@@ -895,7 +915,7 @@ Rekan Kerja Divisi IT</textarea>
       const slug = getCleanSlug();
       const jsonObj = buildJsonObject();
       saveLocalClientDraft(slug, JSON.stringify(jsonObj, null, 2));
-      const url = buildInviteUrl("", jsonObj, true);
+      const url = buildInviteUrl("", jsonObj, true, true);
       window.open(url, "_blank");
     }
 
@@ -919,7 +939,7 @@ Rekan Kerja Divisi IT</textarea>
       const names = document.getElementById("guest-list-input").value.split("\n").map((n) => n.trim()).filter(Boolean);
 
       document.getElementById("guest-links-output").innerHTML = names.map((guest) => {
-        const inviteUrl = buildInviteUrl(guest, jsonObj, false);
+        const inviteUrl = buildInviteUrl(guest, jsonObj, false, false);
         const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. *${guest}*,\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami *${groom} & ${bride}*.\n\nBuka undangan digital:\n${inviteUrl}\n\nTerima kasih.`;
         const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
         return `
