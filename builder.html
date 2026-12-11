@@ -863,7 +863,7 @@ Rekan Kerja Divisi IT</textarea>
       const slug = getCleanSlug();
       const jsonObj = buildJsonObject();
       const jsonText = JSON.stringify(jsonObj, null, 2);
-      const inviteLink = buildInviteUrl("", jsonObj, true);
+      const inviteLink = buildInviteUrl("", jsonObj, false);
       const out = document.getElementById("buat-undangan-result");
       out.style.display = "block";
 
@@ -919,7 +919,7 @@ Rekan Kerja Divisi IT</textarea>
       const names = document.getElementById("guest-list-input").value.split("\n").map((n) => n.trim()).filter(Boolean);
 
       document.getElementById("guest-links-output").innerHTML = names.map((guest) => {
-        const inviteUrl = buildInviteUrl(guest, jsonObj, true);
+        const inviteUrl = buildInviteUrl(guest, jsonObj, false);
         const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. *${guest}*,\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami *${groom} & ${bride}*.\n\nBuka undangan digital:\n${inviteUrl}\n\nTerima kasih.`;
         const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
         return `
