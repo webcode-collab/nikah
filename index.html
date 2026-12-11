@@ -25,6 +25,32 @@
       overflow-x: hidden;
     }
 
+    /* Keyframes Animasi Mewah */
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.09) translate(-1%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    @keyframes swayCorner {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(4deg) scale(1.04); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); transform: scale(1.03); }
+    }
+
+    @keyframes spinSlow {
+      100% { transform: rotate(360deg); }
+    }
+
     .app-wrapper { display: flex; min-height: 100vh; width: 100%; }
 
     .left-panel {
@@ -33,9 +59,15 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      overflow: hidden;
+    }
+
+    .left-bg-img {
+      position: absolute;
+      inset: 0;
       background-size: cover;
       background-position: center;
-      overflow: hidden;
+      animation: kenBurns 22s ease-in-out infinite;
     }
 
     .left-panel::after {
@@ -52,6 +84,7 @@
       right: 48px;
       z-index: 2;
       color: #fff;
+      animation: floatSlow 6s ease-in-out infinite;
     }
 
     .left-caption p {
@@ -87,14 +120,29 @@
       body.layout-full-center .right-panel { margin: 0 auto; max-width: 540px; }
     }
 
+    /* Ornamen SVG Sudut & Atas Bergoyang */
+    .corner-deco {
+      position: absolute;
+      width: 95px;
+      height: 95px;
+      pointer-events: none;
+      opacity: 0.25;
+      color: var(--accent-color);
+      animation: swayCorner 7s ease-in-out infinite;
+    }
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+
     .ornament-svg {
-      width: 110px;
-      height: 40px;
+      width: 115px;
+      height: 42px;
       margin: 0 auto 10px;
       display: block;
       fill: var(--accent-color);
+      animation: floatSlow 4.5s ease-in-out infinite;
     }
 
+    /* Cover Overlay */
     .cover-screen {
       position: fixed;
       inset: 0;
@@ -106,18 +154,18 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+      transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease;
     }
 
     .cover-screen::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.8) 100%);
+      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.82) 100%);
     }
 
     .cover-screen.opened {
-      transform: translateY(-100%);
+      transform: translateY(-100%) scale(1.05);
       opacity: 0;
       pointer-events: none;
     }
@@ -131,8 +179,9 @@
       padding: 36px 24px;
       border: 1px solid rgba(255,255,255,0.28);
       border-radius: 24px;
-      backdrop-filter: blur(6px);
-      background: rgba(0,0,0,0.28);
+      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.32);
+      animation: floatSlow 6s ease-in-out infinite;
     }
 
     .cover-subtitle {
@@ -170,11 +219,11 @@
       font-family: var(--font-body);
       font-size: 0.95rem;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      animation: pulseGlow 2.4s infinite;
     }
 
     section {
-      padding: 52px 26px;
+      padding: 56px 26px;
       text-align: center;
       position: relative;
       border-bottom: 1px solid rgba(128,128,128,0.12);
@@ -199,23 +248,29 @@
       line-height: 1.2;
     }
 
-    .hero-section { padding: 48px 24px 56px; }
+    .hero-section { padding: 52px 24px 56px; }
 
     .hero-frame {
-      width: 220px;
-      height: 290px;
+      width: 225px;
+      height: 295px;
       margin: 0 auto 24px;
       overflow: hidden;
       border: 3px solid var(--accent-color);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.18);
       border-radius: 20px;
+      position: relative;
     }
 
     body.layout-split-arch .hero-frame { border-radius: 140px 140px 18px 18px; }
-    body.layout-split-card .hero-frame { border-radius: 50%; width: 230px; height: 230px; }
+    body.layout-split-card .hero-frame { border-radius: 50%; width: 235px; height: 235px; }
     body.layout-full-center .hero-frame { border-radius: 8px; border-width: 5px; }
 
-    .hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: kenBurns 16s ease-in-out infinite;
+    }
 
     .quote-text { font-style: italic; font-size: 0.92rem; line-height: 1.7; opacity: 0.9; margin-top: 16px; }
 
@@ -225,20 +280,30 @@
       border-radius: 18px;
       background: rgba(128,128,128,0.05);
       border: 1px solid rgba(128,128,128,0.15);
+      transition: transform 0.4s ease;
     }
+    .couple-card:hover { transform: translateY(-4px); }
 
     .couple-photo {
-      width: 120px;
-      height: 120px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--accent-color);
       margin-bottom: 14px;
+      animation: floatSlow 5s ease-in-out infinite;
     }
 
     .couple-name { font-family: var(--font-title); font-size: 2.2rem; color: var(--primary-color); margin-bottom: 6px; }
     .couple-parents { font-size: 0.85rem; line-height: 1.5; opacity: 0.85; }
-    .ampersand { font-family: var(--font-title); font-size: 2.8rem; color: var(--accent-color); margin: 4px 0; }
+    .ampersand {
+      font-family: var(--font-title);
+      font-size: 3rem;
+      color: var(--accent-color);
+      margin: 4px 0;
+      display: inline-block;
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
 
     .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
     .count-box {
@@ -247,7 +312,9 @@
       padding: 14px 6px;
       border-radius: 14px;
       border: 1px solid var(--accent-color);
+      transition: transform 0.3s ease;
     }
+    .count-box:hover { transform: scale(1.06); }
     .count-box span { display: block; font-size: 1.45rem; font-weight: 600; }
     .count-box small { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
 
@@ -257,6 +324,11 @@
       border-radius: 18px;
       padding: 24px 18px;
       margin-bottom: 18px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
     }
 
     .event-card h3 { font-family: var(--font-title); font-size: 2.1rem; color: var(--primary-color); font-weight: 400; margin-bottom: 10px; }
@@ -273,10 +345,23 @@
       font-size: 0.85rem;
       cursor: pointer;
       background: transparent;
+      transition: all 0.25s ease;
+    }
+    .btn-outline:hover {
+      background: var(--primary-color);
+      color: #fff;
     }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .gallery-grid img { width: 100%; height: 175px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(128,128,128,0.2); }
+    .gallery-grid img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(128,128,128,0.2);
+      transition: transform 0.45s ease;
+    }
+    .gallery-grid img:hover { transform: scale(1.04); }
 
     .gift-card {
       padding: 18px;
@@ -291,8 +376,8 @@
       bottom: 20px;
       right: 20px;
       z-index: 900;
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: var(--primary-color);
       color: #fff;
@@ -301,12 +386,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       box-shadow: 0 4px 15px rgba(0,0,0,0.3);
     }
 
-    .spin { animation: spin 5s linear infinite; }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
+    .spin { animation: spinSlow 4s linear infinite; }
 
     .tpl-badge {
       position: fixed;
@@ -332,8 +416,19 @@
       left: 0;
     }
 
-    .reveal { opacity: 0; transform: translateY(24px); transition: all 0.75s ease; }
-    .reveal.active { opacity: 1; transform: translateY(0); }
+    /* Variasi Animasi Scroll (Fade-Up, Zoom-In, Slide-Side) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px) scale(0.96);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.anim-zoom-in .reveal {
+      transform: scale(0.86);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
 
     #particle-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 850; }
   </style>
@@ -356,7 +451,8 @@
   </div>
 
   <div class="app-wrapper">
-    <div class="left-panel" id="left-panel">
+    <div class="left-panel">
+      <div class="left-bg-img" id="left-panel"></div>
       <div class="left-caption">
         <p>Undangan Pernikahan</p>
         <h1 id="left-names">Mempelai</h1>
@@ -365,6 +461,10 @@
 
     <main class="right-panel">
       <section class="hero-section reveal active">
+        <!-- Ornamen Sudut Bergoyang -->
+        <svg class="corner-deco corner-tl" viewBox="0 0 100 100"><path d="M5 5 C45 5 55 35 90 15 C60 45 45 55 15 90 C35 55 5 45 5 5 Z" fill="currentColor"/></svg>
+        <svg class="corner-deco corner-tr" viewBox="0 0 100 100"><path d="M5 5 C45 5 55 35 90 15 C60 45 45 55 15 90 C35 55 5 45 5 5 Z" fill="currentColor"/></svg>
+
         <div id="ornament-top"></div>
         <span class="section-tag">Walimatul Ursy</span>
         <div class="hero-frame">
@@ -536,8 +636,9 @@
       }, 1000);
     }
 
+    /* Partikel Kelopak Bunga, Bintang Berkilau, dan Daun Jatuh */
     function initParticles(type, color) {
-      if (!type || type === "none") return;
+      const mode = (!type || type === "none") ? "petals" : type;
       const canvas = document.getElementById("particle-canvas");
       const ctx = canvas.getContext("2d");
       let w = (canvas.width = window.innerWidth);
@@ -547,25 +648,54 @@
         h = canvas.height = window.innerHeight;
       });
 
-      const items = Array.from({ length: 24 }, () => ({
+      const items = Array.from({ length: 28 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 4 + 2,
-        vy: Math.random() * 1.1 + 0.4,
-        vx: (Math.random() - 0.5) * 0.8
+        size: Math.random() * 6 + 4,
+        vy: Math.random() * 1.2 + 0.5,
+        vx: (Math.random() - 0.5) * 0.9,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.04,
+        swayOffset: Math.random() * 100
       }));
 
       function draw() {
         ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = color;
-        ctx.globalAlpha = 0.55;
+
         items.forEach((p) => {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = 0.62;
+
+          if (mode === "sparkles" || mode === "stars") {
+            // Bintang 4 sudut berkilau
+            ctx.beginPath();
+            for (let i = 0; i < 4; i++) {
+              ctx.rotate(Math.PI / 2);
+              ctx.lineTo(0, -p.size);
+              ctx.lineTo(p.size * 0.28, -p.size * 0.28);
+            }
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            // Kelopak bunga / daun elips melayang
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+
           p.y += p.vy;
-          p.x += p.vx;
-          if (p.y > h) { p.y = -10; p.x = Math.random() * w; }
+          p.x += p.vx + Math.sin((p.y + p.swayOffset) * 0.02) * 0.45;
+          p.angle += p.spin;
+
+          if (p.y > h + 15) {
+            p.y = -15;
+            p.x = Math.random() * w;
+          }
         });
         requestAnimationFrame(draw);
       }
@@ -595,7 +725,7 @@
       root.style.setProperty("--text-color", tpl.colors.text);
       root.style.setProperty("--font-title", `'${tpl.fonts.title}', cursive`);
       root.style.setProperty("--font-body", `'${tpl.fonts.body}', serif`);
-      document.body.className = `layout-${tpl.layout}`;
+      document.body.className = `layout-${tpl.layout} anim-${tpl.animation || 'fade-up'}`;
 
       document.getElementById("ornament-top").style.color = tpl.colors.accent;
       document.getElementById("ornament-top").innerHTML = ornamentSvgs[tpl.ornament] || "";
