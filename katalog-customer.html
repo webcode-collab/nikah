@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog 5.000 Desain Undangan Pernikahan Digital</title>
+  <title>Katalog 5.000 Desain Undangan Pernikahan Digital — Rp 49.000</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -65,7 +65,7 @@
     }
     .header p { color: #57534e; font-size: 0.92rem; max-width: 650px; margin: 0 auto; }
 
-    /* CATEGORY PILL TABS (MIRIP REFERENSI) */
+    /* CATEGORY PILL TABS */
     .cat-tabs-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -146,10 +146,10 @@
     .filter-bar input { min-width: 260px; }
     .filter-bar input:focus, .filter-bar select:focus { border-color: #b45309; }
 
-    /* CATALOG GRID (3 KOLOM BESAR SEPERTI REFERENSI) */
+    /* CATALOG GRID */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(345px, 1fr));
       gap: 26px;
       align-items: stretch;
     }
@@ -170,121 +170,154 @@
       box-shadow: 0 22px 44px rgba(28, 25, 23, 0.13);
     }
 
-    /* STAGE 3 MOCKUP HP */
+    /* STAGE 3 MOCKUP IPHONE */
     .mockup-stage {
       position: relative;
-      height: 350px;
+      height: 360px;
       border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding: 18px 10px 0;
+      padding: 18px 8px 0;
       background: var(--stage-bg);
     }
     .mockup-stage::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 25%, rgba(255,255,255,0.42), rgba(0,0,0,0.12));
+      background: radial-gradient(circle at 50% 25%, rgba(255,255,255,0.45), rgba(0,0,0,0.14));
       pointer-events: none;
     }
 
     .stage-watermark {
       position: absolute;
-      top: 18px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 2;
       font-weight: 800;
-      font-size: 1.48rem;
+      font-size: 1.45rem;
       letter-spacing: 1px;
-      color: rgba(255, 255, 255, 0.92);
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
       white-space: nowrap;
       text-transform: uppercase;
       pointer-events: none;
     }
 
-    .stage-tier-tag {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 6;
-      background: rgba(24, 34, 30, 0.82);
-      color: #fde68a;
-      font-size: 0.62rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      backdrop-filter: blur(4px);
-    }
-
-    /* 3 BINGKAI PONSEL */
+    /* 3 BINGKAI IPHONE DENGAN DYNAMIC ISLAND & TOMBOL SAMPING */
     .phones-trio {
       position: relative;
       z-index: 3;
       width: 100%;
-      height: 285px;
+      height: 298px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
 
-    .phone-frame {
-      background: #141414;
-      border-radius: 20px 20px 0 0;
-      padding: 5px 5px 0;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38);
+    .iphone-frame {
+      background: linear-gradient(145deg, #3a3a3c, #1c1c1e 25%, #0c0c0e 80%, #2c2c2e);
+      border-radius: 26px 26px 0 0;
+      padding: 6px 6px 0;
+      box-shadow:
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.22),
+        0 18px 36px rgba(0, 0, 0, 0.45);
       position: relative;
-      overflow: hidden;
-      border: 1.5px solid #333;
+      overflow: visible;
     }
-    .phone-notch {
-      width: 34px;
-      height: 5px;
-      background: #0f0f0f;
-      border-radius: 999px;
-      margin: 2px auto 4px;
-      position: relative;
-      z-index: 10;
+    /* Tombol Samping iPhone */
+    .iphone-frame::before {
+      content: "";
+      position: absolute;
+      left: -2.5px;
+      top: 46px;
+      width: 2.5px;
+      height: 18px;
+      background: #48484a;
+      border-radius: 2px 0 0 2px;
+      box-shadow: 0 24px 0 #48484a;
+    }
+    .iphone-frame::after {
+      content: "";
+      position: absolute;
+      right: -2.5px;
+      top: 56px;
+      width: 2.5px;
+      height: 26px;
+      background: #48484a;
+      border-radius: 0 2px 2px 0;
     }
 
-    /* HP KIRI */
-    .phone-left {
-      width: 104px;
-      height: 222px;
+    /* Dynamic Island iPhone */
+    .dynamic-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 9px;
+      background: #000000;
+      border-radius: 999px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 3px;
+      box-shadow: 0 1px 2px rgba(255, 255, 255, 0.12);
+    }
+    .dynamic-island::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1e3a8a 20%, #090d16 80%);
+    }
+
+    /* iPhone Kiri */
+    .iphone-left {
+      width: 108px;
+      height: 232px;
       transform: translateX(18px) translateY(14px) rotate(-13deg);
       transform-origin: bottom right;
       z-index: 2;
-      border-radius: 18px;
-      padding-bottom: 5px;
+      border-radius: 22px;
+      padding-bottom: 6px;
+    }
+    .iphone-left .dynamic-island,
+    .iphone-right .dynamic-island {
+      width: 28px;
+      height: 7px;
+      top: 10px;
     }
 
-    /* HP TENGAH (UTAMA) */
-    .phone-center {
-      width: 132px;
-      height: 268px;
+    /* iPhone Tengah (Utama - Cover Undangan) */
+    .iphone-center {
+      width: 144px;
+      height: 282px;
       z-index: 4;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+      box-shadow:
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.28),
+        0 22px 42px rgba(0, 0, 0, 0.52);
     }
 
-    /* HP KANAN */
-    .phone-right {
-      width: 104px;
-      height: 222px;
+    /* iPhone Kanan */
+    .iphone-right {
+      width: 108px;
+      height: 232px;
       transform: translateX(-18px) translateY(14px) rotate(13deg);
       transform-origin: bottom left;
       z-index: 2;
-      border-radius: 18px;
-      padding-bottom: 5px;
+      border-radius: 22px;
+      padding-bottom: 6px;
     }
 
-    .phone-screen {
+    .iphone-screen {
       width: 100%;
-      height: calc(100% - 11px);
-      border-radius: 14px 14px 0 0;
+      height: 100%;
+      border-radius: 20px 20px 0 0;
       overflow: hidden;
       position: relative;
       display: flex;
@@ -292,26 +325,50 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8px 6px;
+      padding: 18px 7px 8px;
+      background-size: cover;
+      background-position: center;
     }
-    .phone-left .phone-screen,
-    .phone-right .phone-screen {
-      border-radius: 13px;
+    .iphone-left .iphone-screen,
+    .iphone-right .iphone-screen {
+      border-radius: 17px;
+      padding-top: 16px;
+    }
+    .iphone-screen.dark-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.78) 100%);
+      z-index: 1;
     }
 
-    /* DEKORASI BUNGA MINI DI DALAM LAYAR HP */
+    /* DEKORASI BUNGA MINI DI DALAM LAYAR IPHONE */
     .ph-floral-tl {
-      position: absolute; top: -6px; left: -6px; width: 52px; height: 52px;
+      position: absolute; top: -6px; left: -6px; width: 56px; height: 56px;
       object-fit: contain; z-index: 5; pointer-events: none;
     }
     .ph-floral-br {
-      position: absolute; bottom: -6px; right: -6px; width: 52px; height: 52px;
+      position: absolute; bottom: -6px; right: -6px; width: 56px; height: 56px;
       object-fit: contain; z-index: 5; pointer-events: none; transform: rotate(180deg);
     }
     .ph-floral-top {
-      position: absolute; top: -3px; left: 50%; transform: translateX(-50%);
-      width: 72px; height: 32px; object-fit: contain; z-index: 5; pointer-events: none;
+      position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
+      width: 78px; height: 34px; object-fit: contain; z-index: 5; pointer-events: none;
     }
+    .ph-floral-bot {
+      position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%) rotate(180deg);
+      width: 78px; height: 34px; object-fit: contain; z-index: 5; pointer-events: none;
+    }
+
+    /* GAYA COVER MINI SESUAI UNDANGAN.HTML */
+    .ip-inner { position: relative; z-index: 3; width: 100%; }
+    .ip-arch { color: #fff; padding: 14px 6px 9px; border: 1px solid var(--acc); border-radius: 60px 60px 6px 6px; background: rgba(12, 10, 8, 0.52); backdrop-filter: blur(3px); }
+    .ip-ukir { color: #fff; padding: 10px 6px; border: 2px double var(--acc); background: rgba(24, 14, 8, 0.72); }
+    .ip-editorial { background: var(--surf); color: var(--txt); width: 100%; text-align: left; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.3); }
+    .ip-leaf { background: rgba(255, 255, 255, 0.93); color: var(--txt); padding: 10px 6px; border-radius: 20px 3px 20px 3px; border: 1px solid var(--pri); }
+    .ip-glass { color: #fff; padding: 10px 6px; border-radius: 10px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.35); }
+    .ip-octagon { color: #fff; padding: 11px 6px; background: rgba(10, 15, 28, 0.74); clip-path: polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%); }
+    .ip-polaroid { background: #fff; color: #1e293b; padding: 5px 5px 8px; transform: rotate(-2deg); box-shadow: 0 8px 16px rgba(0,0,0,0.38); }
 
     .ph-script {
       font-family: 'Great Vibes', cursive;
@@ -324,7 +381,7 @@
       margin-top: 5px;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.45rem;
+      font-size: 0.43rem;
       font-weight: 700;
       background: var(--pri);
       color: #fff;
@@ -362,7 +419,7 @@
       margin-bottom: 14px;
     }
     .price-now {
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: #15803d;
     }
@@ -511,10 +568,10 @@
   <div class="container">
     <div class="header">
       <h1>Koleksi 5.000 Tema Undangan Digital</h1>
-      <p>Pratinjau langsung tampilan Cover, Profil Mempelai, dan Amplop Digital di layar ponsel. Klik <strong>Demo</strong> untuk mencoba interaksinya.</p>
+      <p>Semua desain lengkap dengan musik latar, hitung mundur, peta lokasi, dan link nama tamu tanpa batas hanya <strong>Rp 49.000</strong>.</p>
     </div>
 
-    <!-- PILL KATEGORI SEPERTI REFERENSI -->
+    <!-- PILL KATEGORI -->
     <div class="cat-tabs-wrap" id="cat-tabs">
       <button type="button" class="cat-pill active" data-cat="ALL" onclick="selectCategory('ALL', this)">
         Tema Spesial <span class="cat-count">5.000</span>
@@ -539,20 +596,18 @@
       </button>
     </div>
 
-    <!-- FILTER PENCARIAN & PAKET -->
+    <!-- FILTER PENCARIAN & BENTUK COVER -->
     <div class="filter-bar">
       <input type="text" id="search-input" placeholder="🔍 Cari nama tema atau nomor (misal: Burgundy, 0002)..." oninput="resetAndRender()" />
-      <select id="tier-filter" onchange="resetAndRender()">
-        <option value="ALL">Semua Paket Harga</option>
-        <option value="ESSENTIAL">Paket Essential — Rp 75.000</option>
-        <option value="PREMIUM">Paket Premium Floral — Rp 99.000</option>
+      <select id="deco-filter" onchange="resetAndRender()">
+        <option value="ALL">Semua Gaya Dekorasi (Floral &amp; Bersih)</option>
       </select>
       <select id="cover-filter" onchange="resetAndRender()">
-        <option value="ALL">Semua Bentuk Cover</option>
+        <option value="ALL">Semua Bentuk Sampul Cover</option>
       </select>
     </div>
 
-    <!-- GRID KARTU 3 HP -->
+    <!-- GRID KARTU 3 IPHONE -->
     <div class="grid" id="catalog-grid"></div>
 
     <div class="pagination">
@@ -573,7 +628,7 @@
       <form onsubmit="submitOrderToWA(event)">
         <div class="m-field">
           <label>Nama Panggilan Mempelai Pria &amp; Wanita *</label>
-          <input type="text" id="ord-couple" placeholder="Contoh: Bella & Deni" required />
+          <input type="text" id="ord-couple" placeholder="Contoh: Raka & Nadia" required />
         </div>
         <div class="m-field">
           <label>Tanggal Acara Pernikahan *</label>
@@ -595,6 +650,8 @@
   <script>
     /* GANTI NOMOR WHATSAPP ADMIN DI SINI (Format 628...) */
     const ADMIN_WA_NUMBER = "6281234567890";
+    const HARGA_PROMO = "Rp 49.000";
+    const HARGA_CORET = "Rp 149.000";
 
     const FLORAL_THEMES = {
       "rose-blush": {
@@ -734,38 +791,38 @@
     }
 
     const DECO_TYPES = [
-      { id: "rose-blush", label: "Watercolor Rose Blush", isFloral: true },
-      { id: "gold-hairline", label: "Minimalist Gold Line", isFloral: false },
-      { id: "burgundy-peony", label: "Burgundy Peony & Gold", isFloral: true },
-      { id: "editorial-swiss", label: "Editorial Clean", isFloral: false },
-      { id: "eucalyptus-sage", label: "Eucalyptus & White Rose", isFloral: true },
-      { id: "glass-luxe", label: "Frosted Glass Modern", isFloral: false },
-      { id: "keraton-melati", label: "Keraton Melati & Emas", isFloral: true },
-      { id: "royal-arch-line", label: "Royal Arch Hairline", isFloral: false },
-      { id: "tropical-orchid", label: "Tropical Orchid & Palm", isFloral: true },
-      { id: "minimal-single", label: "Ultra Minimalist", isFloral: false }
+      { id: "rose-blush", label: "Watercolor Rose Blush (Bunga)" },
+      { id: "gold-hairline", label: "Minimalist Gold Line (Bersih)" },
+      { id: "burgundy-peony", label: "Burgundy Peony & Gold (Bunga)" },
+      { id: "editorial-swiss", label: "Editorial Clean (Tanpa Bunga)" },
+      { id: "eucalyptus-sage", label: "Eucalyptus & White Rose (Bunga)" },
+      { id: "glass-luxe", label: "Frosted Glass Modern (Bersih)" },
+      { id: "keraton-melati", label: "Keraton Melati & Emas (Bunga)" },
+      { id: "royal-arch-line", label: "Royal Arch Hairline (Bersih)" },
+      { id: "tropical-orchid", label: "Tropical Orchid & Palm (Bunga)" },
+      { id: "minimal-single", label: "Ultra Minimalist (Bersih)" }
     ];
 
     const PALETTES = [
       { name: "Burgundy Rose", cat: "Floral & Watercolor", stage: "#c9a6ad", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#D98A96", text: "#2D141B" },
-      { name: "Champagne Sand", cat: "Editorial & Minimal", stage: "#cfc5bc", bg: "#4A4238", surface: "#FCFBF7", primary: "#8C7853", accent: "#C9B99A", text: "#2C2720" },
-      { name: "Sage Mist", cat: "Botanical & Rustic", stage: "#b3c2ba", bg: "#2E4034", surface: "#F7FAF7", primary: "#3E5646", accent: "#88A692", text: "#1E2A22" },
-      { name: "Royal Midnight", cat: "Royal & Luxury", stage: "#9aa8be", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
+      { name: "Royal Midnight Gold", cat: "Royal & Luxury", stage: "#9aa8be", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
       { name: "Javanese Sogan", cat: "Adat & Nusantara", stage: "#c8b39e", bg: "#2A180D", surface: "#FBF6EE", primary: "#6B3A1E", accent: "#C59B5F", text: "#2C1810" },
+      { name: "Sage Botanical", cat: "Botanical & Rustic", stage: "#b3c2ba", bg: "#2E4034", surface: "#F7FAF7", primary: "#3E5646", accent: "#88A692", text: "#1E2A22" },
+      { name: "Monochrome Editorial", cat: "Editorial & Minimal", stage: "#c4c4c4", bg: "#111111", surface: "#FFFFFF", primary: "#1A1A1A", accent: "#9CA3AF", text: "#171717" },
       { name: "Emerald Velvet", cat: "Royal & Luxury", stage: "#9ebfb3", bg: "#08291E", surface: "#0E382A", primary: "#D4AF37", accent: "#A3D9C5", text: "#F4FBF8" },
-      { name: "Dusty Blue", cat: "Floral & Watercolor", stage: "#adc2d4", bg: "#274156", surface: "#F5F9FC", primary: "#3B6282", accent: "#8DB4D2", text: "#1B2E3C" },
-      { name: "Terracotta Clay", cat: "Botanical & Rustic", stage: "#d1afa4", bg: "#6E2C1B", surface: "#FFF9F5", primary: "#A8442A", accent: "#E08E79", text: "#38160E" },
-      { name: "Lavender Silk", cat: "Floral & Watercolor", stage: "#bfb4cf", bg: "#3E2C54", surface: "#FAF7FC", primary: "#634685", accent: "#B49FCC", text: "#261A33" },
+      { name: "Dusty Blue Mist", cat: "Floral & Watercolor", stage: "#adc2d4", bg: "#274156", surface: "#F5F9FC", primary: "#3B6282", accent: "#8DB4D2", text: "#1B2E3C" },
+      { name: "Terracotta Sunset", cat: "Botanical & Rustic", stage: "#d1afa4", bg: "#6E2C1B", surface: "#FFF9F5", primary: "#A8442A", accent: "#E08E79", text: "#38160E" },
+      { name: "Champagne Ivory", cat: "Editorial & Minimal", stage: "#cfc5bc", bg: "#4A4238", surface: "#FCFBF7", primary: "#8C7853", accent: "#C9B99A", text: "#2C2720" },
+      { name: "Lavender Dream", cat: "Floral & Watercolor", stage: "#bfb4cf", bg: "#3E2C54", surface: "#FAF7FC", primary: "#634685", accent: "#B49FCC", text: "#261A33" },
       { name: "Maroon Keraton", cat: "Adat & Nusantara", stage: "#c79fa5", bg: "#380B12", surface: "#FFFBF5", primary: "#7D1524", accent: "#D4AF37", text: "#2B0B10" },
       { name: "Olive Tuscan", cat: "Botanical & Rustic", stage: "#bec4ad", bg: "#3B4227", surface: "#F9FAF2", primary: "#5D693D", accent: "#A4B07E", text: "#232817" },
       { name: "Blush Peach", cat: "Floral & Watercolor", stage: "#d6b6b2", bg: "#6B3832", surface: "#FFF9F8", primary: "#B5655B", accent: "#E8B4AD", text: "#3B1E1B" },
-      { name: "Teal Ocean", cat: "Modern & Glass", stage: "#9ec2c7", bg: "#123C42", surface: "#F4FAFB", primary: "#1E6670", accent: "#6DB8C2", text: "#0E2D32" },
-      { name: "Obsidian Rose", cat: "Modern & Glass", stage: "#c4b3b6", bg: "#141214", surface: "#1E1A1D", primary: "#E09F95", accent: "#F2C6BE", text: "#FAF5F5" },
+      { name: "Teal Ocean Glass", cat: "Modern & Glass", stage: "#9ec2c7", bg: "#123C42", surface: "#F4FAFB", primary: "#1E6670", accent: "#6DB8C2", text: "#0E2D32" },
+      { name: "Obsidian Rose Gold", cat: "Modern & Glass", stage: "#c4b3b6", bg: "#141214", surface: "#1E1A1D", primary: "#E09F95", accent: "#F2C6BE", text: "#FAF5F5" },
       { name: "Minang Crimson", cat: "Adat & Nusantara", stage: "#cfa5a5", bg: "#450A0A", surface: "#FFFDF7", primary: "#991B1B", accent: "#EAB308", text: "#290808" },
       { name: "Sapphire Silver", cat: "Royal & Luxury", stage: "#abb8cf", bg: "#102142", surface: "#F6F8FC", primary: "#1E3F7D", accent: "#8FA8D6", text: "#0D1A33" },
       { name: "Violet Aurora", cat: "Modern & Glass", stage: "#bcaed1", bg: "#1E1035", surface: "#130A24", primary: "#C084FC", accent: "#F0ABFC", text: "#FAF5FF" },
-      { name: "Sundanese Jade", cat: "Adat & Nusantara", stage: "#a8c4b6", bg: "#163828", surface: "#F7FBF8", primary: "#256346", accent: "#C9A24B", text: "#0F261B" },
-      { name: "Monochrome Chic", cat: "Editorial & Minimal", stage: "#c4c4c4", bg: "#111111", surface: "#FFFFFF", primary: "#1A1A1A", accent: "#9CA3AF", text: "#171717" },
+      { name: "Sundanese Emerald", cat: "Adat & Nusantara", stage: "#a8c4b6", bg: "#163828", surface: "#F7FBF8", primary: "#256346", accent: "#C9A24B", text: "#0F261B" },
       { name: "Bronze Luxury", cat: "Royal & Luxury", stage: "#c7b8ae", bg: "#2B1E16", surface: "#FAF6F2", primary: "#7A5238", accent: "#C99E7D", text: "#1F150F" }
     ];
 
@@ -784,16 +841,16 @@
 
     const DEMO_PAIRS = [
       {
-        names: "Bella & Deni",
-        mono: "B & D",
-        bride: "Bella Saputri",
+        names: "Raka & Nadia",
+        mono: "R & N",
+        bride: "Nadia Putri",
         photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80",
         bridePhoto: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80"
       },
       {
-        names: "Raka & Nadia",
-        mono: "R & N",
-        bride: "Nadia Putri",
+        names: "Bagas & Sekar",
+        mono: "B & S",
+        bride: "Sekar Ayu",
         photo: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80",
         bridePhoto: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=400&q=80"
       },
@@ -811,7 +868,10 @@
       if (!cfg) return "";
       const uri = createWatercolorFloralURI(decoId);
       if (cfg.mode === "top-bottom") {
-        return `<img class="ph-floral-top" src="${uri}" alt="" />`;
+        return `
+          <img class="ph-floral-top" src="${uri}" alt="" />
+          <img class="ph-floral-bot" src="${uri}" alt="" />
+        `;
       }
       return `
         <img class="ph-floral-tl" src="${uri}" alt="" />
@@ -830,27 +890,22 @@
     }
 
     function getTheme(safeNum) {
-      const pal = PALETTES[(safeNum - 1) % PALETTES.length];
+      const pal = PALETTES[hashNum(safeNum, 1) % PALETTES.length];
       const cov = COVER_STYLES[hashNum(safeNum, 3) % COVER_STYLES.length];
       const deco = DECO_TYPES[hashNum(safeNum, 5) % DECO_TYPES.length];
-      const pair = DEMO_PAIRS[hashNum(safeNum, 7) % DEMO_PAIRS.length];
+      const pair = DEMO_PAIRS[hashNum(safeNum, 14) % DEMO_PAIRS.length];
       const numStr = String(safeNum).padStart(4, "0");
-      const isPremium = deco.isFloral;
 
       return {
         num: safeNum,
         id: `design-${numStr}`,
-        shortTitle: `${pal.name} ${numStr}`,
+        shortTitle: `${pal.name} #${numStr}`,
         watermarkTitle: `DESAIN ${numStr}`,
         category: pal.cat,
         cover: cov,
         deco: deco,
         pair: pair,
-        colors: pal,
-        tier: isPremium ? "PREMIUM" : "ESSENTIAL",
-        tierLabel: isPremium ? "PREMIUM FLORAL" : "ESSENTIAL",
-        priceText: isPremium ? "Rp 99.000" : "Rp 75.000",
-        oldPriceText: isPremium ? "Rp 199.000" : "Rp 149.000"
+        colors: pal
       };
     }
 
@@ -859,7 +914,78 @@
       covSel.innerHTML += `<option value="${c.id}">${c.label}</option>`;
     });
 
-    function buildThreePhonesMockupHtml(t) {
+    const decoSel = document.getElementById("deco-filter");
+    DECO_TYPES.forEach((d) => {
+      decoSel.innerHTML += `<option value="${d.id}">${d.label}</option>`;
+    });
+
+    /* RENDER LAYAR COVER TENGAH PERSIS SAMA DENGAN UNDANGAN.HTML */
+    function buildCenterCoverScreen(t) {
+      const c = t.colors;
+      const p = t.pair;
+      const covId = t.cover.id;
+      const decoHtml = renderMiniPhoneDeco(t.deco.id);
+      const bgStyle = `background-image:url('${p.photo}');`;
+
+      if (covId === "oval-monogram" || covId === "ring-halo") {
+        const isRing = covId === "ring-halo";
+        return `
+          <div class="iphone-screen" style="background: radial-gradient(circle at top, ${c.primary} 0%, ${c.surface} 64%); color:${c.text};">
+            ${decoHtml}
+            <div class="ip-inner">
+              <img src="${p.photo}" style="width:${isRing ? '64px' : '58px'}; height:${isRing ? '64px' : '76px'}; object-fit:cover; border-radius:50%; border:2.5px solid #fff; box-shadow:0 0 0 2px ${c.accent}, 0 6px 14px rgba(0,0,0,0.22); margin-bottom:4px;" />
+              <div style="font-size:0.72rem; font-weight:800; color:${c.primary}; line-height:1;">${p.mono}</div>
+              <div class="ph-script" style="color:${c.text};">${p.names}</div>
+              <div style="font-size:0.42rem; opacity:0.75;">Kepada Yth: Nama Tamu</div>
+              <span class="ph-pill-btn">📖 Buka Undangan</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (covId === "editorial-split" || covId === "polaroid-tilt") {
+        const isPol = covId === "polaroid-tilt";
+        return `
+          <div class="iphone-screen dark-bg" style="${bgStyle}">
+            ${decoHtml}
+            <div class="ip-inner ${isPol ? 'ip-polaroid' : 'ip-editorial'}">
+              <img src="${p.photo}" style="width:100%; height:76px; object-fit:cover; display:block;" />
+              <div style="padding:${isPol ? '6px 3px 2px' : '7px 8px 8px'};">
+                <div style="font-size:0.36rem; letter-spacing:1.2px; font-weight:700; color:${c.primary};">THE WEDDING OF</div>
+                <div class="ph-script" style="font-size:0.95rem; margin:1px 0;">${p.names}</div>
+                <div style="font-size:0.4rem; opacity:0.75;">Kepada Yth: <strong>Nama Tamu</strong></div>
+                <span class="ph-pill-btn" style="border-radius:3px;">BUKA UNDANGAN →</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const mapClass = {
+        "royal-arch": "ip-arch",
+        "double-ukir": "ip-ukir",
+        "leaf-asymmetric": "ip-leaf",
+        "glass-floating": "ip-glass",
+        "octagon-crest": "ip-octagon",
+        "envelope-seal": "ip-leaf"
+      };
+      const cls = mapClass[covId] || "ip-arch";
+
+      return `
+        <div class="iphone-screen dark-bg" style="${bgStyle}">
+          ${decoHtml}
+          <div class="ip-inner ${cls}">
+            <div style="font-size:0.38rem; letter-spacing:1.5px; text-transform:uppercase; opacity:0.88;">The Wedding Of</div>
+            <div class="ph-script">${p.names}</div>
+            <div style="font-size:0.4rem; opacity:0.85;">Kepada Yth:</div>
+            <div style="font-size:0.46rem; font-weight:700; margin:1px 0 3px;">Bapak/Ibu/Saudara/i</div>
+            <span class="ph-pill-btn">✉️ Buka Undangan</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildThreeIphonesMockupHtml(t) {
       const c = t.colors;
       const p = t.pair;
       const decoHtml = renderMiniPhoneDeco(t.deco.id);
@@ -867,48 +993,45 @@
 
       return `
         <div class="mockup-stage" style="${vars}">
-          <span class="stage-tier-tag">${t.tierLabel}</span>
           <div class="stage-watermark">${t.watermarkTitle}</div>
 
           <div class="phones-trio">
-            <!-- HP KIRI: PROFIL MEMPELAI -->
-            <div class="phone-frame phone-left">
-              <div class="phone-notch"></div>
-              <div class="phone-screen" style="background:${c.surface}; color:${c.text};">
+            <!-- iPHONE KIRI: PROFIL MEMPELAI -->
+            <div class="iphone-frame iphone-left">
+              <div class="dynamic-island"></div>
+              <div class="iphone-screen" style="background:${c.surface}; color:${c.text};">
                 ${decoHtml}
-                <div style="font-size:0.4rem; letter-spacing:1px; color:${c.primary}; font-weight:700;">THE BRIDE</div>
-                <img src="${p.bridePhoto}" style="width:48px; height:64px; object-fit:cover; border-radius:24px 24px 6px 6px; border:2px solid ${c.accent}; margin:4px 0;" />
-                <div class="ph-script" style="font-size:0.82rem; color:${c.primary};">${p.bride}</div>
-                <div style="font-size:0.38rem; opacity:0.75; line-height:1.2;">Putri dari Bpk. Ahmad &amp; Ibu Siti</div>
-              </div>
-            </div>
-
-            <!-- HP TENGAH: COVER UNDANGAN -->
-            <div class="phone-frame phone-center">
-              <div class="phone-notch"></div>
-              <div class="phone-screen" style="background: radial-gradient(circle at top, ${c.primary} 0%, ${c.surface} 66%); color:${c.text};">
-                ${decoHtml}
-                <img src="${p.photo}" style="width:62px; height:80px; object-fit:cover; border-radius:50%; border:2.5px solid #fff; box-shadow:0 0 0 2px ${c.accent}, 0 6px 14px rgba(0,0,0,0.22); margin-bottom:5px;" />
-                <div style="font-size:0.72rem; font-weight:800; color:${c.primary}; line-height:1;">${p.mono}</div>
-                <div class="ph-script" style="color:${c.text};">${p.names}</div>
-                <div style="font-size:0.42rem; opacity:0.75;">Kepada Yth: Nama Tamu</div>
-                <span class="ph-pill-btn">📖 Buka Undangan</span>
-              </div>
-            </div>
-
-            <!-- HP KANAN: AMPLOP DIGITAL & RSVP -->
-            <div class="phone-frame phone-right">
-              <div class="phone-notch"></div>
-              <div class="phone-screen" style="background:${c.bg}; color:#fff;">
-                <div style="font-size:0.44rem; font-weight:700; color:${c.accent}; margin-bottom:4px;">Wedding Gift</div>
-                <div style="width:86%; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:7px; padding:5px; margin-bottom:5px;">
-                  <div style="font-size:0.4rem; opacity:0.85;">BANK BCA</div>
-                  <div style="font-size:0.46rem; font-weight:800; letter-spacing:0.5px;">1234 5678 90</div>
-                  <span style="display:inline-block; margin-top:2px; background:${c.accent}; color:#1c1917; font-size:0.36rem; font-weight:800; padding:1px 6px; border-radius:99px;">Salin Rekening</span>
+                <div class="ip-inner">
+                  <div style="font-size:0.38rem; letter-spacing:1px; color:${c.primary}; font-weight:700;">THE BRIDE</div>
+                  <img src="${p.bridePhoto}" style="width:46px; height:60px; object-fit:cover; border-radius:23px 23px 6px 6px; border:2px solid ${c.accent}; margin:4px 0;" />
+                  <div class="ph-script" style="font-size:0.82rem; color:${c.primary};">${p.bride}</div>
+                  <div style="font-size:0.36rem; opacity:0.75; line-height:1.25;">Putri Kedua Bpk. Ahmad &amp; Ibu Siti</div>
                 </div>
-                <div style="width:86%; background:rgba(255,255,255,0.12); border-radius:7px; padding:5px;">
-                  <div style="font-size:0.42rem; font-weight:700; color:${c.accent};">Ucapan &amp; RSVP</div>
-                  <div style="font-size:0.36rem; opacity:0.8; margin-top:2px;">Selamat menempuh hidup baru!</div>
+              </div>
+            </div>
+
+            <!-- iPHONE TENGAH: COVER UNDANGAN ASLI -->
+            <div class="iphone-frame iphone-center">
+              <div class="dynamic-island"></div>
+              ${buildCenterCoverScreen(t)}
+            </div>
+
+            <!-- iPHONE KANAN: JADWAL ACARA & HITUNG MUNDUR (TANPA BANK) -->
+            <div class="iphone-frame iphone-right">
+              <div class="dynamic-island"></div>
+              <div class="iphone-screen" style="background:${c.bg}; color:#fff;">
+                <div class="ip-inner">
+                  <div style="font-size:0.42rem; font-weight:700; color:${c.accent}; letter-spacing:0.8px; margin-bottom:4px;">SAVE THE DATE</div>
+                  <div style="width:88%; margin:0 auto 5px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:7px; padding:5px 4px;">
+                    <div style="font-size:0.42rem; font-weight:800; color:${c.accent};">Akad Nikah</div>
+                    <div style="font-size:0.38rem; opacity:0.9;">Minggu, 08.00 WIB</div>
+                    <div style="font-size:0.35rem; opacity:0.75;">Masjid Agung</div>
+                  </div>
+                  <div style="width:88%; margin:0 auto 5px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:7px; padding:5px 4px;">
+                    <div style="font-size:0.42rem; font-weight:800; color:${c.accent};">Resepsi</div>
+                    <div style="font-size:0.38rem; opacity:0.9;">Minggu, 11.00 WIB</div>
+                    <span style="display:inline-block; margin-top:2px; background:${c.accent}; color:#1c1917; font-size:0.34rem; font-weight:800; padding:1px 6px; border-radius:99px;">📍 Google Maps</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -932,14 +1055,14 @@
 
     function buildFilteredList() {
       const q = document.getElementById("search-input").value.trim().toLowerCase();
-      const tier = document.getElementById("tier-filter").value;
+      const dec = decoSel.value;
       const cov = covSel.value;
 
       filteredList = [];
       for (let i = 1; i <= TOTAL_THEMES; i++) {
         const t = getTheme(i);
         if (activeCategory !== "ALL" && t.category !== activeCategory) continue;
-        if (tier !== "ALL" && t.tier !== tier) continue;
+        if (dec !== "ALL" && t.deco.id !== dec) continue;
         if (cov !== "ALL" && t.cover.id !== cov) continue;
         if (q && !t.shortTitle.toLowerCase().includes(q) && !t.id.includes(q) && !t.deco.label.toLowerCase().includes(q)) continue;
         filteredList.push(t);
@@ -953,14 +1076,14 @@
 
       document.getElementById("catalog-grid").innerHTML = slice.map((t) => `
         <div class="showcase-card">
-          ${buildThreePhonesMockupHtml(t)}
+          ${buildThreeIphonesMockupHtml(t)}
           <div class="card-info">
             <div>
               <div class="card-title">${t.shortTitle}</div>
               <div class="card-sub">${t.cover.label} • ${t.deco.label}</div>
               <div class="card-price">
-                <span class="price-now">${t.priceText}</span>
-                <span class="price-old">${t.oldPriceText}</span>
+                <span class="price-now">${HARGA_PROMO}</span>
+                <span class="price-old">${HARGA_CORET}</span>
               </div>
             </div>
             <div class="card-actions">
@@ -982,9 +1105,9 @@
       selectedOrderTheme = t;
       const demoUrl = window.location.origin + window.location.pathname.replace(/[^/]*$/, `undangan.html?tpl=${t.id}`);
       document.getElementById("modal-theme-summary").innerHTML = `
-        <div style="font-weight:800; color:#1c1917; font-size:0.95rem; margin-bottom:4px;">${t.shortTitle} (${t.tierLabel})</div>
+        <div style="font-weight:800; color:#1c1917; font-size:0.95rem; margin-bottom:4px;">${t.shortTitle}</div>
         <div style="color:#57534e;">Cover: ${t.cover.label} • Dekorasi: ${t.deco.label}</div>
-        <div style="margin-top:6px; font-weight:800; color:#15803d;">Harga Promo: ${t.priceText}</div>
+        <div style="margin-top:6px; font-weight:800; color:#15803d;">Harga Promo: ${HARGA_PROMO}</div>
         <div style="font-size:0.72rem; color:#78716c; margin-top:4px; word-break:break-all;">Demo: ${demoUrl}</div>
       `;
       document.getElementById("order-modal").classList.add("open");
@@ -1006,7 +1129,7 @@
       const msg =
         `Halo Admin UndanganDigital, saya ingin memesan undangan pernikahan digital:\n\n` +
         `🎨 *Desain:* ${selectedOrderTheme.shortTitle} (${selectedOrderTheme.id})\n` +
-        `💎 *Paket:* ${selectedOrderTheme.tierLabel} (${selectedOrderTheme.priceText})\n` +
+        `💰 *Harga:* ${HARGA_PROMO}\n` +
         `🔗 *Link Demo:* ${demoUrl}\n\n` +
         `💑 *Nama Mempelai:* ${couple}\n` +
         `📅 *Tanggal Acara:* ${dateVal}\n` +
