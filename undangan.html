@@ -463,7 +463,7 @@
     }
     .btn-open:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); }
 
-    /* ================= SECTION FLOW & TRANSISI PER SECTION ================= */
+    /* ================= SECTION FLOW & ANIMASI PER OBJEK / KALIMAT ================= */
     .section-stage {
       padding: 48px 24px;
       text-align: center;
@@ -489,56 +489,39 @@
       z-index: 1;
     }
 
-    .section-stage.anim-sec {
+    /* Setiap objek, kalimat, foto, kartu, dan tombol dianimasikan satu per satu */
+    .anim-el {
       opacity: 0;
       will-change: transform, opacity;
-      transform: translate3d(0, 44px, 0) scale(0.985);
+      transform: translate3d(0, 32px, 0) scale(0.97);
       transition:
-        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    body.anim-spring-side .section-stage.anim-sec {
-      transform: translate3d(-42px, 16px, 0);
+    body.anim-spring-side .anim-el {
+      transform: translate3d(-32px, 14px, 0);
     }
-    body.anim-card-3d .section-stage.anim-sec {
-      transform: perspective(1100px) rotateX(8deg) translate3d(0, 42px, 0);
+    body.anim-card-3d .anim-el {
+      transform: perspective(1000px) rotateX(10deg) translate3d(0, 30px, 0);
       transform-origin: center top;
     }
-    body.anim-zoom-pop .section-stage.anim-sec {
-      transform: scale(0.95) translate3d(0, 26px, 0);
+    body.anim-zoom-pop .anim-el {
+      transform: scale(0.92) translate3d(0, 22px, 0);
     }
-    body.anim-editorial-wipe .section-stage.anim-sec {
-      transform: translate3d(0, 34px, 0);
+    body.anim-editorial-wipe .anim-el {
+      transform: translate3d(0, 26px, 0);
       filter: blur(4px);
     }
-    body.anim-rotate-in .section-stage.anim-sec {
-      transform: translate3d(0, 36px, 0) rotate(-1.2deg) scale(0.98);
+    body.anim-rotate-in .anim-el {
+      transform: translate3d(0, 28px, 0) rotate(-1.5deg) scale(0.97);
     }
 
-    body.inv-opened .section-stage.anim-sec.is-visible {
+    body.inv-opened .anim-el.is-visible {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
       filter: blur(0);
     }
-
-    /* Animasi bertahap (stagger) untuk isi di dalam section saat memasuki tengah layar */
-    .section-stage.anim-sec > * {
-      opacity: 0;
-      transform: translateY(20px);
-      transition:
-        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    body.inv-opened .section-stage.anim-sec.is-visible > * {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    body.inv-opened .section-stage.anim-sec.is-visible > *:nth-child(1) { transition-delay: 0.04s; }
-    body.inv-opened .section-stage.anim-sec.is-visible > *:nth-child(2) { transition-delay: 0.14s; }
-    body.inv-opened .section-stage.anim-sec.is-visible > *:nth-child(3) { transition-delay: 0.24s; }
-    body.inv-opened .section-stage.anim-sec.is-visible > *:nth-child(4) { transition-delay: 0.34s; }
-    body.inv-opened .section-stage.anim-sec.is-visible > *:nth-child(5) { transition-delay: 0.44s; }
 
     .section-stage.dark-band {
       background: var(--bg-color);
@@ -1525,11 +1508,12 @@
     let isAutoScrolling = false;
     let autoScrollTimer = null;
 
-    function getSections() {
-      return Array.from(document.querySelectorAll("section.section-stage.anim-sec"));
+    /* ================= SISTEM 1 OBJEK = 1 ANIMASI IN, 1 KALIMAT = 1 ANIMASI IN ================= */
+    function getAnimElements() {
+      return Array.from(document.querySelectorAll("#dynamic-sections-container .anim-el"));
     }
 
-    function initSectionObserver() {
+    function initElementObserver() {
       const obs = new IntersectionObserver((entries) => {
         if (!document.body.classList.contains("inv-opened")) return;
         entries.forEach((entry) => {
@@ -1539,25 +1523,25 @@
           }
         });
       }, {
-        threshold: 0.15,
-        // Memicu animasi hanya saat section memasuki zona tengah layar
-        rootMargin: "-15% 0px -38% 0px"
+        threshold: 0.12,
+        // Setiap objek/kalimat baru memicu animasi saat memasuki zona tengah layar
+        rootMargin: "-10% 0px -32% 0px"
       });
 
-      getSections().forEach((sec) => obs.observe(sec));
+      getAnimElements().forEach((el) => obs.observe(el));
     }
 
-    function revealVisibleSections() {
+    function revealVisibleElements() {
       if (!document.body.classList.contains("inv-opened")) return;
       const vh = window.innerHeight || 800;
       const atBottom = (vh + window.scrollY) >= (document.documentElement.scrollHeight - 24);
 
-      getSections().forEach((sec) => {
-        if (sec.classList.contains("is-visible")) return;
-        const rect = sec.getBoundingClientRect();
-        // Baru muncul ketika bagian atas section naik ke area tengah layar (56% tinggi viewport)
-        if ((rect.top < vh * 0.56 && rect.bottom > vh * 0.25) || (atBottom && rect.top < vh)) {
-          sec.classList.add("is-visible");
+      getAnimElements().forEach((el) => {
+        if (el.classList.contains("is-visible")) return;
+        const rect = el.getBoundingClientRect();
+        // Muncul ketika posisi elemen naik mencapai 66% dari atas layar (zona tengah)
+        if ((rect.top < vh * 0.66 && rect.bottom > vh * 0.08) || (atBottom && rect.top < vh)) {
+          el.classList.add("is-visible");
         }
       });
     }
@@ -1625,10 +1609,15 @@
       if (ytPlayer && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
       else if (audioEl.src) audioEl.play().catch(() => {});
       window.scrollTo({ top: 0, behavior: "auto" });
+
+      // Memunculkan elemen di layar pertama satu per satu dengan jeda berurutan
       requestAnimationFrame(() => {
-        const firstSec = getSections()[0];
-        if (firstSec) firstSec.classList.add("is-visible");
-        setTimeout(revealVisibleSections, 180);
+        const vh = window.innerHeight || 800;
+        const firstScreenEls = getAnimElements().filter((el) => el.getBoundingClientRect().top < vh * 0.72);
+        firstScreenEls.forEach((el, idx) => {
+          setTimeout(() => el.classList.add("is-visible"), idx * 120);
+        });
+        setTimeout(revealVisibleElements, 250);
       });
     }
 
@@ -1679,7 +1668,7 @@
       if (!name || !msg) return;
       const list = document.getElementById("wish-list");
       const item = document.createElement("div");
-      item.className = "wish-item";
+      item.className = "wish-item anim-el is-visible";
       item.innerHTML = `<strong>${escapeHtml(name)}</strong> <span class="wish-badge">${escapeHtml(status)}</span><p style="margin-top:4px;">${escapeHtml(msg)}</p>`;
       list.prepend(item);
       document.getElementById("w-msg").value = "";
@@ -1830,7 +1819,7 @@
 
       const coverDecoHtml = renderDecorationHtml(tpl.decoMode, true);
       const pageDecoHtml = renderDecorationHtml(tpl.decoMode, false);
-      const minimalDivider = `<div class="minimal-divider"><span></span></div>`;
+      const minimalDivider = `<div class="minimal-divider anim-el"><span></span></div>`;
 
       document.title = `Undangan Pernikahan ${pairTitle}`;
       document.getElementById("left-subtitle").textContent = tx.coverSub;
@@ -1885,67 +1874,68 @@
         `;
       }
 
+      /* Setiap objek (foto, bingkai, lencana, kartu) & setiap kalimat (tag, judul, paragraf, tombol) diberi kelas .anim-el secara terpisah */
       const heroHtml = tpl.layoutArch === "arch-poster" ? `
-        <section class="section-stage anim-sec" id="sec-hero">
-          <div class="hero-poster-wrap">
+        <section class="section-stage" id="sec-hero">
+          <div class="hero-poster-wrap anim-el">
             <img src="${escapeHtml(coverImg)}" alt="${escapeHtml(pairTitle)}" />
             <div class="hero-poster-overlay">
-              <span class="section-tag">${escapeHtml(tx.heroTag)}</span>
-              <h2 class="section-title" style="font-family:var(--font-script); font-size:2.8rem;">${escapeHtml(pairTitle)}</h2>
-              <p style="font-size:0.86rem; opacity:0.92;">${escapeHtml(eventDateDisplay)}</p>
-              <a class="btn-outline" style="color:#fff; border-color:#fff;" href="${gCalUrl}" target="_blank" rel="noopener">🗓️ Save The Date</a>
+              <span class="section-tag anim-el">${escapeHtml(tx.heroTag)}</span>
+              <h2 class="section-title anim-el" style="font-family:var(--font-script); font-size:2.8rem;">${escapeHtml(pairTitle)}</h2>
+              <p class="anim-el" style="font-size:0.86rem; opacity:0.92;">${escapeHtml(eventDateDisplay)}</p>
+              <a class="btn-outline anim-el" style="color:#fff; border-color:#fff;" href="${gCalUrl}" target="_blank" rel="noopener">🗓️ Save The Date</a>
             </div>
           </div>
           ${minimalDivider}
         </section>
       ` : `
-        <section class="section-stage anim-sec" id="sec-hero">
-          ${tpl.layoutArch === "arch-monogram" ? `<div class="monogram-badge">${escapeHtml(monogram)}</div>` : ""}
-          <span class="section-tag">${escapeHtml(tx.heroTag)}</span>
-          <div class="hero-frame"><img src="${escapeHtml(coverImg)}" alt="${escapeHtml(pairTitle)}" /></div>
-          <h2 class="section-title" style="font-family:var(--font-script); font-size:2.9rem; font-weight:400;">${escapeHtml(pairTitle)}</h2>
-          <p style="font-weight:600; color:var(--primary-color);">${escapeHtml(eventDateDisplay)}</p>
-          <a class="btn-outline" href="${gCalUrl}" target="_blank" rel="noopener">🗓️ Simpan ke Google Kalender</a>
+        <section class="section-stage" id="sec-hero">
+          ${tpl.layoutArch === "arch-monogram" ? `<div class="monogram-badge anim-el">${escapeHtml(monogram)}</div>` : ""}
+          <span class="section-tag anim-el">${escapeHtml(tx.heroTag)}</span>
+          <div class="hero-frame anim-el"><img src="${escapeHtml(coverImg)}" alt="${escapeHtml(pairTitle)}" /></div>
+          <h2 class="section-title anim-el" style="font-family:var(--font-script); font-size:2.9rem; font-weight:400;">${escapeHtml(pairTitle)}</h2>
+          <p class="anim-el" style="font-weight:600; color:var(--primary-color);">${escapeHtml(eventDateDisplay)}</p>
+          <a class="btn-outline anim-el" href="${gCalUrl}" target="_blank" rel="noopener">🗓️ Simpan ke Google Kalender</a>
           ${minimalDivider}
         </section>
       `;
 
       const coupleHtml = tpl.layoutArch === "arch-split-duo" ? `
-        <section class="section-stage dark-band anim-sec" id="sec-couple">
-          <span class="section-tag">${escapeHtml(tx.coupleTag)}</span>
-          <h2 class="section-title">${escapeHtml(tx.coupleGreet)}</h2>
-          <p style="font-size:0.84rem; opacity:0.88; margin-bottom:16px;">${escapeHtml(tx.coupleIntro)}</p>
+        <section class="section-stage dark-band" id="sec-couple">
+          <span class="section-tag anim-el">${escapeHtml(tx.coupleTag)}</span>
+          <h2 class="section-title anim-el">${escapeHtml(tx.coupleGreet)}</h2>
+          <p class="anim-el" style="font-size:0.84rem; opacity:0.88; margin-bottom:16px;">${escapeHtml(tx.coupleIntro)}</p>
           <div class="couple-split-grid">
-            <div class="couple-split-card">
-              <img src="${escapeHtml(dataRes.photos.groom)}" alt="Mempelai Pria" onclick="openLightbox(this.src)" />
-              <div class="couple-name" style="font-size:1.55rem;">${escapeHtml(dataRes.groom.fullname)}</div>
-              <div class="couple-parents" style="padding:0 8px;">${escapeHtml(dataRes.groom.parents)}</div>
+            <div class="couple-split-card anim-el">
+              <img class="anim-el" src="${escapeHtml(dataRes.photos.groom)}" alt="Mempelai Pria" onclick="openLightbox(this.src)" />
+              <div class="couple-name anim-el" style="font-size:1.55rem;">${escapeHtml(dataRes.groom.fullname)}</div>
+              <div class="couple-parents anim-el" style="padding:0 8px;">${escapeHtml(dataRes.groom.parents)}</div>
             </div>
-            <div class="couple-split-card">
-              <img src="${escapeHtml(dataRes.photos.bride)}" alt="Mempelai Wanita" onclick="openLightbox(this.src)" />
-              <div class="couple-name" style="font-size:1.55rem;">${escapeHtml(dataRes.bride.fullname)}</div>
-              <div class="couple-parents" style="padding:0 8px;">${escapeHtml(dataRes.bride.parents)}</div>
+            <div class="couple-split-card anim-el">
+              <img class="anim-el" src="${escapeHtml(dataRes.photos.bride)}" alt="Mempelai Wanita" onclick="openLightbox(this.src)" />
+              <div class="couple-name anim-el" style="font-size:1.55rem;">${escapeHtml(dataRes.bride.fullname)}</div>
+              <div class="couple-parents anim-el" style="padding:0 8px;">${escapeHtml(dataRes.bride.parents)}</div>
             </div>
           </div>
           ${minimalDivider}
         </section>
       ` : `
-        <section class="section-stage dark-band anim-sec" id="sec-couple">
-          <span class="section-tag">${escapeHtml(tx.coupleTag)}</span>
-          <h2 class="section-title">${escapeHtml(tx.coupleGreet)}</h2>
-          <p style="font-size:0.85rem; opacity:0.88; margin-bottom:18px;">${escapeHtml(tx.coupleIntro)}</p>
-          <div class="arch-box">
-            <img class="couple-photo" src="${escapeHtml(dataRes.photos.groom)}" alt="Mempelai Pria" onclick="openLightbox(this.src)" />
-            <div class="couple-name">${escapeHtml(dataRes.groom.fullname)}</div>
-            <div class="couple-parents">${escapeHtml(dataRes.groom.parents)}</div>
-            ${dataRes.groom.instagram ? `<div style="margin-top:8px; font-size:0.78rem; color:var(--accent-color); font-weight:600;">📷 ${escapeHtml(dataRes.groom.instagram)}</div>` : ""}
+        <section class="section-stage dark-band" id="sec-couple">
+          <span class="section-tag anim-el">${escapeHtml(tx.coupleTag)}</span>
+          <h2 class="section-title anim-el">${escapeHtml(tx.coupleGreet)}</h2>
+          <p class="anim-el" style="font-size:0.85rem; opacity:0.88; margin-bottom:18px;">${escapeHtml(tx.coupleIntro)}</p>
+          <div class="arch-box anim-el">
+            <img class="couple-photo anim-el" src="${escapeHtml(dataRes.photos.groom)}" alt="Mempelai Pria" onclick="openLightbox(this.src)" />
+            <div class="couple-name anim-el">${escapeHtml(dataRes.groom.fullname)}</div>
+            <div class="couple-parents anim-el">${escapeHtml(dataRes.groom.parents)}</div>
+            ${dataRes.groom.instagram ? `<div class="anim-el" style="margin-top:8px; font-size:0.78rem; color:var(--accent-color); font-weight:600;">📷 ${escapeHtml(dataRes.groom.instagram)}</div>` : ""}
           </div>
-          <div class="ampersand">&amp;</div>
-          <div class="arch-box">
-            <img class="couple-photo" src="${escapeHtml(dataRes.photos.bride)}" alt="Mempelai Wanita" onclick="openLightbox(this.src)" />
-            <div class="couple-name">${escapeHtml(dataRes.bride.fullname)}</div>
-            <div class="couple-parents">${escapeHtml(dataRes.bride.parents)}</div>
-            ${dataRes.bride.instagram ? `<div style="margin-top:8px; font-size:0.78rem; color:var(--accent-color); font-weight:600;">📷 ${escapeHtml(dataRes.bride.instagram)}</div>` : ""}
+          <div class="ampersand anim-el">&amp;</div>
+          <div class="arch-box anim-el">
+            <img class="couple-photo anim-el" src="${escapeHtml(dataRes.photos.bride)}" alt="Mempelai Wanita" onclick="openLightbox(this.src)" />
+            <div class="couple-name anim-el">${escapeHtml(dataRes.bride.fullname)}</div>
+            <div class="couple-parents anim-el">${escapeHtml(dataRes.bride.parents)}</div>
+            ${dataRes.bride.instagram ? `<div class="anim-el" style="margin-top:8px; font-size:0.78rem; color:var(--accent-color); font-weight:600;">📷 ${escapeHtml(dataRes.bride.instagram)}</div>` : ""}
           </div>
           ${minimalDivider}
         </section>
@@ -1954,25 +1944,25 @@
       const sectionBlocks = {
         hero: heroHtml,
         quote: `
-          <section class="section-stage anim-sec" id="sec-quote">
-            <div class="quote-box-fancy">
-              <span class="section-tag">${escapeHtml(tx.quoteTag)}</span>
-              <p style="font-style:italic; font-size:0.94rem; line-height:1.8; opacity:0.92; margin-top:8px;">"${escapeHtml(dataRes.quote)}"</p>
+          <section class="section-stage" id="sec-quote">
+            <div class="quote-box-fancy anim-el">
+              <span class="section-tag anim-el">${escapeHtml(tx.quoteTag)}</span>
+              <p class="anim-el" style="font-style:italic; font-size:0.94rem; line-height:1.8; opacity:0.92; margin-top:8px;">"${escapeHtml(dataRes.quote)}"</p>
             </div>
             ${minimalDivider}
           </section>
         `,
         couple: coupleHtml,
         story: `
-          <section class="section-stage anim-sec" id="sec-story">
-            <span class="section-tag">${escapeHtml(tx.storyTag)}</span>
-            <h2 class="section-title">${escapeHtml(tx.storyTitle)}</h2>
+          <section class="section-stage" id="sec-story">
+            <span class="section-tag anim-el">${escapeHtml(tx.storyTag)}</span>
+            <h2 class="section-title anim-el">${escapeHtml(tx.storyTitle)}</h2>
             <div class="timeline">
               ${(dataRes.love_story || []).map((st) => `
-                <div class="timeline-item">
-                  <span class="timeline-year">${escapeHtml(st.year)}</span>
-                  <h4 style="font-family:var(--font-heading); font-size:1.05rem; margin-bottom:4px; color:var(--primary-color);">${escapeHtml(st.title)}</h4>
-                  <p style="font-size:0.84rem; line-height:1.55; opacity:0.88;">${escapeHtml(st.desc)}</p>
+                <div class="timeline-item anim-el">
+                  <span class="timeline-year anim-el">${escapeHtml(st.year)}</span>
+                  <h4 class="anim-el" style="font-family:var(--font-heading); font-size:1.05rem; margin-bottom:4px; color:var(--primary-color);">${escapeHtml(st.title)}</h4>
+                  <p class="anim-el" style="font-size:0.84rem; line-height:1.55; opacity:0.88;">${escapeHtml(st.desc)}</p>
                 </div>
               `).join("")}
             </div>
@@ -1980,115 +1970,116 @@
           </section>
         `,
         countdown: `
-          <section class="section-stage dark-band anim-sec" id="sec-countdown">
-            <span class="section-tag">${escapeHtml(tx.countTag)}</span>
-            <h2 class="section-title">${escapeHtml(tx.countTitle)}</h2>
+          <section class="section-stage dark-band" id="sec-countdown">
+            <span class="section-tag anim-el">${escapeHtml(tx.countTag)}</span>
+            <h2 class="section-title anim-el">${escapeHtml(tx.countTitle)}</h2>
             <div class="countdown-grid">
-              <div class="count-box"><span id="cd-days">00</span><small>Hari</small></div>
-              <div class="count-box"><span id="cd-hours">00</span><small>Jam</small></div>
-              <div class="count-box"><span id="cd-mins">00</span><small>Menit</small></div>
-              <div class="count-box"><span id="cd-secs">00</span><small>Detik</small></div>
+              <div class="count-box anim-el"><span id="cd-days">00</span><small>Hari</small></div>
+              <div class="count-box anim-el"><span id="cd-hours">00</span><small>Jam</small></div>
+              <div class="count-box anim-el"><span id="cd-mins">00</span><small>Menit</small></div>
+              <div class="count-box anim-el"><span id="cd-secs">00</span><small>Detik</small></div>
             </div>
-            <a class="btn-outline" href="${gCalUrl}" target="_blank" rel="noopener" style="margin-top:16px;">🗓️ Simpan di Kalender</a>
+            <a class="btn-outline anim-el" href="${gCalUrl}" target="_blank" rel="noopener" style="margin-top:16px;">🗓️ Simpan di Kalender</a>
             ${minimalDivider}
           </section>
         `,
         events: `
-          <section class="section-stage dark-band anim-sec" id="sec-events">
-            <span class="section-tag">${escapeHtml(tx.eventTag)}</span>
-            <h2 class="section-title">${escapeHtml(tx.eventTitle)}</h2>
+          <section class="section-stage dark-band" id="sec-events">
+            <span class="section-tag anim-el">${escapeHtml(tx.eventTag)}</span>
+            <h2 class="section-title anim-el">${escapeHtml(tx.eventTitle)}</h2>
             ${(dataRes.events || []).map((ev) => `
-              <div class="arch-box event-card">
-                <h3>${escapeHtml(ev.title)}</h3>
-                <p><strong>${escapeHtml(ev.date_display)}</strong></p>
-                <p>Pukul ${escapeHtml(ev.time)}</p>
-                <p style="margin-top:6px;"><strong>${escapeHtml(ev.venue)}</strong><br/>${escapeHtml(ev.address)}</p>
-                <a class="btn-outline" href="${escapeHtml(ev.maps_url || 'https://maps.google.com')}" target="_blank" rel="noopener">📍 Buka Google Maps</a>
+              <div class="arch-box event-card anim-el">
+                <h3 class="anim-el">${escapeHtml(ev.title)}</h3>
+                <p class="anim-el"><strong>${escapeHtml(ev.date_display)}</strong></p>
+                <p class="anim-el">Pukul ${escapeHtml(ev.time)}</p>
+                <p class="anim-el" style="margin-top:6px;"><strong>${escapeHtml(ev.venue)}</strong></p>
+                <p class="anim-el">${escapeHtml(ev.address)}</p>
+                <a class="btn-outline anim-el" href="${escapeHtml(ev.maps_url || 'https://maps.google.com')}" target="_blank" rel="noopener">📍 Buka Google Maps</a>
               </div>
             `).join("")}
             ${minimalDivider}
           </section>
         `,
         turut: `
-          <section class="section-stage anim-sec" id="sec-turut">
-            <span class="section-tag">${escapeHtml(tx.turutTag)}</span>
-            <h2 class="section-title">${escapeHtml(tx.turutTitle)}</h2>
-            <ul class="turut-list">
-              ${(dataRes.turut_mengundang || ["Keluarga Besar Kedua Mempelai"]).map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+          <section class="section-stage" id="sec-turut">
+            <span class="section-tag anim-el">${escapeHtml(tx.turutTag)}</span>
+            <h2 class="section-title anim-el">${escapeHtml(tx.turutTitle)}</h2>
+            <ul class="turut-list anim-el">
+              ${(dataRes.turut_mengundang || ["Keluarga Besar Kedua Mempelai"]).map((t) => `<li class="anim-el">${escapeHtml(t)}</li>`).join("")}
             </ul>
             ${minimalDivider}
           </section>
         `,
         gallery: `
-          <section class="section-stage anim-sec" id="sec-gallery">
-            <span class="section-tag">${escapeHtml(tx.galTag)}</span>
-            <h2 class="section-title">${escapeHtml(tx.galTitle)}</h2>
+          <section class="section-stage" id="sec-gallery">
+            <span class="section-tag anim-el">${escapeHtml(tx.galTag)}</span>
+            <h2 class="section-title anim-el">${escapeHtml(tx.galTitle)}</h2>
             <div class="gallery-grid ${tpl.galleryMode}">
-              ${(dataRes.photos.gallery || []).map((url) => `<img src="${escapeHtml(url)}" loading="lazy" alt="Galeri" onclick="openLightbox(this.src)" />`).join("")}
+              ${(dataRes.photos.gallery || []).map((url) => `<img class="anim-el" src="${escapeHtml(url)}" loading="lazy" alt="Galeri" onclick="openLightbox(this.src)" />`).join("")}
             </div>
             ${minimalDivider}
           </section>
         `,
         video: `
-          <section class="section-stage anim-sec" id="sec-video">
-            <span class="section-tag">${escapeHtml(tx.vidTag)}</span>
-            <h2 class="section-title">${escapeHtml(tx.vidTitle)}</h2>
-            <div style="border-radius:16px; overflow:hidden; border:1.5px solid var(--accent-color);">
+          <section class="section-stage" id="sec-video">
+            <span class="section-tag anim-el">${escapeHtml(tx.vidTag)}</span>
+            <h2 class="section-title anim-el">${escapeHtml(tx.vidTitle)}</h2>
+            <div class="anim-el" style="border-radius:16px; overflow:hidden; border:1.5px solid var(--accent-color);">
               <iframe width="100%" height="225" src="https://www.youtube.com/embed/${escapeHtml(ytVideoId || dataRes.youtube_id || 'rtOvBOTyX00')}" title="Video Prewedding" frameborder="0" allowfullscreen></iframe>
             </div>
             ${minimalDivider}
           </section>
         `,
         gift: `
-          <section class="section-stage dark-band anim-sec" id="sec-gift">
-            <span class="section-tag">${escapeHtml(tx.giftTag)}</span>
-            <h2 class="section-title">${escapeHtml(tx.giftTitle)}</h2>
+          <section class="section-stage dark-band" id="sec-gift">
+            <span class="section-tag anim-el">${escapeHtml(tx.giftTag)}</span>
+            <h2 class="section-title anim-el">${escapeHtml(tx.giftTitle)}</h2>
             ${(dataRes.gifts || []).map((g) => `
-              <div class="gift-card">
-                <strong style="color:var(--accent-color); letter-spacing:1px;">${escapeHtml(g.bank)}</strong>
-                <p style="font-size:1.18rem; margin:6px 0; font-weight:700;">${escapeHtml(g.number)}</p>
-                <small>a.n. ${escapeHtml(g.holder)}</small><br/>
-                <button type="button" class="btn-outline" onclick="copyText('${escapeHtml(g.number)}', this)">📋 Salin Nomor Rekening</button>
+              <div class="gift-card anim-el">
+                <strong class="anim-el" style="display:block; color:var(--accent-color); letter-spacing:1px;">${escapeHtml(g.bank)}</strong>
+                <p class="anim-el" style="font-size:1.18rem; margin:6px 0; font-weight:700;">${escapeHtml(g.number)}</p>
+                <small class="anim-el" style="display:block; margin-bottom:6px;">a.n. ${escapeHtml(g.holder)}</small>
+                <button type="button" class="btn-outline anim-el" onclick="copyText('${escapeHtml(g.number)}', this)">📋 Salin Nomor Rekening</button>
               </div>
             `).join("")}
             ${dataRes.shipping_address ? `
-              <div class="gift-card" style="margin-top:10px;">
-                <strong style="color:var(--accent-color);">🎁 Kirim Kado Fisik</strong>
-                <p style="font-size:0.84rem; margin:6px 0;">${escapeHtml(dataRes.shipping_address)}</p>
-                <button type="button" class="btn-outline" onclick="copyText('${escapeHtml(dataRes.shipping_address)}', this)">📋 Salin Alamat</button>
+              <div class="gift-card anim-el" style="margin-top:10px;">
+                <strong class="anim-el" style="display:block; color:var(--accent-color);">🎁 Kirim Kado Fisik</strong>
+                <p class="anim-el" style="font-size:0.84rem; margin:6px 0;">${escapeHtml(dataRes.shipping_address)}</p>
+                <button type="button" class="btn-outline anim-el" onclick="copyText('${escapeHtml(dataRes.shipping_address)}', this)">📋 Salin Alamat</button>
               </div>
             ` : ""}
             ${minimalDivider}
           </section>
         `,
         rsvp: `
-          <section class="section-stage anim-sec" id="sec-rsvp">
-            <span class="section-tag">${escapeHtml(tx.rsvpTag)}</span>
-            <h2 class="section-title">${escapeHtml(tx.rsvpTitle)}</h2>
-            <form class="rsvp-form" onsubmit="addWish(event)">
-              <input type="text" id="w-name" value="${guestParam !== 'Nama Tamu' ? escapeHtml(guestParam) : ''}" placeholder="Nama Anda" required />
-              <select id="w-status">
+          <section class="section-stage" id="sec-rsvp">
+            <span class="section-tag anim-el">${escapeHtml(tx.rsvpTag)}</span>
+            <h2 class="section-title anim-el">${escapeHtml(tx.rsvpTitle)}</h2>
+            <form class="rsvp-form anim-el" onsubmit="addWish(event)">
+              <input class="anim-el" type="text" id="w-name" value="${guestParam !== 'Nama Tamu' ? escapeHtml(guestParam) : ''}" placeholder="Nama Anda" required />
+              <select class="anim-el" id="w-status">
                 <option value="Hadir">✅ InsyaAllah Hadir</option>
                 <option value="Ragu-ragu">🕒 Masih Ragu</option>
                 <option value="Berhalangan">🙏 Maaf Berhalangan</option>
               </select>
-              <textarea id="w-msg" rows="3" placeholder="Tuliskan ucapan & doa restu..." required></textarea>
-              <button type="submit" class="btn-open" style="width:100%;">💌 Kirim Ucapan &amp; Konfirmasi</button>
+              <textarea class="anim-el" id="w-msg" rows="3" placeholder="Tuliskan ucapan & doa restu..." required></textarea>
+              <button type="submit" class="btn-open anim-el" style="width:100%;">💌 Kirim Ucapan &amp; Konfirmasi</button>
             </form>
             <div class="wish-list" id="wish-list">
-              <div class="wish-item"><strong>H. Ahmad Fauzi &amp; Keluarga</strong> <span class="wish-badge">Hadir</span><p style="margin-top:4px;">Barakallahu lakuma wa baraka 'alaikuma. Semoga menjadi keluarga sakinah mawaddah warahmah.</p></div>
+              <div class="wish-item anim-el"><strong>H. Ahmad Fauzi &amp; Keluarga</strong> <span class="wish-badge">Hadir</span><p style="margin-top:4px;">Barakallahu lakuma wa baraka 'alaikuma. Semoga menjadi keluarga sakinah mawaddah warahmah.</p></div>
             </div>
           </section>
         `
       };
 
       const footerHtml = `
-        <section class="section-stage dark-band anim-sec" id="sec-closing" style="padding-bottom:64px;">
-          <div class="arch-box">
-            <img class="couple-photo" src="${escapeHtml(coverImg)}" alt="${escapeHtml(pairTitle)}" />
-            <span class="section-tag">Terima Kasih</span>
-            <h3 style="font-family:var(--font-script); font-size:2.55rem; color:var(--accent-color); font-weight:400; margin:6px 0;">${escapeHtml(pairTitle)}</h3>
-            <p style="font-size:0.84rem; opacity:0.88;">${escapeHtml(tx.closingText)}</p>
+        <section class="section-stage dark-band" id="sec-closing" style="padding-bottom:64px;">
+          <div class="arch-box anim-el">
+            <img class="couple-photo anim-el" src="${escapeHtml(coverImg)}" alt="${escapeHtml(pairTitle)}" />
+            <span class="section-tag anim-el">Terima Kasih</span>
+            <h3 class="anim-el" style="font-family:var(--font-script); font-size:2.55rem; color:var(--accent-color); font-weight:400; margin:6px 0;">${escapeHtml(pairTitle)}</h3>
+            <p class="anim-el" style="font-size:0.84rem; opacity:0.88;">${escapeHtml(tx.closingText)}</p>
           </div>
         </section>
       `;
@@ -2109,10 +2100,10 @@
       }
 
       initParticles(tpl.particle, tpl.colors.accent);
-      initSectionObserver();
+      initElementObserver();
 
       window.addEventListener("scroll", () => {
-        revealVisibleSections();
+        revealVisibleElements();
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
         document.getElementById("auto-progress").style.width = pct + "%";
