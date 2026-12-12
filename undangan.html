@@ -522,6 +522,24 @@
       filter: blur(0);
     }
 
+    /* Animasi bertahap (stagger) untuk isi di dalam section saat memasuki tengah layar */
+    .section-stage.anim-sec > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.inv-opened .section-stage.anim-sec.is-visible > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    body.inv-opened .section-stage.anim-sec.is-visible > *:nth-child(1) { transition-delay: 0.04s; }
+    body.inv-opened .section-stage.anim-sec.is-visible > *:nth-child(2) { transition-delay: 0.14s; }
+    body.inv-opened .section-stage.anim-sec.is-visible > *:nth-child(3) { transition-delay: 0.24s; }
+    body.inv-opened .section-stage.anim-sec.is-visible > *:nth-child(4) { transition-delay: 0.34s; }
+    body.inv-opened .section-stage.anim-sec.is-visible > *:nth-child(5) { transition-delay: 0.44s; }
+
     .section-stage.dark-band {
       background: var(--bg-color);
       color: #ffffff;
@@ -1521,8 +1539,9 @@
           }
         });
       }, {
-        threshold: 0.14,
-        rootMargin: "0px 0px -24px 0px"
+        threshold: 0.15,
+        // Memicu animasi hanya saat section memasuki zona tengah layar
+        rootMargin: "-15% 0px -38% 0px"
       });
 
       getSections().forEach((sec) => obs.observe(sec));
@@ -1531,10 +1550,13 @@
     function revealVisibleSections() {
       if (!document.body.classList.contains("inv-opened")) return;
       const vh = window.innerHeight || 800;
+      const atBottom = (vh + window.scrollY) >= (document.documentElement.scrollHeight - 24);
+
       getSections().forEach((sec) => {
         if (sec.classList.contains("is-visible")) return;
         const rect = sec.getBoundingClientRect();
-        if (rect.top < vh * 0.88) {
+        // Baru muncul ketika bagian atas section naik ke area tengah layar (56% tinggi viewport)
+        if ((rect.top < vh * 0.56 && rect.bottom > vh * 0.25) || (atBottom && rect.top < vh)) {
           sec.classList.add("is-visible");
         }
       });
