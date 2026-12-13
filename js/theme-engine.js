@@ -1,25 +1,21 @@
 /**
- * KAWHEN.MY.ID - Theme Engine (Presisi Video Referensi)
+ * KAWHEN.MY.ID - Theme Engine (Bunga Bergerak + Auto-Scroll)
  */
 
-const ADMIN_WHATSAPP = "6281234567890"; // Ganti nomor WhatsApp admin Anda
-const APPS_SCRIPT_URL = ""; // Opsional: URL Google Apps Script Web App
+const ADMIN_WHATSAPP = "6281234567890";
 
 const DEFAULT_DATA = {
   tema_id: "tema-01",
-  colors: {
-    primary: "#142a4f",
-    secondary: "#1e3a66",
-    bg_light: "#faf7f2"
-  },
   assets: {
     bg_light: "assets/tema-01/BAHAN-TEMA-1-1-2.webp",
     bg_dark: "assets/tema-01/TEMA-01-NEW-live-atas-1-2.jpg",
     bismillah: "assets/tema-01/bismillah-4-1-2-1.svg",
-    hero_tl: "assets/tema-01/TEMA-01-BUNGA-01-e1721804047720-1-2.webp",
-    hero_tr: "assets/tema-01/TEMA-01-BUNGA-01-co-2-e1721803892640-1-2.webp",
-    oval_flower_tl: "assets/tema-01/bunga-akhir-tema-01-new-1-1-1-1-2.webp",
-    oval_flower_br: "assets/tema-01/bunga-akhir-tema-01-new-1-1-2.webp",
+    // Sudut kiri atas menggunakan rangkaian penuh yang menghadap ke kanan (co-2) & kanan atas menghadap ke kiri
+    hero_tl: "assets/tema-01/TEMA-01-BUNGA-01-co-2-e1721803892640-1-2.webp",
+    hero_tr: "assets/tema-01/TEMA-01-BUNGA-01-e1721804047720-1-2.webp",
+    // Bunga di belakang sisi kiri bingkai oval & di depan kanan bawah bingkai oval
+    oval_flower_back: "assets/tema-01/bunga-akhir-tema-01-new-1-1-2.webp",
+    oval_flower_front: "assets/tema-01/bunga-akhir-tema-01-new-1-1-2.webp",
     couple_tr: "assets/tema-01/TEMA-01-BUNGA-02-e1721804129842-1-2.webp",
     couple_bl: "assets/tema-01/TEMA-01-BUNGA-03-e1721804270463-1-2.webp",
     event_bl: "assets/tema-01/TEMA-01-BUNGA-01-bawah-e1721804781634-1-2.webp",
@@ -35,13 +31,13 @@ const DEFAULT_DATA = {
     nama_pria: "Habib Yulianto",
     ortu_pria: "Putra Kedua dari Bapak M. Dawam & (Almh) Ibu Dewi Sudarwati",
     ig_pria: "https://instagram.com",
-    foto_pria: "assets/dummy/foto-1.jpeg",
+    foto_pria: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80",
     nama_wanita: "Adiba Putri Syakila",
     ortu_wanita: "Putri Pertama dari Bapak Anas Rifai & Ibu Kholifah",
     ig_wanita: "https://instagram.com",
-    foto_wanita: "assets/dummy/foto-2.jpeg",
-    foto_cover: "assets/dummy/foto-6.jpeg",
-    foto_closing: "assets/dummy/foto-6.jpeg"
+    foto_wanita: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&q=80",
+    foto_cover: "https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80",
+    foto_closing: "https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80"
   },
   acara: {
     tanggal_iso: "2026-12-28T08:00:00+07:00",
@@ -67,14 +63,14 @@ const DEFAULT_DATA = {
     { bank: "BRI", norek: "0987654321", atas_nama: "Adiba Putri Syakila" }
   ],
   galeri: [
-    "assets/dummy/foto-3.jpeg",
-    "assets/dummy/foto-4.jpeg",
-    "assets/dummy/foto-5.jpeg",
-    "assets/dummy/foto-6.jpeg",
-    "assets/dummy/foto-7.jpeg"
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80",
+    "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80",
+    "https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600&q=80",
+    "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80",
+    "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80"
   ],
   love_story: {
-    foto: "assets/dummy/foto-5.jpeg",
+    foto: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80",
     cerita: [
       { judul: "Awal Cerita", isi: "Berawal dari pertemuan sederhana, kami saling mengenal dan mulai berbagi banyak cerita. Tanpa disadari, kebersamaan itu tumbuh menjadi rasa nyaman yang semakin kuat dari hari ke hari." },
       { judul: "Lamaran", isi: "Dengan niat yang tulus dan restu keluarga, kami memutuskan untuk melangkah ke tahap yang lebih serius. Momen lamaran menjadi awal dari perjalanan baru yang penuh harapan dan doa baik." },
@@ -94,6 +90,10 @@ let currentWishes = [
 let currentPage = 1;
 const PER_PAGE = 5;
 
+// Variabel kontrol Auto-Scroll
+let isAutoScrolling = false;
+let autoScrollRaf = null;
+
 document.addEventListener("DOMContentLoaded", async () => {
   AOS.init({ duration: 800, once: true, offset: 50 });
 
@@ -102,7 +102,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   const temaId = params.get("tema") || "tema-01";
   const guestTo = params.get("to");
 
-  // Nama tamu di cover & form ucapan
   const noticeBox = document.getElementById("rsvp-notice-box");
   if (guestTo) {
     const cleanGuest = decodeURIComponent(guestTo.replace(/\+/g, " "));
@@ -111,7 +110,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (noticeBox) noticeBox.classList.add("hidden");
   }
 
-  // Muat JSON tema / klien
   let data = structuredClone(DEFAULT_DATA);
   try {
     const path = clientSlug ? `clients/${clientSlug}.json` : `data/${temaId}.json`;
@@ -120,13 +118,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       const loaded = await res.json();
       data = deepMerge(data, loaded);
     }
-  } catch (e) {
-    console.warn("Memakai aset tema default:", e);
-  }
+  } catch (e) {}
 
-  // Tampilkan tombol WA "Pesan Tema Ini" hanya saat mode katalog (?tema=...)
   const orderBtn = document.getElementById("floating-order-btn");
-  if (!clientSlug && orderBtn) {
+  if (!guestTo && orderBtn) {
     const activeTema = data.tema_id || temaId;
     const msg = encodeURIComponent(`Halo Admin kawhen.my.id, saya tertarik memesan undangan kode tema: *${activeTema}*`);
     orderBtn.href = `https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`;
@@ -135,14 +130,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   renderInvitation(data);
   startCountdown(data.acara.tanggal_iso);
-  setupAudioAndCover(data.musik_url);
+  setupAudioCoverAndAutoScroll(data.musik_url);
   setupRSVP(clientSlug || temaId);
 });
 
 function renderInvitation(data) {
   const a = data.assets;
 
-  // Terapkan background kertas & navy
   document.querySelectorAll(".bg-paper").forEach(el => {
     el.style.backgroundImage = `url('${a.bg_light}')`;
   });
@@ -150,34 +144,34 @@ function renderInvitation(data) {
     el.style.backgroundImage = `linear-gradient(rgba(20,42,79,0.88), rgba(20,42,79,0.92)), url('${a.bg_dark}')`;
   });
 
-  // Ornamen bunga & kaligrafi per seksi
+  // Ornamen bunga sudut atas & bingkai oval
   setImg("cover-tl", a.hero_tl);
-  setImg("cover-tr", a.hero_tr);
-  setImg("cover-flower-tl", a.oval_flower_tl);
-  setImg("cover-flower-br", a.oval_flower_br);
+  setImg("cover-tr", a.hero_tr, a.hero_tl, true);
+  setImg("cover-flower-back", a.oval_flower_back || a.oval_flower_front);
+  setImg("cover-flower-front", a.oval_flower_front);
 
   setImg("hero-tl", a.hero_tl);
-  setImg("hero-tr", a.hero_tr);
-  setImg("hero-flower-tl", a.oval_flower_tl);
-  setImg("hero-flower-br", a.oval_flower_br);
+  setImg("hero-tr", a.hero_tr, a.hero_tl, true);
+  setImg("hero-flower-back", a.oval_flower_back || a.oval_flower_front);
+  setImg("hero-flower-front", a.oval_flower_front);
 
   setImg("img-bismillah", a.bismillah);
   setImg("couple-ornamen-tr", a.couple_tr);
   setImg("couple-ornamen-bl", a.couple_bl);
 
   setImg("event-flower-bl", a.event_bl);
-  setImg("event-flower-br", a.event_br);
+  setImg("event-flower-br", a.event_br, a.event_bl, true);
 
   setImg("gallery-tl", a.hero_tl);
-  setImg("gallery-tr", a.hero_tr);
+  setImg("gallery-tr", a.hero_tr, a.hero_tl, true);
 
   setImg("story-ornamen-r", a.story_r);
   setImg("story-ornamen-l", a.story_l);
 
-  setImg("closing-flower-tl", a.oval_flower_tl);
-  setImg("closing-flower-br", a.oval_flower_br);
+  setImg("closing-flower-back", a.oval_flower_back || a.oval_flower_front);
+  setImg("closing-flower-front", a.oval_flower_front);
   setImg("footer-ornamen-l", a.footer_l);
-  setImg("footer-ornamen-r", a.footer_r);
+  setImg("footer-ornamen-r", a.footer_r, a.footer_l, true);
 
   // Mempelai
   const m = data.mempelai;
@@ -187,16 +181,16 @@ function renderInvitation(data) {
   document.getElementById("hero-names").textContent = pairTitle;
   document.getElementById("closing-names").textContent = pairTitle;
 
-  setImg("cover-photo", m.foto_cover);
-  setImg("hero-photo", m.foto_cover);
-  setImg("closing-photo", m.foto_closing || m.foto_cover);
+  setImg("cover-photo", m.foto_cover, DEFAULT_DATA.mempelai.foto_cover);
+  setImg("hero-photo", m.foto_cover, DEFAULT_DATA.mempelai.foto_cover);
+  setImg("closing-photo", m.foto_closing || m.foto_cover, DEFAULT_DATA.mempelai.foto_closing);
 
-  setImg("groom-photo", m.foto_pria);
+  setImg("groom-photo", m.foto_pria, DEFAULT_DATA.mempelai.foto_pria);
   document.getElementById("groom-fullname").textContent = m.nama_pria;
   document.getElementById("groom-parents").textContent = m.ortu_pria;
   document.getElementById("groom-ig").href = m.ig_pria || "#";
 
-  setImg("bride-photo", m.foto_wanita);
+  setImg("bride-photo", m.foto_wanita, DEFAULT_DATA.mempelai.foto_wanita);
   document.getElementById("bride-fullname").textContent = m.nama_wanita;
   document.getElementById("bride-parents").textContent = m.ortu_wanita;
   document.getElementById("bride-ig").href = m.ig_wanita || "#";
@@ -249,18 +243,16 @@ function renderInvitation(data) {
     giftContainer.classList.toggle("hidden");
   });
 
-  // Galeri Foto (1 foto lebar di atas + grid 2 kolom di bawah)
-  const gal = data.galeri || [];
+  // Galeri Foto
+  const gal = (data.galeri && data.galeri.length > 0) ? data.galeri : DEFAULT_DATA.galeri;
   const galGrid = document.getElementById("gallery-grid");
-  if (gal.length > 0) {
-    const topImg = `<img src="${gal[0]}" onclick="openLightbox('${gal[0]}')" class="w-full h-52 object-cover rounded-xl shadow cursor-pointer" />`;
-    const subImgs = gal.slice(1).map(src => `<img src="${src}" onclick="openLightbox('${src}')" class="w-full h-44 object-cover rounded-xl shadow cursor-pointer" />`).join("");
-    galGrid.innerHTML = `${topImg}<div class="grid grid-cols-2 gap-3">${subImgs}</div>`;
-  }
+  const topImg = `<img src="${gal[0]}" onerror="this.src='${DEFAULT_DATA.galeri[0]}'" onclick="openLightbox(this.src)" class="w-full h-52 object-cover rounded-xl shadow cursor-pointer" />`;
+  const subImgs = gal.slice(1).map((src, idx) => `<img src="${src}" onerror="this.src='${DEFAULT_DATA.galeri[(idx + 1) % DEFAULT_DATA.galeri.length]}'" onclick="openLightbox(this.src)" class="w-full h-44 object-cover rounded-xl shadow cursor-pointer" />`).join("");
+  galGrid.innerHTML = `${topImg}<div class="grid grid-cols-2 gap-3">${subImgs}</div>`;
 
   // Love Story
   if (data.love_story) {
-    setImg("story-photo", data.love_story.foto);
+    setImg("story-photo", data.love_story.foto, DEFAULT_DATA.love_story.foto);
     document.getElementById("story-list").innerHTML = (data.love_story.cerita || []).map(st => `
       <div>
         <h3 class="font-bold text-xs text-[#142a4f] mb-1.5">${st.judul}</h3>
@@ -283,28 +275,73 @@ function startCountdown(targetIso) {
   setInterval(update, 1000);
 }
 
-function setupAudioAndCover(musicUrl) {
+// ==========================================
+// AUDIO, COVER & AUTO-SCROLL ENGINE
+// ==========================================
+function setupAudioCoverAndAutoScroll(musicUrl) {
   const audio = document.getElementById("bg-music");
   const musicBtn = document.getElementById("floating-music-btn");
   const musicIcon = document.getElementById("music-icon");
+  const scrollBtn = document.getElementById("floating-scroll-btn");
+  const scrollIcon = document.getElementById("scroll-icon");
   const coverOverlay = document.getElementById("cover-overlay");
   const openBtn = document.getElementById("btn-open-invitation");
 
   if (musicUrl) audio.src = musicUrl;
 
+  const startAutoScroll = () => {
+    if (isAutoScrolling) return;
+    isAutoScrolling = true;
+    scrollIcon.className = "fa-solid fa-pause text-xs text-rose-600";
+
+    const step = () => {
+      if (!isAutoScrolling) return;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY >= maxScroll - 2) {
+        stopAutoScroll();
+        return;
+      }
+      window.scrollBy(0, 0.85); // Kecepatan scroll lembut & nyaman dibaca
+      autoScrollRaf = requestAnimationFrame(step);
+    };
+    autoScrollRaf = requestAnimationFrame(step);
+  };
+
+  const stopAutoScroll = () => {
+    isAutoScrolling = false;
+    if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+    scrollIcon.className = "fa-solid fa-angles-down text-xs";
+  };
+
+  // Klik tombol Buka Undangan -> tutup cover, putar lagu, & langsung mulai Auto-Scroll
   openBtn.addEventListener("click", () => {
     coverOverlay.classList.add("opacity-0", "pointer-events-none");
     setTimeout(() => coverOverlay.remove(), 700);
     audio.play().catch(() => {});
+    setTimeout(startAutoScroll, 900);
   });
 
+  // Tombol toggle manual Auto-Scroll di kanan bawah
+  scrollBtn.addEventListener("click", () => {
+    if (isAutoScrolling) stopAutoScroll();
+    else startAutoScroll();
+  });
+
+  // Hentikan Auto-Scroll otomatis jika user menyentuh layar / memutar roda mouse
+  ["wheel", "touchstart", "keydown"].forEach(evt => {
+    window.addEventListener(evt, () => {
+      if (isAutoScrolling) stopAutoScroll();
+    }, { passive: true });
+  });
+
+  // Tombol Play/Pause Musik
   musicBtn.addEventListener("click", () => {
     if (audio.paused) {
       audio.play();
-      musicIcon.className = "fa-solid fa-pause text-sm";
+      musicIcon.classList.add("disc-spin");
     } else {
       audio.pause();
-      musicIcon.className = "fa-solid fa-play text-sm";
+      musicIcon.classList.remove("disc-spin");
     }
   });
 }
@@ -378,9 +415,28 @@ window.openLightbox = (src) => {
   document.getElementById("lightbox-modal").classList.remove("hidden");
 };
 
-function setImg(id, src) {
+function setImg(id, src, fallbackSrc = "", flipX = false, flipY = false) {
   const el = document.getElementById(id);
-  if (el && src) el.src = src;
+  if (!el) return;
+
+  el.onerror = () => {
+    if (fallbackSrc && el.src !== fallbackSrc) {
+      el.onerror = null;
+      el.src = fallbackSrc;
+      const transforms = [];
+      if (flipX) transforms.push("scaleX(-1)");
+      if (flipY) transforms.push("scaleY(-1)");
+      if (transforms.length > 0) el.style.transform = transforms.join(" ");
+    } else {
+      el.style.display = "none";
+    }
+  };
+
+  if (src) {
+    el.src = src;
+  } else if (fallbackSrc) {
+    el.src = fallbackSrc;
+  }
 }
 
 function escapeHtml(str) {
