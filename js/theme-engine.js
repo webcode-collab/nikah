@@ -1,682 +1,246 @@
 /**
- * KAWHEN.MY.ID — UNIFIED THEME & PROCEDURAL PAINTING ENGINE v6.0
- * Menyatukan:
- * 1. 100 Tema Unik (design-001 s.d. design-100) dengan 100 Rangka & 100 Transisi Berbeda
- * 2. Mesin Lukis Ornamen Berlapis (Multi-Layer Alive Botanical & Nusantara Motifs)
- * 3. Fallback Otomatis ke Aset PNG/BG Hasil Ekspor Studio Lukis (assets/png & assets/bg)
- * 4. Dukungan Custom Parameter Pelanggan (?custom=... atau JSON custom_theme)
+ * ThemeEngine v3.0 — 100 Desain Undangan Unik
+ * - 100 Kombinasi Nyata: Pakem Lukisan (Tanpa Etnis Tionghoa) + Bentuk Kerangka Cover + Struktur Panggung + Bingkai Foto + Efek Buka Cover + Koreografi Animasi
+ * - Menyuntikkan CSS dinamis nyata ke DOM sehingga kerangka & animasi benar-benar berubah drastis antar desain
  */
 (function (global) {
   "use strict";
 
-  const ASSET_CONFIG = {
-    bgFolder: "assets/bg",
-    pngFolder: "assets/png"
-  };
-
-  /* =========================================================================
-     1. 20 PAKEM BUDAYA, ALAM & MODERN (SINKRON DENGAN STUDIO LUKIS)
-     ========================================================================= */
   const PAKEM_LIBRARY = [
     {
-      id: "melayu",
-      label: "Melayu (Sambas & Riau)",
+      id: "jawa-keraton",
+      label: "Jawa Keraton Gunungan & Parang",
       cat: "Adat & Nusantara",
-      motifType: "nusantara-pucuk",
-      bg: "#3B0A14",
+      bg: "#261409",
       surface: "#FFFDF7",
-      primary: "#7F1D1D",
+      stage: "#F5EAD6",
+      text: "#2A180C",
+      primary: "#7C4A1E",
       accent: "#D4AF37",
-      text: "#2A0A10",
-      stage: "#d4b499",
-      petals: ["#FDE68A", "#F59E0B", "#FFFBEB", "#D97706"],
-      leaves: ["#14532D", "#166534", "#991B1B"],
-      fonts: { script: "Alex Brush", heading: "Cinzel Decorative", body: "Plus Jakarta Sans" },
-      actor: "bird"
+      fonts: { heading: "Cinzel Decorative", script: "Great Vibes", body: "Plus Jakarta Sans" }
     },
     {
-      id: "jawa",
-      label: "Jawa Keraton (Sogan & Batik)",
+      id: "melayu-sambas",
+      label: "Melayu Sambas Tenun Pucuk Rebung",
       cat: "Adat & Nusantara",
-      motifType: "nusantara-kawung",
-      bg: "#26150B",
-      surface: "#FBF6EE",
-      primary: "#5C3018",
-      accent: "#C59B5F",
-      text: "#2B170C",
-      stage: "#c8b39e",
-      petals: ["#FFFDF7", "#F3E5AB", "#E5C98B", "#FFFFFF"],
-      leaves: ["#4B6338", "#65804E", "#7C5832"],
-      fonts: { script: "Great Vibes", heading: "Playfair Display", body: "Lora" },
-      actor: "bird"
-    },
-    {
-      id: "dayak",
-      label: "Dayak (Kalimantan)",
-      cat: "Adat & Nusantara",
-      motifType: "nusantara-engkang",
-      bg: "#1A120E",
-      surface: "#FCF8F2",
-      primary: "#991B1B",
+      bg: "#0B291E",
+      surface: "#FAFDFB",
+      stage: "#E3F2EB",
+      text: "#102A20",
+      primary: "#0F5132",
       accent: "#EAB308",
-      text: "#1F140E",
-      stage: "#cbb59d",
-      petals: ["#DC2626", "#FACC15", "#FFFBEB", "#B91C1C"],
-      leaves: ["#1E293B", "#15803D", "#CA8A04"],
-      fonts: { script: "Cinzel Decorative", heading: "Cinzel", body: "Plus Jakarta Sans" },
-      actor: "bird"
+      fonts: { heading: "Cinzel", script: "Alex Brush", body: "Plus Jakarta Sans" }
     },
     {
-      id: "minang",
-      label: "Minangkabau (Songket Pandai Sikek)",
+      id: "minang-gadang",
+      label: "Minang Marawa & Ukiran Rumah Gadang",
       cat: "Adat & Nusantara",
-      motifType: "nusantara-pucuk",
-      bg: "#380808",
-      surface: "#FFFDF6",
+      bg: "#3B0A0A",
+      surface: "#FFFDF9",
+      stage: "#FBECE6",
+      text: "#2B0909",
       primary: "#991B1B",
       accent: "#F59E0B",
-      text: "#290707",
-      stage: "#cfa5a5",
-      petals: ["#FDE047", "#F59E0B", "#FEF3C7", "#DC2626"],
-      leaves: ["#1F2937", "#78350F", "#B45309"],
-      fonts: { script: "Alex Brush", heading: "Playfair Display", body: "Lora" },
-      actor: "bird"
+      fonts: { heading: "Cinzel Decorative", script: "Great Vibes", body: "Plus Jakarta Sans" }
     },
     {
-      id: "bali",
-      label: "Bali (Prada & Patra Punggel)",
+      id: "bugis-makassar",
+      label: "Bugis Makassar Lipa Sabbe & Pinisi",
       cat: "Adat & Nusantara",
-      motifType: "nusantara-patra",
-      bg: "#231709",
-      surface: "#FFFDF8",
-      primary: "#78350F",
-      accent: "#EAB308",
-      text: "#241608",
-      stage: "#d6c3a5",
-      petals: ["#FEF9C3", "#FDE047", "#FFFFFF", "#F59E0B"],
-      leaves: ["#365314", "#4D7C0F", "#854D0E"],
-      fonts: { script: "Cinzel Decorative", heading: "Cormorant Garamond", body: "Lora" },
-      actor: "bird"
-    },
-    {
-      id: "sunda",
-      label: "Sunda (Mega Mendung & Hijau Zamrud)",
-      cat: "Adat & Nusantara",
-      motifType: "nusantara-mega",
-      bg: "#102E22",
-      surface: "#F6FBF8",
-      primary: "#1E563E",
-      accent: "#C9A24B",
-      text: "#0F261B",
-      stage: "#a8c4b6",
-      petals: ["#FFFFFF", "#FEF3C7", "#D1FAE5", "#E5C98B"],
-      leaves: ["#166534", "#228B22", "#4D7C0F"],
-      fonts: { script: "Great Vibes", heading: "Libre Baskerville", body: "Lora" },
-      actor: "butterfly"
-    },
-    {
-      id: "bugis",
-      label: "Bugis-Makassar (Sutera Sengkang)",
-      cat: "Adat & Nusantara",
-      motifType: "nusantara-pucuk",
-      bg: "#2D0B1E",
+      bg: "#2D0C24",
       surface: "#FFF9FC",
+      stage: "#F7E4F0",
+      text: "#2B0D22",
       primary: "#831843",
-      accent: "#F59E0B",
-      text: "#290A1B",
-      stage: "#cfa6bc",
-      petals: ["#FBCFE8", "#FDE047", "#FFF1F2", "#F472B6"],
-      leaves: ["#065F46", "#047857", "#B45309"],
-      fonts: { script: "Alex Brush", heading: "Cinzel", body: "Plus Jakarta Sans" },
-      actor: "bird"
+      accent: "#FBBF24",
+      fonts: { heading: "Playfair Display", script: "Sacramento", body: "Plus Jakarta Sans" }
     },
     {
-      id: "toraja",
-      label: "Toraja (Pa'ssura Ne' Limbongan)",
+      id: "bali-pura",
+      label: "Bali Ukir Patra & Candi Bentar",
       cat: "Adat & Nusantara",
-      motifType: "nusantara-toraja",
-      bg: "#1C1411",
-      surface: "#FAF6F2",
+      bg: "#291808",
+      surface: "#FFFDF8",
+      stage: "#F7EFE0",
+      text: "#2B190A",
+      primary: "#9A3412",
+      accent: "#D97706",
+      fonts: { heading: "Cinzel", script: "Great Vibes", body: "Plus Jakarta Sans" }
+    },
+    {
+      id: "sunda-siger",
+      label: "Sunda Siger Mega & Sekar",
+      cat: "Adat & Nusantara",
+      bg: "#122B24",
+      surface: "#F8FCFA",
+      stage: "#E4F1EC",
+      text: "#122922",
+      primary: "#115E59",
+      accent: "#CA8A04",
+      fonts: { heading: "Cormorant Garamond", script: "Alex Brush", body: "Plus Jakarta Sans" }
+    },
+    {
+      id: "dayak-enggang",
+      label: "Dayak Kalimantan Tameng & Enggang",
+      cat: "Adat & Nusantara",
+      bg: "#1C1410",
+      surface: "#FDFBF7",
+      stage: "#F2EAE0",
+      text: "#241914",
       primary: "#7F1D1D",
       accent: "#D97706",
-      text: "#1C1411",
-      stage: "#c7b8ae",
-      petals: ["#DC2626", "#F59E0B", "#FFFBEB", "#991B1B"],
-      leaves: ["#292524", "#57534E", "#B45309"],
-      fonts: { script: "Cinzel", heading: "Cinzel Decorative", body: "Plus Jakarta Sans" },
-      actor: "bird"
+      fonts: { heading: "Cinzel", script: "Great Vibes", body: "Plus Jakarta Sans" }
     },
     {
-      id: "batak",
-      label: "Batak (Gorga & Ulos Ragidup)",
-      cat: "Adat & Nusantara",
-      motifType: "nusantara-gorga",
-      bg: "#1F0909",
-      surface: "#FCF8F7",
-      primary: "#881337",
-      accent: "#EAB308",
-      text: "#210A0A",
-      stage: "#c9a6a6",
-      petals: ["#E11D48", "#FACC15", "#FFF1F2", "#9F1239"],
-      leaves: ["#1E293B", "#475569", "#CA8A04"],
-      fonts: { script: "Cinzel Decorative", heading: "Playfair Display", body: "Plus Jakarta Sans" },
-      actor: "bird"
-    },
-    {
-      id: "betawi",
-      label: "Betawi (Gigi Balang & Ondel Floral)",
-      cat: "Adat & Nusantara",
-      motifType: "nusantara-pucuk",
-      bg: "#3B1708",
-      surface: "#FFFDF5",
-      primary: "#B45309",
-      accent: "#15803D",
-      text: "#2B1106",
-      stage: "#d9bfa3",
-      petals: ["#FACC15", "#FB923C", "#FEF08A", "#F97316"],
-      leaves: ["#15803D", "#16A34A", "#854D0E"],
-      fonts: { script: "Great Vibes", heading: "Playfair Display", body: "Plus Jakarta Sans" },
-      actor: "butterfly"
-    },
-    {
-      id: "aceh",
-      label: "Aceh (Pinto Aceh & Awan Meucanek)",
-      cat: "Adat & Nusantara",
-      motifType: "nusantara-patra",
-      bg: "#092118",
-      surface: "#F7FBF9",
-      primary: "#065F46",
-      accent: "#D4AF37",
-      text: "#092118",
-      stage: "#9ebfb3",
-      petals: ["#FDE68A", "#D4AF37", "#ECFDF5", "#F59E0B"],
-      leaves: ["#064E3B", "#047857", "#92400E"],
-      fonts: { script: "Alex Brush", heading: "Cinzel", body: "Lora" },
-      actor: "bird"
-    },
-    {
-      id: "papua",
-      label: "Papua (Asmat & Cenderawasih)",
-      cat: "Adat & Nusantara",
-      motifType: "nusantara-engkang",
-      bg: "#24160C",
-      surface: "#FDF9F3",
-      primary: "#9A3412",
-      accent: "#F59E0B",
-      text: "#24160C",
-      stage: "#d1b79f",
-      petals: ["#F59E0B", "#EA580C", "#FEF3C7", "#B45309"],
-      leaves: ["#365314", "#4D7C0F", "#78350F"],
-      fonts: { script: "Cinzel Decorative", heading: "Cormorant Garamond", body: "Plus Jakarta Sans" },
-      actor: "bird"
-    },
-    {
-      id: "watercolor-navy",
-      label: "Navy Blue Watercolor Floral",
+      id: "blue-hydrangea",
+      label: "Watercolor Blue Hydrangea & Peony",
       cat: "Floral & Watercolor",
-      motifType: "floral-cluster",
-      bg: "#152C4E",
-      surface: "#F7F5F0",
-      primary: "#1E3A6E",
-      accent: "#6C92C4",
-      text: "#182842",
-      stage: "#adc2d4",
-      petals: ["#2B5288", "#5B84B8", "#9EC0E6", "#183259"],
-      leaves: ["#4B6E8C", "#6E91AD", "#2D4B66"],
-      fonts: { script: "Great Vibes", heading: "Cormorant Garamond", body: "Plus Jakarta Sans" },
-      actor: "butterfly"
+      bg: "#0F2547",
+      surface: "#F8FBFF",
+      stage: "#E6F0FA",
+      text: "#13294B",
+      primary: "#1E40AF",
+      accent: "#60A5FA",
+      fonts: { heading: "Cormorant Garamond", script: "Great Vibes", body: "Plus Jakarta Sans" }
     },
     {
-      id: "rose-blush",
-      label: "Watercolor Rose Blush",
+      id: "blush-rose",
+      label: "Romantic Blush Rose & Cherry Blossom",
       cat: "Floral & Watercolor",
-      motifType: "floral-cluster",
-      bg: "#5A1829",
-      surface: "#FFFDFD",
-      primary: "#881E38",
-      accent: "#D98A96",
-      text: "#2D141B",
-      stage: "#c9a6ad",
-      petals: ["#F7C6CF", "#E89AA8", "#FADDE2", "#D47A8B"],
-      leaves: ["#7A9B83", "#5F8068", "#96B59E"],
-      fonts: { script: "Great Vibes", heading: "Cormorant Garamond", body: "Plus Jakarta Sans" },
-      actor: "butterfly"
+      bg: "#3B1222",
+      surface: "#FFF9FB",
+      stage: "#FCEBF1",
+      text: "#381220",
+      primary: "#BE185D",
+      accent: "#F472B6",
+      fonts: { heading: "Playfair Display", script: "Sacramento", body: "Plus Jakarta Sans" }
     },
     {
-      id: "eucalyptus-sage",
-      label: "Eucalyptus & White Peony",
+      id: "sage-eucalyptus",
+      label: "Botanical Sage & Olive Eucalyptus",
       cat: "Botanical & Rustic",
-      motifType: "floral-arch",
-      bg: "#18291E",
-      surface: "#F7FAF7",
-      primary: "#2B4C3B",
-      accent: "#C9A961",
-      text: "#1E2A22",
-      stage: "#b3c2ba",
-      petals: ["#FFFFFF", "#F4F7F4", "#E6EDE7", "#DCE6DD"],
-      leaves: ["#698B74", "#86A690", "#51705B"],
-      fonts: { script: "Sacramento", heading: "Libre Baskerville", body: "Nunito Sans" },
-      actor: "butterfly"
+      bg: "#132A1E",
+      surface: "#F7FBF8",
+      stage: "#E5F0E9",
+      text: "#142B1F",
+      primary: "#15803D",
+      accent: "#84CC16",
+      fonts: { heading: "Italiana", script: "Alex Brush", body: "Plus Jakarta Sans" }
     },
     {
       id: "terracotta-boho",
-      label: "Terracotta Pampas & Sunset",
+      label: "Rustic Terracotta & Pampas Boho",
       cat: "Botanical & Rustic",
-      motifType: "floral-cluster",
-      bg: "#6E2C1B",
-      surface: "#FFF9F5",
-      primary: "#A8442A",
-      accent: "#E08E79",
-      text: "#38160E",
-      stage: "#d1afa4",
-      petals: ["#F5D0C5", "#E08E79", "#FFF1EB", "#C96A50"],
-      leaves: ["#8C6D53", "#A88B70", "#6E523B"],
-      fonts: { script: "Sacramento", heading: "Playfair Display", body: "Nunito Sans" },
-      actor: "butterfly"
+      bg: "#381A10",
+      surface: "#FFFBF8",
+      stage: "#F7EBE3",
+      text: "#36190F",
+      primary: "#C2410C",
+      accent: "#EA580C",
+      fonts: { heading: "Libre Baskerville", script: "Great Vibes", body: "Plus Jakarta Sans" }
     },
     {
-      id: "royal-midnight",
-      label: "Royal Midnight & Gold Leaf",
+      id: "royal-emerald-gold",
+      label: "Royal Emerald & Gatsby Gold",
       cat: "Royal & Luxury",
-      motifType: "luxury-frame",
-      bg: "#0E1726",
-      surface: "#131F33",
-      primary: "#D4AF37",
-      accent: "#F3E5AB",
+      bg: "#041E17",
+      surface: "#092920",
+      stage: "#0E3B2E",
       text: "#F8FAFC",
-      stage: "#9aa8be",
-      petals: ["#D4AF37", "#F3E5AB", "#B48E24", "#FFFBEB"],
-      leaves: ["#334155", "#475569", "#927018"],
-      fonts: { script: "Cinzel Decorative", heading: "Cinzel", body: "Montserrat" },
-      actor: "none"
+      primary: "#EAB308",
+      accent: "#FDE047",
+      fonts: { heading: "Cinzel Decorative", script: "Great Vibes", body: "Plus Jakarta Sans" }
     },
     {
-      id: "emerald-velvet",
-      label: "Emerald Velvet & Champagne",
-      cat: "Royal & Luxury",
-      motifType: "luxury-frame",
-      bg: "#08291E",
-      surface: "#0E382A",
-      primary: "#D4AF37",
-      accent: "#A3D9C5",
-      text: "#F4FBF8",
-      stage: "#9ebfb3",
-      petals: ["#D4AF37", "#A3D9C5", "#FDE68A", "#6EE7B7"],
-      leaves: ["#065F46", "#047857", "#B48E24"],
-      fonts: { script: "Cinzel", heading: "Cormorant Garamond", body: "Plus Jakarta Sans" },
-      actor: "none"
-    },
-    {
-      id: "editorial-swiss",
-      label: "Editorial Ivory & Monochrome",
-      cat: "Editorial & Minimal",
-      motifType: "minimal-hairline",
-      bg: "#18181B",
-      surface: "#FFFFFF",
-      primary: "#18181B",
-      accent: "#A1A1AA",
-      text: "#18181B",
-      stage: "#c4c4c4",
-      petals: ["#E4E4E7", "#D4D4D8", "#F4F4F5", "#A1A1AA"],
-      leaves: ["#52525B", "#71717A", "#3F3F46"],
-      fonts: { script: "Bodoni Moda", heading: "Bodoni Moda", body: "Inter" },
-      actor: "none"
-    },
-    {
-      id: "modern-glass",
-      label: "Modern Frosted Aurora Glass",
+      id: "midnight-velvet",
+      label: "Midnight Sapphire & Champagne",
       cat: "Modern & Glass",
-      motifType: "minimal-hairline",
-      bg: "#123C42",
-      surface: "#F4FAFB",
-      primary: "#1E6670",
-      accent: "#6DB8C2",
-      text: "#0E2D32",
-      stage: "#9ec2c7",
-      petals: ["#A5F3FC", "#67E8F9", "#ECFEFF", "#22D3EE"],
-      leaves: ["#155E75", "#0E7490", "#164E63"],
-      fonts: { script: "Italiana", heading: "Space Grotesk", body: "Plus Jakarta Sans" },
-      actor: "none"
+      bg: "#090D1F",
+      surface: "#111836",
+      stage: "#19234D",
+      text: "#F8FAFC",
+      primary: "#38BDF8",
+      accent: "#FBBF24",
+      fonts: { heading: "Bodoni Moda", script: "Alex Brush", body: "Plus Jakarta Sans" }
     }
   ];
 
-  /* =========================================================================
-     2. 100 KARAKTER RANGKA (SKELETON) & 100 KOREOGRAFI TRANSISI UNIK
-     ========================================================================= */
+  /* 10 Bentuk Kerangka Cover yang benar-benar beda geometri & struktur */
   const COVER_ARCHETYPES = [
-    "arch-dome", "oval-halo", "double-ukir", "editorial-split", "leaf-asymmetric",
-    "glass-card", "octagon-crest", "polaroid-tilt", "ring-constellation", "envelope-wax"
+    { id: "kubah-masjid", label: "Kubah Lengkungan Agung", radius: "220px 220px 24px 24px", borderStyle: "double", borderWidth: "5px", layout: "centered-crest" },
+    { id: "gunungan-puncak", label: "Gunungan Runcing Keraton", radius: "24px", clipPath: "polygon(50% 0%, 100% 18%, 100% 100%, 0% 100%, 0% 18%)", borderStyle: "solid", borderWidth: "3px", layout: "centered-crest" },
+    { id: "kapsul-medalion", label: "Kapsul Oval Mewah", radius: "999px", borderStyle: "solid", borderWidth: "4px", layout: "centered-crest" },
+    { id: "split-editorial", label: "Split Majalah Editorial", radius: "18px", borderStyle: "solid", borderWidth: "2px", layout: "split-horizontal" },
+    { id: "jendela-ganda", label: "Bingkai Ganda Berundak", radius: "48px 12px 48px 12px", borderStyle: "ridge", borderWidth: "6px", layout: "centered-crest" },
+    { id: "oktagon-permata", label: "Oktagon Permata Potong", radius: "12px", clipPath: "polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%)", borderStyle: "solid", borderWidth: "3px", layout: "centered-crest" },
+    { id: "polaroid-klasik", label: "Kartu Polaroid Nostalgia", radius: "14px", borderStyle: "solid", borderWidth: "2px", layout: "polaroid-bottom" },
+    { id: "gerbang-bali", label: "Gerbang Candi Simetris", radius: "80px 80px 8px 8px", borderStyle: "groove", borderWidth: "6px", layout: "centered-crest" },
+    { id: "kaca-melayang", label: "Glassmorphism Transparan", radius: "32px", borderStyle: "solid", borderWidth: "1.5px", layout: "glass-floating" },
+    { id: "minimal-garis", label: "Bingkai Garis Tipis Modern", radius: "4px", borderStyle: "solid", borderWidth: "1px", layout: "minimal-top" }
   ];
 
-  const STAGE_STRUCTURES = [
-    "wave-classic", "arch-sanctuary", "editorial-grid", "split-duo-portrait",
-    "poster-cinema", "floating-cards", "ribbon-timeline", "monogram-crest",
-    "botanical-wrap", "gallery-showcase"
-  ];
-
-  const WAVE_PROFILES = [
-    "wave-smooth", "wave-double", "wave-arch", "wave-tilt", "wave-scallop"
-  ];
-
+  /* 5 Bentuk Bingkai Foto Mempelai */
   const FRAME_SHAPES = [
-    "oval-portrait", "arch-dome", "circle-halo", "double-heritage", "sharp-editorial",
-    "organic-petal", "octagon-cut", "pill-capsule", "offset-shadow", "shield-crest"
+    { id: "arch-dome", label: "Kubah Melengkung", radius: "140px 140px 16px 16px", clipPath: "none" },
+    { id: "circle-halo", label: "Lingkaran Penuh", radius: "50%", clipPath: "none" },
+    { id: "diamond-crest", label: "Belah Ketupat", radius: "18px", clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)" },
+    { id: "leaf-petal", label: "Kelopak Daun Asimetris", radius: "70px 12px 70px 12px", clipPath: "none" },
+    { id: "hexagon-royal", label: "Heksagon Kerajaan", radius: "12px", clipPath: "polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%)" }
   ];
 
-  const GALLERY_LAYOUTS = [
-    "featured-top-grid", "masonry-stagger", "editorial-strip", "carousel-spotlight", "polaroid-collage"
+  /* 5 Struktur Panggung Halaman Dalam */
+  const STAGE_STRUCTURES = [
+    { id: "classic-scroll", label: "Gulir Panggung Klasik", cardRadius: "24px", memLayout: "side-by-side", headerAlign: "center" },
+    { id: "magazine-grid", label: "Tata Letak Majalah Asimetris", cardRadius: "8px", memLayout: "stacked-wide", headerAlign: "left" },
+    { id: "floating-island", label: "Kartu Pulau Melayang", cardRadius: "34px", memLayout: "side-by-side", headerAlign: "center" },
+    { id: "royal-frame", label: "Bingkai Ganda Keraton", cardRadius: "16px", memLayout: "side-by-side", headerAlign: "center" },
+    { id: "clean-nordic", label: "Minimalis Garis Tegas", cardRadius: "12px", memLayout: "stacked-wide", headerAlign: "center" }
   ];
 
-  const SECTION_FLOWS = [
-    ["hero", "quote", "couple", "countdown", "events", "livestream", "gift", "gallery", "story", "turut", "rsvp"],
-    ["hero", "couple", "quote", "events", "countdown", "gallery", "livestream", "story", "gift", "turut", "rsvp"],
-    ["hero", "countdown", "couple", "events", "livestream", "quote", "story", "gallery", "gift", "rsvp"],
-    ["hero", "quote", "story", "couple", "gallery", "countdown", "events", "livestream", "gift", "turut", "rsvp"],
-    ["hero", "couple", "gallery", "countdown", "events", "quote", "livestream", "gift", "story", "rsvp"]
-  ];
-
-  /* 10 Tipe Keluar Cover x 10 Koreografi Masuk Elemen = 100 Profil Transisi Unik */
+  /* 5 Animasi Efek Buka Sampul */
   const COVER_EXITS = [
-    "iris-bloom", "theater-curtain", "book-flip", "slide-left", "split-horizon",
-    "shrink-blur", "rotate-zoom", "slide-up", "zoom-blur", "curtain-drop"
+    { id: "curtain-up", label: "Tirai Mengangkat ke Atas", transform: "translateY(-105%)", scale: "1" },
+    { id: "zoom-bloom", label: "Mekar Zoom Sinematik", transform: "scale(1.22)", scale: "1.22" },
+    { id: "book-flip", label: "Lembaran Buku Terbuka", transform: "perspective(1200px) rotateY(-95deg)", scale: "1" },
+    { id: "slide-left", label: "Geser Samping Halus", transform: "translateX(-105%)", scale: "1" },
+    { id: "curtain-drop", label: "Tirai Turun Elegan", transform: "translateY(105%)", scale: "1" }
   ];
 
+  /* 4 Koreografi Animasi Masuk & Ornamen Hidup */
   const CHOREOGRAPHY_PROFILES = [
-    { id: "bloom-cascade",    seq: ["in-zoom-in", "in-up", "in-blur", "in-zoom-out"],                   ease: "cubic-bezier(0.22, 1, 0.36, 1)",   dur: "0.95s" },
-    { id: "silk-glide",       seq: ["in-left", "in-right", "in-up", "in-down"],                         ease: "cubic-bezier(0.16, 1, 0.3, 1)",    dur: "1.05s" },
-    { id: "royal-unfold",     seq: ["in-flip-x", "in-zoom-in", "in-flip-y", "in-up"],                   ease: "cubic-bezier(0.25, 1, 0.5, 1)",    dur: "1.0s"  },
-    { id: "petal-drift",      seq: ["in-rotate-left", "in-rotate-right", "in-blur", "in-up"],           ease: "cubic-bezier(0.22, 1, 0.36, 1)",   dur: "1.1s"  },
-    { id: "editorial-snap",   seq: ["in-up", "in-skew", "in-left", "in-right"],                         ease: "cubic-bezier(0.19, 1, 0.22, 1)",   dur: "0.82s" },
-    { id: "cinema-focus",     seq: ["in-zoom-out", "in-blur", "in-zoom-in", "in-down"],                 ease: "cubic-bezier(0.33, 1, 0.68, 1)",   dur: "1.08s" },
-    { id: "pendulum-sway",    seq: ["in-rotate-right", "in-left", "in-rotate-left", "in-right"],        ease: "cubic-bezier(0.34, 1.36, 0.64, 1)",dur: "0.98s" },
-    { id: "curtain-rise",     seq: ["in-down", "in-up", "in-zoom-in", "in-flip-x"],                     ease: "cubic-bezier(0.22, 1, 0.36, 1)",   dur: "0.92s" },
-    { id: "origami-fold",     seq: ["in-flip-y", "in-skew", "in-flip-x", "in-zoom-in"],                 ease: "cubic-bezier(0.2, 0.9, 0.3, 1)",   dur: "1.02s" },
-    { id: "ethereal-mist",    seq: ["in-blur", "in-zoom-in", "in-rotate-left", "in-up"],                ease: "cubic-bezier(0.16, 1, 0.3, 1)",    dur: "1.15s" }
+    { id: "gentle-sway", label: "Ayunan Angin Lembut", animName: "ornSwayGentle", duration: "6s", revealY: "28px" },
+    { id: "royal-pulse", label: "Kilau Emas Berdenyut", animName: "ornRoyalPulse", duration: "4.5s", revealY: "18px" },
+    { id: "petal-float", label: "Kelopak Melayang Hidup", animName: "ornPetalFloat", duration: "5.2s", revealY: "36px" },
+    { id: "pendulum-grace", label: "Bandul Anggun Berirama", animName: "ornPendulumGrace", duration: "7s", revealY: "22px" }
   ];
 
-  const PARTICLE_MODES = ["petals", "sparkles", "bokeh", "diamonds", "none"];
+  /* Bangun 100 Blueprint Unik (100 Kombinasi Berbeda!) */
+  const THEME_BLUEPRINTS_100 = Array.from({ length: 100 }, (_, i) => {
+    const idx = i + 1;
+    const pakem = PAKEM_LIBRARY[i % PAKEM_LIBRARY.length];
+    const coverArch = COVER_ARCHETYPES[i % COVER_ARCHETYPES.length];
+    const frameShape = FRAME_SHAPES[Math.floor(i / 2) % FRAME_SHAPES.length];
+    const stageStruct = STAGE_STRUCTURES[Math.floor(i / 3) % STAGE_STRUCTURES.length];
+    const coverExit = COVER_EXITS[Math.floor(i / 5) % COVER_EXITS.length];
+    const choreography = CHOREOGRAPHY_PROFILES[Math.floor(i / 7) % CHOREOGRAPHY_PROFILES.length];
 
-  /* Precompute 100 Komposisi Unik sehingga (Rangka, Transisi) tidak pernah kembar */
-  const THEME_BLUEPRINTS_100 = (() => {
-    const list = [];
-    for (let i = 0; i < 100; i++) {
-      // Gunakan permutasi koprima agar pasangan (skeletonIdx, transitionIdx) unik 100% untuk i = 0..99
-      const skeletonIdx = (i * 7 + Math.floor(i / 10)) % 100;
-      const transitionIdx = (i * 13 + Math.floor(i / 10) * 3) % 100;
-
-      const coverIdx = skeletonIdx % 10;
-      const stageIdx = Math.floor(skeletonIdx / 10);
-      const exitIdx = transitionIdx % 10;
-      const choreoIdx = Math.floor(transitionIdx / 10);
-
-      const pakem = PAKEM_LIBRARY[i % PAKEM_LIBRARY.length];
-      const cov = COVER_ARCHETYPES[coverIdx];
-      const stg = STAGE_STRUCTURES[stageIdx];
-      const wave = WAVE_PROFILES[(i + stageIdx) % WAVE_PROFILES.length];
-      const frame = FRAME_SHAPES[(i * 3 + coverIdx) % FRAME_SHAPES.length];
-      const gal = GALLERY_LAYOUTS[(i + coverIdx) % GALLERY_LAYOUTS.length];
-      const flow = SECTION_FLOWS[i % SECTION_FLOWS.length];
-      const exit = COVER_EXITS[exitIdx];
-      const choreo = CHOREOGRAPHY_PROFILES[choreoIdx];
-      const particle = PARTICLE_MODES[i % PARTICLE_MODES.length];
-
-      list.push({
-        index: i + 1,
-        skeletonCode: `SKL-${String(skeletonIdx + 1).padStart(3, "0")}`,
-        transitionCode: `TRN-${String(transitionIdx + 1).padStart(3, "0")}`,
-        pakem,
-        coverType: cov,
-        stageStructure: stg,
-        waveProfile: wave,
-        frameShape: frame,
-        galleryLayout: gal,
-        sectionsOrder: flow,
-        coverExit: exit,
-        choreography: choreo,
-        particle
-      });
-    }
-    return list;
-  })();
-
-  /* =========================================================================
-     3. MESIN LUKIS ORNAMEN BERLAPIS & WAVE DIVIDER (ALIVE WATERCOLOR ENGINE)
-     ========================================================================= */
-  const _paintCache = {};
-
-  function createSeededRand(seed) {
-    let s = (Math.abs(seed) || 1) % 2147483647;
-    return function () {
-      s = (s * 16807) % 2147483647;
-      return (s - 1) / 2147483646;
+    return {
+      index: idx,
+      pakem,
+      coverArch,
+      coverType: coverArch.id,
+      frameShape: frameShape.id,
+      frameSpec: frameShape,
+      stageStructure: stageStruct.id,
+      stageSpec: stageStruct,
+      coverExit: coverExit.id,
+      exitSpec: coverExit,
+      choreography
     };
-  }
-
-  /**
-   * Melukis ornamen PNG transparan berlapis:
-   * layerRole: 'back-leaves' | 'mid-blooms' | 'front-accents' | 'top-garland'
-   */
-  function paintLivingOrnamentURI(pakemId, layerRole = "mid-blooms", seedOffset = 1) {
-    const cacheKey = `${pakemId}_${layerRole}_${seedOffset}`;
-    if (_paintCache[cacheKey]) return _paintCache[cacheKey];
-
-    const pakem = PAKEM_LIBRARY.find((p) => p.id === pakemId) || PAKEM_LIBRARY[0];
-    const isGarland = layerRole === "top-garland";
-    const W = isGarland ? 640 : 460;
-    const H = isGarland ? 260 : 460;
-
-    const canvas = document.createElement("canvas");
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext("2d");
-    const rand = createSeededRand(pakem.id.length * 7919 + seedOffset * 131 + layerRole.length * 53);
-
-    function drawSoftWash(x, y, r, colorHex) {
-      const g = ctx.createRadialGradient(x, y, 2, x, y, r);
-      g.addColorStop(0, colorHex + "44");
-      g.addColorStop(0.65, colorHex + "1E");
-      g.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    function drawBotanicalStem(sx, sy, angle, len, count) {
-      ctx.save();
-      ctx.translate(sx, sy);
-      ctx.rotate(angle);
-      ctx.strokeStyle = pakem.leaves[1] + "B8";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(len * 0.5, -14, len, 6);
-      ctx.stroke();
-
-      for (let i = 1; i <= count; i++) {
-        const t = i / (count + 0.4);
-        const lx = len * t;
-        const ly = Math.sin(t * Math.PI) * -6;
-        const side = i % 2 === 0 ? 1 : -1;
-        const lLen = (1 - t * 0.32) * 34 + 14;
-        const lWid = lLen * 0.55;
-
-        ctx.save();
-        ctx.translate(lx, ly);
-        ctx.rotate(side * (0.48 + rand() * 0.28));
-
-        const col = pakem.leaves[i % pakem.leaves.length];
-        const grad = ctx.createLinearGradient(0, 0, lLen, 0);
-        grad.addColorStop(0, col + "E6");
-        grad.addColorStop(0.7, col + "AA");
-        grad.addColorStop(1, col + "55");
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.bezierCurveTo(lLen * 0.32, -lWid, lLen * 0.84, -lWid * 0.72, lLen, 0);
-        ctx.bezierCurveTo(lLen * 0.84, lWid * 0.72, lLen * 0.32, lWid, 0, 0);
-        ctx.fill();
-
-        // Tulang daun halus
-        ctx.strokeStyle = "rgba(255,255,255,0.34)";
-        ctx.lineWidth = 0.9;
-        ctx.beginPath();
-        ctx.moveTo(2, 0);
-        ctx.lineTo(lLen * 0.8, 0);
-        ctx.stroke();
-        ctx.restore();
-      }
-      ctx.restore();
-    }
-
-    function drawNusantaraUkiran(cx, cy, radius, points) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      for (let k = 0; k < points; k++) {
-        const a = (k / points) * Math.PI * 2;
-        ctx.save();
-        ctx.rotate(a);
-        const grad = ctx.createLinearGradient(0, 0, 0, -radius);
-        grad.addColorStop(0, pakem.accent + "EE");
-        grad.addColorStop(0.6, pakem.primary + "CC");
-        grad.addColorStop(1, pakem.accent + "77");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.bezierCurveTo(-radius * 0.36, -radius * 0.42, -radius * 0.22, -radius * 0.88, 0, -radius);
-        ctx.bezierCurveTo(radius * 0.22, -radius * 0.88, radius * 0.36, -radius * 0.42, 0, 0);
-        ctx.fill();
-        ctx.strokeStyle = "#FFFBEB88";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.restore();
-      }
-      ctx.fillStyle = pakem.accent;
-      ctx.beginPath();
-      ctx.arc(0, 0, radius * 0.16, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawLayeredBloom(cx, cy, radius) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      for (let layer = 3; layer >= 0; layer--) {
-        const r = radius * (0.34 + layer * 0.22);
-        const count = 5 + layer * 2;
-        const col = pakem.petals[layer % pakem.petals.length];
-        for (let p = 0; p < count; p++) {
-          const ang = (p / count) * Math.PI * 2 + layer * 0.42 + rand() * 0.18;
-          ctx.save();
-          ctx.rotate(ang);
-          const pGrad = ctx.createRadialGradient(0, r * 0.25, 1, 0, r * 0.55, r);
-          pGrad.addColorStop(0, pakem.primary + "99");
-          pGrad.addColorStop(0.5, col + "D9");
-          pGrad.addColorStop(0.9, col + "99");
-          pGrad.addColorStop(1, col + "22");
-          ctx.fillStyle = pGrad;
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.bezierCurveTo(-r * 0.68, r * 0.26, -r * 0.76, r * 0.96, 0, r);
-          ctx.bezierCurveTo(r * 0.76, r * 0.96, r * 0.68, r * 0.26, 0, 0);
-          ctx.fill();
-          ctx.restore();
-        }
-      }
-      ctx.fillStyle = pakem.accent + "EE";
-      ctx.beginPath();
-      ctx.arc(0, 0, radius * 0.14, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    const isNusantara = pakem.motifType.startsWith("nusantara");
-
-    if (layerRole === "back-leaves") {
-      drawSoftWash(95, 95, 110, pakem.petals[0]);
-      drawBotanicalStem(18, 22, 0.08, 340, 9);
-      drawBotanicalStem(22, 18, 1.46, 340, 9);
-      drawBotanicalStem(30, 30, 0.54, 240, 7);
-      drawBotanicalStem(30, 30, 1.02, 240, 7);
-    } else if (layerRole === "mid-blooms") {
-      if (isNusantara) {
-        drawNusantaraUkiran(74, 74, 68, 8);
-        drawNusantaraUkiran(152, 46, 44, 6);
-        drawNusantaraUkiran(46, 152, 44, 6);
-      } else {
-        drawLayeredBloom(72, 72, 62);
-        drawLayeredBloom(144, 48, 44);
-        drawLayeredBloom(48, 144, 44);
-      }
-    } else if (layerRole === "front-accents") {
-      if (isNusantara) {
-        drawNusantaraUkiran(112, 108, 36, 8);
-      } else {
-        drawLayeredBloom(115, 112, 36);
-        drawLayeredBloom(196, 38, 26);
-        drawLayeredBloom(38, 196, 26);
-      }
-      // Percikan emas / mutiara halus
-      ctx.fillStyle = pakem.accent + "CC";
-      for (let d = 0; d < 14; d++) {
-        ctx.beginPath();
-        ctx.arc(28 + rand() * 190, 28 + rand() * 190, 1.4 + rand() * 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    } else if (layerRole === "top-garland") {
-      drawSoftWash(W * 0.5, 55, 130, pakem.petals[0]);
-      drawBotanicalStem(W * 0.5, 22, 0.14, 250, 8);
-      drawBotanicalStem(W * 0.5, 22, Math.PI - 0.14, 250, 8);
-      if (isNusantara) {
-        drawNusantaraUkiran(W * 0.5, 48, 48, 8);
-        drawNusantaraUkiran(W * 0.5 - 74, 40, 32, 6);
-        drawNusantaraUkiran(W * 0.5 + 74, 40, 32, 6);
-      } else {
-        drawLayeredBloom(W * 0.5, 48, 48);
-        drawLayeredBloom(W * 0.5 - 64, 42, 34);
-        drawLayeredBloom(W * 0.5 + 64, 42, 34);
-      }
-    }
-
-    _paintCache[cacheKey] = canvas.toDataURL("image/png");
-    return _paintCache[cacheKey];
-  }
-
-  /**
-   * Menghasilkan SVG pembatas gelombang (Wave Divider) yang menyambungkan warna antar section
-   */
-  function getWaveDividerSvg(waveProfile, fillColor, flip = false) {
-    const transform = flip ? 'style="transform:scaleY(-1);"' : "";
-    const paths = {
-      "wave-smooth": "M0,32 C320,96 640,0 960,48 C1150,76 1320,54 1440,32 L1440,96 L0,96 Z",
-      "wave-double": "M0,48 Q360,96 720,48 T1440,48 L1440,96 L0,96 Z",
-      "wave-arch": "M0,84 Q720,0 1440,84 L1440,96 L0,96 Z",
-      "wave-tilt": "M0,18 L1440,78 L1440,96 L0,96 Z",
-      "wave-scallop": "M0,48 C180,88 360,8 540,48 C720,88 900,8 1080,48 C1260,88 1350,24 1440,48 L1440,96 L0,96 Z"
-    };
-    const d = paths[waveProfile] || paths["wave-smooth"];
-    return `
-      <div class="wave-divider-wrap" ${transform} aria-hidden="true">
-        <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
-          <path fill="${fillColor}" fill-opacity="0.32" d="${paths["wave-double"]}"></path>
-          <path fill="${fillColor}" d="${d}"></path>
-        </svg>
-      </div>
-    `;
-  }
-
-  /* =========================================================================
-     4. RESOLVER TEMA (1 - 100 + OVERRIDE CUSTOM PELANGGAN)
-     ========================================================================= */
-  function parseThemeNumber(idStr) {
-    const m = String(idStr || "1").match(/(\d+)/);
-    const raw = parseInt(m ? m[1] : "1", 10) || 1;
-    // Petakan ke 1..100 secara deterministik
-    return ((raw - 1) % 100 + 100) % 100 + 1;
-  }
+  });
 
   function encodeCustomConfig(obj) {
+    if (!obj || typeof obj !== "object") return "";
     try {
       const json = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(json);
@@ -689,9 +253,9 @@
   }
 
   function decodeCustomConfig(str) {
-    if (!str) return null;
+    if (!str || typeof str !== "string") return null;
     try {
-      let b64 = String(str).replace(/-/g, "+").replace(/_/g, "/");
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
       while (b64.length % 4) b64 += "=";
       const bin = atob(b64);
       const bytes = new Uint8Array(bin.length);
@@ -702,79 +266,294 @@
     }
   }
 
-  function getThemeById(idStr, customOverride = null) {
-    const num = parseThemeNumber(idStr);
-    const bp = THEME_BLUEPRINTS_100[num - 1];
-    const numStr = String(num).padStart(3, "0");
+  /* Pelukis Ornamen SVG Berlapis (Nusantara & Watercolor — 100 Variasi Sudut & Motif) */
+  function paintLivingOrnamentURI(pakemId, layer = "mid-blooms", seed = 1) {
+    const pakem = PAKEM_LIBRARY.find((p) => p.id === pakemId) || PAKEM_LIBRARY[0];
+    const pCol = pakem.primary;
+    const aCol = pakem.accent;
+    const rotOffset = ((seed * 17) % 36) - 18;
+    const scaleFactor = 0.92 + ((seed % 5) * 0.04);
 
-    // Jika pelanggan memilih pakem/warna/rangka/transisi kustom, terapkan di atas blueprint
-    const selectedPakem = (customOverride && customOverride.pakem_id)
-      ? (PAKEM_LIBRARY.find((p) => p.id === customOverride.pakem_id) || bp.pakem)
-      : bp.pakem;
+    let motifSvg = "";
+    if (pakem.id === "jawa-keraton" || pakem.id === "sunda-siger") {
+      // Gunungan & Ukiran Lung-lungan Emas
+      motifSvg = `
+        <path d="M10,180 C10,95 55,35 125,12 C110,75 88,132 10,180 Z" fill="${pCol}" fill-opacity="0.24" stroke="${aCol}" stroke-width="2.5"/>
+        <path d="M18,165 C25,105 60,58 108,35 C92,88 70,130 18,165 Z" fill="none" stroke="${aCol}" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <circle cx="52" cy="68" r="14" fill="${aCol}" fill-opacity="0.35" stroke="${pCol}" stroke-width="2"/>
+        <circle cx="84" cy="40" r="9" fill="${pCol}" fill-opacity="0.45"/>
+        <path d="M25,120 Q55,105 70,130 T115,110" fill="none" stroke="${aCol}" stroke-width="2.2"/>
+      `;
+    } else if (pakem.id === "melayu-sambas" || pakem.id === "minang-gadang" || pakem.id === "bugis-makassar") {
+      // Pucuk Rebung Segitiga Songket & Bunga Cengkeh
+      motifSvg = `
+        <polygon points="8,175 8,45 128,8" fill="${pCol}" fill-opacity="0.22" stroke="${aCol}" stroke-width="2.5"/>
+        <polygon points="16,148 16,64 98,22" fill="none" stroke="${aCol}" stroke-width="1.8"/>
+        <polygon points="36,36 46,16 56,36 46,56" fill="${aCol}" fill-opacity="0.75"/>
+        <polygon points="72,24 80,10 88,24 80,38" fill="${pCol}" fill-opacity="0.75"/>
+        <circle cx="34" cy="92" r="12" fill="${aCol}" fill-opacity="0.55" stroke="${pCol}" stroke-width="2"/>
+      `;
+    } else if (pakem.id === "bali-pura" || pakem.id === "dayak-enggang") {
+      // Patra Ukir Candi & Perisai Tameng
+      motifSvg = `
+        <path d="M8,175 L8,24 L156,8 L120,48 L48,48 L48,132 Z" fill="${pCol}" fill-opacity="0.28" stroke="${aCol}" stroke-width="2.5"/>
+        <path d="M22,140 C22,78 58,34 128,24" fill="none" stroke="${aCol}" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="36" cy="36" r="16" fill="${aCol}" fill-opacity="0.45" stroke="${pCol}" stroke-width="2.5"/>
+        <circle cx="36" cy="36" r="6" fill="${pCol}"/>
+      `;
+    } else {
+      // Lukisan Bunga Cat Air (Watercolor Hydrangea / Rose / Botanical)
+      const petalOpacity = layer === "back-leaves" ? "0.28" : "0.52";
+      motifSvg = `
+        <g opacity="${petalOpacity}">
+          <ellipse cx="48" cy="48" rx="34" ry="18" transform="rotate(-35 48 48)" fill="${pCol}"/>
+          <ellipse cx="48" cy="48" rx="34" ry="18" transform="rotate(35 48 48)" fill="${aCol}"/>
+          <ellipse cx="48" cy="48" rx="30" ry="16" transform="rotate(90 48 48)" fill="${pCol}"/>
+          <circle cx="48" cy="48" r="10" fill="#FDE047"/>
+        </g>
+        <g opacity="0.45">
+          <ellipse cx="102" cy="28" rx="22" ry="12" transform="rotate(-20 102 28)" fill="${aCol}"/>
+          <ellipse cx="102" cy="28" rx="22" ry="12" transform="rotate(55 102 28)" fill="${pCol}"/>
+          <circle cx="102" cy="28" r="6" fill="#FEF08A"/>
+        </g>
+        <g opacity="0.42">
+          <ellipse cx="28" cy="108" rx="24" ry="12" transform="rotate(25 28 108)" fill="${aCol}"/>
+          <ellipse cx="28" cy="108" rx="24" ry="12" transform="rotate(-55 28 108)" fill="${pCol}"/>
+          <circle cx="28" cy="108" r="6" fill="#FEF08A"/>
+        </g>
+        <path d="M12,155 Q42,95 135,14" fill="none" stroke="${pCol}" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="4 4"/>
+      `;
+    }
 
-    const colors = {
-      bg: (customOverride && customOverride.bg) || selectedPakem.bg,
-      surface: (customOverride && customOverride.surface) || selectedPakem.surface,
-      primary: (customOverride && customOverride.primary) || selectedPakem.primary,
-      accent: (customOverride && customOverride.accent) || selectedPakem.accent,
-      text: (customOverride && customOverride.text) || selectedPakem.text,
-      stage: selectedPakem.stage
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+      <g transform="translate(100 100) rotate(${rotOffset}) scale(${scaleFactor}) translate(-100 -100)">
+        ${motifSvg}
+      </g>
+    </svg>`;
+
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  function getThemeById(templateId, customOverride = null) {
+    let idx = 1;
+    if (typeof templateId === "number") {
+      idx = templateId;
+    } else if (typeof templateId === "string") {
+      const m = templateId.match(/(\d+)/);
+      if (m) idx = parseInt(m[1], 10);
+    }
+    if (!Number.isFinite(idx) || idx < 1) idx = 1;
+    if (idx > 100) idx = ((idx - 1) % 100) + 1;
+
+    const bp = THEME_BLUEPRINTS_100[idx - 1];
+    let pakem = { ...bp.pakem };
+    let coverArch = { ...bp.coverArch };
+    let frameSpec = { ...bp.frameSpec };
+    let stageSpec = { ...bp.stageSpec };
+    let exitSpec = { ...bp.exitSpec };
+    let choreography = { ...bp.choreography };
+
+    let colors = {
+      bg: pakem.bg,
+      surface: pakem.surface,
+      stage: pakem.stage,
+      text: pakem.text,
+      primary: pakem.primary,
+      accent: pakem.accent
     };
 
-    const coverType = (customOverride && customOverride.cover_type) || bp.coverType;
-    const stageStructure = (customOverride && customOverride.stage_structure) || bp.stageStructure;
-    const coverExit = (customOverride && customOverride.cover_exit) || bp.coverExit;
-    const choreo = (customOverride && customOverride.choreography_id)
-      ? (CHOREOGRAPHY_PROFILES.find((c) => c.id === customOverride.choreography_id) || bp.choreography)
-      : bp.choreography;
-    const frameShape = (customOverride && customOverride.frame_shape) || bp.frameShape;
-    const particle = (customOverride && customOverride.particle) || bp.particle;
-    const paintSeed = (customOverride && Number(customOverride.paint_seed)) || num;
+    if (customOverride && typeof customOverride === "object") {
+      if (customOverride.pakem_id) {
+        const foundP = PAKEM_LIBRARY.find((x) => x.id === customOverride.pakem_id);
+        if (foundP) {
+          pakem = { ...foundP };
+          colors = {
+            bg: foundP.bg,
+            surface: foundP.surface,
+            stage: foundP.stage,
+            text: foundP.text,
+            primary: foundP.primary,
+            accent: foundP.accent
+          };
+        }
+      }
+      if (customOverride.bg) colors.bg = customOverride.bg;
+      if (customOverride.surface) colors.surface = customOverride.surface;
+      if (customOverride.text) colors.text = customOverride.text;
+      if (customOverride.primary) colors.primary = customOverride.primary;
+      if (customOverride.accent) colors.accent = customOverride.accent;
 
+      if (customOverride.cover_type) {
+        const foundC = COVER_ARCHETYPES.find((x) => x.id === customOverride.cover_type);
+        if (foundC) coverArch = { ...foundC };
+      }
+      if (customOverride.frame_shape) {
+        const foundF = FRAME_SHAPES.find((x) => x.id === customOverride.frame_shape);
+        if (foundF) frameSpec = { ...foundF };
+      }
+      if (customOverride.cover_exit) {
+        const foundE = COVER_EXITS.find((x) => x.id === customOverride.cover_exit);
+        if (foundE) exitSpec = { ...foundE };
+      }
+      if (customOverride.choreography_id) {
+        const foundCh = CHOREOGRAPHY_PROFILES.find((x) => x.id === customOverride.choreography_id);
+        if (foundCh) choreography = { ...foundCh };
+      }
+    }
+
+    const padded = String(idx).padStart(3, "0");
     return {
-      num,
-      id: `design-${numStr}`,
-      name: `${selectedPakem.label} #${numStr}`,
-      category: selectedPakem.cat,
-      pakem: selectedPakem,
-      paintSeed,
-      skeletonCode: bp.skeletonCode,
-      transitionCode: bp.transitionCode,
-      coverType,
-      stageStructure,
-      waveProfile: bp.waveProfile,
-      frameShape,
-      galleryLayout: bp.galleryLayout,
-      sectionsOrder: bp.sectionsOrder,
-      coverExit,
-      choreography: choreo,
-      particle,
+      id: `design-${padded}`,
+      index: idx,
+      name: `Desain #${padded} — ${pakem.label}`,
+      dnaSummary: `Kerangka: ${coverArch.label} • Bingkai: ${frameSpec.label} • Buka Cover: ${exitSpec.label} • Gerak: ${choreography.label}`,
+      pakem,
       colors,
-      fonts: selectedPakem.fonts,
-      dnaSummary: `Rangka ${bp.skeletonCode} (${coverType} + ${stageStructure}) • Transisi ${bp.transitionCode} (${coverExit} + ${choreo.id})`,
-      externalAssets: {
-        bgPng: `${ASSET_CONFIG.bgFolder}/${selectedPakem.id}.png`,
-        bgJpg: `${ASSET_CONFIG.bgFolder}/${selectedPakem.id}.jpg`,
-        cornerPng: `${ASSET_CONFIG.pngFolder}/${selectedPakem.id}-corner.png`,
-        topPng: `${ASSET_CONFIG.pngFolder}/${selectedPakem.id}-top.png`
+      fonts: pakem.fonts,
+      coverType: coverArch.id,
+      coverArch,
+      frameShape: frameSpec.id,
+      frameSpec,
+      stageStructure: stageSpec.id,
+      stageSpec,
+      coverExit: exitSpec.id,
+      exitSpec,
+      choreography,
+      ornaments: {
+        back: paintLivingOrnamentURI(pakem.id, "back-leaves", idx),
+        mid: paintLivingOrnamentURI(pakem.id, "mid-blooms", idx)
       }
     };
   }
 
+  /* Menyuntikkan CSS Kerangka & Animasi Nyata ke Halaman Undangan */
+  function injectThemeStyles(theme) {
+    const styleId = "dynamic-theme-architecture";
+    let styleEl = document.getElementById(styleId);
+    if (!styleEl) {
+      styleEl = document.createElement("style");
+      styleEl.id = styleId;
+      document.head.appendChild(styleEl);
+    }
+
+    const c = theme.colors;
+    const ca = theme.coverArch;
+    const fs = theme.frameSpec;
+    const ss = theme.stageSpec;
+    const ex = theme.exitSpec;
+    const ch = theme.choreography;
+
+    const isGlass = ca.layout === "glass-floating";
+    const isSplit = ca.layout === "split-horizontal";
+    const isPolaroid = ca.layout === "polaroid-bottom";
+
+    styleEl.textContent = `
+      :root {
+        --bg: ${c.bg};
+        --surface: ${c.surface};
+        --stage: ${c.stage};
+        --text: ${c.text};
+        --primary: ${c.primary};
+        --accent: ${c.accent};
+        --font-heading: '${theme.fonts.heading}', Georgia, serif;
+        --font-script: '${theme.fonts.script}', cursive;
+        --font-body: '${theme.fonts.body}', sans-serif;
+      }
+
+      @keyframes ornSwayGentle {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(4deg) scale(1.04); }
+      }
+      @keyframes ornRoyalPulse {
+        0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px ${c.accent}); }
+        50% { transform: scale(1.07); filter: drop-shadow(0 0 10px ${c.accent}); }
+      }
+      @keyframes ornPetalFloat {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-9px) rotate(-3deg); }
+      }
+      @keyframes ornPendulumGrace {
+        0%, 100% { transform: rotate(-3deg); }
+        50% { transform: rotate(3deg); }
+      }
+
+      /* Kerangka Fisik Cover Utama (Berubah Total Per Desain!) */
+      .cover-card {
+        background: ${isGlass ? "rgba(255,255,255,0.16)" : c.surface} !important;
+        backdrop-filter: ${isGlass ? "blur(18px)" : "none"} !important;
+        color: ${isGlass ? "#ffffff" : c.text} !important;
+        border-radius: ${ca.radius} !important;
+        clip-path: ${ca.clipPath || "none"} !important;
+        border: ${ca.borderWidth} ${ca.borderStyle} ${c.accent} !important;
+        padding: ${isPolaroid ? "22px 22px 44px" : "36px 26px"} !important;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255,255,255,0.25) !important;
+        ${isSplit ? "display: grid !important; grid-template-columns: 1fr; text-align: left !important;" : ""}
+      }
+
+      /* Animasi Efek Buka Sampul */
+      #cover-screen {
+        transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease !important;
+      }
+      #cover-screen.opened {
+        transform: ${ex.transform} !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+
+      /* Bentuk Bingkai Foto Mempelai & Sampul */
+      .cover-photo,
+      .person-photo {
+        border-radius: ${fs.radius} !important;
+        clip-path: ${fs.clipPath || "none"} !important;
+        border: 4px solid ${c.accent} !important;
+        box-shadow: 0 12px 28px rgba(0,0,0,0.22) !important;
+      }
+
+      /* Struktur Kartu Panggung Halaman Dalam */
+      .section-card {
+        background: ${c.surface} !important;
+        color: ${c.text} !important;
+        border-radius: ${ss.cardRadius} !important;
+        border: ${ss.id === "royal-frame" ? `3px double ${c.accent}` : `1px solid ${c.accent}55`} !important;
+        text-align: ${ss.headerAlign} !important;
+      }
+
+      .couple-grid {
+        grid-template-columns: ${ss.memLayout === "stacked-wide" ? "1fr" : "repeat(auto-fit, minmax(240px, 1fr))"} !important;
+      }
+
+      /* Animasi Ornamen Lukisan Hidup */
+      .living-ornament {
+        animation: ${ch.animName} ${ch.duration} ease-in-out infinite !important;
+      }
+
+      /* Animasi Reveal Seksi */
+      .reveal-block {
+        opacity: 0;
+        transform: translateY(${ch.revealY});
+        transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-block.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    `;
+  }
+
   global.ThemeEngine = {
-    ASSET_CONFIG,
     PAKEM_LIBRARY,
-    COVER_ARCHETYPES,
-    STAGE_STRUCTURES,
-    FRAME_SHAPES,
-    COVER_EXITS,
+    COVER_ARCHETYPES: COVER_ARCHETYPES.map((x) => x.id),
+    COVER_ARCHETYPE_OBJECTS: COVER_ARCHETYPES,
+    FRAME_SHAPES: FRAME_SHAPES.map((x) => x.id),
+    FRAME_SHAPE_OBJECTS: FRAME_SHAPES,
+    STAGE_STRUCTURES: STAGE_STRUCTURES.map((x) => x.id),
+    COVER_EXITS: COVER_EXITS.map((x) => x.id),
     CHOREOGRAPHY_PROFILES,
     THEME_BLUEPRINTS_100,
-    getThemeById,
-    parseThemeNumber,
-    paintLivingOrnamentURI,
-    getWaveDividerSvg,
     encodeCustomConfig,
-    decodeCustomConfig
+    decodeCustomConfig,
+    paintLivingOrnamentURI,
+    getThemeById,
+    injectThemeStyles
   };
 })(window);
