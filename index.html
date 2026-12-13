@@ -1,584 +1,180 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kawhen.my.id — Undangan Pernikahan Digital 100 Desain Eksklusif &amp; Kustom</title>
-  <meta name="description" content="Buat undangan pernikahan digital mewah dengan 100 pilihan desain unik, ornamen lukisan Nusantara & cat air hidup, musik YouTube, amplop digital, dan sebar nama tamu sepuasnya." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="js/theme-engine.js"></script>
+  <title>kawhen.my.id | Undangan Pernikahan Digital Elegan & Praktis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    a { text-decoration: none; color: inherit; }
-
-    /* Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.2rem;
-      color: #fde047;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #cbd5e1;
-    }
-    .nav-menu a:hover { color: #fde047; }
-
-    .nav-cta-group { display: flex; gap: 8px; align-items: center; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      cursor: pointer;
-      border: none;
-    }
-    .btn:hover { transform: translateY(-2px); opacity: 0.94; }
-    .btn-gold {
-      background: linear-gradient(135deg, #eab308, #f59e0b);
-      color: #0f172a;
-      box-shadow: 0 10px 25px rgba(234, 179, 8, 0.28);
-    }
-    .btn-outline {
-      background: rgba(30, 41, 59, 0.85);
-      color: #f8fafc;
-      border: 1px solid #334155;
-    }
-    .btn-sm { padding: 8px 14px; font-size: 0.8rem; border-radius: 10px; }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      padding: 56px 20px 72px;
-      background:
-        radial-gradient(circle at 18% 20%, rgba(234, 179, 8, 0.14), transparent 45%),
-        radial-gradient(circle at 82% 75%, rgba(13, 148, 136, 0.18), transparent 48%),
-        #0f172a;
-    }
-
-    .hero-grid {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(234, 179, 8, 0.14);
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      color: #fde047;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.3rem, 4.8vw, 3.6rem);
-      line-height: 1.12;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: #ffffff;
-    }
-
-    .hero h1 span { color: #fde047; font-style: italic; }
-
-    .hero p {
-      font-size: 1rem;
-      color: #cbd5e1;
-      max-width: 560px;
-      margin-bottom: 26px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .stat-item strong {
-      display: block;
-      font-size: 1.3rem;
-      color: #fde047;
-    }
-    .stat-item span {
-      font-size: 0.78rem;
-      color: #94a3b8;
-    }
-
-    /* Hero 3-Phone Showcase */
-    .hero-showcase {
-      position: relative;
-      height: 390px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(234, 179, 8, 0.25);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-orn {
-      position: absolute;
-      width: 170px;
-      height: 170px;
-      pointer-events: none;
-      opacity: 0.9;
-    }
-    .hero-orn.tl { top: -14px; left: -14px; }
-    .hero-orn.br { bottom: -14px; right: -14px; transform: scale(-1, -1); }
-
-    .showcase-phones {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .h-phone {
-      width: 132px;
-      height: 268px;
-      border-radius: 24px;
-      border: 4px solid #334155;
-      background: #fffbeb;
-      color: #1e293b;
-      padding: 14px 10px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .h-phone.left {
-      transform: rotate(-8deg) translateX(16px) translateY(10px);
-      background: #1e3a6e;
-      color: #f8fafc;
-    }
-
-    .h-phone.center {
-      width: 154px;
-      height: 304px;
-      z-index: 3;
-      border-color: #eab308;
-      background: #fffdf7;
-    }
-
-    .h-phone.right {
-      transform: rotate(8deg) translateX(-16px) translateY(10px);
-      background: #3d1c10;
-      color: #fef3c7;
-    }
-
-    .h-phone img.avatar {
-      width: 68px;
-      height: 82px;
-      border-radius: 36px;
-      object-fit: cover;
-      border: 2px solid #eab308;
-      margin-bottom: 8px;
-    }
-
-    /* Sections */
-    .section {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 64px 20px;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 40px;
-    }
-
-    .section-head h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-      margin-bottom: 10px;
-      color: #ffffff;
-    }
-
-    .section-head p { color: #94a3b8; font-size: 0.94rem; }
-
-    /* Sample Designs Strip */
-    .sample-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .sample-card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 18px;
-      overflow: hidden;
-      transition: transform 0.25s ease;
-    }
-    .sample-card:hover { transform: translateY(-4px); border-color: #eab308; }
-
-    .sample-visual {
-      position: relative;
-      height: 190px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .sample-card-body { padding: 16px; }
-    .sample-card-body h3 { font-size: 0.98rem; margin-bottom: 4px; }
-    .sample-card-body p { font-size: 0.78rem; color: #94a3b8; margin-bottom: 12px; }
-
-    /* Features Grid */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .feat-box {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .feat-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(234, 179, 8, 0.14);
-      color: #fde047;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 14px;
-    }
-
-    .feat-box h3 { font-size: 1rem; margin-bottom: 6px; }
-    .feat-box p { font-size: 0.84rem; color: #94a3b8; }
-
-    /* Pricing Card */
-    .pricing-wrap {
-      max-width: 520px;
-      margin: 0 auto;
-      background: linear-gradient(160deg, #1e293b, #0f172a);
-      border: 2px solid #eab308;
-      border-radius: 24px;
-      padding: 32px 26px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    }
-
-    .price-tag {
-      font-size: 2.7rem;
-      font-weight: 800;
-      color: #fde047;
-      margin: 10px 0 4px;
-    }
-
-    .price-list {
-      list-style: none;
-      text-align: left;
-      margin: 22px 0 26px;
-      display: grid;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-    }
-
-    .price-list li::before {
-      content: "✓ ";
-      color: #4ade80;
-      font-weight: 800;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid #1e293b;
-      padding: 32px 20px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: #94a3b8;
-    }
-
-    @media (max-width: 880px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .nav-menu { display: none; }
-    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: #1e293b; }
+    .font-serif-display { font-family: 'Cormorant Garamond', serif; }
   </style>
 </head>
-<body>
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="index.html" class="logo">💍 kawhen.my.id</a>
-      <div class="nav-menu">
-        <a href="#desain-unggulan">100 Desain</a>
-        <a href="#fitur">Fitur Lengkap</a>
-        <a href="#harga">Harga Paket</a>
-        <a href="customer.html">Portal Klien</a>
+<body class="bg-[#fdfbf7]">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-xl bg-[#13294b] text-white flex items-center justify-center font-bold text-base shadow">K</span>
+        <span class="font-extrabold text-lg tracking-tight text-[#13294b]">kawhen<span class="text-amber-500">.my.id</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-xs font-semibold text-slate-600">
+        <a href="#fitur" class="hover:text-[#13294b]">Fitur Lengkap</a>
+        <a href="#cara-pesan" class="hover:text-[#13294b]">Cara Pesan</a>
+        <a href="#harga" class="hover:text-[#13294b]">Paket Harga</a>
+        <a href="katalog-customer.html" class="hover:text-[#13294b]">Katalog Tema</a>
       </div>
-      <div class="nav-cta-group">
-        <a href="katalog-customer.html" class="btn btn-gold btn-sm">🎨 Pilih Desain</a>
-        <a href="builder.html" class="btn btn-outline btn-sm" title="Studio Admin">🛠️</a>
-      </div>
+      <a href="katalog-customer.html" class="px-4 py-2.5 rounded-full bg-[#13294b] hover:bg-[#1e3a66] text-white text-xs font-bold shadow transition">
+        Pilih Tema <i class="fa-solid fa-arrow-right ml-1"></i>
+      </a>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-badge">✨ 100 Desain Unik • Lukisan Nusantara &amp; Cat Air Hidup</div>
-        <h1>Undangan Pernikahan Digital <span>Elegan &amp; Berkarakter</span></h1>
-        <p>
-          Pilih dari 100 tema dengan rangka dan animasi berbeda—mulai dari Adat Jawa, Melayu, Minang, Bugis, Bali hingga Floral Watercolor &amp; Royal Luxury. Bisa dikustomisasi warna dan ornamennya sesuai impian Anda.
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden pt-14 pb-20 px-4">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5 text-center md:text-left">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-wide">
+          ✨ Ratusan Pilihan Tema Siap Pakai
+        </span>
+        <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#13294b] leading-tight">
+          Sebar Undangan Pernikahan Lebih <span class="italic text-amber-600">Elegan & Praktis</span>
+        </h1>
+        <p class="text-sm text-slate-600 leading-relaxed max-w-lg mx-auto md:mx-0">
+          Kirim undangan digital dengan nama tamu otomatis tanpa batas, navigasi Google Maps akurat, hitung mundur acara, amplop digital, hingga buku ucapan tamu dalam satu tautan.
         </p>
-        <div class="hero-actions">
-          <a href="katalog-customer.html" class="btn btn-gold">🎨 Jelajahi 100 Desain</a>
-          <a href="undangan.html?tpl=design-001&preview=1" target="_blank" rel="noopener" class="btn btn-outline">👁️ Lihat Demo Live</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <strong>100</strong>
-            <span>Desain &amp; Animasi Unik</span>
-          </div>
-          <div class="stat-item">
-            <strong>13 Pakem</strong>
-            <span>Lukisan Adat &amp; Floral</span>
-          </div>
-          <div class="stat-item">
-            <strong>Unlimited</strong>
-            <span>Link Nama Tamu WA</span>
-          </div>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-2">
+          <a href="katalog-customer.html" class="px-7 py-3.5 rounded-full bg-[#13294b] hover:bg-[#1e3a66] text-white text-sm font-bold shadow-lg transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-swatchbook"></i> Lihat Katalog Tema
+          </a>
+          <a href="undangan.html?tema=tema-01" target="_blank" class="px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#13294b] border border-slate-300 text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-mobile-screen-button"></i> Demo Langsung
+          </a>
         </div>
       </div>
 
-      <!-- 3 Mockup Ponsel Berornamen Lukisan Hidup -->
-      <div class="hero-showcase" id="hero-showcase-stage">
-        <div class="showcase-phones">
-          <div class="h-phone left">
-            <img class="avatar" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=320&q=80" alt="Mempelai" />
-            <div style="font-size:0.55rem; letter-spacing:0.12em; opacity:0.8;">THE WEDDING</div>
-            <div style="font-family:'Great Vibes', cursive; font-size:1.35rem; color:#fde047;">Raka &amp; Nadine</div>
-            <div style="font-size:0.56rem; margin-top:4px;">Blue Hydrangea</div>
+      <!-- Mockup HP Preview -->
+      <div class="flex justify-center">
+        <div class="relative w-[290px] sm:w-[320px] rounded-[2.5rem] border-[8px] border-[#13294b] bg-white shadow-2xl overflow-hidden">
+          <div class="bg-[#13294b] text-white text-[10px] py-1.5 text-center font-semibold tracking-wider">
+            kawhen.my.id/undangan
           </div>
-
-          <div class="h-phone center">
-            <img class="avatar" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=320&q=80" alt="Sampul Utama" />
-            <div style="font-size:0.56rem; letter-spacing:0.14em; color:#8b5a2b; font-weight:700;">UNDANGAN PERNIKAHAN</div>
-            <div style="font-family:'Great Vibes', cursive; font-size:1.55rem; color:#8b5a2b; margin:4px 0;">Mamang &amp; Yuni</div>
-            <div style="font-size:0.62rem; color:#475569;">Minggu, 27 Desember 2026</div>
-            <span style="margin-top:10px; background:#8b5a2b; color:#fff; font-size:0.62rem; padding:5px 12px; border-radius:999px; font-weight:700;">Buka Undangan</span>
-          </div>
-
-          <div class="h-phone right">
-            <img class="avatar" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=320&q=80" alt="Adat Nusantara" />
-            <div style="font-size:0.55rem; letter-spacing:0.12em; color:#fbbf24;">ADAT NUSANTARA</div>
-            <div style="font-family:'Great Vibes', cursive; font-size:1.35rem; color:#fde047;">Bagas &amp; Laras</div>
-            <div style="font-size:0.56rem; margin-top:4px;">Jawa Keraton</div>
-          </div>
+          <iframe src="undangan.html?tema=tema-01" title="Live Preview" class="w-full h-[520px] border-0"></iframe>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Cuplikan Desain Pilihan -->
-  <section class="section" id="desain-unggulan">
-    <div class="section-head">
-      <h2>Cuplikan Koleksi Desain Pilihan</h2>
-      <p>Setiap nomor desain memiliki struktur panggung, bentuk bingkai foto, dan koreografi buka cover yang berbeda.</p>
-    </div>
+  <!-- FITUR UNGGULAN -->
+  <section id="fitur" class="py-16 px-4 bg-white border-y border-slate-200/70">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#13294b]">Fitur Lengkap dalam Satu Undangan</h2>
+        <p class="text-xs text-slate-500 mt-2">Semua kebutuhan informasi tamu undangan sudah tersedia dan responsif dibuka di semua HP.</p>
+      </div>
 
-    <div class="sample-grid" id="featured-designs-grid"></div>
-
-    <div style="text-align:center; margin-top:32px;">
-      <a href="katalog-customer.html" class="btn btn-gold">Lihat Semua 100 Desain di Katalog →</a>
-    </div>
-  </section>
-
-  <!-- Fitur Unggulan -->
-  <section class="section" id="fitur">
-    <div class="section-head">
-      <h2>Semua Fitur Premium Sudah Termasuk</h2>
-      <p>Dirancang cepat dibuka di semua smartphone tamu undangan tanpa perlu install aplikasi apa pun.</p>
-    </div>
-
-    <div class="features-grid">
-      <div class="feat-box">
-        <div class="feat-icon">🎨</div>
-        <h3>100 Desain &amp; Kustom Studio</h3>
-        <p>Bebas pilih dari 100 desain jadi atau sesuaikan pakem lukisan adat/cat air, warna utama, dan efek buka sampul.</p>
-      </div>
-      <div class="feat-box">
-        <div class="feat-icon">📲</div>
-        <h3>Portal Klien Sebar Tamu WA</h3>
-        <p>Tersedia halaman khusus mempelai untuk mengetik daftar nama tamu dan langsung mengirim link personal via WhatsApp.</p>
-      </div>
-      <div class="feat-box">
-        <div class="feat-icon">🎵</div>
-        <h3>Musik Latar YouTube Otomatis</h3>
-        <p>Putar lagu romantis favorit dari YouTube secara otomatis saat sampul undangan dibuka oleh tamu.</p>
-      </div>
-      <div class="feat-box">
-        <div class="feat-icon">💌</div>
-        <h3>RSVP, Buku Tamu &amp; Amplop Digital</h3>
-        <p>Konfirmasi kehadiran, ucapan doa restu interaktif, tombol salin nomor rekening/e-wallet, serta alamat kirim kado.</p>
-      </div>
-      <div class="feat-box">
-        <div class="feat-icon">📍</div>
-        <h3>Navigasi Google Maps &amp; Live</h3>
-        <p>Penunjuk arah lokasi Akad &amp; Resepsi akurat beserta tombol siaran Live Streaming bagi kerabat jauh.</p>
-      </div>
-      <div class="feat-box">
-        <div class="feat-icon">🖼️</div>
-        <h3>Galeri Foto Lightbox HD</h3>
-        <p>Tampilkan momen prewedding terbaik dengan galeri layar penuh yang halus dan responsif di layar HP.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
+          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-users"></i></div>
+          <h3 class="font-bold text-sm text-[#13294b] mb-1">Unlimited Nama Tamu</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Dapatkan portal khusus pengantin untuk generate link dan teks pengantar WhatsApp tiap tamu secara otomatis.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
+          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-location-dot"></i></div>
+          <h3 class="font-bold text-sm text-[#13294b] mb-1">Navigasi Peta & Kalender</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Tombol petunjuk arah langsung ke Google Maps lokasi Akad & Resepsi serta pengingat Google Calendar.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
+          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-gift"></i></div>
+          <h3 class="font-bold text-sm text-[#13294b] mb-1">Amplop Digital (Cashless)</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Tampilkan nomor rekening bank atau e-wallet dengan fitur sekali klik salin nomor rekening.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
+          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-images"></i></div>
+          <h3 class="font-bold text-sm text-[#13294b] mb-1">Galeri Foto & Love Story</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Bagikan momen prewedding terbaik dengan tampilan lightbox serta kisah perjalanan cinta kedua mempelai.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
+          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-comments"></i></div>
+          <h3 class="font-bold text-sm text-[#13294b] mb-1">Buku Tamu & Konfirmasi RSVP</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Tamu dapat mengirimkan doa restu sekaligus mengonfirmasi kehadiran langsung dari halaman undangan.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
+          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-music"></i></div>
+          <h3 class="font-bold text-sm text-[#13294b] mb-1">Backsound Musik Romantis</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Dilengkapi pemutar musik latar otomatis saat sampul dibuka dan tombol kontrol di sudut layar.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Harga -->
-  <section class="section" id="harga">
-    <div class="pricing-wrap">
-      <span class="hero-badge" style="margin-bottom:8px;">🔥 Promo All-In Satu Harga</span>
-      <h2 style="font-family:'Cormorant Garamond', serif; font-size:2rem;">Paket Undangan Lengkap</h2>
-      <div class="price-tag">Rp 49.000</div>
-      <p style="font-size:0.82rem; color:#94a3b8;">Sekali bayar • Masa aktif selamanya • Gratis revisi data</p>
-
-      <ul class="price-list">
-        <li>Bebas pilih 1 dari 100 Desain Eksklusif atau Kustom Warna/Adat</li>
-        <li>Akses Portal Klien untuk membuat link nama tamu tanpa batas</li>
-        <li>Musik Latar YouTube pilihan Anda</li>
-        <li>Foto Sampul, Foto Mempelai, Love Story &amp; Galeri Prewedding</li>
-        <li>Hitung Mundur Acara, Google Maps &amp; Link Live Streaming</li>
-        <li>Amplop Digital (Multi Bank / E-Wallet) &amp; Alamat Kado</li>
-        <li>Buku Tamu &amp; Konfirmasi Kehadiran (RSVP)</li>
-      </ul>
-
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <a href="katalog-customer.html" class="btn btn-gold">🎨 Pilih Desain &amp; Pesan Sekarang</a>
-        <a href="customer.html" class="btn btn-outline">💍 Sudah Pesan? Buka Portal Klien</a>
+  <!-- CARA PESAN -->
+  <section id="cara-pesan" class="py-16 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#13294b] mb-10">4 Langkah Mudah Pemesanan</h2>
+      <div class="grid sm:grid-cols-4 gap-5 text-left">
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center mb-3">1</span>
+          <h3 class="font-bold text-xs text-[#13294b] mb-1">Pilih Desain Tema</h3>
+          <p class="text-xs text-slate-500">Buka katalog tema dan klik tombol preview untuk mencoba tampilan aslinya.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center mb-3">2</span>
+          <h3 class="font-bold text-xs text-[#13294b] mb-1">Kirim Data Acara</h3>
+          <p class="text-xs text-slate-500">Isi formulir data mempelai, jadwal akad & resepsi, lokasi maps, dan foto.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center mb-3">3</span>
+          <h3 class="font-bold text-xs text-[#13294b] mb-1">Proses Pengerjaan</h3>
+          <p class="text-xs text-slate-500">Undangan diproses cepat dan link siap dicek serta direvisi bila ada penyesuaian.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+          <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center mb-3">4</span>
+          <h3 class="font-bold text-xs text-[#13294b] mb-1">Siap Disebar</h3>
+          <p class="text-xs text-slate-500">Gunakan portal khusus klien untuk menyebar undangan ke seluruh tamu via WhatsApp.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <p>© 2026 <strong>kawhen.my.id</strong> — Platform Undangan Pernikahan Digital &amp; Studio Desain.</p>
+  <!-- PAKET HARGA -->
+  <section id="harga" class="py-16 px-4 bg-[#13294b] text-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mb-2">Paket Undangan Digital</h2>
+      <p class="text-xs text-slate-300 mb-10">Sekali bayar, aktif selamanya tanpa biaya langganan bulanan.</p>
+
+      <div class="max-w-md mx-auto bg-white text-slate-800 rounded-3xl p-8 shadow-2xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase mb-3">Paket All-In Lengkap</span>
+        <div class="flex items-baseline justify-center gap-1 my-2">
+          <span class="text-sm font-semibold text-slate-400 line-through">Rp 150.000</span>
+          <span class="text-4xl font-extrabold text-[#13294b]">Rp 75.000</span>
+        </div>
+        <p class="text-xs text-slate-500 mb-6">Bebas pilih semua tema di katalog kawhen.my.id</p>
+
+        <ul class="text-left text-xs space-y-2.5 mb-7 text-slate-600">
+          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Sub-link nama mempelai (kawhen.my.id/undangan.html?u=...)</li>
+          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Portal Generator Nama Tamu & Teks WA Otomatis</li>
+          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Galeri Foto, Love Story, & Backsound Musik</li>
+          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Amplop Digital (Rekening Bank / E-Wallet)</li>
+          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Buku Ucapan Tamu & Konfirmasi Kehadiran</li>
+          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Gratis Revisi Teks & Jadwal</li>
+        </ul>
+
+        <a href="katalog-customer.html" class="block w-full py-3.5 rounded-full bg-[#13294b] hover:bg-[#1e3a66] text-white font-bold text-sm shadow-lg transition">
+          Pilih Tema Sekarang
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-center py-8 px-4 text-xs">
+    <p class="font-bold text-white text-sm mb-1">kawhen.my.id</p>
+    <p>Platform Undangan Pernikahan Digital Modern &bull; &copy; 2026</p>
   </footer>
 
-  <script>
-    (function renderHeroAndFeatured() {
-      if (!window.ThemeEngine) return;
-
-      // Pasang ornamen lukisan hidup di kotak hero
-      const stage = document.getElementById("hero-showcase-stage");
-      if (stage) {
-        const orn1 = document.createElement("img");
-        orn1.className = "hero-orn tl";
-        orn1.src = ThemeEngine.paintLivingOrnamentURI("jawa-keraton", "mid-blooms", 1);
-        const orn2 = document.createElement("img");
-        orn2.className = "hero-orn br";
-        orn2.src = ThemeEngine.paintLivingOrnamentURI("blue-hydrangea", "mid-blooms", 2);
-        stage.prepend(orn2);
-        stage.prepend(orn1);
-      }
-
-      // Render 8 contoh unggulan lintas kategori
-      const picks = [1, 2, 3, 4, 5, 6, 8, 12];
-      const grid = document.getElementById("featured-designs-grid");
-      grid.innerHTML = picks.map((idx) => {
-        const bp = ThemeEngine.THEME_BLUEPRINTS_100[idx - 1];
-        const id = `design-${String(idx).padStart(3, "0")}`;
-        const p = bp.pakem;
-        const orn = ThemeEngine.paintLivingOrnamentURI(p.id, "mid-blooms", idx);
-        return `
-          <div class="sample-card">
-            <div class="sample-visual" style="background:linear-gradient(135deg, ${p.bg}, ${p.stage});">
-              <img src="${orn}" alt="" style="position:absolute; top:-8px; left:-8px; width:100px; height:100px;" />
-              <div style="position:relative; z-index:2; background:${p.surface}; color:${p.primary}; padding:14px 18px; border-radius:16px; border:2px solid ${p.accent}; text-align:center; box-shadow:0 12px 24px rgba(0,0,0,0.3);">
-                <div style="font-size:0.62rem; letter-spacing:0.12em; font-weight:700;">#${String(idx).padStart(3, "0")}</div>
-                <div style="font-family:'Great Vibes', cursive; font-size:1.5rem; line-height:1.15;">Mamang &amp; Yuni</div>
-                <div style="font-size:0.66rem; opacity:0.85;">${bp.coverType}</div>
-              </div>
-            </div>
-            <div class="sample-card-body">
-              <h3>${p.label}</h3>
-              <p>${p.cat} • Efek ${bp.coverExit}</p>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <a href="undangan.html?tpl=${id}&preview=1" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Preview</a>
-                <a href="katalog-customer.html?order=${id}" class="btn btn-gold btn-sm">Gunakan</a>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    })();
-  </script>
 </body>
 </html>
