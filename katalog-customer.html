@@ -3,813 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog 100 Desain Undangan Pernikahan Digital — kawhen.my.id</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:wght@600;700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Italiana&family=Libre+Baskerville:wght@700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" />
-  <script src="js/theme-engine.js"></script>
+  <title>Katalog Tema Undangan | kawhen.my.id</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      line-height: 1.55;
-    }
-
-    /* Header & Search Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e2e8f0;
-      padding: 14px 20px;
-    }
-
-    .topbar-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .brand-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 1.15rem;
-    }
-
-    .brand-badge {
-      background: #0d9488;
-      color: #fff;
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .search-wrap {
-      flex: 1;
-      max-width: 520px;
-      display: flex;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .search-wrap input {
-      flex: 1;
-      border: none;
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .search-wrap button {
-      background: #0d9488;
-      color: #fff;
-      border: none;
-      padding: 0 16px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    /* Filter Chips */
-    .filter-bar {
-      max-width: 1280px;
-      margin: 18px auto 10px;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .filter-bar::-webkit-scrollbar { display: none; }
-
-    .filter-chip {
-      white-space: nowrap;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #334155;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s;
-    }
-
-    .filter-chip:hover { border-color: #0d9488; color: #0d9488; }
-    .filter-chip.active {
-      background: #0d9488;
-      border-color: #0d9488;
-      color: #fff;
-    }
-
-    .sub-filter-row {
-      max-width: 1280px;
-      margin: 0 auto 18px;
-      padding: 0 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.82rem;
-      color: #64748b;
-    }
-
-    .sub-filter-row select {
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-family: inherit;
-      font-size: 0.8rem;
-      color: #0f172a;
-    }
-
-    /* Grid 4 Kolom Kartu Katalog */
-    .catalog-grid {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 20px 64px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 22px;
-    }
-
-    .design-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .design-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.11);
-    }
-
-    /* Stage 3 Mockup Ponsel + Lukisan Ornamen Hidup */
-    .stage-3phones {
-      position: relative;
-      height: 235px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-
-    .stage-corner-orn {
-      position: absolute;
-      width: 120px;
-      height: 120px;
-      pointer-events: none;
-      opacity: 0.88;
-      animation: stageBreathe 6s ease-in-out infinite;
-    }
-    .stage-corner-orn.tl { top: -10px; left: -10px; }
-    .stage-corner-orn.br { bottom: -10px; right: -10px; transform: scale(-1, -1); }
-
-    @keyframes stageBreathe {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.04) rotate(2deg); }
-    }
-    .stage-corner-orn.br {
-      animation: stageBreatheBR 6s ease-in-out infinite;
-    }
-    @keyframes stageBreatheBR {
-      0%, 100% { transform: scale(-1, -1) rotate(0deg); }
-      50% { transform: scale(-1.04, -1.04) rotate(-2deg); }
-    }
-
-    .phones-trio {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-    }
-
-    .mini-phone {
-      width: 86px;
-      height: 172px;
-      border-radius: 16px;
-      border: 3px solid #1e293b;
-      overflow: hidden;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 6px;
-      text-align: center;
-      transition: transform 0.3s ease;
-    }
-
-    .mini-phone.left {
-      transform: rotate(-7deg) translateX(10px) translateY(6px);
-      z-index: 1;
-    }
-
-    .mini-phone.center {
-      width: 98px;
-      height: 192px;
-      z-index: 3;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
-    }
-
-    .mini-phone.right {
-      transform: rotate(7deg) translateX(-10px) translateY(6px);
-      z-index: 2;
-    }
-
-    .design-card:hover .mini-phone.left { transform: rotate(-10deg) translateX(6px) translateY(2px); }
-    .design-card:hover .mini-phone.center { transform: translateY(-4px) scale(1.03); }
-    .design-card:hover .mini-phone.right { transform: rotate(10deg) translateX(-6px) translateY(2px); }
-
-    .mini-phone-orn {
-      position: absolute;
-      top: -4px;
-      left: -4px;
-      width: 54px;
-      height: 54px;
-      pointer-events: none;
-    }
-
-    .mini-avatar {
-      width: 44px;
-      height: 52px;
-      border-radius: 24px;
-      object-fit: cover;
-      border: 1.5px solid currentColor;
-      margin-bottom: 6px;
-    }
-
-    .mini-couple {
-      font-size: 1.02rem;
-      line-height: 1.12;
-      margin: 4px 0;
-    }
-
-    .mini-pill {
-      display: inline-block;
-      font-size: 0.48rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      color: #fff;
-      margin-top: 5px;
-      font-weight: 700;
-    }
-
-    .mini-gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3px;
-      width: 100%;
-      margin-top: 6px;
-    }
-    .mini-gallery-grid img {
-      width: 100%;
-      height: 36px;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-
-    /* Card Info & Action Buttons */
-    .card-body {
-      padding: 15px 16px 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-meta-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .card-cat {
-      font-size: 0.72rem;
-      color: #64748b;
-      font-weight: 600;
-    }
-
-    .badge-premium {
-      background: #fef3c7;
-      color: #b45309;
-      border: 1px solid #fde68a;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-
-    .card-dna {
-      font-size: 0.72rem;
-      color: #64748b;
-      margin-bottom: 14px;
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-card {
-      padding: 9px 10px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      font-family: inherit;
-      transition: opacity 0.2s;
-    }
-    .btn-card:hover { opacity: 0.9; }
-    .btn-preview {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-    .btn-use {
-      background: #0d9488;
-      color: #fff;
-    }
-
-    /* Modal Pemesanan & Kustomisasi Pelanggan */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: #fff;
-      color: #0f172a;
-      width: 100%;
-      max-width: 520px;
-      max-height: 92vh;
-      overflow-y: auto;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .modal-head h3 { font-size: 1.12rem; }
-    .modal-close {
-      background: #f1f5f9;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .m-field { margin-bottom: 12px; }
-    .m-field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #475569;
-      margin-bottom: 5px;
-    }
-    .m-field input[type="text"],
-    .m-field input[type="date"],
-    .m-field select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-family: inherit;
-      font-size: 0.85rem;
-    }
-
-    .m-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .custom-drawer {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .btn-wa-submit {
-      width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      border: none;
-      background: #16a34a;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      font-family: inherit;
-    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fdfbf7; }
+    .font-serif-display { font-family: 'Cormorant Garamond', serif; }
   </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand-link">
-        <span>💍 kawhen.my.id</span>
-        <span class="brand-badge">100 Desain Unik</span>
+<body class="text-slate-800 pb-20">
+
+  <!-- Header -->
+  <header class="bg-[#13294b] text-white py-5 px-4 shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="font-extrabold text-lg tracking-tight">kawhen<span class="text-amber-400">.my.id</span></a>
+      <a href="index.html" class="text-xs bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-full font-semibold">
+        <i class="fa-solid fa-house mr-1"></i> Beranda
       </a>
-      <div class="search-wrap">
-        <input type="text" id="search-input" placeholder="Cari tema, adat (Jawa, Melayu, Minang), atau warna..." oninput="renderCatalog()" />
-        <button type="button" onclick="renderCatalog()">🔍</button>
-      </div>
-      <a href="index.html" style="font-size:0.82rem; font-weight:700; color:#0d9488; text-decoration:none;">← Beranda</a>
     </div>
   </header>
 
-  <div class="filter-bar" id="category-chips">
-    <button type="button" class="filter-chip active" data-cat="ALL" onclick="setCategory('ALL', this)">Semua (100)</button>
-    <button type="button" class="filter-chip" data-cat="Adat & Nusantara" onclick="setCategory('Adat & Nusantara', this)">Adat &amp; Nusantara</button>
-    <button type="button" class="filter-chip" data-cat="Floral & Watercolor" onclick="setCategory('Floral & Watercolor', this)">Floral &amp; Watercolor</button>
-    <button type="button" class="filter-chip" data-cat="Botanical & Rustic" onclick="setCategory('Botanical & Rustic', this)">Botanical &amp; Rustic</button>
-    <button type="button" class="filter-chip" data-cat="Royal & Luxury" onclick="setCategory('Royal & Luxury', this)">Royal &amp; Luxury</button>
-    <button type="button" class="filter-chip" data-cat="Editorial & Minimal" onclick="setCategory('Editorial & Minimal', this)">Editorial &amp; Minimal</button>
-    <button type="button" class="filter-chip" data-cat="Modern & Glass" onclick="setCategory('Modern & Glass', this)">Modern &amp; Glass</button>
-  </div>
+  <main class="max-w-6xl mx-auto px-4 mt-8">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#13294b]">Katalog Desain Undangan</h1>
+      <p class="text-xs text-slate-500 mt-1">Klik <b>Preview</b> untuk melihat animasi & tampilan lengkap, lalu klik <b>Pesan Tema</b>.</p>
 
-  <div class="sub-filter-row">
-    <span id="result-counter">Menampilkan 100 desain unik</span>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <select id="pakem-filter" onchange="renderCatalog()">
-        <option value="">Semua Pakem Lukisan</option>
-      </select>
-      <select id="cover-filter" onchange="renderCatalog()">
-        <option value="">Semua Bentuk Cover</option>
-      </select>
+      <!-- Search & Filter -->
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+        <input type="text" id="search-tema" placeholder="Cari kode atau nama tema (misal: tema-01, vintage, navy)..." class="flex-1 px-4 py-2.5 rounded-full border border-slate-300 bg-white text-xs focus:outline-none focus:border-[#13294b]" />
+        <select id="filter-kategori" class="px-4 py-2.5 rounded-full border border-slate-300 bg-white text-xs font-semibold text-[#13294b]">
+          <option value="ALL">Semua Kategori</option>
+          <option value="Vintage Floral">Vintage Floral</option>
+          <option value="Modern Minimalist">Modern Minimalist</option>
+          <option value="Adat & Tradisional">Adat & Tradisional</option>
+        </select>
+      </div>
     </div>
-  </div>
 
-  <main class="catalog-grid" id="catalog-grid"></main>
+    <!-- Grid Katalog -->
+    <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
 
-  <!-- Modal Gunakan / Pesan Tema & Kustomisasi Pelanggan -->
-  <div class="modal-backdrop" id="order-modal" onclick="if(event.target===this) closeOrderModal()">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="modal-design-title">Pesan Desain Undangan</h3>
-        <button type="button" class="modal-close" onclick="closeOrderModal()">×</button>
-      </div>
-
-      <p style="font-size:0.8rem; color:#64748b; margin-bottom:14px;">
-        Paket Lengkap <strong>Rp 49.000</strong> • Aktif selamanya, bebas sebar nama tamu sepuasnya, musik YouTube, amplop digital &amp; buku tamu.
-      </p>
-
-      <div class="m-grid-2">
-        <div class="m-field">
-          <label>Nama Panggilan Pria</label>
-          <input type="text" id="ord-groom" placeholder="Contoh: Mamang" />
-        </div>
-        <div class="m-field">
-          <label>Nama Panggilan Wanita</label>
-          <input type="text" id="ord-bride" placeholder="Contoh: Yuni" />
-        </div>
-      </div>
-
-      <div class="m-grid-2">
-        <div class="m-field">
-          <label>Tanggal Acara Utama</label>
-          <input type="date" id="ord-date" value="2026-12-27" />
-        </div>
-        <div class="m-field">
-          <label>Judul Lagu YouTube (Opsional)</label>
-          <input type="text" id="ord-song" placeholder="Contoh: A Thousand Years" />
-        </div>
-      </div>
-
-      <!-- Kustomisasi Opsional Pelanggan -->
-      <div class="custom-drawer">
-        <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700; cursor:pointer; color:#0f172a;">
-          <input type="checkbox" id="ord-custom-toggle" onchange="toggleOrderCustomFields()" />
-          🎨 Kustomisasi Pakem Lukisan, Warna &amp; Animasi
-        </label>
-        <div id="ord-custom-fields" style="display:none; margin-top:10px;">
-          <div class="m-grid-2">
-            <div class="m-field">
-              <label>Pakem Lukisan Ornamen</label>
-              <select id="ord-pakem" onchange="syncOrderPakemColors()"></select>
-            </div>
-            <div class="m-field">
-              <label>Bentuk Cover</label>
-              <select id="ord-cover"></select>
-            </div>
-          </div>
-          <div class="m-grid-2">
-            <div class="m-field">
-              <label>Efek Buka Cover</label>
-              <select id="ord-exit"></select>
-            </div>
-            <div class="m-field">
-              <label>Warna Utama &amp; Aksen</label>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-                <input type="color" id="ord-primary" value="#1E3A6E" style="height:36px; width:100%; border-radius:8px; border:1px solid #cbd5e1;" />
-                <input type="color" id="ord-accent" value="#6C92C4" style="height:36px; width:100%; border-radius:8px; border:1px solid #cbd5e1;" />
-              </div>
-            </div>
-          </div>
-          <a id="ord-custom-preview-link" href="#" target="_blank" rel="noopener" style="display:inline-block; font-size:0.78rem; font-weight:700; color:#0d9488; text-decoration:none;">
-            👁️ Lihat Pratinjau Hasil Kustomisasi →
-          </a>
-        </div>
-      </div>
-
-      <button type="button" class="btn-wa-submit" onclick="submitOrderToWhatsApp()">
-        💬 Kirim Pesanan ke WhatsApp Admin (Rp 49.000)
-      </button>
-    </div>
-  </div>
+    <!-- Pagination -->
+    <div id="pagination-controls" class="flex items-center justify-center gap-3 mt-10 text-xs"></div>
+  </main>
 
   <script>
-    const ADMIN_WA = "6282151809816";
-    let activeCategory = "ALL";
-    let selectedOrderDesignId = "design-001";
+    const ADMIN_WA = "6281234567890"; // Ganti nomor WA admin Anda
+    const PER_PAGE = 12;
+    let allThemes = [];
+    let filteredThemes = [];
+    let currentPage = 1;
 
-    const SAMPLE_COUPLE_NAMES = [
-      "Friska & Freddy", "Putra & Anto", "Fauzi & Fadhil", "Gautama & Ati",
-      "Raka & Nadine", "Bagas & Laras", "Andi & Besse", "Rizky & Aulia",
-      "Dimas & Sekar", "Ilham & Zahra", "Galih & Ratna", "Hendra & Sari"
-    ];
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        // Coba muat index katalog dari data/catalog.json jika tersedia
+        const res = await fetch(`data/catalog.json?v=${Date.now()}`);
+        if (res.ok) {
+          allThemes = await res.json();
+        } else {
+          throw new Error("Fallback daftar tema");
+        }
+      } catch {
+        // Fallback otomatis menguji dan menampilkan tema-01 s/d tema-24
+        allThemes = Array.from({ length: 24 }, (_, i) => {
+          const num = String(i + 1).padStart(2, "0");
+          return {
+            tema_id: `tema-${num}`,
+            nama_tema: `Vintage Navy Floral ${num}`,
+            kategori: "Vintage Floral",
+            preview_img: "assets/dummy/foto-6.jpeg",
+            ornamen_img: "assets/tema-01/TEMA-01-BUNGA-01-e1721804047720-1-2.webp",
+            color: "#13294b"
+          };
+        });
+      }
 
-    const SAMPLE_PHOTOS = [
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=320&q=75",
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=320&q=75",
-      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=320&q=75",
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=320&q=75"
-    ];
+      filteredThemes = [...allThemes];
+      renderCatalog();
+    });
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
+    document.getElementById("search-tema").addEventListener("input", applyFilters);
+    document.getElementById("filter-kategori").addEventListener("change", applyFilters);
 
-    function initFiltersAndModalSelects() {
-      const pakemFilter = document.getElementById("pakem-filter");
-      const ordPakem = document.getElementById("ord-pakem");
-      ThemeEngine.PAKEM_LIBRARY.forEach((p) => {
-        pakemFilter.innerHTML += `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`;
-        ordPakem.innerHTML += `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`;
+    function applyFilters() {
+      const q = document.getElementById("search-tema").value.toLowerCase().trim();
+      const cat = document.getElementById("filter-kategori").value;
+      filteredThemes = allThemes.filter(t => {
+        const matchQuery = t.tema_id.toLowerCase().includes(q) || (t.nama_tema || "").toLowerCase().includes(q);
+        const matchCat = cat === "ALL" || t.kategori === cat;
+        return matchQuery && matchCat;
       });
-
-      const coverFilter = document.getElementById("cover-filter");
-      const ordCover = document.getElementById("ord-cover");
-      ThemeEngine.COVER_ARCHETYPES.forEach((c) => {
-        coverFilter.innerHTML += `<option value="${escapeHtml(c)}">Cover: ${escapeHtml(c)}</option>`;
-        ordCover.innerHTML += `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`;
-      });
-
-      const ordExit = document.getElementById("ord-exit");
-      ThemeEngine.COVER_EXITS.forEach((ex) => {
-        ordExit.innerHTML += `<option value="${escapeHtml(ex)}">${escapeHtml(ex)}</option>`;
-      });
-    }
-    initFiltersAndModalSelects();
-
-    function setCategory(cat, btn) {
-      activeCategory = cat;
-      document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
-      btn.classList.add("active");
+      currentPage = 1;
       renderCatalog();
     }
 
     function renderCatalog() {
-      const q = document.getElementById("search-input").value.trim().toLowerCase();
-      const pakemVal = document.getElementById("pakem-filter").value;
-      const coverVal = document.getElementById("cover-filter").value;
-
-      const filtered = ThemeEngine.THEME_BLUEPRINTS_100.filter((bp) => {
-        if (activeCategory !== "ALL" && bp.pakem.cat !== activeCategory) return false;
-        if (pakemVal && bp.pakem.id !== pakemVal) return false;
-        if (coverVal && bp.coverType !== coverVal) return false;
-        if (q) {
-          const hay = `${bp.index} ${bp.pakem.label} ${bp.pakem.cat} ${bp.coverType} ${bp.stageStructure} ${bp.coverExit}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      document.getElementById("result-counter").textContent = `Menampilkan ${filtered.length} dari 100 desain unik`;
-
       const grid = document.getElementById("catalog-grid");
-      grid.innerHTML = filtered.map((bp) => {
-        const id = `design-${String(bp.index).padStart(3, "0")}`;
-        const p = bp.pakem;
-        const sampleCouple = SAMPLE_COUPLE_NAMES[(bp.index - 1) % SAMPLE_COUPLE_NAMES.length];
-        const mainPhoto = SAMPLE_PHOTOS[(bp.index - 1) % SAMPLE_PHOTOS.length];
-        const g1 = SAMPLE_PHOTOS[bp.index % SAMPLE_PHOTOS.length];
-        const g2 = SAMPLE_PHOTOS[(bp.index + 1) % SAMPLE_PHOTOS.length];
-        const ornMid = ThemeEngine.paintLivingOrnamentURI(p.id, "mid-blooms", bp.index);
-        const ornBack = ThemeEngine.paintLivingOrnamentURI(p.id, "back-leaves", bp.index);
+      const totalPages = Math.max(1, Math.ceil(filteredThemes.length / PER_PAGE));
+      const start = (currentPage - 1) * PER_PAGE;
+      const slice = filteredThemes.slice(start, start + PER_PAGE);
 
-        const isDarkSurface = p.surface.toLowerCase().startsWith("#0") || p.surface.toLowerCase().startsWith("#1");
-        const phoneTextColor = isDarkSurface ? "#F8FAFC" : p.text;
-
+      grid.innerHTML = slice.map(item => {
+        const waText = encodeURIComponent(`Halo Admin kawhen.my.id, saya mau pesan undangan digital kode tema: *${item.tema_id}* (${item.nama_tema})`);
         return `
-          <article class="design-card">
-            <div class="stage-3phones" style="background: linear-gradient(145deg, ${p.stage}, ${p.surface});">
-              <img class="stage-corner-orn tl" src="${ornBack}" alt="" />
-              <img class="stage-corner-orn br" src="${ornMid}" alt="" />
-
-              <div class="phones-trio">
-                <!-- Ponsel Kiri: Bingkai Mempelai -->
-                <div class="mini-phone left" style="background:${p.surface}; color:${phoneTextColor};">
-                  <img class="mini-avatar" src="${mainPhoto}" alt="" style="border-color:${p.accent};" />
-                  <div style="font-size:0.46rem; letter-spacing:0.08em; opacity:0.75;">MEMPELAI</div>
-                  <div style="font-family:'${p.fonts.heading}', serif; font-size:0.56rem; font-weight:700; color:${p.primary};">${escapeHtml(sampleCouple)}</div>
-                </div>
-
-                <!-- Ponsel Tengah: Cover Utama -->
-                <div class="mini-phone center" style="background:${p.surface}; color:${phoneTextColor};">
-                  <img class="mini-phone-orn" src="${ornMid}" alt="" />
-                  <div style="font-size:0.45rem; letter-spacing:0.12em; text-transform:uppercase; color:${p.primary}; font-weight:700;">THE WEDDING</div>
-                  <div class="mini-couple" style="font-family:'${p.fonts.script}', cursive; color:${p.primary};">${escapeHtml(sampleCouple)}</div>
-                  <div style="font-size:0.46rem; opacity:0.8;">27 . 12 . 2026</div>
-                  <span class="mini-pill" style="background:${p.primary};">Buka Undangan</span>
-                </div>
-
-                <!-- Ponsel Kanan: Galeri & RSVP -->
-                <div class="mini-phone right" style="background:${p.bg}; color:#fff;">
-                  <div style="font-size:0.45rem; letter-spacing:0.1em; color:${p.accent}; font-weight:700;">OUR MOMENTS</div>
-                  <div class="mini-gallery-grid">
-                    <img src="${g1}" alt="" />
-                    <img src="${g2}" alt="" />
-                  </div>
-                  <span class="mini-pill" style="background:${p.accent}; color:#0f172a;">RSVP &amp; Ucapan</span>
-                </div>
-              </div>
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition border border-slate-200/80 flex flex-col">
+            <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden group">
+              <img src="${item.preview_img || 'assets/dummy/foto-6.jpeg'}" alt="${item.nama_tema}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              ${item.ornamen_img ? `<img src="${item.ornamen_img}" class="absolute top-0 left-0 w-24 pointer-events-none" />` : ""}
+              <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-bold uppercase backdrop-blur-sm">
+                ${item.tema_id}
+              </span>
             </div>
-
-            <div class="card-body">
+            <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
-                <div class="card-meta-top">
-                  <span class="card-cat">${escapeHtml(p.cat)}</span>
-                  <span class="badge-premium">Rp 49rb</span>
-                </div>
-                <h2 class="card-title">#${String(bp.index).padStart(3, "0")} — ${escapeHtml(p.label)}</h2>
-                <p class="card-dna">Rangka: ${escapeHtml(bp.coverType)} • Efek: ${escapeHtml(bp.coverExit)}</p>
+                <p class="text-[10px] font-semibold text-amber-600 uppercase">${item.kategori || 'Wedding Theme'}</p>
+                <h3 class="font-bold text-xs sm:text-sm text-[#13294b] truncate mt-0.5">${item.nama_tema}</h3>
               </div>
-
-              <div class="card-actions">
-                <a href="undangan.html?tpl=${encodeURIComponent(id)}&preview=1" target="_blank" rel="noopener" class="btn-card btn-preview">Preview</a>
-                <button type="button" class="btn-card btn-use" onclick="openOrderModal('${id}')">Gunakan</button>
+              <div class="grid grid-cols-2 gap-2 mt-3.5">
+                <a href="undangan.html?tema=${encodeURIComponent(item.tema_id)}" target="_blank" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#13294b] text-[11px] font-bold text-center transition">
+                  <i class="fa-solid fa-eye mr-1"></i> Preview
+                </a>
+                <a href="https://wa.me/${ADMIN_WA}?text=${waText}" target="_blank" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold text-center transition">
+                  <i class="fa-brands fa-whatsapp mr-1"></i> Pesan
+                </a>
               </div>
             </div>
-          </article>
+          </div>
         `;
       }).join("");
+
+      const pag = document.getElementById("pagination-controls");
+      pag.innerHTML = `
+        <button onclick="goPage(-1)" ${currentPage <= 1 ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-white border border-slate-300 font-bold disabled:opacity-40">Sebelumnya</button>
+        <span class="font-bold text-[#13294b]">Halaman ${currentPage} / ${totalPages}</span>
+        <button onclick="goPage(1)" ${currentPage >= totalPages ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-white border border-slate-300 font-bold disabled:opacity-40">Berikutnya</button>
+      `;
     }
 
-    function openOrderModal(designId) {
-      selectedOrderDesignId = designId;
-      const t = ThemeEngine.getThemeById(designId);
-      document.getElementById("modal-design-title").textContent = `Pesan ${t.name}`;
-      document.getElementById("ord-pakem").value = t.pakem.id;
-      document.getElementById("ord-cover").value = t.coverType;
-      document.getElementById("ord-exit").value = t.coverExit;
-      document.getElementById("ord-primary").value = t.colors.primary;
-      document.getElementById("ord-accent").value = t.colors.accent;
-      updateCustomOrderPreviewHref();
-      document.getElementById("order-modal").classList.add("open");
-    }
-
-    function closeOrderModal() {
-      document.getElementById("order-modal").classList.remove("open");
-    }
-
-    function toggleOrderCustomFields() {
-      const checked = document.getElementById("ord-custom-toggle").checked;
-      document.getElementById("ord-custom-fields").style.display = checked ? "block" : "none";
-      updateCustomOrderPreviewHref();
-    }
-
-    function syncOrderPakemColors() {
-      const pid = document.getElementById("ord-pakem").value;
-      const p = ThemeEngine.PAKEM_LIBRARY.find((x) => x.id === pid);
-      if (p) {
-        document.getElementById("ord-primary").value = p.primary;
-        document.getElementById("ord-accent").value = p.accent;
-      }
-      updateCustomOrderPreviewHref();
-    }
-
-    function getOrderCustomPayload() {
-      if (!document.getElementById("ord-custom-toggle").checked) return null;
-      const pid = document.getElementById("ord-pakem").value;
-      const p = ThemeEngine.PAKEM_LIBRARY.find((x) => x.id === pid);
-      return {
-        pakem_id: pid,
-        bg: p ? p.bg : undefined,
-        surface: p ? p.surface : undefined,
-        text: p ? p.text : undefined,
-        primary: document.getElementById("ord-primary").value,
-        accent: document.getElementById("ord-accent").value,
-        cover_type: document.getElementById("ord-cover").value,
-        cover_exit: document.getElementById("ord-exit").value
-      };
-    }
-
-    function updateCustomOrderPreviewHref() {
-      const customObj = getOrderCustomPayload();
-      const customQuery = customObj ? `&custom=${encodeURIComponent(ThemeEngine.encodeCustomConfig(customObj))}` : "";
-      document.getElementById("ord-custom-preview-link").href =
-        `undangan.html?tpl=${encodeURIComponent(selectedOrderDesignId)}&preview=1${customQuery}`;
-    }
-
-    ["ord-cover", "ord-exit", "ord-primary", "ord-accent"].forEach((id) => {
-      document.getElementById(id).addEventListener("change", updateCustomOrderPreviewHref);
-    });
-
-    function submitOrderToWhatsApp() {
-      const groom = document.getElementById("ord-groom").value.trim() || "(Belum diisi)";
-      const bride = document.getElementById("ord-bride").value.trim() || "(Belum diisi)";
-      const date = document.getElementById("ord-date").value || "(Belum diisi)";
-      const song = document.getElementById("ord-song").value.trim() || "Sesuai bawaan tema";
-      const customObj = getOrderCustomPayload();
-      const customCode = customObj ? ThemeEngine.encodeCustomConfig(customObj) : "";
-
-      let msg = `Halo Admin kawhen.my.id, saya mau pesan Undangan Digital (Paket Rp 49.000):\n\n`;
-      msg += `• Desain Pilihan: *${selectedOrderDesignId}*\n`;
-      msg += `• Mempelai: *${groom} & ${bride}*\n`;
-      msg += `• Tanggal Acara: *${date}*\n`;
-      msg += `• Request Lagu: *${song}*\n`;
-      if (customObj) {
-        msg += `• Kustomisasi Pakem: *${customObj.pakem_id}* (${customObj.cover_type}, efek ${customObj.cover_exit})\n`;
-        msg += `• Kode Kustom: ${customCode}\n`;
-      }
-      msg += `\nMohon info langkah selanjutnya untuk pengiriman foto & data lengkap. Terima kasih!`;
-
-      window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-    }
-
-    renderCatalog();
-
-    // Otomatis buka modal jika diarahkan dari tombol "Pesan Tema Ini" di undangan.html
-    const incomingOrder = new URLSearchParams(window.location.search).get("order");
-    if (incomingOrder) {
-      openOrderModal(incomingOrder);
-    }
+    window.goPage = (delta) => {
+      const totalPages = Math.max(1, Math.ceil(filteredThemes.length / PER_PAGE));
+      currentPage = Math.min(totalPages, Math.max(1, currentPage + delta));
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
   </script>
 </body>
 </html>
