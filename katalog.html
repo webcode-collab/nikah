@@ -3,712 +3,335 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog Admin — 5.000 Cover Undangan Pernikahan Digital</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" />
+  <title>Katalog 100 Desain Internal — Builder &amp; Klien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:wght@600;700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Italiana&family=Libre+Baskerville:wght@700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" />
+  <script src="js/theme-engine.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #0b1120;
+      background: #0f172a;
       color: #f8fafc;
-      padding: 20px 16px 70px;
+      padding: 20px 16px 64px;
     }
-    .container { max-width: 1240px; margin: 0 auto; }
 
-    .admin-bar {
+    .container { max-width: 1280px; margin: 0 auto; }
+
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #1e293b;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .admin-badge {
-      background: rgba(234, 179, 8, 0.16);
-      border: 1px solid rgba(234, 179, 8, 0.4);
-      color: #fde047;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-    .admin-nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    .admin-nav a {
+
+    .topbar h1 { font-size: 1.35rem; color: #fde047; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-nav {
       background: #1e293b;
       color: #cbd5e1;
       border: 1px solid #334155;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
       text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
     }
-    .admin-nav a:hover { border-color: #eab308; color: #eab308; }
+    .btn-nav:hover { border-color: #eab308; color: #eab308; }
 
-    .header { text-align: center; margin-bottom: 24px; }
-    .header h1 { font-size: 1.85rem; margin-bottom: 6px; }
-    .header p { color: #94a3b8; font-size: 0.9rem; }
+    .client-banner {
+      background: #1e293b;
+      border: 1px solid #eab308;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-    .controls {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
-      background: #1e293b; padding: 16px; border-radius: 16px; border: 1px solid #334155;
-      margin-bottom: 24px;
+    .controls-bar {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
     }
-    .controls input, .controls select {
-      background: #0f172a; color: #f8fafc; border: 1px solid #334155;
-      padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-family: inherit;
+
+    .controls-bar input,
+    .controls-bar select {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
     }
-    .controls input { min-width: 220px; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
     }
 
-    .tpl-card {
+    .card {
       background: #1e293b;
       border: 1px solid #334155;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .tpl-card:hover {
-      transform: translateY(-6px);
-      border-color: #eab308;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
 
-    .cover-stage {
+    .preview-stage {
       position: relative;
-      height: 365px;
-      width: 100%;
-      overflow: hidden;
+      height: 210px;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .orn-corner {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      pointer-events: none;
+    }
+    .orn-corner.tl { top: -6px; left: -6px; }
+    .orn-corner.br { bottom: -6px; right: -6px; transform: scale(-1, -1); }
+
+    .mock-card {
+      position: relative;
+      z-index: 2;
+      width: 145px;
+      height: 178px;
+      border-radius: 18px;
+      padding: 12px 10px;
       text-align: center;
-      padding: 16px;
-      background-size: cover;
-      background-position: center;
-    }
-    .cover-stage.dark-bg::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.78) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.35);
     }
 
-    .mini-floral-tl {
-      position: absolute;
-      top: -10px;
-      left: -10px;
-      width: 135px;
-      height: 135px;
-      object-fit: contain;
-      z-index: 4;
-      pointer-events: none;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.32));
-    }
-    .mini-floral-br {
-      position: absolute;
-      bottom: -10px;
-      right: -10px;
-      width: 135px;
-      height: 135px;
-      object-fit: contain;
-      z-index: 4;
-      pointer-events: none;
-      transform: rotate(180deg);
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.32));
-    }
-    .mini-floral-top {
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 175px;
-      height: 80px;
-      object-fit: contain;
-      z-index: 4;
-      pointer-events: none;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
-    }
-    .mini-floral-bot {
-      position: absolute;
-      bottom: -6px;
-      left: 50%;
-      transform: translateX(-50%) rotate(180deg);
-      width: 175px;
-      height: 80px;
-      object-fit: contain;
-      z-index: 4;
-      pointer-events: none;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+    .mock-avatar {
+      width: 52px;
+      height: 62px;
+      border-radius: 30px;
+      object-fit: cover;
+      border: 2px solid currentColor;
+      margin-bottom: 6px;
     }
 
-    .stage-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 5;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(4px);
-      color: #f8fafc;
-      font-size: 0.62rem;
+    .card-info {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title { font-size: 0.94rem; font-weight: 700; margin-bottom: 4px; }
+    .card-meta { font-size: 0.74rem; color: #94a3b8; margin-bottom: 12px; line-height: 1.45; }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
     }
-
-    .mc-inner { position: relative; z-index: 2; width: 100%; }
-
-    .mc-arch { color: #fff; padding: 36px 14px 20px; border: 1.5px solid var(--acc); border-radius: 140px 140px 12px 12px; background: rgba(12, 10, 8, 0.5); backdrop-filter: blur(4px); }
-    .mc-ukir { color: #fff; padding: 24px 14px; border: 3px double var(--acc); outline: 1px solid var(--acc); outline-offset: -7px; background: rgba(24, 14, 8, 0.72); }
-    .mc-editorial { background: var(--surf); color: var(--txt); width: 100%; text-align: left; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
-    .mc-leaf { background: rgba(255, 255, 255, 0.92); color: var(--txt); padding: 22px 14px; border-radius: 44px 6px 44px 6px; border: 1.5px solid var(--pri); }
-    .mc-glass { color: #fff; padding: 22px 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.35); }
-    .mc-octagon { color: #fff; padding: 26px 14px; background: rgba(10, 15, 28, 0.72); clip-path: polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%); }
-    .mc-polaroid { background: #fff; color: #1e293b; padding: 10px 10px 16px; transform: rotate(-2deg); box-shadow: 0 14px 28px rgba(0,0,0,0.4); }
-
-    .mc-names { font-family: 'Great Vibes', cursive; font-size: 2.05rem; line-height: 1.1; margin: 6px 0; }
-    .mc-btn { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: var(--pri); color: #fff; border: 1px solid var(--acc); text-decoration: none; }
-
-    .tpl-body { padding: 14px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; background: #1e293b; }
-    .tpl-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 3px; color: #f8fafc; }
-    .tpl-meta { font-size: 0.74rem; color: #94a3b8; line-height: 1.4; margin-bottom: 12px; }
-
-    .actions { display: flex; gap: 8px; }
-    .btn { flex: 1; text-align: center; padding: 9px 10px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; text-decoration: none; }
-    .btn-prev { background: #334155; color: #fff; }
+    .btn-prev { background: #334155; color: #f8fafc; }
     .btn-use { background: #eab308; color: #0f172a; }
-
-    .pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
-    .page-btn { background: #1e293b; color: #eab308; border: 1px solid #334155; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-weight: 700; }
-    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="admin-bar">
-      <span class="admin-badge">🛠️ MODE ADMIN — KATALOG INTERNAL</span>
-      <nav class="admin-nav">
-        <a href="index.html">🏠 Beranda</a>
-        <a href="katalog-customer.html">🛍️ Katalog Customer</a>
-        <a href="builder.html">⚙️ Builder Klien</a>
-        <a href="customer.html">💍 Portal Customer</a>
-      </nav>
+    <div class="topbar">
+      <h1>🎨 Katalog 100 Desain Unik (Mode Builder &amp; Klien)</h1>
+      <div class="nav-links">
+        <a href="index.html" class="btn-nav">🏠 Beranda</a>
+        <a href="katalog-customer.html" class="btn-nav">🛍️ Katalog Publik</a>
+        <a href="builder.html" class="btn-nav" id="nav-builder">🛠️ Builder</a>
+        <a href="customer.html" class="btn-nav" id="nav-customer">💍 Portal Klien</a>
+      </div>
     </div>
 
-    <div class="header">
-      <h1>💍 Katalog Admin (<span style="color:#eab308;">5.000</span> Desain &amp; Struktur)</h1>
-      <p>Pilih desain untuk langsung diterapkan ke klien atau dibuka di halaman Builder.</p>
+    <div class="client-banner" id="client-banner">
+      <span id="client-banner-text"></span>
+      <a href="katalog.html" style="color:#fde047; font-size:0.78rem;">Reset Mode Klien</a>
     </div>
 
-    <div class="controls">
-      <input type="text" id="search-input" placeholder="Cari tema / nomor (misal: Gold, 0223)..." oninput="resetAndRender()" />
-      <select id="deco-filter" onchange="resetAndRender()">
-        <option value="ALL">Semua Gaya Dekorasi (Floral &amp; Bersih)</option>
+    <div class="controls-bar">
+      <input type="text" id="q-input" placeholder="Cari nomor, adat, rangka, atau efek..." oninput="renderGrid()" />
+      <select id="cat-select" onchange="renderGrid()">
+        <option value="">Semua Kategori</option>
+        <option value="Adat & Nusantara">Adat &amp; Nusantara</option>
+        <option value="Floral & Watercolor">Floral &amp; Watercolor</option>
+        <option value="Botanical & Rustic">Botanical &amp; Rustic</option>
+        <option value="Royal & Luxury">Royal &amp; Luxury</option>
+        <option value="Editorial & Minimal">Editorial &amp; Minimal</option>
+        <option value="Modern & Glass">Modern &amp; Glass</option>
       </select>
-      <select id="cover-filter" onchange="resetAndRender()">
-        <option value="ALL">Semua Bentuk Sampul Cover</option>
+      <select id="pakem-select" onchange="renderGrid()">
+        <option value="">Semua Pakem Lukisan</option>
+      </select>
+      <select id="cover-select" onchange="renderGrid()">
+        <option value="">Semua Bentuk Cover</option>
       </select>
     </div>
 
-    <div class="grid" id="catalog-grid"></div>
-
-    <div class="pagination">
-      <button class="page-btn" id="prev-btn" onclick="changePage(-1)">← Sebelumnya</button>
-      <span id="page-info" style="font-size:0.88rem; color:#cbd5e1;">Halaman 1</span>
-      <button class="page-btn" id="next-btn" onclick="changePage(1)">Berikutnya →</button>
-    </div>
+    <div class="grid" id="design-grid"></div>
   </div>
 
   <script>
-    /* ================= GENERATOR BUNGA CAT AIR REALISTIS (SAMA PERSIS DENGAN UNDANGAN.HTML) ================= */
-    const FLORAL_THEMES = {
-      "rose-blush": {
-        mode: "corner",
-        petals: ["#F7C6CF", "#E89AA8", "#FADDE2", "#D47A8B"],
-        center: "#B85668",
-        leaves: ["#7A9B83", "#5F8068", "#96B59E"],
-        goldAccent: true
-      },
-      "burgundy-peony": {
-        mode: "corner",
-        petals: ["#8C1D35", "#6B1226", "#C45D72", "#A82844"],
-        center: "#F0C869",
-        leaves: ["#35523D", "#4A6B53", "#263D2D"],
-        goldAccent: true
-      },
-      "eucalyptus-sage": {
-        mode: "top-bottom",
-        petals: ["#FFFFFF", "#F4F7F4", "#E6EDE7", "#DCE6DD"],
-        center: "#C9B97A",
-        leaves: ["#698B74", "#86A690", "#51705B"],
-        goldAccent: false
-      },
-      "keraton-melati": {
-        mode: "corner",
-        petals: ["#FFFDF7", "#F7F1E1", "#EDE2C8", "#FFFFFF"],
-        center: "#D4AF37",
-        leaves: ["#4B6338", "#65804E", "#8A7236"],
-        goldAccent: true
-      },
-      "tropical-orchid": {
-        mode: "top-bottom",
-        petals: ["#FDE8EE", "#F7C8D6", "#FFFFFF", "#EBB0C2"],
-        center: "#D9778F",
-        leaves: ["#2E6B4E", "#3F8765", "#1F4F38"],
-        goldAccent: false
-      }
-    };
+    const params = new URLSearchParams(window.location.search);
+    const slug = (params.get("u") || "").trim().toLowerCase();
 
-    const _wcCache = {};
+    let previewCouple = "Mamang & Yuni";
+    let previewPhoto = "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=75";
 
-    function createWatercolorFloralURI(themeKey) {
-      if (_wcCache[themeKey]) return _wcCache[themeKey];
-      const cfg = FLORAL_THEMES[themeKey] || FLORAL_THEMES["rose-blush"];
-      const isTopBot = cfg.mode === "top-bottom";
-      const W = isTopBot ? 560 : 440;
-      const H = isTopBot ? 240 : 440;
-
-      const canvas = document.createElement("canvas");
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext("2d");
-
-      function seededRand(seed) {
-        let s = seed % 2147483647;
-        return () => (s = (s * 16807) % 2147483647) / 2147483647;
-      }
-      const rand = seededRand(themeKey.length * 9973);
-
-      for (let i = 0; i < 6; i++) {
-        const wx = isTopBot ? W * (0.25 + i * 0.1) : 65 + rand() * 130;
-        const wy = isTopBot ? 45 + rand() * 55 : 65 + rand() * 130;
-        const rad = 55 + rand() * 45;
-        const grad = ctx.createRadialGradient(wx, wy, 4, wx, wy, rad);
-        grad.addColorStop(0, cfg.petals[i % cfg.petals.length] + "44");
-        grad.addColorStop(1, "rgba(255,255,255,0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(wx, wy, rad, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      function drawLeafBranch(startX, startY, angle, length, leafCount) {
-        ctx.save();
-        ctx.translate(startX, startY);
-        ctx.rotate(angle);
-
-        ctx.strokeStyle = cfg.leaves[1] + "AA";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.quadraticCurveTo(length * 0.5, -10, length, 4);
-        ctx.stroke();
-
-        for (let i = 1; i <= leafCount; i++) {
-          const t = i / (leafCount + 0.5);
-          const lx = length * t;
-          const ly = Math.sin(t * Math.PI) * -5;
-          const side = i % 2 === 0 ? 1 : -1;
-          const leafLen = (1 - t * 0.35) * 26 + 10;
-          const leafWid = leafLen * 0.58;
-
-          ctx.save();
-          ctx.translate(lx, ly);
-          ctx.rotate(side * (0.55 + rand() * 0.25));
-
-          const col = cfg.leaves[i % cfg.leaves.length];
-          const lGrad = ctx.createRadialGradient(leafLen * 0.4, 0, 2, leafLen * 0.5, 0, leafLen);
-          lGrad.addColorStop(0, col + "DD");
-          lGrad.addColorStop(0.75, col + "99");
-          lGrad.addColorStop(1, col + "44");
-
-          ctx.fillStyle = lGrad;
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.bezierCurveTo(leafLen * 0.35, -leafWid, leafLen * 0.85, -leafWid * 0.7, leafLen, 0);
-          ctx.bezierCurveTo(leafLen * 0.85, leafWid * 0.7, leafLen * 0.35, leafWid, 0, 0);
-          ctx.fill();
-
-          ctx.strokeStyle = "rgba(255,255,255,0.35)";
-          ctx.lineWidth = 0.8;
-          ctx.beginPath();
-          ctx.moveTo(2, 0);
-          ctx.lineTo(leafLen * 0.78, 0);
-          ctx.stroke();
-
-          ctx.restore();
-        }
-        ctx.restore();
-      }
-
-      function drawWatercolorBloom(cx, cy, radius) {
-        ctx.save();
-        ctx.translate(cx, cy);
-
-        for (let layer = 3; layer >= 0; layer--) {
-          const r = radius * (0.32 + layer * 0.23);
-          const petalCount = 5 + layer * 2;
-          const baseCol = cfg.petals[layer % cfg.petals.length];
-
-          for (let p = 0; p < petalCount; p++) {
-            const ang = (p / petalCount) * Math.PI * 2 + layer * 0.45 + rand() * 0.2;
-            ctx.save();
-            ctx.rotate(ang);
-
-            const pGrad = ctx.createRadialGradient(0, r * 0.3, 1, 0, r * 0.55, r);
-            pGrad.addColorStop(0, cfg.center + "88");
-            pGrad.addColorStop(0.45, baseCol + "CC");
-            pGrad.addColorStop(0.88, baseCol + "99");
-            pGrad.addColorStop(1, baseCol + "33");
-
-            ctx.fillStyle = pGrad;
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.bezierCurveTo(-r * 0.65, r * 0.25, -r * 0.75, r * 0.95, 0, r);
-            ctx.bezierCurveTo(r * 0.75, r * 0.95, r * 0.65, r * 0.25, 0, 0);
-            ctx.fill();
-
-            ctx.strokeStyle = baseCol + "66";
-            ctx.lineWidth = 1;
-            ctx.stroke();
-            ctx.restore();
-          }
-        }
-
-        ctx.fillStyle = cfg.center + "CC";
-        ctx.beginPath();
-        ctx.arc(0, 0, radius * 0.14, 0, Math.PI * 2);
-        ctx.fill();
-        for (let d = 0; d < 8; d++) {
-          const a = (d / 8) * Math.PI * 2;
-          ctx.fillStyle = "#FFF8DCAA";
-          ctx.beginPath();
-          ctx.arc(Math.cos(a) * radius * 0.18, Math.sin(a) * radius * 0.18, 1.8, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      function drawGoldAccents(points) {
-        if (!cfg.goldAccent) return;
-        points.forEach(([gx, gy]) => {
-          ctx.fillStyle = "rgba(212, 175, 55, 0.72)";
-          for (let s = 0; s < 7; s++) {
-            ctx.beginPath();
-            ctx.arc(gx + (rand() - 0.5) * 70, gy + (rand() - 0.5) * 70, 1 + rand() * 2.2, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        });
-      }
-
-      if (isTopBot) {
-        drawLeafBranch(W * 0.5, 22, 0.18, 210, 7);
-        drawLeafBranch(W * 0.5, 22, Math.PI - 0.18, 210, 7);
-        drawLeafBranch(W * 0.5, 28, 0.45, 145, 5);
-        drawLeafBranch(W * 0.5, 28, Math.PI - 0.45, 145, 5);
-        drawWatercolorBloom(W * 0.5, 44, 44);
-        drawWatercolorBloom(W * 0.5 - 52, 38, 32);
-        drawWatercolorBloom(W * 0.5 + 52, 38, 32);
-        drawWatercolorBloom(W * 0.5 - 98, 46, 22);
-        drawWatercolorBloom(W * 0.5 + 98, 46, 22);
-        drawGoldAccents([[W * 0.5, 44], [W * 0.36, 42], [W * 0.64, 42]]);
-      } else {
-        drawLeafBranch(24, 24, 0.12, 295, 8);
-        drawLeafBranch(24, 24, 1.42, 295, 8);
-        drawLeafBranch(36, 36, 0.52, 200, 6);
-        drawLeafBranch(36, 36, 1.05, 200, 6);
-        drawWatercolorBloom(62, 62, 54);
-        drawWatercolorBloom(126, 46, 40);
-        drawWatercolorBloom(46, 128, 40);
-        drawWatercolorBloom(112, 110, 34);
-        drawWatercolorBloom(185, 40, 26);
-        drawWatercolorBloom(40, 186, 26);
-        drawGoldAccents([[70, 70], [140, 55], [55, 140]]);
-      }
-
-      _wcCache[themeKey] = canvas.toDataURL("image/png");
-      return _wcCache[themeKey];
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    const DECO_TYPES = [
-      { id: "rose-blush", label: "Watercolor Rose Blush (Bunga)" },
-      { id: "gold-hairline", label: "Minimalist Gold Line (Bersih)" },
-      { id: "burgundy-peony", label: "Burgundy Peony & Gold (Bunga)" },
-      { id: "editorial-swiss", label: "Editorial Clean (Tanpa Bunga)" },
-      { id: "eucalyptus-sage", label: "Eucalyptus & White Rose (Bunga)" },
-      { id: "glass-luxe", label: "Frosted Glass Modern (Bersih)" },
-      { id: "keraton-melati", label: "Keraton Melati & Emas (Bunga)" },
-      { id: "royal-arch-line", label: "Royal Arch Hairline (Bersih)" },
-      { id: "tropical-orchid", label: "Tropical Orchid & Palm (Bunga)" },
-      { id: "minimal-single", label: "Ultra Minimalist (Bersih)" }
-    ];
+    function initSelects() {
+      const pSel = document.getElementById("pakem-select");
+      ThemeEngine.PAKEM_LIBRARY.forEach((p) => {
+        pSel.innerHTML += `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`;
+      });
 
-    const PALETTES = [
-      { name: "Burgundy Rose", cat: "Floral & Watercolor", bg: "#5A1829", surface: "#FFFDFD", primary: "#7A1C33", accent: "#D98A96", text: "#2D141B" },
-      { name: "Royal Midnight Gold", cat: "Royal & Luxury", bg: "#0E1726", surface: "#131F33", primary: "#D4AF37", accent: "#F3E5AB", text: "#F8FAFC" },
-      { name: "Javanese Sogan", cat: "Adat & Nusantara", bg: "#2A180D", surface: "#FBF6EE", primary: "#6B3A1E", accent: "#C59B5F", text: "#2C1810" },
-      { name: "Sage Botanical", cat: "Botanical & Rustic", bg: "#2E4034", surface: "#F7FAF7", primary: "#3E5646", accent: "#88A692", text: "#1E2A22" },
-      { name: "Monochrome Editorial", cat: "Editorial & Minimal", bg: "#111111", surface: "#FFFFFF", primary: "#1A1A1A", accent: "#9CA3AF", text: "#171717" },
-      { name: "Emerald Velvet", cat: "Royal & Luxury", bg: "#08291E", surface: "#0E382A", primary: "#D4AF37", accent: "#A3D9C5", text: "#F4FBF8" },
-      { name: "Dusty Blue Mist", cat: "Floral & Watercolor", bg: "#274156", surface: "#F5F9FC", primary: "#3B6282", accent: "#8DB4D2", text: "#1B2E3C" },
-      { name: "Terracotta Sunset", cat: "Botanical & Rustic", bg: "#6E2C1B", surface: "#FFF9F5", primary: "#A8442A", accent: "#E08E79", text: "#38160E" },
-      { name: "Champagne Ivory", cat: "Editorial & Minimal", bg: "#4A4238", surface: "#FCFBF7", primary: "#8C7853", accent: "#C9B99A", text: "#2C2720" },
-      { name: "Lavender Dream", cat: "Floral & Watercolor", bg: "#3E2C54", surface: "#FAF7FC", primary: "#634685", accent: "#B49FCC", text: "#261A33" },
-      { name: "Maroon Keraton", cat: "Adat & Nusantara", bg: "#380B12", surface: "#FFFBF5", primary: "#7D1524", accent: "#D4AF37", text: "#2B0B10" },
-      { name: "Olive Tuscan", cat: "Botanical & Rustic", bg: "#3B4227", surface: "#F9FAF2", primary: "#5D693D", accent: "#A4B07E", text: "#232817" },
-      { name: "Blush Peach", cat: "Floral & Watercolor", bg: "#6B3832", surface: "#FFF9F8", primary: "#B5655B", accent: "#E8B4AD", text: "#3B1E1B" },
-      { name: "Teal Ocean Glass", cat: "Modern & Glass", bg: "#123C42", surface: "#F4FAFB", primary: "#1E6670", accent: "#6DB8C2", text: "#0E2D32" },
-      { name: "Obsidian Rose Gold", cat: "Modern & Glass", bg: "#141214", surface: "#1E1A1D", primary: "#E09F95", accent: "#F2C6BE", text: "#FAF5F5" },
-      { name: "Minang Crimson", cat: "Adat & Nusantara", bg: "#450A0A", surface: "#FFFDF7", primary: "#991B1B", accent: "#EAB308", text: "#290808" },
-      { name: "Sapphire Silver", cat: "Royal & Luxury", bg: "#102142", surface: "#F6F8FC", primary: "#1E3F7D", accent: "#8FA8D6", text: "#0D1A33" },
-      { name: "Violet Aurora", cat: "Modern & Glass", bg: "#1E1035", surface: "#130A24", primary: "#C084FC", accent: "#F0ABFC", text: "#FAF5FF" },
-      { name: "Sundanese Emerald", cat: "Adat & Nusantara", bg: "#163828", surface: "#F7FBF8", primary: "#256346", accent: "#C9A24B", text: "#0F261B" },
-      { name: "Bronze Luxury", cat: "Royal & Luxury", bg: "#2B1E16", surface: "#FAF6F2", primary: "#7A5238", accent: "#C99E7D", text: "#1F150F" }
-    ];
+      const cSel = document.getElementById("cover-select");
+      ThemeEngine.COVER_ARCHETYPES.forEach((c) => {
+        cSel.innerHTML += `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`;
+      });
+    }
+    initSelects();
 
-    const COVER_STYLES = [
-      { id: "oval-monogram", label: "Oval Watercolor Monogram" },
-      { id: "royal-arch", label: "Gerbang Kubah Emas" },
-      { id: "double-ukir", label: "Bingkai Ukir Ganda 3D" },
-      { id: "editorial-split", label: "Majalah Editorial Split" },
-      { id: "leaf-asymmetric", label: "Bingkai Daun Asimetris" },
-      { id: "glass-floating", label: "Kartu Kaca Melayang" },
-      { id: "octagon-crest", label: "Bingkai Segi Delapan" },
-      { id: "polaroid-tilt", label: "Polaroid Romantis Miring" },
-      { id: "ring-halo", label: "Lingkaran Cincin Cahaya" },
-      { id: "envelope-seal", label: "Segel Amplop Klasik" }
-    ];
+    async function hydrateClientIfPresent() {
+      if (!slug) return;
+      document.getElementById("nav-builder").href = `builder.html?u=${encodeURIComponent(slug)}`;
+      document.getElementById("nav-customer").href = `customer.html?u=${encodeURIComponent(slug)}`;
 
-    const ARCH_LABELS = [
-      "Editorial Majalah",
-      "Poster Full-Bleed",
-      "Split Mempelai 2 Kolom",
-      "Monogram Minimalis",
-      "Kartu Berlapis Klasik",
-      "Glass Floating Modern"
-    ];
+      let data = null;
+      try {
+        const resp = await fetch(`clients/${encodeURIComponent(slug)}.json?t=${Date.now()}`, { cache: "no-store" });
+        if (resp.ok) data = await resp.json();
+      } catch (e) {}
 
-    const DEMO_PAIRS = [
-      { names: "Raka & Nadia", mono: "R & N", photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" },
-      { names: "Bagas & Sekar", mono: "B & S", photo: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80" },
-      { names: "Farhan & Aisyah", mono: "F & A", photo: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80" },
-      { names: "Kevin & Clarissa", mono: "K & C", photo: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80" },
-      { names: "Hafiz & Intan", mono: "H & I", photo: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80" }
-    ];
+      if (!data) {
+        const cached = localStorage.getItem(`nikah_client_${slug}`);
+        if (cached) {
+          try { data = JSON.parse(cached); } catch (e) {}
+        }
+      }
 
-    function renderMiniDecoHtml(decoId) {
-      const cfg = FLORAL_THEMES[decoId];
-      if (!cfg) return "";
-      const dataUri = createWatercolorFloralURI(decoId);
-      if (cfg.mode === "top-bottom") {
+      if (data) {
+        previewCouple = `${data.groom.nickname} & ${data.bride.nickname}`;
+        if (data.photos && data.photos.cover) previewPhoto = data.photos.cover;
+        const banner = document.getElementById("client-banner");
+        banner.style.display = "flex";
+        document.getElementById("client-banner-text").innerHTML =
+          `💍 Mode Pratinjau Klien: <strong>${escapeHtml(previewCouple)}</strong> (<code>${escapeHtml(slug)}</code>)`;
+      }
+    }
+
+    function renderGrid() {
+      const q = document.getElementById("q-input").value.trim().toLowerCase();
+      const cat = document.getElementById("cat-select").value;
+      const pakem = document.getElementById("pakem-select").value;
+      const cov = document.getElementById("cover-select").value;
+
+      const list = ThemeEngine.THEME_BLUEPRINTS_100.filter((bp) => {
+        if (cat && bp.pakem.cat !== cat) return false;
+        if (pakem && bp.pakem.id !== pakem) return false;
+        if (cov && bp.coverType !== cov) return false;
+        if (q) {
+          const hay = `${bp.index} ${bp.pakem.label} ${bp.coverType} ${bp.stageStructure} ${bp.coverExit} ${bp.choreography.id}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("design-grid");
+      grid.innerHTML = list.map((bp) => {
+        const id = `design-${String(bp.index).padStart(3, "0")}`;
+        const p = bp.pakem;
+        const ornMid = ThemeEngine.paintLivingOrnamentURI(p.id, "mid-blooms", bp.index);
+        const ornBack = ThemeEngine.paintLivingOrnamentURI(p.id, "back-leaves", bp.index);
+        const isDarkSurface = p.surface.toLowerCase().startsWith("#0") || p.surface.toLowerCase().startsWith("#1");
+        const txtCol = isDarkSurface ? "#F8FAFC" : p.text;
+
+        const prevHref = slug
+          ? `undangan.html?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(id)}&preview=1`
+          : `undangan.html?tpl=${encodeURIComponent(id)}&preview=1`;
+
+        const useHref = slug
+          ? `builder.html?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(id)}`
+          : `builder.html?tpl=${encodeURIComponent(id)}`;
+
         return `
-          <img class="mini-floral-top" src="${dataUri}" alt="" />
-          <img class="mini-floral-bot" src="${dataUri}" alt="" />
-        `;
-      }
-      return `
-        <img class="mini-floral-tl" src="${dataUri}" alt="" />
-        <img class="mini-floral-br" src="${dataUri}" alt="" />
-      `;
-    }
-
-    const TOTAL_THEMES = 5000;
-    const catParams = new URLSearchParams(window.location.search);
-    const activeClientSlug = (catParams.get("u") || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-
-    let customClientPair = null;
-
-    function hashNum(n, seed) {
-      let x = (n * 2654435761 + seed * 1013904223) >>> 0;
-      x ^= x >>> 16;
-      x = Math.imul(x, 2246822507) >>> 0;
-      x ^= x >>> 13;
-      return x >>> 0;
-    }
-
-    function getTheme(safeNum) {
-      const pal = PALETTES[hashNum(safeNum, 1) % PALETTES.length];
-      const cov = COVER_STYLES[hashNum(safeNum, 3) % COVER_STYLES.length];
-      const deco = DECO_TYPES[hashNum(safeNum, 5) % DECO_TYPES.length];
-      const archLabel = ARCH_LABELS[hashNum(safeNum, 8) % ARCH_LABELS.length];
-      const demoPair = DEMO_PAIRS[hashNum(safeNum, 14) % DEMO_PAIRS.length];
-      const numStr = String(safeNum).padStart(4, "0");
-      return {
-        id: `design-${numStr}`,
-        name: `${pal.name} #${numStr}`,
-        category: pal.cat,
-        cover: cov,
-        deco: deco,
-        archLabel: archLabel,
-        pair: customClientPair || demoPair,
-        colors: pal
-      };
-    }
-
-    const covSel = document.getElementById("cover-filter");
-    COVER_STYLES.forEach((c) => { covSel.innerHTML += `<option value="${c.id}">${c.label}</option>`; });
-
-    const decoSel = document.getElementById("deco-filter");
-    DECO_TYPES.forEach((d) => { decoSel.innerHTML += `<option value="${d.id}">${d.label}</option>`; });
-
-    function buildCoverPreviewHtml(t, demoSuffix) {
-      const c = t.colors;
-      const covId = t.cover.id;
-      const photo = t.pair.photo;
-      const pairNames = t.pair.names;
-      const pairMonogram = t.pair.mono;
-      const vars = `--pri:${c.primary}; --acc:${c.accent}; --surf:${c.surface}; --txt:${c.text};`;
-      const bgStyle = photo ? `background-image:url('${photo}');` : `background: linear-gradient(135deg, ${c.bg}, ${c.primary});`;
-      const demoHref = `undangan.html?tpl=${t.id}${demoSuffix}`;
-      const decoHtml = renderMiniDecoHtml(t.deco.id);
-
-      if (covId === "oval-monogram" || covId === "ring-halo") {
-        const isRing = covId === "ring-halo";
-        return `
-          <div class="cover-stage" style="${vars} background: radial-gradient(circle at top, ${c.primary} 0%, ${c.surface} 62%); color:${c.text};">
-            ${decoHtml}
-            <span class="stage-badge">${t.deco.label}</span>
-            <div class="mc-inner">
-              ${photo ? `<img src="${photo}" style="width:${isRing ? '132px' : '118px'}; height:${isRing ? '132px' : '152px'}; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 0 0 3px ${c.accent}, 0 10px 22px rgba(0,0,0,0.2); margin-bottom:8px;" />` : ""}
-              <div style="font-size:1.45rem; font-weight:700; color:${c.primary}; line-height:1;">${pairMonogram}</div>
-              <div style="font-size:0.85rem; font-weight:700; margin:3px 0;">${pairNames}</div>
-              <div style="font-size:0.65rem; opacity:0.75;">Kepada Yth: Nama Tamu</div>
-              <a href="${demoHref}" target="_blank" class="mc-btn">📖 Buka Undangan</a>
+          <div class="card">
+            <div class="preview-stage" style="background: linear-gradient(135deg, ${p.bg}, ${p.stage});">
+              <img class="orn-corner tl" src="${ornBack}" alt="" />
+              <img class="orn-corner br" src="${ornMid}" alt="" />
+              <div class="mock-card" style="background:${p.surface}; color:${txtCol}; border-color:${p.accent};">
+                <img class="mock-avatar" src="${escapeHtml(previewPhoto)}" alt="" style="border-color:${p.accent};" />
+                <div style="font-family:'${p.fonts.script}', cursive; font-size:1.18rem; color:${p.primary}; line-height:1.1;">${escapeHtml(previewCouple)}</div>
+                <span style="margin-top:6px; font-size:0.56rem; background:${p.primary}; color:#fff; padding:2px 8px; border-radius:999px;">${id}</span>
+              </div>
             </div>
-          </div>
-        `;
-      }
-
-      if (covId === "editorial-split" || covId === "polaroid-tilt") {
-        const isPol = covId === "polaroid-tilt";
-        return `
-          <div class="cover-stage dark-bg" style="${vars} ${bgStyle}">
-            ${decoHtml}
-            <span class="stage-badge">${t.deco.label}</span>
-            <div class="mc-inner ${isPol ? 'mc-polaroid' : 'mc-editorial'}">
-              ${photo ? `<img src="${photo}" style="width:100%; height:155px; object-fit:cover; display:block;" />` : ""}
-              <div style="padding:${isPol ? '10px 4px 2px' : '14px 16px 16px'};">
-                <div style="font-size:0.58rem; letter-spacing:2px; font-weight:700; color:${c.primary};">THE WEDDING OF</div>
-                <div class="mc-names" style="font-size:1.85rem; margin:2px 0;">${pairNames}</div>
-                <div style="font-size:0.66rem; opacity:0.75;">Kepada Yth: <strong>Nama Tamu</strong></div>
-                <a href="${demoHref}" target="_blank" class="mc-btn" style="border-radius:3px;">BUKA UNDANGAN →</a>
+            <div class="card-info">
+              <div>
+                <div class="card-title">#${String(bp.index).padStart(3, "0")} — ${escapeHtml(p.label)}</div>
+                <div class="card-meta">
+                  Rangka: ${escapeHtml(bp.coverType)} + ${escapeHtml(bp.stageStructure)}<br/>
+                  Transisi: ${escapeHtml(bp.coverExit)} • ${escapeHtml(bp.choreography.id)}
+                </div>
+              </div>
+              <div class="card-actions">
+                <a href="${prevHref}" target="_blank" rel="noopener" class="btn btn-prev">👁️ Preview</a>
+                <a href="${useHref}" class="btn btn-use">✓ Pakai Desain</a>
               </div>
             </div>
           </div>
         `;
-      }
-
-      const mapClass = {
-        "royal-arch": "mc-arch",
-        "double-ukir": "mc-ukir",
-        "leaf-asymmetric": "mc-leaf",
-        "glass-floating": "mc-glass",
-        "octagon-crest": "mc-octagon",
-        "envelope-seal": "mc-leaf"
-      };
-      const cls = mapClass[covId] || "mc-arch";
-
-      return `
-        <div class="cover-stage dark-bg" style="${vars} ${bgStyle}">
-          ${decoHtml}
-          <span class="stage-badge">${t.deco.label}</span>
-          <div class="mc-inner ${cls}">
-            <div style="font-size:0.6rem; letter-spacing:2.5px; text-transform:uppercase; opacity:0.88;">The Wedding Of</div>
-            <div class="mc-names">${pairNames}</div>
-            <div style="font-size:0.65rem; opacity:0.85;">Kepada Yth:</div>
-            <div style="font-size:0.8rem; font-weight:700; margin:2px 0 6px;">Bapak/Ibu/Saudara/i</div>
-            <a href="${demoHref}" target="_blank" class="mc-btn">✉️ Buka Undangan</a>
-          </div>
-        </div>
-      `;
+      }).join("");
     }
 
-    let currentPage = 1;
-    const PER_PAGE = 24;
-    let filteredList = [];
-
-    function buildFilteredList() {
-      const q = document.getElementById("search-input").value.trim().toLowerCase();
-      const dec = decoSel.value;
-      const cov = covSel.value;
-
-      filteredList = [];
-      for (let i = 1; i <= TOTAL_THEMES; i++) {
-        const t = getTheme(i);
-        if (dec !== "ALL" && t.deco.id !== dec) continue;
-        if (cov !== "ALL" && t.cover.id !== cov) continue;
-        if (q && !t.name.toLowerCase().includes(q) && !t.deco.label.toLowerCase().includes(q) && !t.id.includes(q)) continue;
-        filteredList.push(t);
-      }
-    }
-
-    function renderPage() {
-      const totalPages = Math.max(1, Math.ceil(filteredList.length / PER_PAGE));
-      if (currentPage > totalPages) currentPage = totalPages;
-      const slice = filteredList.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
-      const slugPart = activeClientSlug ? `&u=${encodeURIComponent(activeClientSlug)}` : "";
-
-      document.getElementById("catalog-grid").innerHTML = slice.map((t) => `
-        <div class="tpl-card">
-          ${buildCoverPreviewHtml(t, slugPart)}
-          <div class="tpl-body">
-            <div>
-              <div class="tpl-title">${t.name}</div>
-              <div class="tpl-meta">${t.cover.label} • ${t.archLabel}</div>
-            </div>
-            <div class="actions">
-              <a class="btn btn-prev" href="undangan.html?tpl=${t.id}${slugPart}" target="_blank">👁️ Demo Penuh</a>
-              <a class="btn btn-use" href="builder.html?tpl=${t.id}${slugPart}">✏️ Pakai Desain</a>
-            </div>
-          </div>
-        </div>
-      `).join("");
-
-      document.getElementById("page-info").textContent =
-        `Halaman ${currentPage} dari ${totalPages} (${filteredList.length.toLocaleString("id-ID")} desain undangan)`;
-      document.getElementById("prev-btn").disabled = currentPage <= 1;
-      document.getElementById("next-btn").disabled = currentPage >= totalPages;
-    }
-
-    function resetAndRender() { currentPage = 1; buildFilteredList(); renderPage(); }
-    function changePage(d) { currentPage += d; renderPage(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-
-    async function initCatalog() {
-      const ts = Date.now();
-      if (activeClientSlug) {
-        try {
-          let dataRes = null;
-          try {
-            const rawResp = await fetch(`https://raw.githubusercontent.com/webcode-collab/nikah/main/clients/${activeClientSlug}.json?t=${ts}`, { cache: "no-store" });
-            if (rawResp.ok) dataRes = await rawResp.json();
-          } catch (e) {}
-          if (!dataRes) {
-            const resp = await fetch(`clients/${activeClientSlug}.json?v=${ts}`, { cache: "no-store" });
-            if (resp.ok) dataRes = await resp.json();
-          }
-          if (dataRes && dataRes.groom && dataRes.bride) {
-            customClientPair = {
-              names: `${dataRes.groom.nickname} & ${dataRes.bride.nickname}`,
-              mono: `${dataRes.groom.nickname[0]} & ${dataRes.bride.nickname[0]}`,
-              photo: (dataRes.photos && dataRes.photos.cover) || DEMO_PAIRS[0].photo
-            };
-          }
-        } catch (e) {}
-      }
-      resetAndRender();
-    }
-
-    initCatalog();
+    (async function () {
+      await hydrateClientIfPresent();
+      renderGrid();
+    })();
   </script>
 </body>
 </html>
