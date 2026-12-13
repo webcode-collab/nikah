@@ -3,335 +3,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog 100 Desain Internal — Builder &amp; Klien</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:wght@600;700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Italiana&family=Libre+Baskerville:wght@700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" />
-  <script src="js/theme-engine.js"></script>
+  <title>Workspace Katalog Admin | kawhen.my.id</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 20px 16px 64px;
-    }
-
-    .container { max-width: 1280px; margin: 0 auto; }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .topbar h1 { font-size: 1.35rem; color: #fde047; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn-nav {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      padding: 8px 14px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .btn-nav:hover { border-color: #eab308; color: #eab308; }
-
-    .client-banner {
-      background: #1e293b;
-      border: 1px solid #eab308;
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      font-size: 0.84rem;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .controls-bar {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 18px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-    }
-
-    .controls-bar input,
-    .controls-bar select {
-      width: 100%;
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: #f8fafc;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.84rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .preview-stage {
-      position: relative;
-      height: 210px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      overflow: hidden;
-    }
-
-    .orn-corner {
-      position: absolute;
-      width: 96px;
-      height: 96px;
-      pointer-events: none;
-    }
-    .orn-corner.tl { top: -6px; left: -6px; }
-    .orn-corner.br { bottom: -6px; right: -6px; transform: scale(-1, -1); }
-
-    .mock-card {
-      position: relative;
-      z-index: 2;
-      width: 145px;
-      height: 178px;
-      border-radius: 18px;
-      padding: 12px 10px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .mock-avatar {
-      width: 52px;
-      height: 62px;
-      border-radius: 30px;
-      object-fit: cover;
-      border: 2px solid currentColor;
-      margin-bottom: 6px;
-    }
-
-    .card-info {
-      padding: 14px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-title { font-size: 0.94rem; font-weight: 700; margin-bottom: 4px; }
-    .card-meta { font-size: 0.74rem; color: #94a3b8; margin-bottom: 12px; line-height: 1.45; }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn {
-      padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-prev { background: #334155; color: #f8fafc; }
-    .btn-use { background: #eab308; color: #0f172a; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f1f5f9; }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="topbar">
-      <h1>🎨 Katalog 100 Desain Unik (Mode Builder &amp; Klien)</h1>
-      <div class="nav-links">
-        <a href="index.html" class="btn-nav">🏠 Beranda</a>
-        <a href="katalog-customer.html" class="btn-nav">🛍️ Katalog Publik</a>
-        <a href="builder.html" class="btn-nav" id="nav-builder">🛠️ Builder</a>
-        <a href="customer.html" class="btn-nav" id="nav-customer">💍 Portal Klien</a>
+<body class="text-slate-800 pb-20">
+
+  <header class="bg-[#13294b] text-white py-4 px-6 shadow sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="font-bold text-base">Workspace Admin — kawhen.my.id</h1>
+        <p class="text-[11px] text-slate-300">Pilih Tema &rarr; Input Data Klien &rarr; Kelola Daftar Pesanan</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="builder.html" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-900 text-xs font-bold hover:bg-amber-300">
+          <i class="fa-solid fa-plus mr-1"></i> Builder Kosong
+        </a>
+        <a href="katalog-customer.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-semibold hover:bg-white/25">
+          Katalog Publik
+        </a>
       </div>
     </div>
+  </header>
 
-    <div class="client-banner" id="client-banner">
-      <span id="client-banner-text"></span>
-      <a href="katalog.html" style="color:#fde047; font-size:0.78rem;">Reset Mode Klien</a>
-    </div>
+  <main class="max-w-7xl mx-auto px-4 mt-6 space-y-8">
 
-    <div class="controls-bar">
-      <input type="text" id="q-input" placeholder="Cari nomor, adat, rangka, atau efek..." oninput="renderGrid()" />
-      <select id="cat-select" onchange="renderGrid()">
-        <option value="">Semua Kategori</option>
-        <option value="Adat & Nusantara">Adat &amp; Nusantara</option>
-        <option value="Floral & Watercolor">Floral &amp; Watercolor</option>
-        <option value="Botanical & Rustic">Botanical &amp; Rustic</option>
-        <option value="Royal & Luxury">Royal &amp; Luxury</option>
-        <option value="Editorial & Minimal">Editorial &amp; Minimal</option>
-        <option value="Modern & Glass">Modern &amp; Glass</option>
-      </select>
-      <select id="pakem-select" onchange="renderGrid()">
-        <option value="">Semua Pakem Lukisan</option>
-      </select>
-      <select id="cover-select" onchange="renderGrid()">
-        <option value="">Semua Bentuk Cover</option>
-      </select>
-    </div>
+    <!-- PANEL DAFTAR KLIEN AKTIF (Otomatis baca folder clients/ di GitHub) -->
+    <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-bold text-sm text-[#13294b]"><i class="fa-solid fa-folder-open mr-1.5"></i> Daftar Undangan Klien Tersimpan (Folder clients/)</h2>
+        <button onclick="loadClientFiles()" class="text-xs text-blue-600 hover:underline font-semibold"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+      <div id="clients-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <p class="text-slate-400">Memuat daftar klien dari GitHub...</p>
+      </div>
+    </section>
 
-    <div class="grid" id="design-grid"></div>
-  </div>
+    <!-- PANEL KATALOG TEMA PRODUKSI -->
+    <section>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <h2 class="font-bold text-base text-[#13294b]">Pilih Tema untuk Dikerjakan</h2>
+        <input type="text" id="admin-search" placeholder="Filter ID tema (misal: tema-01)..." class="w-full sm:w-72 px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none" />
+      </div>
+
+      <div id="admin-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4"></div>
+    </section>
+
+  </main>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const slug = (params.get("u") || "").trim().toLowerCase();
+    const REPO = "webcode-collab/nikah";
+    let themes = [];
 
-    let previewCouple = "Mamang & Yuni";
-    let previewPhoto = "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=75";
+    document.addEventListener("DOMContentLoaded", async () => {
+      loadClientFiles();
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function initSelects() {
-      const pSel = document.getElementById("pakem-select");
-      ThemeEngine.PAKEM_LIBRARY.forEach((p) => {
-        pSel.innerHTML += `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`;
-      });
-
-      const cSel = document.getElementById("cover-select");
-      ThemeEngine.COVER_ARCHETYPES.forEach((c) => {
-        cSel.innerHTML += `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`;
-      });
-    }
-    initSelects();
-
-    async function hydrateClientIfPresent() {
-      if (!slug) return;
-      document.getElementById("nav-builder").href = `builder.html?u=${encodeURIComponent(slug)}`;
-      document.getElementById("nav-customer").href = `customer.html?u=${encodeURIComponent(slug)}`;
-
-      let data = null;
       try {
-        const resp = await fetch(`clients/${encodeURIComponent(slug)}.json?t=${Date.now()}`, { cache: "no-store" });
-        if (resp.ok) data = await resp.json();
-      } catch (e) {}
-
-      if (!data) {
-        const cached = localStorage.getItem(`nikah_client_${slug}`);
-        if (cached) {
-          try { data = JSON.parse(cached); } catch (e) {}
-        }
+        const res = await fetch(`data/catalog.json?v=${Date.now()}`);
+        if (res.ok) themes = await res.json();
+        else throw new Error();
+      } catch {
+        themes = Array.from({ length: 48 }, (_, i) => {
+          const num = String(i + 1).padStart(2, "0");
+          return {
+            tema_id: `tema-${num}`,
+            nama_tema: `Tema Vintage ${num}`,
+            preview_img: "assets/dummy/foto-6.jpeg"
+          };
+        });
       }
+      renderAdminGrid(themes);
+    });
 
-      if (data) {
-        previewCouple = `${data.groom.nickname} & ${data.bride.nickname}`;
-        if (data.photos && data.photos.cover) previewPhoto = data.photos.cover;
-        const banner = document.getElementById("client-banner");
-        banner.style.display = "flex";
-        document.getElementById("client-banner-text").innerHTML =
-          `💍 Mode Pratinjau Klien: <strong>${escapeHtml(previewCouple)}</strong> (<code>${escapeHtml(slug)}</code>)`;
-      }
-    }
+    document.getElementById("admin-search").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      renderAdminGrid(themes.filter(t => t.tema_id.toLowerCase().includes(q) || (t.nama_tema || "").toLowerCase().includes(q)));
+    });
 
-    function renderGrid() {
-      const q = document.getElementById("q-input").value.trim().toLowerCase();
-      const cat = document.getElementById("cat-select").value;
-      const pakem = document.getElementById("pakem-select").value;
-      const cov = document.getElementById("cover-select").value;
-
-      const list = ThemeEngine.THEME_BLUEPRINTS_100.filter((bp) => {
-        if (cat && bp.pakem.cat !== cat) return false;
-        if (pakem && bp.pakem.id !== pakem) return false;
-        if (cov && bp.coverType !== cov) return false;
-        if (q) {
-          const hay = `${bp.index} ${bp.pakem.label} ${bp.coverType} ${bp.stageStructure} ${bp.coverExit} ${bp.choreography.id}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      const grid = document.getElementById("design-grid");
-      grid.innerHTML = list.map((bp) => {
-        const id = `design-${String(bp.index).padStart(3, "0")}`;
-        const p = bp.pakem;
-        const ornMid = ThemeEngine.paintLivingOrnamentURI(p.id, "mid-blooms", bp.index);
-        const ornBack = ThemeEngine.paintLivingOrnamentURI(p.id, "back-leaves", bp.index);
-        const isDarkSurface = p.surface.toLowerCase().startsWith("#0") || p.surface.toLowerCase().startsWith("#1");
-        const txtCol = isDarkSurface ? "#F8FAFC" : p.text;
-
-        const prevHref = slug
-          ? `undangan.html?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(id)}&preview=1`
-          : `undangan.html?tpl=${encodeURIComponent(id)}&preview=1`;
-
-        const useHref = slug
-          ? `builder.html?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(id)}`
-          : `builder.html?tpl=${encodeURIComponent(id)}`;
-
-        return `
-          <div class="card">
-            <div class="preview-stage" style="background: linear-gradient(135deg, ${p.bg}, ${p.stage});">
-              <img class="orn-corner tl" src="${ornBack}" alt="" />
-              <img class="orn-corner br" src="${ornMid}" alt="" />
-              <div class="mock-card" style="background:${p.surface}; color:${txtCol}; border-color:${p.accent};">
-                <img class="mock-avatar" src="${escapeHtml(previewPhoto)}" alt="" style="border-color:${p.accent};" />
-                <div style="font-family:'${p.fonts.script}', cursive; font-size:1.18rem; color:${p.primary}; line-height:1.1;">${escapeHtml(previewCouple)}</div>
-                <span style="margin-top:6px; font-size:0.56rem; background:${p.primary}; color:#fff; padding:2px 8px; border-radius:999px;">${id}</span>
-              </div>
-            </div>
-            <div class="card-info">
-              <div>
-                <div class="card-title">#${String(bp.index).padStart(3, "0")} — ${escapeHtml(p.label)}</div>
-                <div class="card-meta">
-                  Rangka: ${escapeHtml(bp.coverType)} + ${escapeHtml(bp.stageStructure)}<br/>
-                  Transisi: ${escapeHtml(bp.coverExit)} • ${escapeHtml(bp.choreography.id)}
-                </div>
-              </div>
-              <div class="card-actions">
-                <a href="${prevHref}" target="_blank" rel="noopener" class="btn btn-prev">👁️ Preview</a>
-                <a href="${useHref}" class="btn btn-use">✓ Pakai Desain</a>
-              </div>
+    function renderAdminGrid(list) {
+      const grid = document.getElementById("admin-grid");
+      grid.innerHTML = list.slice(0, 60).map(item => `
+        <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200 flex flex-col">
+          <div class="relative aspect-[3/4] bg-slate-100">
+            <img src="${item.preview_img || 'assets/dummy/foto-6.jpeg'}" class="w-full h-full object-cover" loading="lazy" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#13294b] text-white text-[10px] font-bold">${item.tema_id}</span>
+          </div>
+          <div class="p-2.5 space-y-1.5">
+            <p class="font-bold text-xs truncate">${item.nama_tema}</p>
+            <div class="grid grid-cols-2 gap-1.5">
+              <a href="undangan.html?tema=${encodeURIComponent(item.tema_id)}" target="_blank" class="py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-center text-[11px] font-semibold">
+                Cek
+              </a>
+              <a href="builder.html?tema=${encodeURIComponent(item.tema_id)}" class="py-1.5 rounded-lg bg-[#13294b] hover:bg-[#1e3a66] text-white text-center text-[11px] font-bold">
+                Buat
+              </a>
             </div>
           </div>
-        `;
-      }).join("");
+        </div>
+      `).join("");
     }
 
-    (async function () {
-      await hydrateClientIfPresent();
-      renderGrid();
-    })();
+    async function loadClientFiles() {
+      const box = document.getElementById("clients-list");
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/contents/clients`);
+        if (!res.ok) throw new Error();
+        const files = await res.json();
+        const jsonFiles = files.filter(f => f.name.endsWith(".json"));
+
+        if (jsonFiles.length === 0) {
+          box.innerHTML = `<p class="text-slate-400">Belum ada data klien tersimpan.</p>`;
+          return;
+        }
+
+        box.innerHTML = jsonFiles.map(f => {
+          const slug = f.name.replace(".json", "");
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+              <span class="font-bold text-[#13294b] truncate"><i class="fa-solid fa-heart text-rose-500 mr-1"></i> ${slug}</span>
+              <div class="flex gap-1.5 shrink-0">
+                <a href="undangan.html?u=${encodeURIComponent(slug)}" target="_blank" class="px-2.5 py-1 rounded bg-white border font-semibold hover:bg-slate-100">Undangan</a>
+                <a href="customer.html?u=${encodeURIComponent(slug)}" target="_blank" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Portal Tamu</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch {
+        box.innerHTML = `<p class="text-slate-400">Gagal memuat daftar otomatis (cek koneksi atau rate-limit GitHub API).</p>`;
+      }
+    }
   </script>
 </body>
 </html>
