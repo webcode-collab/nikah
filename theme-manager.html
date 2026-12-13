@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theme Manager + Live Preview | kawhen.my.id</title>
+  <title>Theme Manager (Free Drag & Drop) | kawhen.my.id</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,45 +14,52 @@
 
   <style>
     @keyframes animSwayLeft {
-      0%, 100% { transform: rotate(0deg) translateY(0px) scale(var(--item-zoom, 1)); }
-      50% { transform: rotate(2.5deg) translateY(3px) scale(calc(var(--item-zoom, 1) * 1.02)); }
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) rotate(3deg) scale(calc(var(--item-zoom, 1) * 1.02)); }
     }
     @keyframes animSwayRight {
-      0%, 100% { transform: rotate(0deg) translateY(0px) scale(var(--item-zoom, 1)); }
-      50% { transform: rotate(-2.5deg) translateY(3px) scale(calc(var(--item-zoom, 1) * 1.02)); }
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) rotate(-3deg) scale(calc(var(--item-zoom, 1) * 1.02)); }
     }
     @keyframes animFloat {
-      0%, 100% { transform: translateY(0px) scale(var(--item-zoom, 1)); }
-      50% { transform: translateY(-6px) scale(calc(var(--item-zoom, 1) * 1.02)); }
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) translateY(-6px) scale(calc(var(--item-zoom, 1) * 1.02)); }
     }
     @keyframes animPulseScale {
-      0%, 100% { transform: scale(var(--item-zoom, 1)); }
-      50% { transform: scale(calc(var(--item-zoom, 1) * 1.07)); }
+      0%, 100% { transform: translate(-50%, -50%) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) scale(calc(var(--item-zoom, 1) * 1.08)); }
     }
     @keyframes animSpinSlow {
-      from { transform: rotate(0deg) scale(var(--item-zoom, 1)); }
-      to { transform: rotate(360deg) scale(var(--item-zoom, 1)); }
+      from { transform: translate(-50%, -50%) rotate(0deg) scale(var(--item-zoom, 1)); }
+      to { transform: translate(-50%, -50%) rotate(360deg) scale(var(--item-zoom, 1)); }
     }
     @keyframes animEnterFadeUp {
-      0% { opacity: 0; transform: translateY(14px) scale(0.92); }
-      100% { opacity: 1; transform: translateY(0) scale(var(--item-zoom, 1)); }
+      0% { opacity: 0; transform: translate(-50%, -35%) scale(0.9); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(var(--item-zoom, 1)); }
     }
     @keyframes animEnterZoomIn {
-      0% { opacity: 0; transform: scale(0.65); }
-      100% { opacity: 1; transform: scale(var(--item-zoom, 1)); }
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(var(--item-zoom, 1)); }
     }
     @keyframes animEnterSlideLeft {
-      0% { opacity: 0; transform: translateX(-18px) scale(0.95); }
-      100% { opacity: 1; transform: translateX(0) scale(var(--item-zoom, 1)); }
+      0% { opacity: 0; transform: translate(-75%, -50%) scale(0.95); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(var(--item-zoom, 1)); }
     }
     @keyframes animEnterSlideRight {
-      0% { opacity: 0; transform: translateX(18px) scale(0.95); }
-      100% { opacity: 1; transform: translateX(0) scale(var(--item-zoom, 1)); }
+      0% { opacity: 0; transform: translate(-25%, -50%) scale(0.95); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(var(--item-zoom, 1)); }
     }
 
-    .loop-none { animation: none !important; transform: scale(var(--item-zoom, 1)); }
-    .loop-sway-left { transform-origin: top left; animation: animSwayLeft 4.5s ease-in-out infinite; }
-    .loop-sway-right { transform-origin: top right; animation: animSwayRight 4.5s ease-in-out infinite; }
+    .placed-node {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(var(--item-zoom, 1));
+      cursor: move;
+      user-select: none;
+    }
+
+    .loop-none { animation: none !important; }
+    .loop-sway-left { animation: animSwayLeft 4.5s ease-in-out infinite; }
+    .loop-sway-right { animation: animSwayRight 4.5s ease-in-out infinite; }
     .loop-float { animation: animFloat 3.8s ease-in-out infinite; }
     .loop-pulse { animation: animPulseScale 3.5s ease-in-out infinite; }
     .loop-spin { animation: animSpinSlow 14s linear infinite; }
@@ -66,7 +73,7 @@
     .blend-flower {
       mix-blend-mode: multiply;
       pointer-events: none;
-      user-select: none;
+      display: block;
     }
 
     .drop-active {
@@ -80,23 +87,24 @@
       max-width: 390px;
       height: 680px;
       margin: 0 auto;
-      border-radius: 28px;
+      border-radius: 30px;
       border: 8px solid #1e293b;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
       overflow-y: auto;
+      overflow-x: hidden;
       background-color: #faf7f2;
     }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
-  <!-- TOP HEADER -->
+  <!-- HEADER -->
   <header class="bg-[#142a4f] text-white px-5 py-3 shadow flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
     <div class="flex items-center gap-3">
-      <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-lg"></i>
+      <i class="fa-solid fa-hand-pointer text-amber-300 text-lg"></i>
       <div>
-        <h1 class="font-bold text-sm leading-tight">Theme Manager + Live Preview</h1>
-        <p class="text-[11px] text-slate-300">14 Canvas • Multi-Aset Drag &amp; Drop • 2 Background • Font • Animasi In/Zoom • Lagu • Preview</p>
+        <h1 class="font-bold text-sm leading-tight">Theme Manager — Free Drag &amp; Drop</h1>
+        <p class="text-[11px] text-slate-300">Tarik &amp; geser bebas ke posisi mana pun di canvas • 14 Canvas • 2 BG • Font • Gerak • Lagu</p>
       </div>
     </div>
 
@@ -110,7 +118,7 @@
 
   <div class="max-w-[1680px] mx-auto p-4 grid grid-cols-1 xl:grid-cols-12 gap-4">
 
-    <!-- KOLOM 1 (3 KOL): GITHUB, TEMA, UPLOAD ASSET, ASET, FONT & LAGU -->
+    <!-- KOLOM 1 (3 KOL): GITHUB, TEMA, UPLOAD, ASET, FONT & LAGU -->
     <aside class="xl:col-span-3 space-y-4">
 
       <!-- 1. GitHub -->
@@ -149,7 +157,7 @@
 
       <!-- 2. Tema & Opsi Live Streaming -->
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
-        <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">2. Tema &amp; Opsi Bagian</h2>
+        <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">2. Tema &amp; Opsi</h2>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
@@ -172,7 +180,7 @@
         <div class="pt-2 border-t flex items-center justify-between">
           <div>
             <p class="text-xs font-bold text-[#142a4f]">Opsi Live Streaming</p>
-            <p class="text-[10px] text-slate-500">Tampilkan/sembunyikan Live Streaming</p>
+            <p class="text-[10px] text-slate-500">Aktifkan atau sembunyikan</p>
           </div>
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
             <input id="toggle-livestream" type="checkbox" checked class="w-4 h-4 accent-[#142a4f]" />
@@ -181,10 +189,10 @@
         </div>
       </section>
 
-      <!-- 3. Upload Asset / Background ke GitHub -->
+      <!-- 3. Upload Asset ke GitHub -->
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">3. Upload Asset / BG</h2>
+          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">3. Upload Asset</h2>
           <span class="text-[10px] font-semibold text-slate-500"><code>assets/<span id="upload-theme-label">tema-01</span>/</code></span>
         </div>
 
@@ -197,10 +205,10 @@
         <div id="upload-status-log" class="text-[10px] text-slate-600 space-y-1 max-h-16 overflow-y-auto"></div>
       </section>
 
-      <!-- 4. Koleksi Aset Tema -->
+      <!-- 4. Koleksi Aset (Drag ke Canvas Bebas) -->
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">4. Aset Tema (Drag ke Slot)</h2>
+          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">4. Aset (Tarik Bebas)</h2>
           <span id="asset-count-label" class="text-[11px] font-bold text-slate-500">0 file</span>
         </div>
         <div id="asset-list-grid" class="grid grid-cols-3 gap-2 max-h-48 overflow-y-auto p-1"></div>
@@ -267,8 +275,8 @@
       </section>
     </aside>
 
-    <!-- KOLOM 2 (3 KOL): NAVIGASI 14 CANVAS + MULTI-ASET SLOT + 2 BACKGROUND -->
-    <section class="xl:col-span-3 space-y-4">
+    <!-- KOLOM 2 (4 KOL): NAVIGASI 14 CANVAS + FREE DRAG CANVAS + 2 BACKGROUND -->
+    <section class="xl:col-span-4 space-y-4">
 
       <!-- Navigasi 14 Canvas -->
       <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
@@ -277,7 +285,7 @@
           <span id="canvas-step-counter" class="text-[11px] font-bold text-[#142a4f]">1 / 14</span>
         </div>
 
-        <div id="canvas-tabs" class="flex flex-wrap gap-1 max-h-24 overflow-y-auto"></div>
+        <div id="canvas-tabs" class="flex flex-wrap gap-1 max-h-20 overflow-y-auto"></div>
 
         <div class="flex items-center justify-between pt-1">
           <button type="button" id="btn-prev-canvas" class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold hover:bg-slate-50">
@@ -290,42 +298,43 @@
         </div>
       </div>
 
-      <!-- Slot Drag & Drop Multi-Aset Canvas Aktif -->
-      <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
+      <!-- Area Free Drag & Drop Langsung di Atas Canvas -->
+      <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h3 id="canvas-box-heading" class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">Slot: Cover Depan</h3>
-          <span class="text-[10px] text-slate-500">Multi-aset per slot</span>
+          <h3 id="free-canvas-heading" class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">Canvas Bebas: Cover Depan</h3>
+          <span class="text-[10px] text-slate-500">Drop di titik mana pun • Geser bebas</span>
         </div>
-        <div id="active-canvas-slots" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+
+        <div id="free-canvas-board" class="relative w-full h-[430px] rounded-2xl border-2 border-slate-300 overflow-hidden select-none shadow-inner bg-[#faf7f2]"></div>
       </div>
 
-      <!-- 2 Canvas Background -->
-      <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
+      <!-- 2 Background Tema -->
+      <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <h3 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">7. 2 Background Tema</h3>
         <div class="grid grid-cols-2 gap-2.5">
           <div id="bg-drop-light" data-bg-key="bg_light" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#faf7f2]">
             <p class="text-[10px] font-bold uppercase text-[#142a4f] mb-1">BG Terang</p>
-            <img id="bg-preview-light" src="" alt="" class="w-full h-16 object-cover rounded mb-1 hidden" />
+            <img id="bg-preview-light" src="" alt="" class="w-full h-14 object-cover rounded mb-1 hidden" />
             <p id="bg-label-light" class="text-[10px] text-slate-600 truncate">Drop / klik aset</p>
           </div>
 
           <div id="bg-drop-dark" data-bg-key="bg_dark" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#142a4f] text-white">
             <p class="text-[10px] font-bold uppercase text-amber-200 mb-1">BG Gelap</p>
-            <img id="bg-preview-dark" src="" alt="" class="w-full h-16 object-cover rounded mb-1 hidden" />
+            <img id="bg-preview-dark" src="" alt="" class="w-full h-14 object-cover rounded mb-1 hidden" />
             <p id="bg-label-dark" class="text-[10px] text-slate-200 truncate">Drop / klik aset</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- KOLOM 3 (2 KOL): INSPECTOR ANIMASI IN / ZOOM / LOOP & LOG -->
+    <!-- KOLOM 3 (2 KOL): INSPECTOR ITEM BEBAS + LOG -->
     <aside class="xl:col-span-2 space-y-4">
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">8. Gerak &amp; Zoom</h2>
-          <span id="slot-items-badge" class="text-[10px] font-bold text-slate-500">0 item</span>
+          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">8. Item di Canvas</h2>
+          <span id="items-count-badge" class="text-[10px] font-bold text-slate-500">0 item</span>
         </div>
-        <div id="slot-items-inspector" class="space-y-2 max-h-[520px] overflow-y-auto pr-0.5"></div>
+        <div id="free-items-inspector" class="space-y-2 max-h-[540px] overflow-y-auto pr-0.5"></div>
       </section>
 
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
@@ -335,18 +344,18 @@
       </section>
     </aside>
 
-    <!-- KOLOM 4 (4 KOL): LIVE PREVIEW UNDANGAN REAL-TIME -->
-    <section class="xl:col-span-4 bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 flex flex-col">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <!-- KOLOM 4 (3 KOL): LIVE PREVIEW UNDANGAN -->
+    <section class="xl:col-span-3 bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 flex flex-col">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
         <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">
-          <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i> Live Preview Undangan
+          <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i> Live Preview
         </h2>
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="btn-replay-anim" class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold hover:bg-slate-50">
-            <i class="fa-solid fa-rotate-left"></i> Replay In
+        <div class="flex items-center gap-1">
+          <button type="button" id="btn-replay-anim" class="px-2 py-1 rounded-lg border text-[10px] font-semibold hover:bg-slate-50">
+            <i class="fa-solid fa-rotate-left"></i> Replay
           </button>
-          <button type="button" id="btn-preview-autoscroll" class="px-2.5 py-1 rounded-lg bg-[#142a4f] text-white text-[11px] font-semibold hover:bg-[#1e3a66]">
-            <i class="fa-solid fa-angles-down"></i> Auto Scroll
+          <button type="button" id="btn-preview-autoscroll" class="px-2 py-1 rounded-lg bg-[#142a4f] text-white text-[10px] font-semibold hover:bg-[#1e3a66]">
+            <i class="fa-solid fa-angles-down"></i> Scroll
           </button>
         </div>
       </div>
@@ -359,123 +368,20 @@
 
   <script>
     const CANVASES = [
-      {
-        id: "cover",
-        title: "Cover Depan",
-        slots: [
-          { key: "cover_tl", label: "Sudut Kiri Atas", pos: "top-0 left-0 w-28" },
-          { key: "cover_tr", label: "Sudut Kanan Atas", pos: "top-0 right-0 w-28" },
-          { key: "cover_oval_back", label: "Belakang Foto Oval", pos: "top-6 -left-8 w-24 z-0" },
-          { key: "cover_oval_front", label: "Depan Foto Oval", pos: "bottom-2 -right-7 w-24 z-20" }
-        ]
-      },
-      {
-        id: "hero",
-        title: "Hero & Countdown",
-        slots: [
-          { key: "hero_tl", label: "Sudut Kiri Atas", pos: "top-0 left-0 w-28" },
-          { key: "hero_tr", label: "Sudut Kanan Atas", pos: "top-0 right-0 w-28" },
-          { key: "hero_oval_back", label: "Belakang Foto Oval", pos: "top-6 -left-8 w-24 z-0" },
-          { key: "hero_oval_front", label: "Depan Foto Oval", pos: "bottom-2 -right-7 w-24 z-20" }
-        ]
-      },
-      {
-        id: "opening",
-        title: "Pembuka & Bismillah",
-        slots: [
-          { key: "opening_top", label: "Ornamen Atas", pos: "top-2 right-0 w-24" },
-          { key: "opening_bottom", label: "Ornamen Bawah", pos: "bottom-2 left-0 w-24" }
-        ]
-      },
-      {
-        id: "couple",
-        title: "Mempelai Pria & Wanita",
-        slots: [
-          { key: "couple_tr", label: "Mempelai Kanan", pos: "top-4 right-0 w-24" },
-          { key: "couple_bl", label: "Mempelai Kiri Bawah", pos: "bottom-4 left-0 w-24" }
-        ]
-      },
-      {
-        id: "verse",
-        title: "Ayat / Kutipan",
-        slots: [
-          { key: "verse_tl", label: "Aksen Kiri Atas", pos: "top-2 left-2 w-20" },
-          { key: "verse_br", label: "Aksen Kanan Bawah", pos: "bottom-2 right-2 w-20" }
-        ]
-      },
-      {
-        id: "akad",
-        title: "Akad Nikah",
-        slots: [
-          { key: "akad_tl", label: "Sudut Kiri Akad", pos: "top-2 left-2 w-20" },
-          { key: "akad_br", label: "Sudut Kanan Akad", pos: "bottom-2 right-2 w-20" }
-        ]
-      },
-      {
-        id: "resepsi",
-        title: "Resepsi",
-        slots: [
-          { key: "resepsi_bl", label: "Sudut Kiri Resepsi", pos: "bottom-2 left-2 w-20" },
-          { key: "resepsi_br", label: "Sudut Kanan Resepsi", pos: "bottom-2 right-2 w-20" }
-        ]
-      },
-      {
-        id: "livestream",
-        title: "Live Streaming",
-        optional: true,
-        slots: [
-          { key: "live_tl", label: "Aksen Kiri Live", pos: "top-2 left-2 w-20" },
-          { key: "live_br", label: "Aksen Kanan Live", pos: "bottom-2 right-2 w-20" }
-        ]
-      },
-      {
-        id: "gift",
-        title: "Amplop Digital",
-        slots: [
-          { key: "gift_tl", label: "Aksen Kiri Amplop", pos: "top-2 left-2 w-20" },
-          { key: "gift_br", label: "Aksen Kanan Amplop", pos: "bottom-2 right-2 w-20" }
-        ]
-      },
-      {
-        id: "gallery",
-        title: "Galeri Foto",
-        slots: [
-          { key: "gallery_tl", label: "Sudut Kiri Galeri", pos: "top-0 left-0 w-24" },
-          { key: "gallery_tr", label: "Sudut Kanan Galeri", pos: "top-0 right-0 w-24" }
-        ]
-      },
-      {
-        id: "story",
-        title: "Love Story",
-        slots: [
-          { key: "story_r", label: "Story Kanan", pos: "top-6 right-0 w-20" },
-          { key: "story_l", label: "Story Kiri", pos: "bottom-6 left-0 w-20" }
-        ]
-      },
-      {
-        id: "rsvp",
-        title: "Ucapan & RSVP",
-        slots: [
-          { key: "rsvp_tl", label: "Aksen Kiri RSVP", pos: "top-2 left-2 w-20" },
-          { key: "rsvp_br", label: "Aksen Kanan RSVP", pos: "bottom-2 right-2 w-20" }
-        ]
-      },
-      {
-        id: "closing",
-        title: "Penutup",
-        slots: [
-          { key: "closing_oval_back", label: "Belakang Foto Penutup", pos: "top-6 -left-8 w-24 z-0" },
-          { key: "closing_oval_front", label: "Depan Foto Penutup", pos: "bottom-2 -right-7 w-24 z-20" }
-        ]
-      },
-      {
-        id: "footer",
-        title: "Footer",
-        slots: [
-          { key: "footer_l", label: "Footer Kiri", pos: "bottom-2 left-2 w-20" },
-          { key: "footer_r", label: "Footer Kanan", pos: "bottom-2 right-2 w-20" }
-        ]
-      }
+      { id: "cover", title: "Cover Depan", section: "cover" },
+      { id: "hero", title: "Hero & Countdown", section: "cover" },
+      { id: "opening", title: "Pembuka & Bismillah", section: "couple" },
+      { id: "couple", title: "Mempelai Pria & Wanita", section: "couple" },
+      { id: "verse", title: "Ayat / Kutipan", section: "events" },
+      { id: "akad", title: "Akad Nikah", section: "events" },
+      { id: "resepsi", title: "Resepsi", section: "events" },
+      { id: "livestream", title: "Live Streaming", section: "livestream", optional: true },
+      { id: "gift", title: "Amplop Digital", section: "story" },
+      { id: "gallery", title: "Galeri Foto", section: "story" },
+      { id: "story", title: "Love Story", section: "story" },
+      { id: "rsvp", title: "Ucapan & RSVP", section: "story" },
+      { id: "closing", title: "Penutup", section: "closing" },
+      { id: "footer", title: "Footer", section: "closing" }
     ];
 
     const ENTER_ANIMS = [
@@ -509,6 +415,7 @@
       assetsByTheme: {},
       previewScrollActive: false,
       previewScrollTimer: null,
+      draggingItemIdx: null,
       config: {
         tema_id: "tema-01",
         nama_tema: "Tema 01",
@@ -520,7 +427,8 @@
         },
         backgrounds: { bg_light: "", bg_dark: "" },
         music_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-        slots: {}
+        // canvas_items: { [canvasId]: [{ src, x, y, widthPx, zIndex, enterAnim, loopAnim, zoom }] }
+        canvas_items: {}
       }
     };
 
@@ -663,7 +571,7 @@
         },
         backgrounds: { bg_light: "", bg_dark: "" },
         music_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-        slots: {}
+        canvas_items: {}
       };
 
       try {
@@ -675,7 +583,7 @@
           state.config.fonts = { ...state.config.fonts, ...(loaded.fonts || {}) };
           state.config.backgrounds = { ...state.config.backgrounds, ...(loaded.backgrounds || {}) };
           state.config.music_url = loaded.music_url || state.config.music_url;
-          state.config.slots = loaded.slots || {};
+          state.config.canvas_items = loaded.canvas_items || {};
         }
       } catch (e) {}
 
@@ -705,8 +613,8 @@
     function renderAll() {
       renderCanvasTabs();
       renderAssetGrid();
-      renderActiveCanvasSlots();
-      renderSlotItemsInspector();
+      renderFreeCanvasBoard();
+      renderFreeItemsInspector();
       renderLivePreview();
     }
 
@@ -761,270 +669,304 @@
 
       document.querySelectorAll(".asset-drag-item").forEach(item => {
         item.addEventListener("dragstart", (e) => {
+          state.draggingItemIdx = null;
           e.dataTransfer.setData("text/plain", item.dataset.assetSrc);
         });
       });
     }
 
-    function renderActiveCanvasSlots() {
+    function getCurrentCanvasItems() {
+      const cid = CANVASES[state.currentCanvasIndex].id;
+      state.config.canvas_items[cid] = state.config.canvas_items[cid] || [];
+      return state.config.canvas_items[cid];
+    }
+
+    // Board bebas: drop aset baru di titik (x%, y%) mana pun & geser item yang sudah ada
+    function renderFreeCanvasBoard() {
       const canvas = CANVASES[state.currentCanvasIndex];
-      $("canvas-box-heading").textContent = `Slot: ${canvas.title}`;
-      const container = $("active-canvas-slots");
+      $("free-canvas-heading").textContent = `Canvas Bebas: ${canvas.title}`;
+      const board = $("free-canvas-board");
 
       if (canvas.optional && !state.config.options.live_streaming) {
-        container.innerHTML = `
-          <div class="border-2 border-dashed border-rose-200 bg-rose-50/50 rounded-xl p-5 text-center">
-            <p class="text-xs font-bold text-rose-700">Live Streaming OFF</p>
-            <p class="text-[10px] text-slate-500 mt-1">Aktifkan opsi Live Streaming di panel kiri untuk mengedit slot ini.</p>
-          </div>
+        board.style.backgroundImage = "";
+        board.className = "relative w-full h-[430px] rounded-2xl border-2 border-dashed border-rose-200 bg-rose-50/50 flex flex-col items-center justify-center text-center p-4";
+        board.innerHTML = `
+          <i class="fa-solid fa-eye-slash text-2xl text-rose-400 mb-2"></i>
+          <p class="text-xs font-bold text-rose-700">Bagian Live Streaming Sedang OFF</p>
+          <p class="text-[11px] text-slate-500 mt-1">Aktifkan toggle Live Streaming di panel kiri untuk mengedit canvas ini.</p>
         `;
         return;
       }
 
-      container.innerHTML = canvas.slots.map(slot => {
-        const items = state.config.slots[slot.key] || [];
-        const thumbs = items.map((it, idx) => `
-          <div style="--item-zoom:${it.zoom || 1}" class="inline-flex items-center gap-1 bg-slate-100 border rounded-lg px-1.5 py-1">
-            <img src="${it.src}" alt="" class="w-8 h-8 object-contain blend-flower ${it.loopAnim || "loop-none"} ${it.enterAnim || "enter-none"}" />
-            <span class="text-[9px] font-bold text-slate-600">#${idx + 1}</span>
-          </div>
-        `).join("");
+      const bgLight = state.config.backgrounds.bg_light;
+      board.className = "relative w-full h-[430px] rounded-2xl border-2 border-slate-300 overflow-hidden select-none shadow-inner bg-[#faf7f2]";
+      board.style.backgroundImage = bgLight ? `url('${bgLight}')` : "";
+      board.style.backgroundSize = "100% auto";
+      board.style.backgroundRepeat = "repeat-y";
 
+      const items = getCurrentCanvasItems();
+
+      const nodesHtml = items.map((it, idx) => {
+        const x = typeof it.x === "number" ? it.x : 50;
+        const y = typeof it.y === "number" ? it.y : 50;
+        const w = it.widthPx || 92;
+        const z = typeof it.zIndex === "number" ? it.zIndex : 10 + idx;
         return `
-          <div data-slot-key="${slot.key}" class="canvas-slot-zone border-2 border-dashed border-slate-300 rounded-xl p-2.5 bg-slate-50/80 transition">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-bold text-[#142a4f]">${slot.label}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#142a4f] text-white">${items.length} aset</span>
+          <div data-node-idx="${idx}"
+               style="left:${x}%; top:${y}%; width:${w}px; z-index:${z}; --item-zoom:${it.zoom || 1};"
+               class="placed-node ${it.enterAnim || "enter-none"} ${it.loopAnim || "loop-none"} group">
+            <img src="${it.src}" alt="" style="width:${w}px;" class="blend-flower h-auto object-contain" />
+            <span class="hidden group-hover:flex absolute -top-4 left-1/2 -translate-x-1/2 bg-[#142a4f] text-white text-[9px] px-1.5 py-0.5 rounded whitespace-nowrap">
+              #${idx + 1} (${Math.round(x)}%, ${Math.round(y)}%)
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      board.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-between py-6 px-4 pointer-events-none">
+          <p style="font-family:${state.config.fonts.body}" class="text-[10px] tracking-[0.2em] uppercase font-bold text-[#142a4f]/70">
+            ${canvas.title}
+          </p>
+          <div class="w-36 h-48 rounded-full border-4 border-white/80 bg-white/40 flex items-center justify-center">
+            <span style="font-family:${state.config.fonts.script}" class="text-2xl text-[#142a4f]/60">Habib &amp; Adiba</span>
+          </div>
+          <p class="text-[10px] text-slate-500 bg-white/80 px-2.5 py-0.5 rounded-full">
+            Tarik aset dari kiri lalu lepas di posisi bebas
+          </p>
+        </div>
+        ${nodesHtml}
+      `;
+
+      // Drag aset baru dari panel aset ke posisi (x%, y%) di board
+      board.ondragover = (e) => {
+        e.preventDefault();
+        board.classList.add("drop-active");
+      };
+      board.ondragleave = () => board.classList.remove("drop-active");
+      board.ondrop = (e) => {
+        e.preventDefault();
+        board.classList.remove("drop-active");
+        const src = e.dataTransfer.getData("text/plain");
+        if (!src) return;
+
+        const rect = board.getBoundingClientRect();
+        const xPct = Math.min(95, Math.max(5, ((e.clientX - rect.left) / rect.width) * 100));
+        const yPct = Math.min(95, Math.max(5, ((e.clientY - rect.top) / rect.height) * 100));
+
+        items.push({
+          src,
+          x: Number(xPct.toFixed(1)),
+          y: Number(yPct.toFixed(1)),
+          widthPx: 96,
+          zIndex: 10 + items.length,
+          enterAnim: "enter-fade-up",
+          loopAnim: "loop-float",
+          zoom: "1"
+        });
+
+        addLog(`Drop <b>${src.split("/").pop()}</b> di (${Math.round(xPct)}%, ${Math.round(yPct)}%).`);
+        renderAll();
+      };
+
+      // Pointer drag untuk menggeser item secara langsung di dalam board
+      board.querySelectorAll(".placed-node").forEach(node => {
+        const idx = Number(node.dataset.nodeIdx);
+        node.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          node.setPointerCapture(e.pointerId);
+          const rect = board.getBoundingClientRect();
+
+          const onMove = (moveEv) => {
+            const nx = Math.min(96, Math.max(4, ((moveEv.clientX - rect.left) / rect.width) * 100));
+            const ny = Math.min(96, Math.max(4, ((moveEv.clientY - rect.top) / rect.height) * 100));
+            items[idx].x = Number(nx.toFixed(1));
+            items[idx].y = Number(ny.toFixed(1));
+            node.style.left = `${items[idx].x}%`;
+            node.style.top = `${items[idx].y}%`;
+          };
+
+          const onUp = () => {
+            node.removeEventListener("pointermove", onMove);
+            node.removeEventListener("pointerup", onUp);
+            renderFreeItemsInspector();
+            renderLivePreview();
+          };
+
+          node.addEventListener("pointermove", onMove);
+          node.addEventListener("pointerup", onUp);
+        });
+      });
+    }
+
+    function renderFreeItemsInspector() {
+      const canvas = CANVASES[state.currentCanvasIndex];
+      const items = getCurrentCanvasItems();
+      const insp = $("free-items-inspector");
+      $("items-count-badge").textContent = `${items.length} item`;
+
+      if (items.length === 0) {
+        insp.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-6">Belum ada aset di <strong>${canvas.title}</strong>. Tarik aset ke board.</p>`;
+        return;
+      }
+
+      insp.innerHTML = items.map((it, idx) => {
+        const fname = it.src.split("/").pop();
+        return `
+          <div class="p-2 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-bold text-[#142a4f] truncate">#${idx + 1} ${fname}</span>
+              <button type="button" data-del-idx="${idx}" class="btn-del-node px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px]">
+                <i class="fa-solid fa-trash"></i>
+              </button>
             </div>
-            <div class="flex flex-wrap gap-1.5 min-h-[42px] items-center">
-              ${thumbs || `<span class="text-[10px] text-slate-400">Tarik 1 atau beberapa aset ke sini</span>`}
+
+            <div class="grid grid-cols-2 gap-1 text-[9px] text-slate-600">
+              <label>X: <input type="number" min="0" max="100" value="${it.x ?? 50}" data-num-prop="x" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" />%</label>
+              <label>Y: <input type="number" min="0" max="100" value="${it.y ?? 50}" data-num-prop="y" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" />%</label>
+              <label>Ukuran: <input type="number" min="30" max="240" value="${it.widthPx ?? 96}" data-num-prop="widthPx" data-idx="${idx}" class="node-num w-12 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
+              <label>Layer Z: <input type="number" min="0" max="99" value="${it.zIndex ?? 10}" data-num-prop="zIndex" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
+            </div>
+
+            <div>
+              <label class="block text-[9px] text-slate-500">Animasi In</label>
+              <select data-prop="enterAnim" data-idx="${idx}" class="node-sel w-full px-1.5 py-1 text-[10px] border rounded bg-white">
+                ${ENTER_ANIMS.map(a => `<option value="${a.value}" ${it.enterAnim === a.value ? "selected" : ""}>${a.label}</option>`).join("")}
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1">
+              <div>
+                <label class="block text-[9px] text-slate-500">Zoom In</label>
+                <select data-prop="zoom" data-idx="${idx}" class="node-sel w-full px-1 py-1 text-[10px] border rounded bg-white">
+                  ${ZOOM_LEVELS.map(z => `<option value="${z.value}" ${(it.zoom || "1") === z.value ? "selected" : ""}>${z.label}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[9px] text-slate-500">Loop</label>
+                <select data-prop="loopAnim" data-idx="${idx}" class="node-sel w-full px-1 py-1 text-[10px] border rounded bg-white">
+                  ${LOOP_ANIMS.map(l => `<option value="${l.value}" ${it.loopAnim === l.value ? "selected" : ""}>${l.label}</option>`).join("")}
+                </select>
+              </div>
             </div>
           </div>
         `;
       }).join("");
 
-      document.querySelectorAll(".canvas-slot-zone").forEach(zone => {
-        const slotKey = zone.dataset.slotKey;
-        zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("drop-active"); });
-        zone.addEventListener("dragleave", () => zone.classList.remove("drop-active"));
-        zone.addEventListener("drop", (e) => {
-          e.preventDefault();
-          zone.classList.remove("drop-active");
-          const src = e.dataTransfer.getData("text/plain");
-          if (!src) return;
-          state.config.slots[slotKey] = state.config.slots[slotKey] || [];
-          state.config.slots[slotKey].push({
-            src,
-            enterAnim: "enter-fade-up",
-            loopAnim: "loop-float",
-            zoom: "1"
-          });
-          addLog(`+ ${src.split("/").pop()} ke <code>${slotKey}</code>`);
-          renderActiveCanvasSlots();
-          renderSlotItemsInspector();
+      document.querySelectorAll(".node-num").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const idx = Number(inp.dataset.idx);
+          const prop = inp.dataset.numProp;
+          items[idx][prop] = Number(inp.value);
+          renderFreeCanvasBoard();
           renderLivePreview();
         });
       });
-    }
 
-    function renderSlotItemsInspector() {
-      const canvas = CANVASES[state.currentCanvasIndex];
-      const insp = $("slot-items-inspector");
-
-      const allItems = [];
-      canvas.slots.forEach(slot => {
-        (state.config.slots[slot.key] || []).forEach((item, idx) => {
-          allItems.push({ slotKey: slot.key, slotLabel: slot.label, idx, item });
-        });
-      });
-
-      $("slot-items-badge").textContent = `${allItems.length} item`;
-
-      if (allItems.length === 0) {
-        insp.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-6">Belum ada aset di slot canvas ini.</p>`;
-        return;
-      }
-
-      insp.innerHTML = allItems.map(({ slotKey, slotLabel, idx, item }) => `
-        <div class="p-2 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-[10px] font-bold text-[#142a4f] truncate">${slotLabel} #${idx + 1}</span>
-            <button type="button" data-del-slot="${slotKey}" data-del-idx="${idx}" class="btn-del-item px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px]">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </div>
-
-          <div>
-            <label class="block text-[9px] text-slate-500">Animasi In</label>
-            <select data-prop="enterAnim" data-slot="${slotKey}" data-idx="${idx}" class="item-prop-select w-full px-1.5 py-1 text-[10px] border rounded bg-white">
-              ${ENTER_ANIMS.map(a => `<option value="${a.value}" ${item.enterAnim === a.value ? "selected" : ""}>${a.label}</option>`).join("")}
-            </select>
-          </div>
-
-          <div class="grid grid-cols-2 gap-1">
-            <div>
-              <label class="block text-[9px] text-slate-500">Zoom In</label>
-              <select data-prop="zoom" data-slot="${slotKey}" data-idx="${idx}" class="item-prop-select w-full px-1 py-1 text-[10px] border rounded bg-white">
-                ${ZOOM_LEVELS.map(z => `<option value="${z.value}" ${(item.zoom || "1") === z.value ? "selected" : ""}>${z.label}</option>`).join("")}
-              </select>
-            </div>
-            <div>
-              <label class="block text-[9px] text-slate-500">Loop</label>
-              <select data-prop="loopAnim" data-slot="${slotKey}" data-idx="${idx}" class="item-prop-select w-full px-1 py-1 text-[10px] border rounded bg-white">
-                ${LOOP_ANIMS.map(l => `<option value="${l.value}" ${item.loopAnim === l.value ? "selected" : ""}>${l.label}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-        </div>
-      `).join("");
-
-      document.querySelectorAll(".item-prop-select").forEach(sel => {
+      document.querySelectorAll(".node-sel").forEach(sel => {
         sel.addEventListener("change", () => {
-          const { slot, idx, prop } = sel.dataset;
-          state.config.slots[slot][Number(idx)][prop] = sel.value;
-          renderActiveCanvasSlots();
+          const idx = Number(sel.dataset.idx);
+          const prop = sel.dataset.prop;
+          items[idx][prop] = sel.value;
+          renderFreeCanvasBoard();
           renderLivePreview();
         });
       });
 
-      document.querySelectorAll(".btn-del-item").forEach(btn => {
+      document.querySelectorAll(".btn-del-node").forEach(btn => {
         btn.addEventListener("click", () => {
-          const { delSlot, delIdx } = btn.dataset;
-          state.config.slots[delSlot].splice(Number(delIdx), 1);
-          renderActiveCanvasSlots();
-          renderSlotItemsInspector();
-          renderLivePreview();
+          items.splice(Number(btn.dataset.delIdx), 1);
+          renderAll();
         });
       });
     }
 
-    function renderSlotOverlayInPreview(slotKey, defaultPosClass = "") {
-      const items = state.config.slots[slotKey] || [];
-      if (items.length === 0) return "";
-      return items.map((it, idx) => `
-        <img src="${it.src}" alt="" style="--item-zoom:${it.zoom || 1}; z-index:${10 + idx};"
-             class="absolute ${defaultPosClass} blend-flower ${it.enterAnim || "enter-none"} ${it.loopAnim || "loop-none"}" />
-      `).join("");
+    function renderCanvasNodesInPreview(canvasId) {
+      const items = state.config.canvas_items[canvasId] || [];
+      return items.map((it, idx) => {
+        const x = typeof it.x === "number" ? it.x : 50;
+        const y = typeof it.y === "number" ? it.y : 50;
+        const w = it.widthPx || 96;
+        const z = typeof it.zIndex === "number" ? it.zIndex : 10 + idx;
+        return `
+          <div style="left:${x}%; top:${y}%; width:${w}px; z-index:${z}; --item-zoom:${it.zoom || 1};"
+               class="placed-node pointer-events-none ${it.enterAnim || "enter-none"} ${it.loopAnim || "loop-none"}">
+            <img src="${it.src}" alt="" style="width:${w}px;" class="blend-flower h-auto object-contain" />
+          </div>
+        `;
+      }).join("");
     }
 
     function renderLivePreview() {
       const cfg = state.config;
       const bgLightStyle = cfg.backgrounds.bg_light
-        ? `background-image:url('${cfg.backgrounds.bg_light}'); background-size:cover; background-position:center;`
+        ? `background-image:url('${cfg.backgrounds.bg_light}'); background-size:100% auto; background-repeat:repeat-y; background-position:top center;`
         : "background-color:#faf7f2;";
       const bgDarkStyle = cfg.backgrounds.bg_dark
-        ? `background-image:linear-gradient(rgba(20,42,79,0.86), rgba(20,42,79,0.9)), url('${cfg.backgrounds.bg_dark}'); background-size:cover; background-position:center;`
+        ? `background-image:linear-gradient(rgba(20,42,79,0.88), rgba(20,42,79,0.92)), url('${cfg.backgrounds.bg_dark}'); background-size:cover; background-position:center;`
         : "background-color:#142a4f;";
 
-      const liveSectionHtml = cfg.options.live_streaming ? `
-        <section id="pv-sec-livestream" style="${bgDarkStyle}" class="relative px-5 py-8 text-center text-white border-t border-white/10">
-          ${renderSlotOverlayInPreview("live_tl", "top-2 left-2 w-16")}
-          ${renderSlotOverlayInPreview("live_br", "bottom-2 right-2 w-16")}
-          <h3 style="font-family:${cfg.fonts.script}" class="text-3xl mb-1 relative z-20">Live Streaming</h3>
-          <p style="font-family:${cfg.fonts.body}" class="text-[11px] text-slate-200 relative z-20">Siaran langsung akad &amp; resepsi pernikahan</p>
+      const liveHtml = cfg.options.live_streaming ? `
+        <section id="pv-livestream" style="${bgDarkStyle}" class="relative px-4 py-8 text-center text-white overflow-hidden">
+          ${renderCanvasNodesInPreview("livestream")}
+          <h3 style="font-family:${cfg.fonts.script}" class="text-2xl mb-1 relative z-20">Live Streaming</h3>
+          <p style="font-family:${cfg.fonts.body}" class="text-[10px] text-slate-200 relative z-20">Siaran langsung pernikahan</p>
         </section>
       ` : "";
 
       $("live-preview-content").innerHTML = `
-        <!-- Cover & Hero -->
-        <section id="pv-sec-cover" style="${bgLightStyle}" class="relative px-5 pt-10 pb-8 text-center">
-          ${renderSlotOverlayInPreview("cover_tl", "top-0 left-0 w-28")}
-          ${renderSlotOverlayInPreview("cover_tr", "top-0 right-0 w-28")}
-          ${renderSlotOverlayInPreview("hero_tl", "top-0 left-0 w-28")}
-          ${renderSlotOverlayInPreview("hero_tr", "top-0 right-0 w-28")}
-
-          <p style="font-family:${cfg.fonts.body}" class="text-[10px] tracking-[0.2em] uppercase font-bold text-[#142a4f] mb-4 relative z-20">THE WEDDING OF</p>
-
-          <div class="relative inline-block mx-auto my-2">
-            ${renderSlotOverlayInPreview("cover_oval_back", "top-4 -left-8 w-24 z-0")}
-            ${renderSlotOverlayInPreview("hero_oval_back", "top-4 -left-8 w-24 z-0")}
-            <div class="w-40 h-56 rounded-full border-4 border-white bg-slate-200 shadow-lg flex items-center justify-center relative z-10 overflow-hidden">
-              <span class="text-[11px] text-slate-500 font-semibold">Foto Oval</span>
+        <div class="rounded-[22px] overflow-hidden">
+          <section id="pv-cover" style="${bgLightStyle}" class="relative px-4 pt-12 pb-8 text-center overflow-hidden">
+            ${renderCanvasNodesInPreview("cover")}
+            ${renderCanvasNodesInPreview("hero")}
+            <p style="font-family:${cfg.fonts.body}" class="text-[9px] tracking-[0.2em] uppercase font-bold text-[#142a4f] mb-4 relative z-20">THE WEDDING OF</p>
+            <div class="w-36 h-48 mx-auto rounded-full border-4 border-white bg-[#dfe5ee] shadow flex items-center justify-center relative z-10">
+              <span class="text-[10px] text-slate-600 font-semibold">Foto Oval</span>
             </div>
-            ${renderSlotOverlayInPreview("cover_oval_front", "-bottom-3 -right-7 w-24 z-20")}
-            ${renderSlotOverlayInPreview("hero_oval_front", "-bottom-3 -right-7 w-24 z-20")}
-          </div>
+            <h1 style="font-family:${cfg.fonts.script}" class="text-3xl text-[#142a4f] mt-3 relative z-20">Habib &amp; Adiba</h1>
+            <p style="font-family:${cfg.fonts.serif}" class="italic text-xs text-slate-600 relative z-20">Senin, 28 Desember 2026</p>
+          </section>
 
-          <h1 style="font-family:${cfg.fonts.script}" class="text-4xl text-[#142a4f] mt-4 relative z-20">Habib &amp; Adiba</h1>
-          <p style="font-family:${cfg.fonts.serif}" class="italic text-sm text-slate-600 mt-1 relative z-20">Senin, 28 Desember 2026</p>
-        </section>
+          <section id="pv-couple" style="${bgLightStyle}" class="relative px-4 py-8 text-center border-t border-slate-200/70 overflow-hidden">
+            ${renderCanvasNodesInPreview("opening")}
+            ${renderCanvasNodesInPreview("couple")}
+            <p style="font-family:${cfg.fonts.serif}" class="italic text-sm font-semibold text-[#142a4f] relative z-20">Assalamu'alaikum Wr. Wb.</p>
+            <h2 style="font-family:${cfg.fonts.script}" class="text-2xl text-[#142a4f] mt-2 relative z-20">Habib Yulianto</h2>
+            <p style="font-family:${cfg.fonts.body}" class="text-[10px] text-slate-600 relative z-20">&amp;</p>
+            <h2 style="font-family:${cfg.fonts.script}" class="text-2xl text-[#142a4f] relative z-20">Adiba Putri Syakila</h2>
+          </section>
 
-        <!-- Pembuka & Mempelai -->
-        <section id="pv-sec-couple" style="${bgLightStyle}" class="relative px-5 py-8 text-center border-t border-slate-200/70">
-          ${renderSlotOverlayInPreview("opening_top", "top-2 right-0 w-20")}
-          ${renderSlotOverlayInPreview("opening_bottom", "bottom-2 left-0 w-20")}
-          ${renderSlotOverlayInPreview("couple_tr", "top-4 right-0 w-24")}
-          ${renderSlotOverlayInPreview("couple_bl", "bottom-4 left-0 w-24")}
+          <section id="pv-events" style="${bgDarkStyle}" class="relative px-4 py-8 text-center text-white overflow-hidden">
+            ${renderCanvasNodesInPreview("verse")}
+            ${renderCanvasNodesInPreview("akad")}
+            ${renderCanvasNodesInPreview("resepsi")}
+            <h3 style="font-family:${cfg.fonts.script}" class="text-2xl mb-1 relative z-20">Akad &amp; Resepsi</h3>
+            <p style="font-family:${cfg.fonts.body}" class="text-[10px] text-slate-200 relative z-20">Senin, 28 Desember 2026</p>
+          </section>
 
-          <p style="font-family:${cfg.fonts.serif}" class="italic text-base font-semibold text-[#142a4f] relative z-20">Assalamu'alaikum Wr. Wb.</p>
-          <h2 style="font-family:${cfg.fonts.script}" class="text-3xl text-[#142a4f] mt-3 relative z-20">Habib Yulianto</h2>
-          <p style="font-family:${cfg.fonts.body}" class="text-[11px] text-slate-600 relative z-20">&amp;</p>
-          <h2 style="font-family:${cfg.fonts.script}" class="text-3xl text-[#142a4f] relative z-20">Adiba Putri Syakila</h2>
-        </section>
+          ${liveHtml}
 
-        <!-- Ayat / Acara -->
-        <section id="pv-sec-events" style="${bgDarkStyle}" class="relative px-5 py-8 text-center text-white">
-          ${renderSlotOverlayInPreview("verse_tl", "top-2 left-2 w-16")}
-          ${renderSlotOverlayInPreview("verse_br", "bottom-2 right-2 w-16")}
-          ${renderSlotOverlayInPreview("akad_tl", "top-2 left-2 w-16")}
-          ${renderSlotOverlayInPreview("resepsi_br", "bottom-2 right-2 w-16")}
+          <section id="pv-story" style="${bgLightStyle}" class="relative px-4 py-8 text-center overflow-hidden">
+            ${renderCanvasNodesInPreview("gift")}
+            ${renderCanvasNodesInPreview("gallery")}
+            ${renderCanvasNodesInPreview("story")}
+            ${renderCanvasNodesInPreview("rsvp")}
+            <h3 style="font-family:${cfg.fonts.script}" class="text-2xl text-[#142a4f] mb-1 relative z-20">Galeri &amp; Love Story</h3>
+            <p style="font-family:${cfg.fonts.body}" class="text-[10px] text-slate-600 relative z-20">Cerita cinta &amp; ucapan tamu</p>
+          </section>
 
-          <h3 style="font-family:${cfg.fonts.script}" class="text-3xl mb-2 relative z-20">Akad &amp; Resepsi</h3>
-          <p style="font-family:${cfg.fonts.body}" class="text-[11px] text-slate-200 max-w-[260px] mx-auto relative z-20">
-            Senin, 28 Desember 2026 • Kediaman Mempelai Wanita
-          </p>
-        </section>
-
-        ${liveSectionHtml}
-
-        <!-- Amplop, Galeri, Story & RSVP -->
-        <section id="pv-sec-story" style="${bgLightStyle}" class="relative px-5 py-8 text-center">
-          ${renderSlotOverlayInPreview("gift_tl", "top-2 left-2 w-16")}
-          ${renderSlotOverlayInPreview("gallery_tr", "top-0 right-0 w-24")}
-          ${renderSlotOverlayInPreview("story_r", "top-8 right-0 w-20")}
-          ${renderSlotOverlayInPreview("story_l", "bottom-8 left-0 w-20")}
-          ${renderSlotOverlayInPreview("rsvp_br", "bottom-2 right-2 w-16")}
-
-          <h3 style="font-family:${cfg.fonts.script}" class="text-3xl text-[#142a4f] mb-2 relative z-20">Galeri &amp; Love Story</h3>
-          <p style="font-family:${cfg.fonts.body}" class="text-[11px] text-slate-600 max-w-[260px] mx-auto relative z-20">
-            Kisah perjalanan cinta &amp; doa restu tamu undangan.
-          </p>
-        </section>
-
-        <!-- Penutup & Footer -->
-        <section id="pv-sec-closing" style="${bgLightStyle}" class="relative px-5 pt-8 pb-6 text-center border-t border-slate-200/70">
-          ${renderSlotOverlayInPreview("closing_oval_back", "top-4 -left-8 w-20 z-0")}
-          ${renderSlotOverlayInPreview("closing_oval_front", "bottom-4 -right-7 w-20 z-20")}
-          ${renderSlotOverlayInPreview("footer_l", "bottom-2 left-2 w-16")}
-          ${renderSlotOverlayInPreview("footer_r", "bottom-2 right-2 w-16")}
-
-          <p style="font-family:${cfg.fonts.serif}" class="italic text-sm text-[#142a4f] relative z-20">Wassalamu'alaikum Wr. Wb.</p>
-          <h2 style="font-family:${cfg.fonts.script}" class="text-3xl text-[#142a4f] mt-1 relative z-20">Habib &amp; Adiba</h2>
-          <p style="font-family:${cfg.fonts.body}" class="text-[10px] text-slate-500 mt-4 relative z-20">kawhen.my.id • ${cfg.nama_tema}</p>
-        </section>
+          <section id="pv-closing" style="${bgLightStyle}" class="relative px-4 pt-8 pb-9 text-center border-t border-slate-200/70 overflow-hidden">
+            ${renderCanvasNodesInPreview("closing")}
+            ${renderCanvasNodesInPreview("footer")}
+            <p style="font-family:${cfg.fonts.serif}" class="italic text-xs text-[#142a4f] relative z-20">Wassalamu'alaikum Wr. Wb.</p>
+            <h2 style="font-family:${cfg.fonts.script}" class="text-2xl text-[#142a4f] mt-1 relative z-20">Habib &amp; Adiba</h2>
+          </section>
+        </div>
       `;
 
-      // Gulir preview ke bagian canvas yang sedang dipilih
-      const targetMap = {
-        cover: "pv-sec-cover",
-        hero: "pv-sec-cover",
-        opening: "pv-sec-couple",
-        couple: "pv-sec-couple",
-        verse: "pv-sec-events",
-        akad: "pv-sec-events",
-        resepsi: "pv-sec-events",
-        livestream: "pv-sec-livestream",
-        gift: "pv-sec-story",
-        gallery: "pv-sec-story",
-        story: "pv-sec-story",
-        rsvp: "pv-sec-story",
-        closing: "pv-sec-closing",
-        footer: "pv-sec-closing"
-      };
-      const elTarget = document.getElementById(targetMap[CANVASES[state.currentCanvasIndex].id]);
-      if (elTarget) {
-        elTarget.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+      const curSec = CANVASES[state.currentCanvasIndex].section;
+      const targetEl = document.getElementById(`pv-${curSec}`);
+      if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function renderBackgrounds() {
@@ -1060,6 +1002,7 @@
           if (!src) return;
           state.config.backgrounds[bgKey] = src;
           renderBackgrounds();
+          renderFreeCanvasBoard();
           renderLivePreview();
         });
         zone.addEventListener("click", () => {
@@ -1068,6 +1011,7 @@
           const idx = files.indexOf(state.config.backgrounds[bgKey]);
           state.config.backgrounds[bgKey] = files[(idx + 1) % files.length];
           renderBackgrounds();
+          renderFreeCanvasBoard();
           renderLivePreview();
         });
       });
@@ -1213,6 +1157,7 @@
           state.config.fonts.script = $("font-script").value;
           state.config.fonts.serif = $("font-serif").value;
           state.config.fonts.body = $("font-body").value;
+          renderFreeCanvasBoard();
           renderLivePreview();
         });
       });
@@ -1244,6 +1189,7 @@
       });
 
       $("btn-replay-anim").addEventListener("click", () => {
+        renderFreeCanvasBoard();
         renderLivePreview();
       });
 
@@ -1252,18 +1198,18 @@
         if (state.previewScrollActive) {
           state.previewScrollActive = false;
           clearInterval(state.previewScrollTimer);
-          $("btn-preview-autoscroll").innerHTML = `<i class="fa-solid fa-angles-down"></i> Auto Scroll`;
+          $("btn-preview-autoscroll").innerHTML = `<i class="fa-solid fa-angles-down"></i> Scroll`;
           return;
         }
         state.previewScrollActive = true;
-        $("btn-preview-autoscroll").innerHTML = `<i class="fa-solid fa-pause"></i> Stop Scroll`;
+        $("btn-preview-autoscroll").innerHTML = `<i class="fa-solid fa-pause"></i> Stop`;
         let pos = frame.scrollTop;
         state.previewScrollTimer = setInterval(() => {
           const max = frame.scrollHeight - frame.clientHeight;
           if (pos >= max - 2) {
             state.previewScrollActive = false;
             clearInterval(state.previewScrollTimer);
-            $("btn-preview-autoscroll").innerHTML = `<i class="fa-solid fa-angles-down"></i> Auto Scroll`;
+            $("btn-preview-autoscroll").innerHTML = `<i class="fa-solid fa-angles-down"></i> Scroll`;
             return;
           }
           pos += 1.2;
