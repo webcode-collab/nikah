@@ -1,0 +1,30 @@
+{
+  "tema_id": "tema-01",
+  "nama_tema": "Vintage Navy Floral 01",
+  "kategori": "Vintage Floral",
+  "colors": {
+    "primary": "#13294b",
+    "secondary": "#1e3a66",
+    "bg_light": "#fdfbf7"
+  },
+  "mempelai": {
+    "panggilan_pria": "Uray",
+    "panggilan_wanita": "Iin",
+    "nama_pria": "Uray Pratama, S.Kom",
+    "ortu_pria": "Putra dari Bapak H. Ahmad & Ibu Hj. Fatimah",
+    "nama_wanita": "Iin Oktaviani, S.Pd",
+    "ortu_wanita": "Putri dari Bapak Surya & Ibu Marlina"
+  },
+  "acara": {
+    "tanggal_iso": "2026-12-28T08:00:00+07:00",
+    "tanggal_teks": "Senin, 28 Desember 2026",
+    "akad_jam": "Pukul 08.00 WIB - Selesai",
+    "akad_tempat": "Gedung Serbaguna Sambas",
+    "akad_alamat": "Jl. Pembangunan, Kec. Sambas, Kalimantan Barat",
+    "akad_maps": "https://maps.google.com",
+    "resepsi_jam": "Pukul 10.30 WIB - Selesai",
+    "resepsi_tempat": "Gedung Serbaguna Sambas",
+    "resepsi_alamat": "Jl. Pembangunan, Kec. Sambas, Kalimantan Barat",
+    "resepsi_maps": "https://maps.google.com"
+  }
+}
