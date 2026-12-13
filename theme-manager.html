@@ -21,6 +21,22 @@
       0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(var(--item-zoom, 1)); }
       50% { transform: translate(-50%, -50%) rotate(-3deg) scale(calc(var(--item-zoom, 1) * 1.02)); }
     }
+    @keyframes animBreezeLeft {
+      0%, 100% {
+        transform: translate(-50%, -50%) rotate(0deg) translate(0px, 0px) scale(var(--item-zoom, 1));
+      }
+      50% {
+        transform: translate(-50%, -50%) rotate(3.2deg) translate(2px, 3px) scale(calc(var(--item-zoom, 1) * 1.015));
+      }
+    }
+    @keyframes animBreezeRight {
+      0%, 100% {
+        transform: translate(-50%, -50%) rotate(0deg) translate(0px, 0px) scale(var(--item-zoom, 1));
+      }
+      50% {
+        transform: translate(-50%, -50%) rotate(-3.2deg) translate(-2px, 3px) scale(calc(var(--item-zoom, 1) * 1.015));
+      }
+    }
     @keyframes animFloat {
       0%, 100% { transform: translate(-50%, -50%) translateY(0px) scale(var(--item-zoom, 1)); }
       50% { transform: translate(-50%, -50%) translateY(-6px) scale(calc(var(--item-zoom, 1) * 1.02)); }
@@ -59,6 +75,8 @@
 
     .loop-paused .loop-sway-left,
     .loop-paused .loop-sway-right,
+    .loop-paused .loop-breeze-left,
+    .loop-paused .loop-breeze-right,
     .loop-paused .loop-float,
     .loop-paused .loop-pulse,
     .loop-paused .loop-spin {
@@ -68,6 +86,14 @@
     .loop-none { animation: none !important; }
     .loop-sway-left { animation: animSwayLeft 4.5s ease-in-out infinite; }
     .loop-sway-right { animation: animSwayRight 4.5s ease-in-out infinite; }
+    .loop-breeze-left {
+      transform-origin: 20% 20%;
+      animation: animBreezeLeft 5s ease-in-out infinite;
+    }
+    .loop-breeze-right {
+      transform-origin: 80% 20%;
+      animation: animBreezeRight 5s ease-in-out infinite;
+    }
     .loop-float { animation: animFloat 3.8s ease-in-out infinite; }
     .loop-pulse { animation: animPulseScale 3.5s ease-in-out infinite; }
     .loop-spin { animation: animSpinSlow 14s linear infinite; }
@@ -118,7 +144,7 @@
       <i class="fa-solid fa-sliders text-amber-300 text-lg"></i>
       <div>
         <h1 class="font-bold text-sm leading-tight">Theme Manager — Sinkronisasi Canvas &amp; Preview</h1>
-        <p class="text-[11px] text-slate-300">14 Canvas • Free Drag &amp; Drop • Background per Canvas • Font • Lagu YouTube/MP3 • Play Loop</p>
+        <p class="text-[11px] text-slate-300">14 Canvas • Free Drag &amp; Drop • BG per Canvas • Layer &amp; Ukuran • Lagu YouTube/MP3 • Play Loop</p>
       </div>
     </div>
 
@@ -430,6 +456,8 @@
       { value: "loop-none", label: "Diam" },
       { value: "loop-sway-left", label: "Goyang Kiri" },
       { value: "loop-sway-right", label: "Goyang Kanan" },
+      { value: "loop-breeze-left", label: "Angin Kiri (Breeze)" },
+      { value: "loop-breeze-right", label: "Angin Kanan (Breeze)" },
       { value: "loop-float", label: "Mengambang" },
       { value: "loop-pulse", label: "Bernapas" },
       { value: "loop-spin", label: "Berputar" }
@@ -460,7 +488,6 @@
           body: "'Plus Jakarta Sans', sans-serif"
         },
         backgrounds: { bg_light: "", bg_dark: "" },
-        // Background khusus per canvas: { [canvasId]: { image: "...", mode: "light" | "dark" } }
         canvas_backgrounds: {},
         music_url: "",
         canvas_items: {}
@@ -721,7 +748,7 @@
         const x = typeof it.x === "number" ? it.x : 50;
         const y = typeof it.y === "number" ? it.y : 50;
         const w = it.widthPx || 96;
-        const z = typeof it.zIndex === "number" ? it.zIndex : 10 + idx;
+        const z = typeof it.zIndex === "number" ? it.zIndex : 20 + idx;
         return `
           <div data-node-idx="${idx}"
                style="left:${x}%; top:${y}%; width:${w}px; z-index:${z}; --item-zoom:${it.zoom || 1};"
@@ -729,7 +756,7 @@
             <img src="${it.src}" alt="" style="width:${w}px;" class="blend-flower h-auto object-contain" />
             ${interactive ? `
               <span class="hidden group-hover:flex absolute -top-4 left-1/2 -translate-x-1/2 bg-[#142a4f] text-white text-[9px] px-1.5 py-0.5 rounded whitespace-nowrap">
-                #${idx + 1} (${Math.round(x)}%, ${Math.round(y)}%)
+                #${idx + 1} (${Math.round(x)}%, ${Math.round(y)}%) • Z:${z}
               </span>
             ` : ""}
           </div>
@@ -843,7 +870,6 @@
       return state.config.canvas_items[cid];
     }
 
-    // Canvas bebas dengan struktur & ukuran section yang sama persis dengan Live Preview
     function renderFreeCanvasBoard() {
       const canvas = CANVASES[state.currentCanvasIndex];
       $("free-canvas-heading").textContent = `Canvas Bebas: ${canvas.title}`;
@@ -943,6 +969,10 @@
 
       insp.innerHTML = items.map((it, idx) => {
         const fname = it.src.split("/").pop();
+        const curW = it.widthPx ?? 96;
+        const curZ = typeof it.zIndex === "number" ? it.zIndex : 20 + idx;
+        const layerPreset = curZ < 10 ? "back" : curZ >= 25 ? "front" : "mid";
+
         return `
           <div class="p-2 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5">
             <div class="flex items-center justify-between gap-1">
@@ -952,11 +982,35 @@
               </button>
             </div>
 
+            <!-- Kecil - Besarkan -->
+            <div class="space-y-0.5">
+              <div class="flex items-center justify-between text-[9px] text-slate-600">
+                <span>Ukuran (Kecil / Besar)</span>
+                <span class="font-bold text-[#142a4f]">${curW}px</span>
+              </div>
+              <input type="range" min="32" max="260" step="2" value="${curW}" data-num-prop="widthPx" data-idx="${idx}" class="node-range w-full accent-[#142a4f] cursor-pointer" />
+            </div>
+
+            <!-- Posisi Layer: Belakang / Tengah / Depan -->
+            <div>
+              <label class="block text-[9px] text-slate-500 mb-0.5">Posisi Layer (Timpa / Tertimpa)</label>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-layer-preset="back" data-idx="${idx}" class="btn-layer-preset py-1 rounded text-[9px] font-bold border ${layerPreset === "back" ? "bg-[#142a4f] text-white border-[#142a4f]" : "bg-white text-slate-700"}">
+                  Belakang
+                </button>
+                <button type="button" data-layer-preset="mid" data-idx="${idx}" class="btn-layer-preset py-1 rounded text-[9px] font-bold border ${layerPreset === "mid" ? "bg-[#142a4f] text-white border-[#142a4f]" : "bg-white text-slate-700"}">
+                  Tengah
+                </button>
+                <button type="button" data-layer-preset="front" data-idx="${idx}" class="btn-layer-preset py-1 rounded text-[9px] font-bold border ${layerPreset === "front" ? "bg-[#142a4f] text-white border-[#142a4f]" : "bg-white text-slate-700"}">
+                  Depan
+                </button>
+              </div>
+            </div>
+
             <div class="grid grid-cols-2 gap-1 text-[9px] text-slate-600">
               <label>X: <input type="number" min="0" max="100" value="${it.x ?? 50}" data-num-prop="x" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" />%</label>
               <label>Y: <input type="number" min="0" max="100" value="${it.y ?? 50}" data-num-prop="y" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" />%</label>
-              <label>Lebar: <input type="number" min="30" max="240" value="${it.widthPx ?? 96}" data-num-prop="widthPx" data-idx="${idx}" class="node-num w-12 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
-              <label>Layer Z: <input type="number" min="0" max="99" value="${it.zIndex ?? 20}" data-num-prop="zIndex" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
+              <label class="col-span-2">Angka Layer Z: <input type="number" min="1" max="99" value="${curZ}" data-num-prop="zIndex" data-idx="${idx}" class="node-num w-12 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
             </div>
 
             <div>
@@ -984,6 +1038,27 @@
         `;
       }).join("");
 
+      document.querySelectorAll(".node-range").forEach(rng => {
+        rng.addEventListener("input", () => {
+          const idx = Number(rng.dataset.idx);
+          items[idx].widthPx = Number(rng.value);
+          renderFreeCanvasBoard();
+          renderLivePreview();
+        });
+        rng.addEventListener("change", () => renderFreeItemsInspector());
+      });
+
+      document.querySelectorAll(".btn-layer-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          const preset = btn.dataset.layerPreset;
+          if (preset === "back") items[idx].zIndex = 5;
+          else if (preset === "mid") items[idx].zIndex = 15;
+          else items[idx].zIndex = 30 + idx;
+          renderAll();
+        });
+      });
+
       document.querySelectorAll(".node-num").forEach(inp => {
         inp.addEventListener("change", () => {
           const idx = Number(inp.dataset.idx);
@@ -1010,7 +1085,6 @@
       });
     }
 
-    // Live Preview merender tiap canvas dengan markup & style identik dengan Canvas Bebas
     function renderLivePreview() {
       const activeCanvas = CANVASES[state.currentCanvasIndex];
       const sectionsHtml = CANVASES.map((c, idx) => {
@@ -1161,7 +1235,6 @@
       const themeJsonPath = `data/${state.currentTheme}.json`;
       const manifestPath = "data/catalog-manifest.json";
 
-      // Katalog hanya menampilkan tema yang benar-benar ada di folder assets/
       const activeThemes = state.themes.map(slug => ({
         tema_id: slug,
         nama_tema: slug === state.currentTheme
