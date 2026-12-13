@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theme Manager (Free Drag & Drop) | kawhen.my.id</title>
+  <title>Theme Manager (Synced + YouTube + Loop Control) | kawhen.my.id</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,6 +57,14 @@
       user-select: none;
     }
 
+    .loop-paused .loop-sway-left,
+    .loop-paused .loop-sway-right,
+    .loop-paused .loop-float,
+    .loop-paused .loop-pulse,
+    .loop-paused .loop-spin {
+      animation-play-state: paused !important;
+    }
+
     .loop-none { animation: none !important; }
     .loop-sway-left { animation: animSwayLeft 4.5s ease-in-out infinite; }
     .loop-sway-right { animation: animSwayRight 4.5s ease-in-out infinite; }
@@ -82,6 +90,12 @@
       background-color: rgba(20, 42, 79, 0.08) !important;
     }
 
+    .mobile-stage-box {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
     .phone-frame {
       width: 100%;
       max-width: 390px;
@@ -98,13 +112,13 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
 
-  <!-- HEADER -->
+  <!-- TOP HEADER -->
   <header class="bg-[#142a4f] text-white px-5 py-3 shadow flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
     <div class="flex items-center gap-3">
-      <i class="fa-solid fa-hand-pointer text-amber-300 text-lg"></i>
+      <i class="fa-solid fa-sliders text-amber-300 text-lg"></i>
       <div>
-        <h1 class="font-bold text-sm leading-tight">Theme Manager — Free Drag &amp; Drop</h1>
-        <p class="text-[11px] text-slate-300">Tarik &amp; geser bebas ke posisi mana pun di canvas • 14 Canvas • 2 BG • Font • Gerak • Lagu</p>
+        <h1 class="font-bold text-sm leading-tight">Theme Manager — Sinkronisasi Canvas &amp; Preview</h1>
+        <p class="text-[11px] text-slate-300">14 Canvas • Free Drag &amp; Drop • Background per Canvas • Font • Lagu YouTube/MP3 • Play Loop</p>
       </div>
     </div>
 
@@ -118,7 +132,7 @@
 
   <div class="max-w-[1680px] mx-auto p-4 grid grid-cols-1 xl:grid-cols-12 gap-4">
 
-    <!-- KOLOM 1 (3 KOL): GITHUB, TEMA, UPLOAD, ASET, FONT & LAGU -->
+    <!-- KOLOM 1 (3 KOL): GITHUB, TEMA, UPLOAD, ASET, FONT & LAGU (MP3 / YOUTUBE) -->
     <aside class="xl:col-span-3 space-y-4">
 
       <!-- 1. GitHub -->
@@ -202,21 +216,21 @@
           <input id="asset-file-input" type="file" accept="image/*" multiple class="hidden" />
         </div>
 
-        <div id="upload-status-log" class="text-[10px] text-slate-600 space-y-1 max-h-16 overflow-y-auto"></div>
+        <div id="upload-status-log" class="text-[10px] text-slate-600 space-y-1 max-h-14 overflow-y-auto"></div>
       </section>
 
-      <!-- 4. Koleksi Aset (Drag ke Canvas Bebas) -->
+      <!-- 4. Koleksi Aset -->
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
           <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">4. Aset (Tarik Bebas)</h2>
           <span id="asset-count-label" class="text-[11px] font-bold text-slate-500">0 file</span>
         </div>
-        <div id="asset-list-grid" class="grid grid-cols-3 gap-2 max-h-48 overflow-y-auto p-1"></div>
+        <div id="asset-list-grid" class="grid grid-cols-3 gap-2 max-h-44 overflow-y-auto p-1"></div>
       </section>
 
-      <!-- 5. Font & Lagu -->
+      <!-- 5. Font & Lagu (MP3 / URL / YouTube) -->
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
-        <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">5. Font &amp; Lagu</h2>
+        <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">5. Font &amp; Lagu (MP3 / YouTube)</h2>
 
         <div class="grid grid-cols-3 gap-1.5">
           <div>
@@ -247,7 +261,7 @@
 
         <div class="pt-2 border-t space-y-2">
           <div class="flex items-center justify-between">
-            <label class="text-[11px] font-bold text-[#142a4f]">Lagu / Musik</label>
+            <label class="text-[11px] font-bold text-[#142a4f]">Sumber Lagu</label>
             <label class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold cursor-pointer">
               <i class="fa-solid fa-music"></i> Upload MP3
               <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
@@ -255,11 +269,13 @@
           </div>
 
           <select id="select-music-preset" class="w-full px-2 py-1 text-xs border rounded-lg bg-slate-50">
-            <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">Lagu Default 1 (Instrumental Soft)</option>
-            <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">Lagu Default 2 (Acoustic Piano)</option>
+            <option value="">-- Pilih Preset / Masukkan Link YouTube / MP3 --</option>
+            <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">MP3 Default 1 (Instrumental Soft)</option>
+            <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">MP3 Default 2 (Acoustic Piano)</option>
+            <option value="https://www.youtube.com/watch?v=jfKfPfyJRdk">YouTube Sample (Lofi Chill)</option>
           </select>
 
-          <input id="input-music-url" type="text" placeholder="URL audio MP3 / audio/lagu.mp3" class="w-full px-2 py-1 text-xs border rounded-lg" />
+          <input id="input-music-url" type="text" placeholder="Link YouTube (youtu.be/... / watch?v=...) atau URL MP3" class="w-full px-2 py-1.5 text-xs border rounded-lg" />
 
           <div class="flex items-center justify-between">
             <label class="inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-700 cursor-pointer">
@@ -267,15 +283,21 @@
               Autoplay saat Buka
             </label>
             <button type="button" id="btn-test-music" class="px-2.5 py-1 rounded-lg bg-[#142a4f] text-white text-[10px] font-semibold">
-              <i class="fa-solid fa-play"></i> Tes
+              <i class="fa-solid fa-play"></i> Putar / Tes
             </button>
           </div>
-          <audio id="manager-audio-preview" controls class="w-full h-8"></audio>
+
+          <div id="music-player-container" class="rounded-lg bg-slate-50 border p-1.5">
+            <audio id="manager-audio-preview" controls class="w-full h-8"></audio>
+            <div id="youtube-player-box" class="hidden mt-1">
+              <iframe id="youtube-iframe" class="w-full h-24 rounded-lg border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+          </div>
         </div>
       </section>
     </aside>
 
-    <!-- KOLOM 2 (4 KOL): NAVIGASI 14 CANVAS + FREE DRAG CANVAS + 2 BACKGROUND -->
+    <!-- KOLOM 2 (4 KOL): 14 CANVAS + CANVAS BEBAS TERSINKRONISASI + BACKGROUND PER CANVAS -->
     <section class="xl:col-span-4 space-y-4">
 
       <!-- Navigasi 14 Canvas -->
@@ -298,27 +320,34 @@
         </div>
       </div>
 
-      <!-- Area Free Drag & Drop Langsung di Atas Canvas -->
+      <!-- Canvas Bebas (Identik 390px dengan Section Preview) -->
       <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
           <h3 id="free-canvas-heading" class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">Canvas Bebas: Cover Depan</h3>
-          <span class="text-[10px] text-slate-500">Drop di titik mana pun • Geser bebas</span>
+          <span id="canvas-coord-hint" class="text-[10px] font-semibold text-emerald-700">Sinkron 1:1 dengan Preview</span>
         </div>
 
-        <div id="free-canvas-board" class="relative w-full h-[430px] rounded-2xl border-2 border-slate-300 overflow-hidden select-none shadow-inner bg-[#faf7f2]"></div>
+        <div class="mobile-stage-box">
+          <div id="free-canvas-board" class="relative w-full rounded-2xl border-2 border-slate-300 overflow-hidden select-none shadow-inner"></div>
+        </div>
       </div>
 
-      <!-- 2 Background Tema -->
+      <!-- Background Khusus Canvas Aktif -->
       <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
-        <h3 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">7. 2 Background Tema</h3>
+        <div class="flex items-center justify-between">
+          <h3 id="canvas-bg-heading" class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">7. Background Canvas Ini</h3>
+          <button type="button" id="btn-clear-canvas-bg" class="text-[10px] font-semibold text-rose-600 hover:underline">
+            Reset ke Default Tema
+          </button>
+        </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <div id="bg-drop-light" data-bg-key="bg_light" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#faf7f2]">
+          <div id="bg-drop-light" data-bg-mode="light" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#faf7f2]">
             <p class="text-[10px] font-bold uppercase text-[#142a4f] mb-1">BG Terang</p>
             <img id="bg-preview-light" src="" alt="" class="w-full h-14 object-cover rounded mb-1 hidden" />
             <p id="bg-label-light" class="text-[10px] text-slate-600 truncate">Drop / klik aset</p>
           </div>
 
-          <div id="bg-drop-dark" data-bg-key="bg_dark" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#142a4f] text-white">
+          <div id="bg-drop-dark" data-bg-mode="dark" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#142a4f] text-white">
             <p class="text-[10px] font-bold uppercase text-amber-200 mb-1">BG Gelap</p>
             <img id="bg-preview-dark" src="" alt="" class="w-full h-14 object-cover rounded mb-1 hidden" />
             <p id="bg-label-dark" class="text-[10px] text-slate-200 truncate">Drop / klik aset</p>
@@ -327,12 +356,14 @@
       </div>
     </section>
 
-    <!-- KOLOM 3 (2 KOL): INSPECTOR ITEM BEBAS + LOG -->
+    <!-- KOLOM 3 (2 KOL): INSPECTOR ITEM + PLAY/PAUSE LOOP + LOG -->
     <aside class="xl:col-span-2 space-y-4">
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">8. Item di Canvas</h2>
-          <span id="items-count-badge" class="text-[10px] font-bold text-slate-500">0 item</span>
+          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">8. Item &amp; Loop</h2>
+          <button type="button" id="btn-toggle-loop-all" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">
+            <i class="fa-solid fa-play"></i> Loop ON
+          </button>
         </div>
         <div id="free-items-inspector" class="space-y-2 max-h-[540px] overflow-y-auto pr-0.5"></div>
       </section>
@@ -344,7 +375,7 @@
       </section>
     </aside>
 
-    <!-- KOLOM 4 (3 KOL): LIVE PREVIEW UNDANGAN -->
+    <!-- KOLOM 4 (3 KOL): LIVE PREVIEW TERSINKRONISASI -->
     <section class="xl:col-span-3 bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 flex flex-col">
       <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
         <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">
@@ -353,6 +384,9 @@
         <div class="flex items-center gap-1">
           <button type="button" id="btn-replay-anim" class="px-2 py-1 rounded-lg border text-[10px] font-semibold hover:bg-slate-50">
             <i class="fa-solid fa-rotate-left"></i> Replay
+          </button>
+          <button type="button" id="btn-preview-loop-btn" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-semibold">
+            <i class="fa-solid fa-play"></i> Play Loop
           </button>
           <button type="button" id="btn-preview-autoscroll" class="px-2 py-1 rounded-lg bg-[#142a4f] text-white text-[10px] font-semibold hover:bg-[#1e3a66]">
             <i class="fa-solid fa-angles-down"></i> Scroll
@@ -368,20 +402,20 @@
 
   <script>
     const CANVASES = [
-      { id: "cover", title: "Cover Depan", section: "cover" },
-      { id: "hero", title: "Hero & Countdown", section: "cover" },
-      { id: "opening", title: "Pembuka & Bismillah", section: "couple" },
-      { id: "couple", title: "Mempelai Pria & Wanita", section: "couple" },
-      { id: "verse", title: "Ayat / Kutipan", section: "events" },
-      { id: "akad", title: "Akad Nikah", section: "events" },
-      { id: "resepsi", title: "Resepsi", section: "events" },
-      { id: "livestream", title: "Live Streaming", section: "livestream", optional: true },
-      { id: "gift", title: "Amplop Digital", section: "story" },
-      { id: "gallery", title: "Galeri Foto", section: "story" },
-      { id: "story", title: "Love Story", section: "story" },
-      { id: "rsvp", title: "Ucapan & RSVP", section: "story" },
-      { id: "closing", title: "Penutup", section: "closing" },
-      { id: "footer", title: "Footer", section: "closing" }
+      { id: "cover", title: "Cover Depan", darkDefault: false, kind: "hero" },
+      { id: "hero", title: "Hero & Countdown", darkDefault: false, kind: "hero" },
+      { id: "opening", title: "Pembuka & Bismillah", darkDefault: false, kind: "couple" },
+      { id: "couple", title: "Mempelai Pria & Wanita", darkDefault: false, kind: "couple" },
+      { id: "verse", title: "Ayat / Kutipan", darkDefault: true, kind: "events" },
+      { id: "akad", title: "Akad Nikah", darkDefault: true, kind: "events" },
+      { id: "resepsi", title: "Resepsi", darkDefault: true, kind: "events" },
+      { id: "livestream", title: "Live Streaming", darkDefault: true, kind: "livestream", optional: true },
+      { id: "gift", title: "Amplop Digital", darkDefault: false, kind: "story" },
+      { id: "gallery", title: "Galeri Foto", darkDefault: false, kind: "story" },
+      { id: "story", title: "Love Story", darkDefault: false, kind: "story" },
+      { id: "rsvp", title: "Ucapan & RSVP", darkDefault: false, kind: "story" },
+      { id: "closing", title: "Penutup", darkDefault: false, kind: "closing" },
+      { id: "footer", title: "Footer", darkDefault: false, kind: "closing" }
     ];
 
     const ENTER_ANIMS = [
@@ -413,9 +447,9 @@
       currentCanvasIndex: 0,
       themes: ["tema-01"],
       assetsByTheme: {},
+      loopPlaying: true,
       previewScrollActive: false,
       previewScrollTimer: null,
-      draggingItemIdx: null,
       config: {
         tema_id: "tema-01",
         nama_tema: "Tema 01",
@@ -426,8 +460,9 @@
           body: "'Plus Jakarta Sans', sans-serif"
         },
         backgrounds: { bg_light: "", bg_dark: "" },
-        music_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-        // canvas_items: { [canvasId]: [{ src, x, y, widthPx, zIndex, enterAnim, loopAnim, zoom }] }
+        // Background khusus per canvas: { [canvasId]: { image: "...", mode: "light" | "dark" } }
+        canvas_backgrounds: {},
+        music_url: "",
         canvas_items: {}
       }
     };
@@ -438,6 +473,32 @@
       const box = $("manager-log");
       const t = new Date().toLocaleTimeString("id-ID", { hour12: false });
       box.innerHTML = `<div>[${t}] ${msg}</div>` + box.innerHTML;
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return "";
+      const match = String(url).match(
+        /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+      );
+      return match ? match[1] : "";
+    }
+
+    function updateMusicPlayerPreview(url, autoplay = false) {
+      const ytId = extractYouTubeId(url);
+      if (ytId) {
+        $("manager-audio-preview").pause();
+        $("manager-audio-preview").classList.add("hidden");
+        $("youtube-player-box").classList.remove("hidden");
+        $("youtube-iframe").src = `https://www.youtube.com/embed/${ytId}?autoplay=${autoplay ? 1 : 0}&loop=1&playlist=${ytId}`;
+      } else {
+        $("youtube-player-box").classList.add("hidden");
+        $("youtube-iframe").src = "";
+        $("manager-audio-preview").classList.remove("hidden");
+        $("manager-audio-preview").src = url || "";
+        if (autoplay && url) {
+          $("manager-audio-preview").play().catch(() => {});
+        }
+      }
     }
 
     function getRepo() {
@@ -570,7 +631,8 @@
           body: "'Plus Jakarta Sans', sans-serif"
         },
         backgrounds: { bg_light: "", bg_dark: "" },
-        music_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        canvas_backgrounds: {},
+        music_url: "",
         canvas_items: {}
       };
 
@@ -582,13 +644,97 @@
           state.config.options = { ...state.config.options, ...(loaded.options || {}) };
           state.config.fonts = { ...state.config.fonts, ...(loaded.fonts || {}) };
           state.config.backgrounds = { ...state.config.backgrounds, ...(loaded.backgrounds || {}) };
-          state.config.music_url = loaded.music_url || state.config.music_url;
+          state.config.canvas_backgrounds = loaded.canvas_backgrounds || {};
+          state.config.music_url = loaded.music_url || "";
           state.config.canvas_items = loaded.canvas_items || {};
         }
       } catch (e) {}
 
       syncControlsFromConfig();
       renderAll();
+    }
+
+    function getCanvasBgStyle(canvasObj) {
+      const custom = state.config.canvas_backgrounds[canvasObj.id];
+      const isDark = custom ? custom.mode === "dark" : Boolean(canvasObj.darkDefault);
+      const img = custom && custom.image
+        ? custom.image
+        : (isDark ? state.config.backgrounds.bg_dark : state.config.backgrounds.bg_light);
+
+      if (img) {
+        return isDark
+          ? `background-image:linear-gradient(rgba(20,42,79,0.86), rgba(20,42,79,0.9)), url('${img}'); background-size:cover; background-position:center; color:#ffffff;`
+          : `background-image:url('${img}'); background-size:100% auto; background-repeat:repeat-y; background-position:top center; color:#142a4f;`;
+      }
+      return isDark
+        ? "background-color:#142a4f; color:#ffffff;"
+        : "background-color:#faf7f2; color:#142a4f;";
+    }
+
+    function renderCanvasBodyMarkup(canvasObj) {
+      const cfg = state.config;
+      if (canvasObj.kind === "hero") {
+        return `
+          <p style="font-family:${cfg.fonts.body}" class="text-[9px] tracking-[0.2em] uppercase font-bold opacity-80 mb-3">THE WEDDING OF</p>
+          <div class="w-36 h-48 mx-auto rounded-full border-4 border-white/90 bg-white/40 shadow flex items-center justify-center">
+            <span class="text-[10px] font-semibold opacity-75">Foto Oval</span>
+          </div>
+          <h1 style="font-family:${cfg.fonts.script}" class="text-3xl mt-3">Habib &amp; Adiba</h1>
+          <p style="font-family:${cfg.fonts.serif}" class="italic text-xs opacity-80">Senin, 28 Desember 2026</p>
+        `;
+      }
+      if (canvasObj.kind === "couple") {
+        return `
+          <p style="font-family:${cfg.fonts.serif}" class="italic text-sm font-semibold">Assalamu'alaikum Wr. Wb.</p>
+          <h2 style="font-family:${cfg.fonts.script}" class="text-2xl mt-2">Habib Yulianto</h2>
+          <p style="font-family:${cfg.fonts.body}" class="text-[10px] opacity-75">&amp;</p>
+          <h2 style="font-family:${cfg.fonts.script}" class="text-2xl">Adiba Putri Syakila</h2>
+        `;
+      }
+      if (canvasObj.kind === "events") {
+        return `
+          <h3 style="font-family:${cfg.fonts.script}" class="text-2xl mb-1">${canvasObj.title}</h3>
+          <p style="font-family:${cfg.fonts.body}" class="text-[10px] opacity-85">Senin, 28 Desember 2026</p>
+        `;
+      }
+      if (canvasObj.kind === "livestream") {
+        return `
+          <h3 style="font-family:${cfg.fonts.script}" class="text-2xl mb-1">Live Streaming</h3>
+          <p style="font-family:${cfg.fonts.body}" class="text-[10px] opacity-85">Siaran langsung pernikahan</p>
+        `;
+      }
+      if (canvasObj.kind === "closing") {
+        return `
+          <p style="font-family:${cfg.fonts.serif}" class="italic text-xs">Wassalamu'alaikum Wr. Wb.</p>
+          <h2 style="font-family:${cfg.fonts.script}" class="text-2xl mt-1">Habib &amp; Adiba</h2>
+        `;
+      }
+      return `
+        <h3 style="font-family:${cfg.fonts.script}" class="text-2xl mb-1">${canvasObj.title}</h3>
+        <p style="font-family:${cfg.fonts.body}" class="text-[10px] opacity-80">Bagian ${canvasObj.title} undangan</p>
+      `;
+    }
+
+    function renderCanvasNodesMarkup(canvasId, interactive = false) {
+      const items = state.config.canvas_items[canvasId] || [];
+      return items.map((it, idx) => {
+        const x = typeof it.x === "number" ? it.x : 50;
+        const y = typeof it.y === "number" ? it.y : 50;
+        const w = it.widthPx || 96;
+        const z = typeof it.zIndex === "number" ? it.zIndex : 10 + idx;
+        return `
+          <div data-node-idx="${idx}"
+               style="left:${x}%; top:${y}%; width:${w}px; z-index:${z}; --item-zoom:${it.zoom || 1};"
+               class="placed-node ${interactive ? "" : "pointer-events-none"} ${it.enterAnim || "enter-none"} ${it.loopAnim || "loop-none"} group">
+            <img src="${it.src}" alt="" style="width:${w}px;" class="blend-flower h-auto object-contain" />
+            ${interactive ? `
+              <span class="hidden group-hover:flex absolute -top-4 left-1/2 -translate-x-1/2 bg-[#142a4f] text-white text-[9px] px-1.5 py-0.5 rounded whitespace-nowrap">
+                #${idx + 1} (${Math.round(x)}%, ${Math.round(y)}%)
+              </span>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
     function syncControlsFromConfig() {
@@ -604,18 +750,35 @@
       $("font-body").value = state.config.fonts.body;
 
       $("input-music-url").value = state.config.music_url || "";
-      $("manager-audio-preview").src = state.config.music_url || "";
       $("toggle-music-autoplay").checked = Boolean(state.config.options.music_autoplay);
+      updateMusicPlayerPreview(state.config.music_url || "", false);
 
-      renderBackgrounds();
+      renderCanvasBackgroundBox();
+      syncLoopButtons();
+    }
+
+    function syncLoopButtons() {
+      const label = state.loopPlaying ? "Loop ON" : "Loop Pause";
+      const icon = state.loopPlaying ? "fa-pause" : "fa-play";
+      $("btn-toggle-loop-all").innerHTML = `<i class="fa-solid ${icon}"></i> ${label}`;
+      $("btn-preview-loop-btn").innerHTML = `<i class="fa-solid ${icon}"></i> ${state.loopPlaying ? "Pause Loop" : "Play Loop"}`;
+
+      ["free-canvas-board", "live-preview-content"].forEach(id => {
+        const el = $(id);
+        if (!el) return;
+        if (state.loopPlaying) el.classList.remove("loop-paused");
+        else el.classList.add("loop-paused");
+      });
     }
 
     function renderAll() {
       renderCanvasTabs();
       renderAssetGrid();
+      renderCanvasBackgroundBox();
       renderFreeCanvasBoard();
       renderFreeItemsInspector();
       renderLivePreview();
+      syncLoopButtons();
     }
 
     function renderCanvasTabs() {
@@ -669,7 +832,6 @@
 
       document.querySelectorAll(".asset-drag-item").forEach(item => {
         item.addEventListener("dragstart", (e) => {
-          state.draggingItemIdx = null;
           e.dataTransfer.setData("text/plain", item.dataset.assetSrc);
         });
       });
@@ -681,7 +843,7 @@
       return state.config.canvas_items[cid];
     }
 
-    // Board bebas: drop aset baru di titik (x%, y%) mana pun & geser item yang sudah ada
+    // Canvas bebas dengan struktur & ukuran section yang sama persis dengan Live Preview
     function renderFreeCanvasBoard() {
       const canvas = CANVASES[state.currentCanvasIndex];
       $("free-canvas-heading").textContent = `Canvas Bebas: ${canvas.title}`;
@@ -689,56 +851,25 @@
 
       if (canvas.optional && !state.config.options.live_streaming) {
         board.style.backgroundImage = "";
-        board.className = "relative w-full h-[430px] rounded-2xl border-2 border-dashed border-rose-200 bg-rose-50/50 flex flex-col items-center justify-center text-center p-4";
+        board.className = "relative w-full min-h-[260px] rounded-2xl border-2 border-dashed border-rose-200 bg-rose-50/50 flex flex-col items-center justify-center text-center p-6";
         board.innerHTML = `
           <i class="fa-solid fa-eye-slash text-2xl text-rose-400 mb-2"></i>
           <p class="text-xs font-bold text-rose-700">Bagian Live Streaming Sedang OFF</p>
-          <p class="text-[11px] text-slate-500 mt-1">Aktifkan toggle Live Streaming di panel kiri untuk mengedit canvas ini.</p>
+          <p class="text-[11px] text-slate-500 mt-1">Aktifkan toggle Live Streaming untuk mengedit canvas ini.</p>
         `;
         return;
       }
 
-      const bgLight = state.config.backgrounds.bg_light;
-      board.className = "relative w-full h-[430px] rounded-2xl border-2 border-slate-300 overflow-hidden select-none shadow-inner bg-[#faf7f2]";
-      board.style.backgroundImage = bgLight ? `url('${bgLight}')` : "";
-      board.style.backgroundSize = "100% auto";
-      board.style.backgroundRepeat = "repeat-y";
-
-      const items = getCurrentCanvasItems();
-
-      const nodesHtml = items.map((it, idx) => {
-        const x = typeof it.x === "number" ? it.x : 50;
-        const y = typeof it.y === "number" ? it.y : 50;
-        const w = it.widthPx || 92;
-        const z = typeof it.zIndex === "number" ? it.zIndex : 10 + idx;
-        return `
-          <div data-node-idx="${idx}"
-               style="left:${x}%; top:${y}%; width:${w}px; z-index:${z}; --item-zoom:${it.zoom || 1};"
-               class="placed-node ${it.enterAnim || "enter-none"} ${it.loopAnim || "loop-none"} group">
-            <img src="${it.src}" alt="" style="width:${w}px;" class="blend-flower h-auto object-contain" />
-            <span class="hidden group-hover:flex absolute -top-4 left-1/2 -translate-x-1/2 bg-[#142a4f] text-white text-[9px] px-1.5 py-0.5 rounded whitespace-nowrap">
-              #${idx + 1} (${Math.round(x)}%, ${Math.round(y)}%)
-            </span>
-          </div>
-        `;
-      }).join("");
+      board.className = "relative w-full px-4 py-9 text-center rounded-2xl border-2 border-slate-300 overflow-hidden select-none shadow-inner";
+      board.setAttribute("style", getCanvasBgStyle(canvas));
 
       board.innerHTML = `
-        <div class="w-full h-full flex flex-col items-center justify-between py-6 px-4 pointer-events-none">
-          <p style="font-family:${state.config.fonts.body}" class="text-[10px] tracking-[0.2em] uppercase font-bold text-[#142a4f]/70">
-            ${canvas.title}
-          </p>
-          <div class="w-36 h-48 rounded-full border-4 border-white/80 bg-white/40 flex items-center justify-center">
-            <span style="font-family:${state.config.fonts.script}" class="text-2xl text-[#142a4f]/60">Habib &amp; Adiba</span>
-          </div>
-          <p class="text-[10px] text-slate-500 bg-white/80 px-2.5 py-0.5 rounded-full">
-            Tarik aset dari kiri lalu lepas di posisi bebas
-          </p>
+        <div class="relative z-10 pointer-events-none">
+          ${renderCanvasBodyMarkup(canvas)}
         </div>
-        ${nodesHtml}
+        ${renderCanvasNodesMarkup(canvas.id, true)}
       `;
 
-      // Drag aset baru dari panel aset ke posisi (x%, y%) di board
       board.ondragover = (e) => {
         e.preventDefault();
         board.classList.add("drop-active");
@@ -754,12 +885,13 @@
         const xPct = Math.min(95, Math.max(5, ((e.clientX - rect.left) / rect.width) * 100));
         const yPct = Math.min(95, Math.max(5, ((e.clientY - rect.top) / rect.height) * 100));
 
+        const items = getCurrentCanvasItems();
         items.push({
           src,
           x: Number(xPct.toFixed(1)),
           y: Number(yPct.toFixed(1)),
           widthPx: 96,
-          zIndex: 10 + items.length,
+          zIndex: 20 + items.length,
           enterAnim: "enter-fade-up",
           loopAnim: "loop-float",
           zoom: "1"
@@ -769,13 +901,13 @@
         renderAll();
       };
 
-      // Pointer drag untuk menggeser item secara langsung di dalam board
       board.querySelectorAll(".placed-node").forEach(node => {
         const idx = Number(node.dataset.nodeIdx);
         node.addEventListener("pointerdown", (e) => {
           e.stopPropagation();
           node.setPointerCapture(e.pointerId);
           const rect = board.getBoundingClientRect();
+          const items = getCurrentCanvasItems();
 
           const onMove = (moveEv) => {
             const nx = Math.min(96, Math.max(4, ((moveEv.clientX - rect.left) / rect.width) * 100));
@@ -803,10 +935,9 @@
       const canvas = CANVASES[state.currentCanvasIndex];
       const items = getCurrentCanvasItems();
       const insp = $("free-items-inspector");
-      $("items-count-badge").textContent = `${items.length} item`;
 
       if (items.length === 0) {
-        insp.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-6">Belum ada aset di <strong>${canvas.title}</strong>. Tarik aset ke board.</p>`;
+        insp.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-6">Belum ada aset di <strong>${canvas.title}</strong>. Tarik aset ke canvas.</p>`;
         return;
       }
 
@@ -824,8 +955,8 @@
             <div class="grid grid-cols-2 gap-1 text-[9px] text-slate-600">
               <label>X: <input type="number" min="0" max="100" value="${it.x ?? 50}" data-num-prop="x" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" />%</label>
               <label>Y: <input type="number" min="0" max="100" value="${it.y ?? 50}" data-num-prop="y" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" />%</label>
-              <label>Ukuran: <input type="number" min="30" max="240" value="${it.widthPx ?? 96}" data-num-prop="widthPx" data-idx="${idx}" class="node-num w-12 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
-              <label>Layer Z: <input type="number" min="0" max="99" value="${it.zIndex ?? 10}" data-num-prop="zIndex" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
+              <label>Lebar: <input type="number" min="30" max="240" value="${it.widthPx ?? 96}" data-num-prop="widthPx" data-idx="${idx}" class="node-num w-12 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
+              <label>Layer Z: <input type="number" min="0" max="99" value="${it.zIndex ?? 20}" data-num-prop="zIndex" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
             </div>
 
             <div>
@@ -856,8 +987,7 @@
       document.querySelectorAll(".node-num").forEach(inp => {
         inp.addEventListener("change", () => {
           const idx = Number(inp.dataset.idx);
-          const prop = inp.dataset.numProp;
-          items[idx][prop] = Number(inp.value);
+          items[idx][inp.dataset.numProp] = Number(inp.value);
           renderFreeCanvasBoard();
           renderLivePreview();
         });
@@ -866,8 +996,7 @@
       document.querySelectorAll(".node-sel").forEach(sel => {
         sel.addEventListener("change", () => {
           const idx = Number(sel.dataset.idx);
-          const prop = sel.dataset.prop;
-          items[idx][prop] = sel.value;
+          items[idx][sel.dataset.prop] = sel.value;
           renderFreeCanvasBoard();
           renderLivePreview();
         });
@@ -881,109 +1010,55 @@
       });
     }
 
-    function renderCanvasNodesInPreview(canvasId) {
-      const items = state.config.canvas_items[canvasId] || [];
-      return items.map((it, idx) => {
-        const x = typeof it.x === "number" ? it.x : 50;
-        const y = typeof it.y === "number" ? it.y : 50;
-        const w = it.widthPx || 96;
-        const z = typeof it.zIndex === "number" ? it.zIndex : 10 + idx;
+    // Live Preview merender tiap canvas dengan markup & style identik dengan Canvas Bebas
+    function renderLivePreview() {
+      const activeCanvas = CANVASES[state.currentCanvasIndex];
+      const sectionsHtml = CANVASES.map((c, idx) => {
+        if (c.optional && !state.config.options.live_streaming) return "";
+        const isSelected = idx === state.currentCanvasIndex;
         return `
-          <div style="left:${x}%; top:${y}%; width:${w}px; z-index:${z}; --item-zoom:${it.zoom || 1};"
-               class="placed-node pointer-events-none ${it.enterAnim || "enter-none"} ${it.loopAnim || "loop-none"}">
-            <img src="${it.src}" alt="" style="width:${w}px;" class="blend-flower h-auto object-contain" />
-          </div>
+          <section id="pv-canvas-${c.id}"
+                   style="${getCanvasBgStyle(c)}"
+                   class="relative px-4 py-9 text-center overflow-hidden ${isSelected ? "ring-2 ring-inset ring-amber-400" : ""}">
+            <div class="relative z-10 pointer-events-none">
+              ${renderCanvasBodyMarkup(c)}
+            </div>
+            ${renderCanvasNodesMarkup(c.id, false)}
+          </section>
         `;
       }).join("");
-    }
-
-    function renderLivePreview() {
-      const cfg = state.config;
-      const bgLightStyle = cfg.backgrounds.bg_light
-        ? `background-image:url('${cfg.backgrounds.bg_light}'); background-size:100% auto; background-repeat:repeat-y; background-position:top center;`
-        : "background-color:#faf7f2;";
-      const bgDarkStyle = cfg.backgrounds.bg_dark
-        ? `background-image:linear-gradient(rgba(20,42,79,0.88), rgba(20,42,79,0.92)), url('${cfg.backgrounds.bg_dark}'); background-size:cover; background-position:center;`
-        : "background-color:#142a4f;";
-
-      const liveHtml = cfg.options.live_streaming ? `
-        <section id="pv-livestream" style="${bgDarkStyle}" class="relative px-4 py-8 text-center text-white overflow-hidden">
-          ${renderCanvasNodesInPreview("livestream")}
-          <h3 style="font-family:${cfg.fonts.script}" class="text-2xl mb-1 relative z-20">Live Streaming</h3>
-          <p style="font-family:${cfg.fonts.body}" class="text-[10px] text-slate-200 relative z-20">Siaran langsung pernikahan</p>
-        </section>
-      ` : "";
 
       $("live-preview-content").innerHTML = `
         <div class="rounded-[22px] overflow-hidden">
-          <section id="pv-cover" style="${bgLightStyle}" class="relative px-4 pt-12 pb-8 text-center overflow-hidden">
-            ${renderCanvasNodesInPreview("cover")}
-            ${renderCanvasNodesInPreview("hero")}
-            <p style="font-family:${cfg.fonts.body}" class="text-[9px] tracking-[0.2em] uppercase font-bold text-[#142a4f] mb-4 relative z-20">THE WEDDING OF</p>
-            <div class="w-36 h-48 mx-auto rounded-full border-4 border-white bg-[#dfe5ee] shadow flex items-center justify-center relative z-10">
-              <span class="text-[10px] text-slate-600 font-semibold">Foto Oval</span>
-            </div>
-            <h1 style="font-family:${cfg.fonts.script}" class="text-3xl text-[#142a4f] mt-3 relative z-20">Habib &amp; Adiba</h1>
-            <p style="font-family:${cfg.fonts.serif}" class="italic text-xs text-slate-600 relative z-20">Senin, 28 Desember 2026</p>
-          </section>
-
-          <section id="pv-couple" style="${bgLightStyle}" class="relative px-4 py-8 text-center border-t border-slate-200/70 overflow-hidden">
-            ${renderCanvasNodesInPreview("opening")}
-            ${renderCanvasNodesInPreview("couple")}
-            <p style="font-family:${cfg.fonts.serif}" class="italic text-sm font-semibold text-[#142a4f] relative z-20">Assalamu'alaikum Wr. Wb.</p>
-            <h2 style="font-family:${cfg.fonts.script}" class="text-2xl text-[#142a4f] mt-2 relative z-20">Habib Yulianto</h2>
-            <p style="font-family:${cfg.fonts.body}" class="text-[10px] text-slate-600 relative z-20">&amp;</p>
-            <h2 style="font-family:${cfg.fonts.script}" class="text-2xl text-[#142a4f] relative z-20">Adiba Putri Syakila</h2>
-          </section>
-
-          <section id="pv-events" style="${bgDarkStyle}" class="relative px-4 py-8 text-center text-white overflow-hidden">
-            ${renderCanvasNodesInPreview("verse")}
-            ${renderCanvasNodesInPreview("akad")}
-            ${renderCanvasNodesInPreview("resepsi")}
-            <h3 style="font-family:${cfg.fonts.script}" class="text-2xl mb-1 relative z-20">Akad &amp; Resepsi</h3>
-            <p style="font-family:${cfg.fonts.body}" class="text-[10px] text-slate-200 relative z-20">Senin, 28 Desember 2026</p>
-          </section>
-
-          ${liveHtml}
-
-          <section id="pv-story" style="${bgLightStyle}" class="relative px-4 py-8 text-center overflow-hidden">
-            ${renderCanvasNodesInPreview("gift")}
-            ${renderCanvasNodesInPreview("gallery")}
-            ${renderCanvasNodesInPreview("story")}
-            ${renderCanvasNodesInPreview("rsvp")}
-            <h3 style="font-family:${cfg.fonts.script}" class="text-2xl text-[#142a4f] mb-1 relative z-20">Galeri &amp; Love Story</h3>
-            <p style="font-family:${cfg.fonts.body}" class="text-[10px] text-slate-600 relative z-20">Cerita cinta &amp; ucapan tamu</p>
-          </section>
-
-          <section id="pv-closing" style="${bgLightStyle}" class="relative px-4 pt-8 pb-9 text-center border-t border-slate-200/70 overflow-hidden">
-            ${renderCanvasNodesInPreview("closing")}
-            ${renderCanvasNodesInPreview("footer")}
-            <p style="font-family:${cfg.fonts.serif}" class="italic text-xs text-[#142a4f] relative z-20">Wassalamu'alaikum Wr. Wb.</p>
-            <h2 style="font-family:${cfg.fonts.script}" class="text-2xl text-[#142a4f] mt-1 relative z-20">Habib &amp; Adiba</h2>
-          </section>
+          ${sectionsHtml}
         </div>
       `;
 
-      const curSec = CANVASES[state.currentCanvasIndex].section;
-      const targetEl = document.getElementById(`pv-${curSec}`);
+      const targetEl = document.getElementById(`pv-canvas-${activeCanvas.id}`);
       if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function renderBackgrounds() {
-      const { bg_light, bg_dark } = state.config.backgrounds;
-      if (bg_light) {
-        $("bg-preview-light").src = bg_light;
+    function renderCanvasBackgroundBox() {
+      const canvas = CANVASES[state.currentCanvasIndex];
+      $("canvas-bg-heading").textContent = `7. BG: ${canvas.title}`;
+      const custom = state.config.canvas_backgrounds[canvas.id];
+
+      const lightImg = custom && custom.mode === "light" ? custom.image : state.config.backgrounds.bg_light;
+      const darkImg = custom && custom.mode === "dark" ? custom.image : state.config.backgrounds.bg_dark;
+
+      if (lightImg) {
+        $("bg-preview-light").src = lightImg;
         $("bg-preview-light").classList.remove("hidden");
-        $("bg-label-light").textContent = bg_light.split("/").pop();
+        $("bg-label-light").textContent = lightImg.split("/").pop();
       } else {
         $("bg-preview-light").classList.add("hidden");
         $("bg-label-light").textContent = "Drop / klik aset";
       }
 
-      if (bg_dark) {
-        $("bg-preview-dark").src = bg_dark;
+      if (darkImg) {
+        $("bg-preview-dark").src = darkImg;
         $("bg-preview-dark").classList.remove("hidden");
-        $("bg-label-dark").textContent = bg_dark.split("/").pop();
+        $("bg-label-dark").textContent = darkImg.split("/").pop();
       } else {
         $("bg-preview-dark").classList.add("hidden");
         $("bg-label-dark").textContent = "Drop / klik aset";
@@ -992,7 +1067,7 @@
 
     function setupBackgroundDrops() {
       document.querySelectorAll(".bg-dropzone").forEach(zone => {
-        const bgKey = zone.dataset.bgKey;
+        const mode = zone.dataset.bgMode;
         zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("drop-active"); });
         zone.addEventListener("dragleave", () => zone.classList.remove("drop-active"));
         zone.addEventListener("drop", (e) => {
@@ -1000,20 +1075,26 @@
           zone.classList.remove("drop-active");
           const src = e.dataTransfer.getData("text/plain");
           if (!src) return;
-          state.config.backgrounds[bgKey] = src;
-          renderBackgrounds();
-          renderFreeCanvasBoard();
-          renderLivePreview();
+          const cid = CANVASES[state.currentCanvasIndex].id;
+          state.config.canvas_backgrounds[cid] = { image: src, mode };
+          addLog(`BG canvas <b>${cid}</b> (${mode}) diset ke ${src.split("/").pop()}.`);
+          renderAll();
         });
         zone.addEventListener("click", () => {
           const files = state.assetsByTheme[state.currentTheme] || [];
           if (!files.length) return;
-          const idx = files.indexOf(state.config.backgrounds[bgKey]);
-          state.config.backgrounds[bgKey] = files[(idx + 1) % files.length];
-          renderBackgrounds();
-          renderFreeCanvasBoard();
-          renderLivePreview();
+          const cid = CANVASES[state.currentCanvasIndex].id;
+          const cur = state.config.canvas_backgrounds[cid]?.image || "";
+          const next = files[(files.indexOf(cur) + 1) % files.length];
+          state.config.canvas_backgrounds[cid] = { image: next, mode };
+          renderAll();
         });
+      });
+
+      $("btn-clear-canvas-bg").addEventListener("click", () => {
+        const cid = CANVASES[state.currentCanvasIndex].id;
+        delete state.config.canvas_backgrounds[cid];
+        renderAll();
       });
     }
 
@@ -1061,7 +1142,7 @@
         await ghPut(targetPath, base64, `upload audio ${targetPath}`, true);
         state.config.music_url = targetPath;
         $("input-music-url").value = targetPath;
-        $("manager-audio-preview").src = targetPath;
+        updateMusicPlayerPreview(targetPath, true);
         addLog(`Lagu tersimpan: <code>${targetPath}</code>`);
       } catch (err) {
         addLog(`Gagal upload lagu: ${err.message}`);
@@ -1075,7 +1156,7 @@
       state.config.fonts.script = $("font-script").value;
       state.config.fonts.serif = $("font-serif").value;
       state.config.fonts.body = $("font-body").value;
-      state.config.music_url = $("input-music-url").value.trim() || $("select-music-preset").value;
+      state.config.music_url = $("input-music-url").value.trim();
 
       const themeJsonPath = `data/${state.currentTheme}.json`;
       const manifestPath = "data/catalog-manifest.json";
@@ -1101,6 +1182,12 @@
       } catch (err) {
         addLog(`Gagal simpan: ${err.message}`);
       }
+    }
+
+    function toggleLoopPlayState() {
+      state.loopPlaying = !state.loopPlaying;
+      syncLoopButtons();
+      addLog(state.loopPlaying ? "Animasi loop diputar (Play)." : "Animasi loop dijeda (Pause).");
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
@@ -1136,20 +1223,21 @@
       });
 
       $("select-music-preset").addEventListener("change", (e) => {
+        if (!e.target.value) return;
         state.config.music_url = e.target.value;
         $("input-music-url").value = e.target.value;
-        $("manager-audio-preview").src = e.target.value;
+        updateMusicPlayerPreview(e.target.value, false);
       });
 
       $("input-music-url").addEventListener("change", (e) => {
         state.config.music_url = e.target.value.trim();
-        $("manager-audio-preview").src = state.config.music_url;
+        updateMusicPlayerPreview(state.config.music_url, false);
       });
 
       $("btn-test-music").addEventListener("click", () => {
-        const src = $("input-music-url").value.trim() || $("select-music-preset").value;
-        $("manager-audio-preview").src = src;
-        $("manager-audio-preview").play().catch(() => {});
+        const src = $("input-music-url").value.trim();
+        state.config.music_url = src;
+        updateMusicPlayerPreview(src, true);
       });
 
       ["font-script", "font-serif", "font-body"].forEach(id => {
@@ -1188,9 +1276,13 @@
         renderAll();
       });
 
+      $("btn-toggle-loop-all").addEventListener("click", toggleLoopPlayState);
+      $("btn-preview-loop-btn").addEventListener("click", toggleLoopPlayState);
+
       $("btn-replay-anim").addEventListener("click", () => {
         renderFreeCanvasBoard();
         renderLivePreview();
+        syncLoopButtons();
       });
 
       $("btn-preview-autoscroll").addEventListener("click", () => {
