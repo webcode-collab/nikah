@@ -1,585 +1,404 @@
 /**
- * ThemeEngine v3.1 — 100 Desain Undangan Unik
- * - 100 Kombinasi Nyata: 14 Pakem Lukisan (Termasuk Etnis Tionghoa Peranakan & Nusantara) + 10 Kerangka Cover + 5 Struktur Panggung + 5 Bingkai Foto + 5 Efek Buka Cover + 4 Koreografi Animasi
- * - Menyuntikkan CSS dinamis nyata ke DOM sehingga kerangka & animasi benar-benar berubah drastis antar desain
+ * KAWHEN.MY.ID - Universal Wedding Theme Engine
+ * Mendukung mode preview katalog (?tema=...) dan mode undangan klien (?u=...&to=...)
  */
-(function (global) {
-  "use strict";
 
-  const PAKEM_LIBRARY = [
-    {
-      id: "jawa-keraton",
-      label: "Jawa Keraton Gunungan & Parang",
-      cat: "Adat & Nusantara",
-      bg: "#261409",
-      surface: "#FFFDF7",
-      stage: "#F5EAD6",
-      text: "#2A180C",
-      primary: "#7C4A1E",
-      accent: "#D4AF37",
-      fonts: { heading: "Cinzel Decorative", script: "Great Vibes", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "melayu-sambas",
-      label: "Melayu Sambas Tenun Pucuk Rebung",
-      cat: "Adat & Nusantara",
-      bg: "#0B291E",
-      surface: "#FAFDFB",
-      stage: "#E3F2EB",
-      text: "#102A20",
-      primary: "#0F5132",
-      accent: "#EAB308",
-      fonts: { heading: "Cinzel", script: "Alex Brush", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "tionghoa-peranakan",
-      label: "Tionghoa Peranakan Sangjit & Shuangxi (囍)",
-      cat: "Adat & Nusantara",
-      bg: "#3B060A",
-      surface: "#FFFDF7",
-      stage: "#FCE7E4",
-      text: "#2B090C",
-      primary: "#B91C1C",
-      accent: "#D97706",
-      fonts: { heading: "Cinzel Decorative", script: "Great Vibes", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "minang-gadang",
-      label: "Minang Marawa & Ukiran Rumah Gadang",
-      cat: "Adat & Nusantara",
-      bg: "#3B0A0A",
-      surface: "#FFFDF9",
-      stage: "#FBECE6",
-      text: "#2B0909",
-      primary: "#991B1B",
-      accent: "#F59E0B",
-      fonts: { heading: "Cinzel Decorative", script: "Great Vibes", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "bugis-makassar",
-      label: "Bugis Makassar Lipa Sabbe & Pinisi",
-      cat: "Adat & Nusantara",
-      bg: "#2D0C24",
-      surface: "#FFF9FC",
-      stage: "#F7E4F0",
-      text: "#2B0D22",
-      primary: "#831843",
-      accent: "#FBBF24",
-      fonts: { heading: "Playfair Display", script: "Sacramento", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "bali-pura",
-      label: "Bali Ukir Patra & Candi Bentar",
-      cat: "Adat & Nusantara",
-      bg: "#291808",
-      surface: "#FFFDF8",
-      stage: "#F7EFE0",
-      text: "#2B190A",
-      primary: "#9A3412",
-      accent: "#D97706",
-      fonts: { heading: "Cinzel", script: "Great Vibes", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "sunda-siger",
-      label: "Sunda Siger Mega & Sekar",
-      cat: "Adat & Nusantara",
-      bg: "#122B24",
-      surface: "#F8FCFA",
-      stage: "#E4F1EC",
-      text: "#122922",
-      primary: "#115E59",
-      accent: "#CA8A04",
-      fonts: { heading: "Cormorant Garamond", script: "Alex Brush", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "dayak-enggang",
-      label: "Dayak Kalimantan Tameng & Enggang",
-      cat: "Adat & Nusantara",
-      bg: "#1C1410",
-      surface: "#FDFBF7",
-      stage: "#F2EAE0",
-      text: "#241914",
-      primary: "#7F1D1D",
-      accent: "#D97706",
-      fonts: { heading: "Cinzel", script: "Great Vibes", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "blue-hydrangea",
-      label: "Watercolor Blue Hydrangea & Peony",
-      cat: "Floral & Watercolor",
-      bg: "#0F2547",
-      surface: "#F8FBFF",
-      stage: "#E6F0FA",
-      text: "#13294B",
-      primary: "#1E40AF",
-      accent: "#60A5FA",
-      fonts: { heading: "Cormorant Garamond", script: "Great Vibes", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "blush-rose",
-      label: "Romantic Blush Rose & Cherry Blossom",
-      cat: "Floral & Watercolor",
-      bg: "#3B1222",
-      surface: "#FFF9FB",
-      stage: "#FCEBF1",
-      text: "#381220",
-      primary: "#BE185D",
-      accent: "#F472B6",
-      fonts: { heading: "Playfair Display", script: "Sacramento", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "sage-eucalyptus",
-      label: "Botanical Sage & Olive Eucalyptus",
-      cat: "Botanical & Rustic",
-      bg: "#132A1E",
-      surface: "#F7FBF8",
-      stage: "#E5F0E9",
-      text: "#142B1F",
-      primary: "#15803D",
-      accent: "#84CC16",
-      fonts: { heading: "Italiana", script: "Alex Brush", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "terracotta-boho",
-      label: "Rustic Terracotta & Pampas Boho",
-      cat: "Botanical & Rustic",
-      bg: "#381A10",
-      surface: "#FFFBF8",
-      stage: "#F7EBE3",
-      text: "#36190F",
-      primary: "#C2410C",
-      accent: "#EA580C",
-      fonts: { heading: "Libre Baskerville", script: "Great Vibes", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "royal-emerald-gold",
-      label: "Royal Emerald & Gatsby Gold",
-      cat: "Royal & Luxury",
-      bg: "#041E17",
-      surface: "#092920",
-      stage: "#0E3B2E",
-      text: "#F8FAFC",
-      primary: "#EAB308",
-      accent: "#FDE047",
-      fonts: { heading: "Cinzel Decorative", script: "Great Vibes", body: "Plus Jakarta Sans" }
-    },
-    {
-      id: "midnight-velvet",
-      label: "Midnight Sapphire & Champagne",
-      cat: "Modern & Glass",
-      bg: "#090D1F",
-      surface: "#111836",
-      stage: "#19234D",
-      text: "#F8FAFC",
-      primary: "#38BDF8",
-      accent: "#FBBF24",
-      fonts: { heading: "Bodoni Moda", script: "Alex Brush", body: "Plus Jakarta Sans" }
+const ADMIN_WHATSAPP = "6281234567890"; // Ganti dengan nomor WhatsApp admin Anda
+const APPS_SCRIPT_URL = ""; // Opsional: Isi URL Google Apps Script Web App untuk simpan ucapan permanen
+
+// Data Default / Fallback lengkap dengan mapping aset folder TEMA VINTAGE
+const DEFAULT_DATA = {
+  tema_id: "tema-01",
+  colors: {
+    primary: "#13294b",
+    secondary: "#1e3a66",
+    accent: "#d4af37",
+    bg_light: "#fdfbf7"
+  },
+  assets: {
+    bg_light: "assets/tema-01/BAHAN-TEMA-1-1-2.webp",
+    bg_dark: "assets/tema-01/TEMA-01-NEW-live-atas-1-2.jpg",
+    bismillah: "assets/tema-01/bismillah-4-1-2-1.svg",
+    hero_tl: "assets/tema-01/TEMA-01-BUNGA-01-e1721804047720-1-2.webp",
+    hero_tr: "assets/tema-01/TEMA-01-BUNGA-01-co-2-e1721803892640-1-2.webp",
+    frame_flower: "assets/tema-01/TEMA-01-BUNGA-01-co-1-2.png",
+    couple_ornamen: "assets/tema-01/TEMA-01-BUNGA-02-e1721804129842-1-2.webp",
+    event_ornamen: "assets/tema-01/TEMA-01-BUNGA-03-e1721804270463-1-2.webp",
+    gallery_ornamen: "assets/tema-01/TEMA-01-BUNGA-04-e1721804205400-1-2.webp",
+    closing_flower: "assets/tema-01/bunga-akhir-tema-01-new-1-1-2.webp",
+    footer_l: "assets/tema-01/TEMA-01-BUNGA-01-bawah-e1721804781634-1-2.webp",
+    footer_r: "assets/tema-01/TEMA-01-BUNGA-02bawah-e1721804937768-1-2.webp"
+  },
+  mempelai: {
+    panggilan_pria: "Habib",
+    panggilan_wanita: "Adiba",
+    nama_pria: "Habib Yulianto",
+    ortu_pria: "Putra Kedua dari Bapak M. Dawam & (Almh) Ibu Dewi Sudarwati",
+    ig_pria: "https://instagram.com",
+    foto_pria: "assets/dummy/foto-1.jpeg",
+    nama_wanita: "Adiba Putri Syakila",
+    ortu_wanita: "Putri Pertama dari Bapak Anas Rifai & Ibu Kholifah",
+    ig_wanita: "https://instagram.com",
+    foto_wanita: "assets/dummy/foto-2.jpeg",
+    foto_cover: "assets/dummy/foto-6.jpeg",
+    foto_closing: "assets/dummy/foto-7.jpeg"
+  },
+  acara: {
+    tanggal_iso: "2026-12-28T08:00:00+07:00",
+    tanggal_teks: "Senin, 28 Desember 2026",
+    akad_jam: "Pukul 08.00 WIB - Selesai",
+    akad_tempat: "Kediaman Mempelai Wanita",
+    akad_alamat: "Ds. Pagu, Kec. Wates, Kab. Kediri, Jawa Timur",
+    akad_maps: "https://maps.google.com",
+    resepsi_jam: "Pukul 10.00 WIB - Selesai",
+    resepsi_tempat: "Kediaman Mempelai Wanita",
+    resepsi_alamat: "Ds. Pagu, Kec. Wates, Kab. Kediri, Jawa Timur",
+    resepsi_maps: "https://maps.google.com"
+  },
+  live_streaming: {
+    aktif: true,
+    label: "@Habib",
+    url: "https://instagram.com"
+  },
+  amplop: [
+    { bank: "BCA", norek: "1234567890", atas_nama: "Habib Yulianto" },
+    { bank: "BRI", norek: "0987654321", atas_nama: "Adiba Putri Syakila" }
+  ],
+  galeri: [
+    "assets/dummy/foto-3.jpeg",
+    "assets/dummy/foto-4.jpeg",
+    "assets/dummy/foto-5.jpeg",
+    "assets/dummy/foto-6.jpeg",
+    "assets/dummy/foto-7.jpeg"
+  ],
+  love_story: {
+    foto: "assets/dummy/foto-5.jpeg",
+    cerita: [
+      { judul: "Awal Cerita", isi: "Pertemuan sederhana pada tahun 2022 menjadi awal mula perkenalan kami yang penuh cerita dan doa." },
+      { judul: "Lamaran", isi: "Dengan restu kedua orang tua, kami melangkah ke jenjang yang lebih serius dalam acara khitbah pada pertengahan 2026." },
+      { judul: "Pernikahan", isi: "InsyaAllah pada 28 Desember 2026 kami mengikat janji suci untuk membangun keluarga sakinah, mawaddah, warahmah." }
+    ]
+  },
+  musik_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+};
+
+let currentWishes = [
+  { nama: "Rizky & Keluarga", status: "Hadir", pesan: "Barakallahu lakuma wa baraka 'alaikuma! Semoga menjadi keluarga sakinah mawaddah warahmah." },
+  { nama: "Siti Aminah", status: "Hadir", pesan: "Selamat menempuh hidup baru Habib & Adiba, lancar sampai hari H!" },
+  { nama: "Budi Santoso", status: "Tidak Hadir", pesan: "Maaf belum bisa hadir langsung karena tugas luar kota. Doa terbaik menyertai kalian berdua." },
+  { nama: "Nadia Putri", status: "Hadir", pesan: "MasyaAllah ikut bahagia! Sampai ketemu di acara nanti ya." },
+  { nama: "Ahmad Fauzi", status: "Hadir", pesan: "Selamat berbahagia bro Habib dan istri, langgeng dunia akhirat." }
+];
+let currentPage = 1;
+const ITEMS_PER_PAGE = 4;
+
+document.addEventListener("DOMContentLoaded", async () => {
+  AOS.init({ duration: 850, once: true, offset: 60 });
+
+  const params = new URLSearchParams(window.location.search);
+  const clientSlug = params.get("u");
+  const temaId = params.get("tema") || "tema-01";
+  const guestTo = params.get("to");
+
+  // 1. Set Nama Tamu Undangan
+  if (guestTo) {
+    const cleanGuest = decodeURIComponent(guestTo.replace(/\+/g, " "));
+    document.getElementById("guest-name").textContent = cleanGuest;
+    document.getElementById("rsvp-name").value = cleanGuest;
+  }
+
+  // 2. Muat Data (Prioritas: clients/<slug>.json -> data/<tema>.json -> DEFAULT_DATA)
+  let data = structuredClone(DEFAULT_DATA);
+  try {
+    if (clientSlug) {
+      const res = await fetch(`clients/${clientSlug}.json?v=${Date.now()}`);
+      if (res.ok) {
+        const clientJson = await res.json();
+        data = deepMerge(data, clientJson);
+      }
+    } else if (temaId) {
+      const res = await fetch(`data/${temaId}.json?v=${Date.now()}`);
+      if (res.ok) {
+        const temaJson = await res.json();
+        data = deepMerge(data, temaJson);
+      }
     }
-  ];
+  } catch (err) {
+    console.warn("Menggunakan data default tema:", err);
+  }
 
-  /* 10 Bentuk Kerangka Cover yang benar-benar beda geometri & struktur */
-  const COVER_ARCHETYPES = [
-    { id: "kubah-masjid", label: "Kubah Lengkungan Agung", radius: "220px 220px 24px 24px", borderStyle: "double", borderWidth: "5px", layout: "centered-crest" },
-    { id: "gunungan-puncak", label: "Gunungan Runcing Keraton", radius: "24px", clipPath: "polygon(50% 0%, 100% 18%, 100% 100%, 0% 100%, 0% 18%)", borderStyle: "solid", borderWidth: "3px", layout: "centered-crest" },
-    { id: "kapsul-medalion", label: "Kapsul Oval Mewah", radius: "999px", borderStyle: "solid", borderWidth: "4px", layout: "centered-crest" },
-    { id: "split-editorial", label: "Split Majalah Editorial", radius: "18px", borderStyle: "solid", borderWidth: "2px", layout: "split-horizontal" },
-    { id: "jendela-ganda", label: "Bingkai Ganda Berundak", radius: "48px 12px 48px 12px", borderStyle: "ridge", borderWidth: "6px", layout: "centered-crest" },
-    { id: "oktagon-permata", label: "Oktagon Permata Potong", radius: "12px", clipPath: "polygon(12% 0%, 88% 0%, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0% 88%, 0% 12%)", borderStyle: "solid", borderWidth: "3px", layout: "centered-crest" },
-    { id: "polaroid-klasik", label: "Kartu Polaroid Nostalgia", radius: "14px", borderStyle: "solid", borderWidth: "2px", layout: "polaroid-bottom" },
-    { id: "gerbang-bali", label: "Gerbang Candi Simetris", radius: "80px 80px 8px 8px", borderStyle: "groove", borderWidth: "6px", layout: "centered-crest" },
-    { id: "kaca-melayang", label: "Glassmorphism Transparan", radius: "32px", borderStyle: "solid", borderWidth: "1.5px", layout: "glass-floating" },
-    { id: "minimal-garis", label: "Bingkai Garis Tipis Modern", radius: "4px", borderStyle: "solid", borderWidth: "1px", layout: "minimal-top" }
-  ];
+  // 3. Mode Katalog vs Mode Klien (Tombol Pesan Tema Ini)
+  const orderBtn = document.getElementById("floating-order-btn");
+  if (!clientSlug) {
+    const activeTema = data.tema_id || temaId;
+    const waText = encodeURIComponent(`Halo Admin kawhen.my.id, saya tertarik memesan undangan digital dengan kode tema: *${activeTema}*`);
+    orderBtn.href = `https://wa.me/${ADMIN_WHATSAPP}?text=${waText}`;
+    orderBtn.classList.remove("hidden");
+  }
 
-  /* 5 Bentuk Bingkai Foto Mempelai */
-  const FRAME_SHAPES = [
-    { id: "arch-dome", label: "Kubah Melengkung", radius: "140px 140px 16px 16px", clipPath: "none" },
-    { id: "circle-halo", label: "Lingkaran Penuh", radius: "50%", clipPath: "none" },
-    { id: "diamond-crest", label: "Belah Ketupat", radius: "18px", clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)" },
-    { id: "leaf-petal", label: "Kelopak Daun Asimetris", radius: "70px 12px 70px 12px", clipPath: "none" },
-    { id: "hexagon-royal", label: "Heksagon Kerajaan", radius: "12px", clipPath: "polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%)" }
-  ];
+  // 4. Render Semua Elemen & Aset
+  renderInvitation(data);
+  startCountdown(data.acara.tanggal_iso);
+  setupAudioAndCover(data.musik_url);
+  setupRSVP(clientSlug || temaId);
+});
 
-  /* 5 Struktur Panggung Halaman Dalam */
-  const STAGE_STRUCTURES = [
-    { id: "classic-scroll", label: "Gulir Panggung Klasik", cardRadius: "24px", memLayout: "side-by-side", headerAlign: "center" },
-    { id: "magazine-grid", label: "Tata Letak Majalah Asimetris", cardRadius: "8px", memLayout: "stacked-wide", headerAlign: "left" },
-    { id: "floating-island", label: "Kartu Pulau Melayang", cardRadius: "34px", memLayout: "side-by-side", headerAlign: "center" },
-    { id: "royal-frame", label: "Bingkai Ganda Keraton", cardRadius: "16px", memLayout: "side-by-side", headerAlign: "center" },
-    { id: "clean-nordic", label: "Minimalis Garis Tegas", cardRadius: "12px", memLayout: "stacked-wide", headerAlign: "center" }
-  ];
+function renderInvitation(data) {
+  // Warna Tema
+  if (data.colors) {
+    document.documentElement.style.setProperty("--primary", data.colors.primary);
+    document.documentElement.style.setProperty("--secondary", data.colors.secondary);
+    document.documentElement.style.setProperty("--bg-light", data.colors.bg_light);
+  }
 
-  /* 5 Animasi Efek Buka Sampul */
-  const COVER_EXITS = [
-    { id: "curtain-up", label: "Tirai Mengangkat ke Atas", transform: "translateY(-105%)", scale: "1" },
-    { id: "zoom-bloom", label: "Mekar Zoom Sinematik", transform: "scale(1.22)", scale: "1.22" },
-    { id: "book-flip", label: "Lembaran Buku Terbuka", transform: "perspective(1200px) rotateY(-95deg)", scale: "1" },
-    { id: "slide-left", label: "Geser Samping Halus", transform: "translateX(-105%)", scale: "1" },
-    { id: "curtain-drop", label: "Tirai Turun Elegan", transform: "translateY(105%)", scale: "1" }
-  ];
-
-  /* 4 Koreografi Animasi Masuk & Ornamen Hidup */
-  const CHOREOGRAPHY_PROFILES = [
-    { id: "gentle-sway", label: "Ayunan Angin Lembut", animName: "ornSwayGentle", duration: "6s", revealY: "28px" },
-    { id: "royal-pulse", label: "Kilau Emas Berdenyut", animName: "ornRoyalPulse", duration: "4.5s", revealY: "18px" },
-    { id: "petal-float", label: "Kelopak Melayang Hidup", animName: "ornPetalFloat", duration: "5.2s", revealY: "36px" },
-    { id: "pendulum-grace", label: "Bandul Anggun Berirama", animName: "ornPendulumGrace", duration: "7s", revealY: "22px" }
-  ];
-
-  /* Bangun 100 Blueprint Unik (100 Kombinasi Berbeda!) */
-  const THEME_BLUEPRINTS_100 = Array.from({ length: 100 }, (_, i) => {
-    const idx = i + 1;
-    const pakem = PAKEM_LIBRARY[i % PAKEM_LIBRARY.length];
-    const coverArch = COVER_ARCHETYPES[i % COVER_ARCHETYPES.length];
-    const frameShape = FRAME_SHAPES[Math.floor(i / 2) % FRAME_SHAPES.length];
-    const stageStruct = STAGE_STRUCTURES[Math.floor(i / 3) % STAGE_STRUCTURES.length];
-    const coverExit = COVER_EXITS[Math.floor(i / 5) % COVER_EXITS.length];
-    const choreography = CHOREOGRAPHY_PROFILES[Math.floor(i / 7) % CHOREOGRAPHY_PROFILES.length];
-
-    return {
-      index: idx,
-      pakem,
-      coverArch,
-      coverType: coverArch.id,
-      frameShape: frameShape.id,
-      frameSpec: frameShape,
-      stageStructure: stageStruct.id,
-      stageSpec: stageStruct,
-      coverExit: coverExit.id,
-      exitSpec: coverExit,
-      choreography
-    };
+  // Background Tekstur
+  const a = data.assets;
+  document.querySelectorAll(".bg-paper").forEach(el => {
+    el.style.backgroundImage = `url('${a.bg_light}')`;
+  });
+  document.querySelectorAll(".bg-navy-theme").forEach(el => {
+    el.style.backgroundImage = `linear-gradient(rgba(19,41,75,0.88), rgba(19,41,75,0.92)), url('${a.bg_dark}')`;
   });
 
-  function encodeCustomConfig(obj) {
-    if (!obj || typeof obj !== "object") return "";
-    try {
-      const json = JSON.stringify(obj);
-      const bytes = new TextEncoder().encode(json);
-      let bin = "";
-      bytes.forEach((b) => (bin += String.fromCharCode(b)));
-      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    } catch (e) {
-      return "";
-    }
+  // Ornamen & Kaligrafi
+  setImg("cover-tl", a.hero_tl);
+  setImg("cover-tr", a.hero_tr);
+  setImg("cover-frame-flower", a.frame_flower);
+  setImg("hero-tl", a.hero_tl);
+  setImg("hero-tr", a.hero_tr);
+  setImg("hero-frame-flower", a.frame_flower);
+  setImg("img-bismillah", a.bismillah);
+  setImg("couple-ornamen", a.couple_ornamen);
+  setImg("event-ornamen", a.event_ornamen);
+  setImg("gallery-ornamen", a.gallery_ornamen);
+  setImg("closing-frame-flower", a.closing_flower);
+  setImg("footer-ornamen-l", a.footer_l);
+  setImg("footer-ornamen-r", a.footer_r);
+
+  // Mempelai
+  const m = data.mempelai;
+  const pairTitle = `${m.panggilan_pria} & ${m.panggilan_wanita}`;
+  document.title = `The Wedding of ${pairTitle} | kawhen.my.id`;
+  document.getElementById("cover-names").textContent = pairTitle;
+  document.getElementById("hero-names").textContent = pairTitle;
+  document.getElementById("closing-names").textContent = pairTitle;
+
+  setImg("cover-photo", m.foto_cover);
+  setImg("hero-photo", m.foto_cover);
+  setImg("closing-photo", m.foto_closing);
+
+  setImg("groom-photo", m.foto_pria);
+  document.getElementById("groom-fullname").textContent = m.nama_pria;
+  document.getElementById("groom-parents").textContent = m.ortu_pria;
+  document.getElementById("groom-ig").href = m.ig_pria || "#";
+
+  setImg("bride-photo", m.foto_wanita);
+  document.getElementById("bride-fullname").textContent = m.nama_wanita;
+  document.getElementById("bride-parents").textContent = m.ortu_wanita;
+  document.getElementById("bride-ig").href = m.ig_wanita || "#";
+
+  // Acara & Google Calendar Link
+  const ac = data.acara;
+  document.getElementById("hero-date-text").textContent = ac.tanggal_teks;
+  document.getElementById("akad-date").textContent = ac.tanggal_teks;
+  document.getElementById("akad-time").textContent = ac.akad_jam;
+  document.getElementById("akad-venue").textContent = ac.akad_tempat;
+  document.getElementById("akad-address").textContent = ac.akad_alamat;
+  document.getElementById("akad-maps").href = ac.akad_maps;
+
+  document.getElementById("resepsi-date").textContent = ac.tanggal_teks;
+  document.getElementById("resepsi-time").textContent = ac.resepsi_jam;
+  document.getElementById("resepsi-venue").textContent = ac.resepsi_tempat;
+  document.getElementById("resepsi-address").textContent = ac.resepsi_alamat;
+  document.getElementById("resepsi-maps").href = ac.resepsi_maps;
+
+  const calTitle = encodeURIComponent(`Pernikahan ${pairTitle}`);
+  const calLoc = encodeURIComponent(`${ac.akad_tempat}, ${ac.akad_alamat}`);
+  document.getElementById("btn-save-date").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&location=${calLoc}`;
+
+  // Live Streaming
+  if (data.live_streaming && data.live_streaming.aktif) {
+    document.getElementById("live-label").textContent = data.live_streaming.label;
+    document.getElementById("btn-live-link").href = data.live_streaming.url;
+  } else {
+    document.getElementById("live-box").classList.add("hidden");
   }
 
-  function decodeCustomConfig(str) {
-    if (!str || typeof str !== "string") return null;
-    try {
-      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
-      while (b64.length % 4) b64 += "=";
-      const bin = atob(b64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return JSON.parse(new TextDecoder().decode(bytes));
-    } catch (e) {
-      return null;
-    }
-  }
+  // Amplop Digital
+  const giftContainer = document.getElementById("gift-accounts");
+  giftContainer.innerHTML = (data.amplop || []).map(item => `
+    <div class="bg-white text-slate-800 rounded-2xl p-4 shadow flex items-center justify-between">
+      <div>
+        <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-[#13294b]">${item.bank}</span>
+        <p class="font-bold text-sm mt-1 tracking-wide">${item.norek}</p>
+        <p class="text-xs text-slate-500">a.n ${item.atas_nama}</p>
+      </div>
+      <button onclick="copyText('${item.norek}', this)" class="px-3 py-2 rounded-xl bg-[#13294b] text-white text-xs font-semibold hover:opacity-90">
+        <i class="fa-regular fa-copy"></i> Salin
+      </button>
+    </div>
+  `).join("");
 
-  /* Pelukis Ornamen SVG Berlapis (Nusantara, Tionghoa Peranakan & Watercolor — 100 Variasi Sudut & Motif) */
-  function paintLivingOrnamentURI(pakemId, layer = "mid-blooms", seed = 1) {
-    const pakem = PAKEM_LIBRARY.find((p) => p.id === pakemId) || PAKEM_LIBRARY[0];
-    const pCol = pakem.primary;
-    const aCol = pakem.accent;
-    const rotOffset = ((seed * 17) % 36) - 18;
-    const scaleFactor = 0.92 + ((seed % 5) * 0.04);
+  document.getElementById("btn-toggle-gift").addEventListener("click", () => {
+    giftContainer.classList.toggle("hidden");
+  });
 
-    let motifSvg = "";
-    if (pakem.id === "tionghoa-peranakan") {
-      // Kipas Lipat Peranakan, Awan Keberuntungan Ruyi, Lampion & Medali Shuangxi (囍)
-      motifSvg = `
-        <path d="M12,12 L138,12 A126,126 0 0,1 12,138 Z" fill="${pCol}" fill-opacity="0.24" stroke="${aCol}" stroke-width="2.5"/>
-        <path d="M12,12 L106,12 A94,94 0 0,1 12,106 Z" fill="none" stroke="${aCol}" stroke-width="1.6" stroke-dasharray="4 3"/>
-        <line x1="12" y1="12" x2="122" y2="54" stroke="${aCol}" stroke-width="1.4" stroke-opacity="0.75"/>
-        <line x1="12" y1="12" x2="94" y2="94" stroke="${aCol}" stroke-width="1.4" stroke-opacity="0.75"/>
-        <line x1="12" y1="12" x2="54" y2="122" stroke="${aCol}" stroke-width="1.4" stroke-opacity="0.75"/>
-        <circle cx="52" cy="52" r="22" fill="${pCol}" fill-opacity="0.88" stroke="${aCol}" stroke-width="2.5"/>
-        <text x="52" y="60" text-anchor="middle" font-size="22" font-weight="bold" fill="#FDE047" font-family="serif">囍</text>
-        <path d="M98,28 Q112,16 124,28 T148,26" fill="none" stroke="${aCol}" stroke-width="2.4" stroke-linecap="round"/>
-        <ellipse cx="28" cy="112" rx="11" ry="15" fill="${pCol}" stroke="${aCol}" stroke-width="2"/>
-        <line x1="28" y1="127" x2="28" y2="144" stroke="${aCol}" stroke-width="2"/>
-      `;
-    } else if (pakem.id === "jawa-keraton" || pakem.id === "sunda-siger") {
-      // Gunungan & Ukiran Lung-lungan Emas
-      motifSvg = `
-        <path d="M10,180 C10,95 55,35 125,12 C110,75 88,132 10,180 Z" fill="${pCol}" fill-opacity="0.24" stroke="${aCol}" stroke-width="2.5"/>
-        <path d="M18,165 C25,105 60,58 108,35 C92,88 70,130 18,165 Z" fill="none" stroke="${aCol}" stroke-width="1.8" stroke-dasharray="5 3"/>
-        <circle cx="52" cy="68" r="14" fill="${aCol}" fill-opacity="0.35" stroke="${pCol}" stroke-width="2"/>
-        <circle cx="84" cy="40" r="9" fill="${pCol}" fill-opacity="0.45"/>
-        <path d="M25,120 Q55,105 70,130 T115,110" fill="none" stroke="${aCol}" stroke-width="2.2"/>
-      `;
-    } else if (pakem.id === "melayu-sambas" || pakem.id === "minang-gadang" || pakem.id === "bugis-makassar") {
-      // Pucuk Rebung Segitiga Songket & Bunga Cengkeh
-      motifSvg = `
-        <polygon points="8,175 8,45 128,8" fill="${pCol}" fill-opacity="0.22" stroke="${aCol}" stroke-width="2.5"/>
-        <polygon points="16,148 16,64 98,22" fill="none" stroke="${aCol}" stroke-width="1.8"/>
-        <polygon points="36,36 46,16 56,36 46,56" fill="${aCol}" fill-opacity="0.75"/>
-        <polygon points="72,24 80,10 88,24 80,38" fill="${pCol}" fill-opacity="0.75"/>
-        <circle cx="34" cy="92" r="12" fill="${aCol}" fill-opacity="0.55" stroke="${pCol}" stroke-width="2"/>
-      `;
-    } else if (pakem.id === "bali-pura" || pakem.id === "dayak-enggang") {
-      // Patra Ukir Candi & Perisai Tameng
-      motifSvg = `
-        <path d="M8,175 L8,24 L156,8 L120,48 L48,48 L48,132 Z" fill="${pCol}" fill-opacity="0.28" stroke="${aCol}" stroke-width="2.5"/>
-        <path d="M22,140 C22,78 58,34 128,24" fill="none" stroke="${aCol}" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="36" cy="36" r="16" fill="${aCol}" fill-opacity="0.45" stroke="${pCol}" stroke-width="2.5"/>
-        <circle cx="36" cy="36" r="6" fill="${pCol}"/>
-      `;
-    } else {
-      // Lukisan Bunga Cat Air (Watercolor Hydrangea / Rose / Botanical)
-      const petalOpacity = layer === "back-leaves" ? "0.28" : "0.52";
-      motifSvg = `
-        <g opacity="${petalOpacity}">
-          <ellipse cx="48" cy="48" rx="34" ry="18" transform="rotate(-35 48 48)" fill="${pCol}"/>
-          <ellipse cx="48" cy="48" rx="34" ry="18" transform="rotate(35 48 48)" fill="${aCol}"/>
-          <ellipse cx="48" cy="48" rx="30" ry="16" transform="rotate(90 48 48)" fill="${pCol}"/>
-          <circle cx="48" cy="48" r="10" fill="#FDE047"/>
-        </g>
-        <g opacity="0.45">
-          <ellipse cx="102" cy="28" rx="22" ry="12" transform="rotate(-20 102 28)" fill="${aCol}"/>
-          <ellipse cx="102" cy="28" rx="22" ry="12" transform="rotate(55 102 28)" fill="${pCol}"/>
-          <circle cx="102" cy="28" r="6" fill="#FEF08A"/>
-        </g>
-        <g opacity="0.42">
-          <ellipse cx="28" cy="108" rx="24" ry="12" transform="rotate(25 28 108)" fill="${aCol}"/>
-          <ellipse cx="28" cy="108" rx="24" ry="12" transform="rotate(-55 28 108)" fill="${pCol}"/>
-          <circle cx="28" cy="108" r="6" fill="#FEF08A"/>
-        </g>
-        <path d="M12,155 Q42,95 135,14" fill="none" stroke="${pCol}" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="4 4"/>
-      `;
-    }
-
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-      <g transform="translate(100 100) rotate(${rotOffset}) scale(${scaleFactor}) translate(-100 -100)">
-        ${motifSvg}
-      </g>
-    </svg>`;
-
-    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-  }
-
-  function getThemeById(templateId, customOverride = null) {
-    let idx = 1;
-    if (typeof templateId === "number") {
-      idx = templateId;
-    } else if (typeof templateId === "string") {
-      const m = templateId.match(/(\d+)/);
-      if (m) idx = parseInt(m[1], 10);
-    }
-    if (!Number.isFinite(idx) || idx < 1) idx = 1;
-    if (idx > 100) idx = ((idx - 1) % 100) + 1;
-
-    const bp = THEME_BLUEPRINTS_100[idx - 1];
-    let pakem = { ...bp.pakem };
-    let coverArch = { ...bp.coverArch };
-    let frameSpec = { ...bp.frameSpec };
-    let stageSpec = { ...bp.stageSpec };
-    let exitSpec = { ...bp.exitSpec };
-    let choreography = { ...bp.choreography };
-
-    let colors = {
-      bg: pakem.bg,
-      surface: pakem.surface,
-      stage: pakem.stage,
-      text: pakem.text,
-      primary: pakem.primary,
-      accent: pakem.accent
-    };
-
-    if (customOverride && typeof customOverride === "object") {
-      if (customOverride.pakem_id) {
-        const foundP = PAKEM_LIBRARY.find((x) => x.id === customOverride.pakem_id);
-        if (foundP) {
-          pakem = { ...foundP };
-          colors = {
-            bg: foundP.bg,
-            surface: foundP.surface,
-            stage: foundP.stage,
-            text: foundP.text,
-            primary: foundP.primary,
-            accent: foundP.accent
-          };
-        }
-      }
-      if (customOverride.bg) colors.bg = customOverride.bg;
-      if (customOverride.surface) colors.surface = customOverride.surface;
-      if (customOverride.text) colors.text = customOverride.text;
-      if (customOverride.primary) colors.primary = customOverride.primary;
-      if (customOverride.accent) colors.accent = customOverride.accent;
-
-      if (customOverride.cover_type) {
-        const foundC = COVER_ARCHETYPES.find((x) => x.id === customOverride.cover_type);
-        if (foundC) coverArch = { ...foundC };
-      }
-      if (customOverride.frame_shape) {
-        const foundF = FRAME_SHAPES.find((x) => x.id === customOverride.frame_shape);
-        if (foundF) frameSpec = { ...foundF };
-      }
-      if (customOverride.cover_exit) {
-        const foundE = COVER_EXITS.find((x) => x.id === customOverride.cover_exit);
-        if (foundE) exitSpec = { ...foundE };
-      }
-      if (customOverride.choreography_id) {
-        const foundCh = CHOREOGRAPHY_PROFILES.find((x) => x.id === customOverride.choreography_id);
-        if (foundCh) choreography = { ...foundCh };
-      }
-    }
-
-    const padded = String(idx).padStart(3, "0");
-    return {
-      id: `design-${padded}`,
-      index: idx,
-      name: `Desain #${padded} — ${pakem.label}`,
-      dnaSummary: `Kerangka: ${coverArch.label} • Bingkai: ${frameSpec.label} • Buka Cover: ${exitSpec.label} • Gerak: ${choreography.label}`,
-      pakem,
-      colors,
-      fonts: pakem.fonts,
-      coverType: coverArch.id,
-      coverArch,
-      frameShape: frameSpec.id,
-      frameSpec,
-      stageStructure: stageSpec.id,
-      stageSpec,
-      coverExit: exitSpec.id,
-      exitSpec,
-      choreography,
-      ornaments: {
-        back: paintLivingOrnamentURI(pakem.id, "back-leaves", idx),
-        mid: paintLivingOrnamentURI(pakem.id, "mid-blooms", idx)
-      }
-    };
-  }
-
-  /* Menyuntikkan CSS Kerangka & Animasi Nyata ke Halaman Undangan */
-  function injectThemeStyles(theme) {
-    const styleId = "dynamic-theme-architecture";
-    let styleEl = document.getElementById(styleId);
-    if (!styleEl) {
-      styleEl = document.createElement("style");
-      styleEl.id = styleId;
-      document.head.appendChild(styleEl);
-    }
-
-    const c = theme.colors;
-    const ca = theme.coverArch;
-    const fs = theme.frameSpec;
-    const ss = theme.stageSpec;
-    const ex = theme.exitSpec;
-    const ch = theme.choreography;
-
-    const isGlass = ca.layout === "glass-floating";
-    const isSplit = ca.layout === "split-horizontal";
-    const isPolaroid = ca.layout === "polaroid-bottom";
-
-    styleEl.textContent = `
-      :root {
-        --bg: ${c.bg};
-        --surface: ${c.surface};
-        --stage: ${c.stage};
-        --text: ${c.text};
-        --primary: ${c.primary};
-        --accent: ${c.accent};
-        --font-heading: '${theme.fonts.heading}', Georgia, serif;
-        --font-script: '${theme.fonts.script}', cursive;
-        --font-body: '${theme.fonts.body}', sans-serif;
-      }
-
-      @keyframes ornSwayGentle {
-        0%, 100% { transform: rotate(0deg) scale(1); }
-        50% { transform: rotate(4deg) scale(1.04); }
-      }
-      @keyframes ornRoyalPulse {
-        0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px ${c.accent}); }
-        50% { transform: scale(1.07); filter: drop-shadow(0 0 10px ${c.accent}); }
-      }
-      @keyframes ornPetalFloat {
-        0%, 100% { transform: translateY(0px) rotate(0deg); }
-        50% { transform: translateY(-9px) rotate(-3deg); }
-      }
-      @keyframes ornPendulumGrace {
-        0%, 100% { transform: rotate(-3deg); }
-        50% { transform: rotate(3deg); }
-      }
-
-      /* Kerangka Fisik Cover Utama (Berubah Total Per Desain!) */
-      .cover-card {
-        background: ${isGlass ? "rgba(255,255,255,0.16)" : c.surface} !important;
-        backdrop-filter: ${isGlass ? "blur(18px)" : "none"} !important;
-        color: ${isGlass ? "#ffffff" : c.text} !important;
-        border-radius: ${ca.radius} !important;
-        clip-path: ${ca.clipPath || "none"} !important;
-        border: ${ca.borderWidth} ${ca.borderStyle} ${c.accent} !important;
-        padding: ${isPolaroid ? "22px 22px 44px" : "36px 26px"} !important;
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255,255,255,0.25) !important;
-        ${isSplit ? "display: grid !important; grid-template-columns: 1fr; text-align: left !important;" : ""}
-      }
-
-      /* Animasi Efek Buka Sampul */
-      #cover-screen {
-        transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease !important;
-      }
-      #cover-screen.opened {
-        transform: ${ex.transform} !important;
-        opacity: 0 !important;
-        pointer-events: none !important;
-      }
-
-      /* Bentuk Bingkai Foto Mempelai & Sampul */
-      .cover-photo,
-      .person-photo {
-        border-radius: ${fs.radius} !important;
-        clip-path: ${fs.clipPath || "none"} !important;
-        border: 4px solid ${c.accent} !important;
-        box-shadow: 0 12px 28px rgba(0,0,0,0.22) !important;
-      }
-
-      /* Struktur Kartu Panggung Halaman Dalam */
-      .section-card {
-        background: ${c.surface} !important;
-        color: ${c.text} !important;
-        border-radius: ${ss.cardRadius} !important;
-        border: ${ss.id === "royal-frame" ? `3px double ${c.accent}` : `1px solid ${c.accent}55`} !important;
-        text-align: ${ss.headerAlign} !important;
-      }
-
-      .couple-grid {
-        grid-template-columns: ${ss.memLayout === "stacked-wide" ? "1fr" : "repeat(auto-fit, minmax(240px, 1fr))"} !important;
-      }
-
-      /* Animasi Ornamen Lukisan Hidup */
-      .living-ornament {
-        animation: ${ch.animName} ${ch.duration} ease-in-out infinite !important;
-      }
-
-      /* Animasi Reveal Seksi */
-      .reveal-block {
-        opacity: 0;
-        transform: translateY(${ch.revealY});
-        transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .reveal-block.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
+  // Galeri Foto (1 lebar atas + grid 2 kolom bawah)
+  const gal = data.galeri || [];
+  const galGrid = document.getElementById("gallery-grid");
+  if (gal.length > 0) {
+    const firstPhoto = `
+      <img src="${gal[0]}" onclick="openLightbox('${gal[0]}')" class="w-full h-56 object-cover rounded-2xl shadow-md cursor-pointer hover:opacity-95 transition" />
     `;
+    const restPhotos = gal.slice(1).map(src => `
+      <img src="${src}" onclick="openLightbox('${src}')" class="w-full h-44 object-cover rounded-2xl shadow-md cursor-pointer hover:opacity-95 transition" />
+    `).join("");
+    galGrid.innerHTML = `${firstPhoto}<div class="grid grid-cols-2 gap-3">${restPhotos}</div>`;
   }
 
-  global.ThemeEngine = {
-    PAKEM_LIBRARY,
-    COVER_ARCHETYPES: COVER_ARCHETYPES.map((x) => x.id),
-    COVER_ARCHETYPE_OBJECTS: COVER_ARCHETYPES,
-    FRAME_SHAPES: FRAME_SHAPES.map((x) => x.id),
-    FRAME_SHAPE_OBJECTS: FRAME_SHAPES,
-    STAGE_STRUCTURES: STAGE_STRUCTURES.map((x) => x.id),
-    COVER_EXITS: COVER_EXITS.map((x) => x.id),
-    CHOREOGRAPHY_PROFILES,
-    THEME_BLUEPRINTS_100,
-    encodeCustomConfig,
-    decodeCustomConfig,
-    paintLivingOrnamentURI,
-    getThemeById,
-    injectThemeStyles
+  // Love Story
+  if (data.love_story) {
+    setImg("story-photo", data.love_story.foto);
+    document.getElementById("story-list").innerHTML = (data.love_story.cerita || []).map(st => `
+      <div class="border-l-2 border-[#13294b] pl-3.5">
+        <h4 class="font-bold text-sm text-[#13294b]">${st.judul}</h4>
+        <p class="text-xs text-slate-600 leading-relaxed mt-1">${st.isi}</p>
+      </div>
+    `).join("");
+  }
+}
+
+function startCountdown(targetIso) {
+  const target = new Date(targetIso).getTime();
+  const update = () => {
+    const now = Date.now();
+    const diff = Math.max(0, target - now);
+    document.getElementById("cd-days").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+    document.getElementById("cd-hours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+    document.getElementById("cd-minutes").textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, "0");
+    document.getElementById("cd-seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
   };
-})(window);
+  update();
+  setInterval(update, 1000);
+}
+
+function setupAudioAndCover(musicUrl) {
+  const audio = document.getElementById("bg-music");
+  const musicBtn = document.getElementById("floating-music-btn");
+  const musicIcon = document.getElementById("music-icon");
+  const coverOverlay = document.getElementById("cover-overlay");
+  const openBtn = document.getElementById("btn-open-invitation");
+
+  if (musicUrl) audio.src = musicUrl;
+
+  openBtn.addEventListener("click", () => {
+    coverOverlay.classList.add("opacity-0", "pointer-events-none");
+    setTimeout(() => coverOverlay.remove(), 700);
+    audio.play().catch(() => {});
+  });
+
+  musicBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play();
+      musicIcon.classList.add("fa-spin");
+    } else {
+      audio.pause();
+      musicIcon.classList.remove("fa-spin");
+    }
+  });
+}
+
+function setupRSVP(storageKey) {
+  const localKey = `kawhen_wishes_${storageKey}`;
+  const saved = localStorage.getItem(localKey);
+  if (saved) currentWishes = JSON.parse(saved);
+
+  renderWishes();
+
+  document.getElementById("rsvp-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nama = document.getElementById("rsvp-name").value.trim();
+    const pesan = document.getElementById("rsvp-message").value.trim();
+    const status = document.querySelector('input[name="attendance"]:checked').value;
+
+    if (!nama || !pesan) return;
+
+    const newWish = { nama, status, pesan };
+    currentWishes.unshift(newWish);
+    localStorage.setItem(localKey, JSON.stringify(currentWishes));
+
+    if (APPS_SCRIPT_URL) {
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ slug: storageKey, ...newWish })
+      }).catch(() => {});
+    }
+
+    document.getElementById("rsvp-message").value = "";
+    currentPage = 1;
+    renderWishes();
+  });
+}
+
+function renderWishes() {
+  const container = document.getElementById("wishes-container");
+  const pagination = document.getElementById("wishes-pagination");
+  const totalPages = Math.max(1, Math.ceil(currentWishes.length / ITEMS_PER_PAGE));
+  const start = (currentPage - 1) * ITEMS_PER_PAGE;
+  const slice = currentWishes.slice(start, start + ITEMS_PER_PAGE);
+
+  container.innerHTML = slice.map(w => `
+    <div class="bg-white text-slate-800 rounded-2xl p-4 shadow">
+      <div class="flex items-center justify-between mb-1">
+        <h4 class="font-bold text-xs text-[#13294b]">${escapeHtml(w.nama)}</h4>
+        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${w.status === 'Hadir' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+          ${w.status}
+        </span>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(w.pesan)}</p>
+    </div>
+  `).join("");
+
+  pagination.innerHTML = `
+    <button onclick="changeWishPage(-1)" ${currentPage <= 1 ? 'disabled' : ''} class="px-3 py-1 rounded-lg bg-white/15 disabled:opacity-40">Prev</button>
+    <span class="font-semibold">${currentPage} / ${totalPages}</span>
+    <button onclick="changeWishPage(1)" ${currentPage >= totalPages ? 'disabled' : ''} class="px-3 py-1 rounded-lg bg-white/15 disabled:opacity-40">Next</button>
+  `;
+}
+
+window.changeWishPage = (delta) => {
+  const totalPages = Math.max(1, Math.ceil(currentWishes.length / ITEMS_PER_PAGE));
+  currentPage = Math.min(totalPages, Math.max(1, currentPage + delta));
+  renderWishes();
+};
+
+window.copyText = (text, btn) => {
+  navigator.clipboard.writeText(text);
+  const original = btn.innerHTML;
+  btn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin';
+  setTimeout(() => (btn.innerHTML = original), 2000);
+};
+
+window.openLightbox = (src) => {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox-modal").classList.remove("hidden");
+};
+
+function setImg(id, src) {
+  const el = document.getElementById(id);
+  if (el && src) el.src = src;
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+function deepMerge(target, source) {
+  for (const key of Object.keys(source)) {
+    if (source[key] instanceof Object && key in target && !Array.isArray(source[key])) {
+      Object.assign(source[key], deepMerge(target[key], source[key]));
+    }
+  }
+  Object.assign(target || {}, source);
+  return target;
+}
