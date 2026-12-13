@@ -28,16 +28,18 @@
 
   <main class="max-w-3xl mx-auto px-4 mt-6 space-y-6">
 
-    <!-- Panel Informasi Undangan -->
+    <!-- Panel Input Link Undangan -->
     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kode Slug Undangan Anda</label>
+      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+        Link Undangan Anda
+      </label>
       <div class="flex gap-2">
-        <input type="text" id="input-slug" placeholder="contoh: uray-iin" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#13294b]" />
-        <button id="btn-load-slug" class="px-5 py-2.5 rounded-xl bg-[#13294b] hover:bg-[#1e3a66] text-white text-xs font-bold transition">
+        <input type="text" id="input-link" placeholder="Tempel link undangan (contoh: https://kawhen.my.id/undangan.html?u=uray-iin)" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-[#13294b]" />
+        <button id="btn-load-link" class="px-5 py-2.5 rounded-xl bg-[#13294b] hover:bg-[#1e3a66] text-white text-xs font-bold transition shrink-0">
           Muat Data
         </button>
       </div>
-      <p id="couple-status" class="text-xs text-slate-500 mt-2">Masukkan kode undangan untuk memuat nama mempelai secara otomatis.</p>
+      <p id="couple-status" class="text-xs text-slate-500 mt-2">Tempel link undangan Anda di atas untuk memuat nama mempelai secara otomatis.</p>
     </div>
 
     <!-- Panel Input Tamu & Template Teks -->
@@ -82,8 +84,10 @@
   </main>
 
   <script>
-    const DOMAIN = "https://kawhen.my.id";
+    const DEFAULT_BASE_URL = "https://kawhen.my.id/undangan.html";
     let coupleName = "Kami yang Berbahagia";
+    let activeSlug = "";
+    let activeBaseUrl = DEFAULT_BASE_URL;
 
     const PRESETS = {
       islami: `Assalamu'alaikum Wr. Wb.\n\nKepada Yth.\n*[NAMA_TAMU]*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:\n\n*[MEMPELAI]*\n\nDetail acara & lokasi dapat diakses melalui tautan berikut:\n[LINK]\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.\n\nWassalamu'alaikum Wr. Wb.`,
@@ -91,50 +95,95 @@
       santai: `Halo *[NAMA_TAMU]*!\n\nKabar bahagia nih, insyaAllah kami akan melangsungkan pernikahan:\n*[MEMPELAI]*\n\nCek detail tanggal, lokasi, & konfirmasi kehadiran di link undangan ini ya:\n[LINK]\n\nDitunggu banget kehadirannya!`
     };
 
-    const slugInput = document.getElementById("input-slug");
+    const linkInput = document.getElementById("input-link");
     const msgTemplate = document.getElementById("message-template");
     const presetSelect = document.getElementById("template-preset");
 
-    // Load preset awal
     msgTemplate.value = PRESETS.islami;
     presetSelect.addEventListener("change", () => {
       msgTemplate.value = PRESETS[presetSelect.value];
     });
 
-    // Ambil parameter ?u= dari URL jika ada
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("u")) {
-      slugInput.value = urlParams.get("u").trim();
-      loadClientData(slugInput.value);
-    }
-
-    document.getElementById("btn-load-slug").addEventListener("click", () => {
-      loadClientData(slugInput.value.trim());
-    });
-
-    async function loadClientData(slug) {
-      if (!slug) return;
-      const statusEl = document.getElementById("couple-status");
-      const previewBtn = document.getElementById("btn-preview-inv");
-      previewBtn.href = `undangan.html?u=${encodeURIComponent(slug)}`;
+    // Ekstrak slug & base URL secara cerdas baik dari link penuh maupun kode slug saja
+    function parseInvitationInput(rawValue) {
+      const val = rawValue.trim();
+      if (!val) return { slug: "", baseUrl: DEFAULT_BASE_URL };
 
       try {
-        const res = await fetch(`clients/${slug}.json?v=${Date.now()}`);
+        // Tambahkan https:// sementara jika klien mengetik kawhen.my.id/... tanpa protokol
+        const normalized = val.startsWith("http") ? val : (val.includes(".") ? `https://${val}` : "");
+        if (normalized) {
+          const urlObj = new URL(normalized);
+          const uParam = urlObj.searchParams.get("u");
+          if (uParam) {
+            return {
+              slug: uParam.trim(),
+              baseUrl: `${urlObj.origin}${urlObj.pathname}`
+            };
+          }
+        }
+      } catch (e) {}
+
+      // Fallback jika klien mengetik kode slug saja (misal: uray-iin)
+      return {
+        slug: val.replace(/[^a-zA-Z0-9-_]/g, ""),
+        baseUrl: DEFAULT_BASE_URL
+      };
+    }
+
+    // Jika halaman dibuka dengan parameter ?u=uray-iin, langsung isi kolom link penuh
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("u")) {
+      const initSlug = urlParams.get("u").trim();
+      linkInput.value = `${DEFAULT_BASE_URL}?u=${encodeURIComponent(initSlug)}`;
+      loadClientData(linkInput.value);
+    }
+
+    document.getElementById("btn-load-link").addEventListener("click", () => {
+      loadClientData(linkInput.value);
+    });
+
+    // Otomatis muat saat klien paste link
+    linkInput.addEventListener("paste", () => {
+      setTimeout(() => loadClientData(linkInput.value), 100);
+    });
+
+    async function loadClientData(rawInput) {
+      const parsed = parseInvitationInput(rawInput);
+      activeSlug = parsed.slug;
+      activeBaseUrl = parsed.baseUrl;
+
+      if (!activeSlug) return;
+
+      const statusEl = document.getElementById("couple-status");
+      const previewBtn = document.getElementById("btn-preview-inv");
+      previewBtn.href = `${activeBaseUrl}?u=${encodeURIComponent(activeSlug)}`;
+
+      try {
+        const res = await fetch(`clients/${activeSlug}.json?v=${Date.now()}`);
         if (!res.ok) throw new Error("Data tidak ditemukan");
         const json = await res.json();
         coupleName = `${json.mempelai.panggilan_pria} & ${json.mempelai.panggilan_wanita}`;
         statusEl.innerHTML = `<span class="text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check"></i> Terhubung dengan undangan: <b>${coupleName}</b></span>`;
       } catch (e) {
-        statusEl.innerHTML = `<span class="text-amber-600 font-semibold"><i class="fa-solid fa-triangle-exclamation"></i> Kode "${slug}" belum ditemukan di server, pastikan penulisan slug benar.</span>`;
+        statusEl.innerHTML = `<span class="text-amber-600 font-semibold"><i class="fa-solid fa-triangle-exclamation"></i> Data undangan <b>"${activeSlug}"</b> belum ditemukan di server. Pastikan link sudah benar.</span>`;
       }
     }
 
-    document.getElementById("btn-generate").addEventListener("click", () => {
-      const slug = slugInput.value.trim();
-      if (!slug) {
-        alert("Silakan isi Kode Slug Undangan terlebih dahulu!");
-        slugInput.focus();
+    document.getElementById("btn-generate").addEventListener("click", async () => {
+      const parsed = parseInvitationInput(linkInput.value);
+      activeSlug = parsed.slug;
+      activeBaseUrl = parsed.baseUrl;
+
+      if (!activeSlug) {
+        alert("Silakan tempel Link Undangan Anda terlebih dahulu!");
+        linkInput.focus();
         return;
+      }
+
+      // Pastikan nama mempelai termuat jika klien belum sempat klik tombol Muat Data
+      if (coupleName === "Kami yang Berbahagia") {
+        await loadClientData(linkInput.value);
       }
 
       const rawNames = document.getElementById("guest-list-input").value
@@ -153,11 +202,11 @@
       document.getElementById("result-section").classList.remove("hidden");
 
       rawNames.forEach((guest, idx) => {
-        const inviteUrl = `${DOMAIN}/undangan.html?u=${encodeURIComponent(slug)}&to=${encodeURIComponent(guest)}`;
+        const inviteUrl = `${activeBaseUrl}?u=${encodeURIComponent(activeSlug)}&to=${encodeURIComponent(guest)}`;
         const finalMessage = msgTemplate.value
           .replace(/\[NAMA_TAMU\]/g, guest)
-          .replace(/[LINK]/g, inviteUrl)
-          .replace(/[MEMPELAI]/g, coupleName);
+          .replace(/\[LINK\]/g, inviteUrl)
+          .replace(/\[MEMPELAI\]/g, coupleName);
 
         const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(finalMessage)}`;
 
