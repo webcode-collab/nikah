@@ -1,30 +1,33 @@
 /**
- * KAWHEN.MY.ID - Theme Engine (Bunga Bergerak + Auto-Scroll)
+ * KAWHEN.MY.ID - Theme Engine (Aset Bunga Rangkaian Penuh & Auto-Scroll)
  */
 
 const ADMIN_WHATSAPP = "6281234567890";
 
+// Kunci mapping aset sesuai file asli di folder assets/tema-01/
+const FIXED_ASSETS = {
+  bg_light: "assets/tema-01/BAHAN-TEMA-1-1-2.webp",
+  bg_dark: "assets/tema-01/TEMA-01-NEW-live-atas-1-2.jpg",
+  bismillah: "assets/tema-01/bismillah-4-1-2-1.svg",
+  // Rangkaian daun & bunga menjuntai penuh di sudut kiri atas & kanan atas
+  hero_tl: "assets/tema-01/TEMA-01-BUNGA-02-CO-e1721803686726-1-2.webp",
+  hero_tr: "assets/tema-01/TEMA-01-BUNGA-03-CO-e1721803728780-1-2.webp",
+  // Ranting daun di belakang kiri bingkai oval & buket bunga di depan kanan bawah bingkai oval
+  oval_flower_back: "assets/tema-01/TEMA-01-BUNGA-04-e1721804205400-1-2.webp",
+  oval_flower_front: "assets/tema-01/bunga-akhir-tema-01-new-1-1-2.webp",
+  couple_tr: "assets/tema-01/TEMA-01-BUNGA-02-e1721804129842-1-2.webp",
+  couple_bl: "assets/tema-01/TEMA-01-BUNGA-03-e1721804270463-1-2.webp",
+  event_bl: "assets/tema-01/TEMA-01-BUNGA-01-bawah-e1721804781634-1-2.webp",
+  event_br: "assets/tema-01/TEMA-01-BUNGA-02bawah-e1721804937768-1-2.webp",
+  story_r: "assets/tema-01/TEMA-01-BUNGA-04-e1721804205400-1-2.webp",
+  story_l: "assets/tema-01/TEMA-01-BUNGA-05-e172180439713-1-2.webp",
+  footer_l: "assets/tema-01/TEMA-01-BUNGA-01-bawah-e1721804781634-1-2.webp",
+  footer_r: "assets/tema-01/TEMA-01-BUNGA-02bawah-e1721804937768-1-2.webp"
+};
+
 const DEFAULT_DATA = {
   tema_id: "tema-01",
-  assets: {
-    bg_light: "assets/tema-01/BAHAN-TEMA-1-1-2.webp",
-    bg_dark: "assets/tema-01/TEMA-01-NEW-live-atas-1-2.jpg",
-    bismillah: "assets/tema-01/bismillah-4-1-2-1.svg",
-    // Sudut kiri atas menggunakan rangkaian penuh yang menghadap ke kanan (co-2) & kanan atas menghadap ke kiri
-    hero_tl: "assets/tema-01/TEMA-01-BUNGA-01-co-2-e1721803892640-1-2.webp",
-    hero_tr: "assets/tema-01/TEMA-01-BUNGA-01-e1721804047720-1-2.webp",
-    // Bunga di belakang sisi kiri bingkai oval & di depan kanan bawah bingkai oval
-    oval_flower_back: "assets/tema-01/bunga-akhir-tema-01-new-1-1-2.webp",
-    oval_flower_front: "assets/tema-01/bunga-akhir-tema-01-new-1-1-2.webp",
-    couple_tr: "assets/tema-01/TEMA-01-BUNGA-02-e1721804129842-1-2.webp",
-    couple_bl: "assets/tema-01/TEMA-01-BUNGA-03-e1721804270463-1-2.webp",
-    event_bl: "assets/tema-01/TEMA-01-BUNGA-01-bawah-e1721804781634-1-2.webp",
-    event_br: "assets/tema-01/TEMA-01-BUNGA-02bawah-e1721804937768-1-2.webp",
-    story_r: "assets/tema-01/TEMA-01-BUNGA-04-e1721804205400-1-2.webp",
-    story_l: "assets/tema-01/TEMA-01-BUNGA-05-e172180439713-1-2.webp",
-    footer_l: "assets/tema-01/TEMA-01-BUNGA-01-bawah-e1721804781634-1-2.webp",
-    footer_r: "assets/tema-01/TEMA-01-BUNGA-02bawah-e1721804937768-1-2.webp"
-  },
+  assets: FIXED_ASSETS,
   mempelai: {
     panggilan_pria: "Habib",
     panggilan_wanita: "Adiba",
@@ -90,10 +93,6 @@ let currentWishes = [
 let currentPage = 1;
 const PER_PAGE = 5;
 
-// Variabel kontrol Auto-Scroll
-let isAutoScrolling = false;
-let autoScrollRaf = null;
-
 document.addEventListener("DOMContentLoaded", async () => {
   AOS.init({ duration: 800, once: true, offset: 50 });
 
@@ -116,9 +115,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const res = await fetch(`${path}?v=${Date.now()}`);
     if (res.ok) {
       const loaded = await res.json();
+      // Jangan timpa FIXED_ASSETS dengan path lama dari JSON
+      delete loaded.assets;
       data = deepMerge(data, loaded);
     }
   } catch (e) {}
+
+  data.assets = FIXED_ASSETS;
 
   const orderBtn = document.getElementById("floating-order-btn");
   if (!guestTo && orderBtn) {
@@ -147,12 +150,12 @@ function renderInvitation(data) {
   // Ornamen bunga sudut atas & bingkai oval
   setImg("cover-tl", a.hero_tl);
   setImg("cover-tr", a.hero_tr, a.hero_tl, true);
-  setImg("cover-flower-back", a.oval_flower_back || a.oval_flower_front);
+  setImg("cover-flower-back", a.oval_flower_back, a.oval_flower_front);
   setImg("cover-flower-front", a.oval_flower_front);
 
   setImg("hero-tl", a.hero_tl);
   setImg("hero-tr", a.hero_tr, a.hero_tl, true);
-  setImg("hero-flower-back", a.oval_flower_back || a.oval_flower_front);
+  setImg("hero-flower-back", a.oval_flower_back, a.oval_flower_front);
   setImg("hero-flower-front", a.oval_flower_front);
 
   setImg("img-bismillah", a.bismillah);
@@ -168,7 +171,7 @@ function renderInvitation(data) {
   setImg("story-ornamen-r", a.story_r);
   setImg("story-ornamen-l", a.story_l);
 
-  setImg("closing-flower-back", a.oval_flower_back || a.oval_flower_front);
+  setImg("closing-flower-back", a.oval_flower_back, a.oval_flower_front);
   setImg("closing-flower-front", a.oval_flower_front);
   setImg("footer-ornamen-l", a.footer_l);
   setImg("footer-ornamen-r", a.footer_r, a.footer_l, true);
@@ -276,7 +279,7 @@ function startCountdown(targetIso) {
 }
 
 // ==========================================
-// AUDIO, COVER & AUTO-SCROLL ENGINE
+// AUDIO, COVER & AUTO-SCROLL ENGINE (ANTI-MACET)
 // ==========================================
 function setupAudioCoverAndAutoScroll(musicUrl) {
   const audio = document.getElementById("bg-music");
@@ -289,52 +292,59 @@ function setupAudioCoverAndAutoScroll(musicUrl) {
 
   if (musicUrl) audio.src = musicUrl;
 
+  let scrolling = false;
+  let scrollTimer = null;
+  let currentY = 0;
+
   const startAutoScroll = () => {
-    if (isAutoScrolling) return;
-    isAutoScrolling = true;
+    if (scrolling) return;
+    scrolling = true;
+    currentY = window.pageYOffset || document.documentElement.scrollTop || 0;
     scrollIcon.className = "fa-solid fa-pause text-xs text-rose-600";
 
-    const step = () => {
-      if (!isAutoScrolling) return;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (window.scrollY >= maxScroll - 2) {
+    scrollTimer = setInterval(() => {
+      if (!scrolling) return;
+      const maxScroll = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight
+      ) - window.innerHeight;
+
+      if (currentY >= maxScroll - 2) {
         stopAutoScroll();
         return;
       }
-      window.scrollBy(0, 0.85); // Kecepatan scroll lembut & nyaman dibaca
-      autoScrollRaf = requestAnimationFrame(step);
-    };
-    autoScrollRaf = requestAnimationFrame(step);
+
+      currentY += 1.2; // Kecepatan gulir halus 60fps
+      window.scrollTo(0, Math.floor(currentY));
+    }, 16);
   };
 
   const stopAutoScroll = () => {
-    isAutoScrolling = false;
-    if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+    scrolling = false;
+    if (scrollTimer) {
+      clearInterval(scrollTimer);
+      scrollTimer = null;
+    }
     scrollIcon.className = "fa-solid fa-angles-down text-xs";
   };
 
-  // Klik tombol Buka Undangan -> tutup cover, putar lagu, & langsung mulai Auto-Scroll
   openBtn.addEventListener("click", () => {
     coverOverlay.classList.add("opacity-0", "pointer-events-none");
     setTimeout(() => coverOverlay.remove(), 700);
     audio.play().catch(() => {});
-    setTimeout(startAutoScroll, 900);
+    setTimeout(startAutoScroll, 800);
   });
 
-  // Tombol toggle manual Auto-Scroll di kanan bawah
-  scrollBtn.addEventListener("click", () => {
-    if (isAutoScrolling) stopAutoScroll();
+  scrollBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (scrolling) stopAutoScroll();
     else startAutoScroll();
   });
 
-  // Hentikan Auto-Scroll otomatis jika user menyentuh layar / memutar roda mouse
-  ["wheel", "touchstart", "keydown"].forEach(evt => {
-    window.addEventListener(evt, () => {
-      if (isAutoScrolling) stopAutoScroll();
-    }, { passive: true });
-  });
+  // Berhenti otomatis jika tamu menggulir manual dengan roda mouse / sentuhan jari
+  window.addEventListener("wheel", () => { if (scrolling) stopAutoScroll(); }, { passive: true });
+  window.addEventListener("touchmove", () => { if (scrolling) stopAutoScroll(); }, { passive: true });
 
-  // Tombol Play/Pause Musik
   musicBtn.addEventListener("click", () => {
     if (audio.paused) {
       audio.play();
