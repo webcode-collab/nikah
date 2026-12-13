@@ -3,1366 +3,356 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Builder Undangan Lengkap &amp; Custom Desain</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-  <script src="js/theme-engine.js"></script>
+  <title>Admin Builder | kawhen.my.id</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 24px 16px 80px;
-    }
-
-    .container { max-width: 980px; margin: 0 auto; }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .top-bar h1 { font-size: 1.45rem; }
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn-back {
-      background: #1e293b;
-      color: #eab308;
-      border: 1px solid #334155;
-      padding: 8px 14px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: border-color 0.2s;
-    }
-    .btn-back:hover { border-color: #eab308; }
-
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 20px;
-    }
-
-    .card h2 {
-      font-size: 1.05rem;
-      color: #eab308;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #334155;
-      padding-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; }
-
-    .field input[type="text"],
-    .field input[type="date"],
-    .field input[type="password"],
-    .field select,
-    .field textarea {
-      width: 100%;
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: #f8fafc;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-family: inherit;
-    }
-    .field input[type="color"] {
-      width: 100%;
-      height: 40px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 3px;
-      cursor: pointer;
-    }
-    .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: #eab308; }
-
-    .custom-studio-box {
-      margin-top: 12px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .upload-card {
-      background: #0f172a;
-      border: 2px dashed #eab308;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .upload-preview {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      background: #1e293b;
-      border: 1px solid #334155;
-    }
-
-    .upload-label-btn {
-      display: block;
-      background: #eab308;
-      color: #0f172a;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      margin-bottom: 8px;
-      transition: opacity 0.2s;
-    }
-    .upload-label-btn:hover { opacity: 0.9; }
-
-    .gallery-thumbs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .gallery-thumb-item {
-      position: relative;
-      width: 90px;
-      height: 90px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2px solid #475569;
-    }
-    .gallery-thumb-item img { width: 100%; height: 100%; object-fit: cover; }
-    .gallery-thumb-item button {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      border-radius: 50%;
-      width: 22px;
-      height: 22px;
-      font-size: 0.75rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .search-row { display: flex; gap: 8px; }
-    .search-row input { flex: 1; }
-
-    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .btn {
-      padding: 11px 20px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: opacity 0.2s;
-    }
-    .btn:hover { opacity: 0.92; }
-    .btn-primary { background: #eab308; color: #0f172a; }
-    .btn-secondary { background: #334155; color: #f8fafc; }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-yt { background: #dc2626; color: #fff; }
-
-    .yt-results {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .yt-item {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .yt-item img { width: 100%; height: 120px; object-fit: cover; }
-    .yt-info { padding: 10px; }
-    .yt-title { font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; }
-
-    .preset-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
-    .chip {
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: #cbd5e1;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .chip:hover { border-color: #eab308; color: #eab308; }
-
-    .output-box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 14px;
-      font-size: 0.85rem;
-      line-height: 1.55;
-    }
-
-    .gift-row-box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .guest-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      padding: 12px 14px;
-      border-radius: 10px;
-      margin-top: 8px;
-    }
-    .guest-actions { display: flex; gap: 8px; }
-    .btn-sm {
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="top-bar">
-      <h1>🛠️ Builder Undangan &amp; Studio Kustom</h1>
-      <div class="nav-actions">
-        <a href="index.html" class="btn-back">🏠 Beranda</a>
-        <a href="katalog.html" class="btn-back" id="link-katalog">🎨 Katalog</a>
-        <a href="customer.html" class="btn-back" id="link-customer-portal" target="_blank">💍 Portal Klien</a>
+<body class="text-slate-800 pb-20">
+
+  <header class="bg-[#13294b] text-white py-4 px-6 shadow sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="font-bold text-base">Builder Undangan Digital</h1>
+        <p class="text-[11px] text-slate-300">Auto-Commit JSON ke GitHub (webcode-collab/nikah)</p>
+      </div>
+      <a href="katalog.html" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg font-semibold">
+        <i class="fa-solid fa-grid-2 mr-1"></i> Katalog Kerja
+      </a>
+    </div>
+  </header>
+
+  <form id="builder-form" class="max-w-4xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- 1. KONFIGURASI GITHUB & SLUG -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="font-bold text-sm text-[#13294b] border-b pb-2"><i class="fa-brands fa-github mr-1.5"></i> 1. Koneksi GitHub & Identitas Klien</h2>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">GitHub Personal Token *</label>
+          <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx" required class="w-full px-3 py-2 rounded-xl border text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Repository (Owner/Repo)</label>
+          <input type="text" id="gh-repo" value="webcode-collab/nikah" required class="w-full px-3 py-2 rounded-xl border text-xs bg-slate-50" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">ImgBB API Key (Opsional)</label>
+          <input type="text" id="imgbb-key" placeholder="Kosongkan = kompres otomatis" class="w-full px-3 py-2 rounded-xl border text-xs" />
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Kode Tema Terpilih *</label>
+          <input type="text" id="tema-id" value="tema-01" required class="w-full px-3 py-2 rounded-xl border text-xs font-bold text-[#13294b]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Slug URL Klien (Tanpa Spasi) *</label>
+          <input type="text" id="client-slug" placeholder="contoh: uray-iin" required class="w-full px-3 py-2 rounded-xl border text-xs font-bold" />
+        </div>
       </div>
     </div>
 
-    <!-- 1. Pengaturan URL, 100 Desain & Custom Studio -->
-    <div class="card">
-      <h2>
-        <span>1. Pengaturan Link &amp; Pilihan Desain (1 – 100)</span>
-        <button type="button" class="btn-sm" style="background:#334155; color:#fde047;" onclick="loadExistingClient()">📂 Muat Data Klien Lama</button>
-      </h2>
-      <div class="grid-2">
-        <div class="field">
-          <label>Slug URL Klien (huruf kecil tanpa spasi)</label>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="slug" value="mamang-yuni" oninput="syncKatalogHref()" />
-            <button type="button" class="btn btn-secondary" style="padding:8px 12px; white-space:nowrap;" onclick="autoSlugFromNames()">✨ Auto</button>
-          </div>
-        </div>
-        <div class="field">
-          <label>ID Desain Dasar (ketik angka 1 - 100 atau design-001)</label>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="template_id" value="design-001" oninput="updateDesignInfo(true)" />
-            <button type="button" class="btn btn-secondary" style="padding:8px 12px; white-space:nowrap;" onclick="pickRandomDesign()">🎲 Acak</button>
-          </div>
-          <small id="design-dna-info" style="display:block; margin-top:6px; color:#eab308; font-size:0.76rem;"></small>
-        </div>
-      </div>
-
-      <!-- Studio Kustomisasi Pelanggan -->
-      <div class="custom-studio-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <strong style="font-size:0.84rem; color:#fde047;">🎨 Kustomisasi Visual &amp; Lukisan Ornamen (Opsional)</strong>
-          <label style="font-size:0.78rem; color:#cbd5e1; display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="enable_custom_theme" onchange="toggleCustomStudio()" />
-            Aktifkan Override Kustom
-          </label>
-        </div>
-        <div id="custom-studio-fields" style="display:none;">
-          <div class="grid-3">
-            <div class="field">
-              <label>Pakem Lukisan &amp; Budaya</label>
-              <select id="cust_pakem" onchange="syncCustomColorsFromPakem()"></select>
-            </div>
-            <div class="field">
-              <label>Bentuk Rangka Cover</label>
-              <select id="cust_cover_type"></select>
-            </div>
-            <div class="field">
-              <label>Bentuk Bingkai Foto</label>
-              <select id="cust_frame_shape"></select>
-            </div>
-          </div>
-          <div class="grid-3">
-            <div class="field">
-              <label>Efek Buka Cover</label>
-              <select id="cust_cover_exit"></select>
-            </div>
-            <div class="field">
-              <label>Koreografi Animasi Masuk</label>
-              <select id="cust_choreography"></select>
-            </div>
-            <div class="field">
-              <label>Warna Utama &amp; Aksen</label>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-                <input type="color" id="cust_primary" value="#1E3A6E" title="Warna Utama" />
-                <input type="color" id="cust_accent" value="#6C92C4" title="Warna Aksen" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="load-status-box" style="display:none; margin-top:12px; padding:10px 12px; border-radius:10px; background:#0f172a; border:1px solid #334155; font-size:0.8rem;"></div>
-
-      <div style="margin-top:12px; background:#0f172a; border:1px solid #334155; border-radius:12px; padding:12px;">
-        <div style="font-size:0.82rem; font-weight:700; color:#eab308; margin-bottom:10px;">
-          ⚙️ Repositori GitHub Otomatis: <code id="git-target-label">webcode-collab/nikah</code>
-        </div>
-        <div class="grid-3">
-          <div class="field">
-            <label>Owner / Username GitHub</label>
-            <input type="text" id="gh-owner" value="webcode-collab" />
-          </div>
-          <div class="field">
-            <label>Nama Repo GitHub</label>
-            <input type="text" id="gh-repo" value="nikah" />
-          </div>
-          <div class="field">
-            <label>GitHub Token (PAT Contents: Read &amp; Write)</label>
-            <input type="password" id="gh-token" placeholder="Tempel token ghp_... atau github_pat_..." />
-          </div>
-        </div>
-        <small style="color:#94a3b8; font-size:0.74rem;">
-          Jika GitHub Token diisi, klik <strong>✨ Buat &amp; Publikasikan Undangan</strong> otomatis menyimpan <code>clients/&lt;slug&gt;.json</code> ke repo sehingga langsung aktif di <code>kawhen.my.id</code> maupun GitHub Pages.
-        </small>
-      </div>
-    </div>
-
-    <!-- 2. Upload Foto Utama & Galeri dari Perangkat -->
-    <div class="card">
-      <h2>2. Upload Foto Utama &amp; Galeri (Langsung dari HP / Laptop)</h2>
-
-      <div class="field">
-        <label>ImgBB API Key Gratis (Opsional — jika kosong, foto otomatis dikompresi browser)</label>
-        <input type="password" id="imgbb-api-key" placeholder="Dapatkan gratis di api.imgbb.com (tersimpan otomatis)" />
-      </div>
-
-      <div class="grid-3" style="margin-bottom:16px;">
-        <div class="upload-card">
-          <label style="font-size:0.85rem; color:#eab308; font-weight:700; display:block; margin-bottom:8px;">1. Foto Sampul Utama</label>
-          <img id="prev_cover" class="upload-preview" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" alt="Sampul" />
-          <label class="upload-label-btn">
-            📤 Upload Foto Sampul
-            <input type="file" accept="image/*" style="display:none;" onchange="handleSingleUpload(this, 'photo_cover', 'prev_cover', 'status_cover')" />
-          </label>
-          <small id="status_cover" style="display:block; font-size:0.74rem; color:#94a3b8; margin-bottom:6px;">Klik tombol kuning untuk pilih file</small>
-          <input type="hidden" id="photo_cover" value="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" />
-        </div>
-
-        <div class="upload-card">
-          <label style="font-size:0.85rem; color:#eab308; font-weight:700; display:block; margin-bottom:8px;">2. Foto Mempelai Pria</label>
-          <img id="prev_groom" class="upload-preview" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Mempelai Pria" />
-          <label class="upload-label-btn">
-            📤 Upload Foto Pria
-            <input type="file" accept="image/*" style="display:none;" onchange="handleSingleUpload(this, 'photo_groom', 'prev_groom', 'status_groom')" />
-          </label>
-          <small id="status_groom" style="display:block; font-size:0.74rem; color:#94a3b8; margin-bottom:6px;">Klik tombol kuning untuk pilih file</small>
-          <input type="hidden" id="photo_groom" value="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" />
-        </div>
-
-        <div class="upload-card">
-          <label style="font-size:0.85rem; color:#eab308; font-weight:700; display:block; margin-bottom:8px;">3. Foto Mempelai Wanita</label>
-          <img id="prev_bride" class="upload-preview" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" alt="Mempelai Wanita" />
-          <label class="upload-label-btn">
-            📤 Upload Foto Wanita
-            <input type="file" accept="image/*" style="display:none;" onchange="handleSingleUpload(this, 'photo_bride', 'prev_bride', 'status_bride')" />
-          </label>
-          <small id="status_bride" style="display:block; font-size:0.74rem; color:#94a3b8; margin-bottom:6px;">Klik tombol kuning untuk pilih file</small>
-          <input type="hidden" id="photo_bride" value="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=80" />
-        </div>
-      </div>
-
-      <div class="upload-card" style="text-align:left;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <!-- 2. DATA MEMPELAI & FOTO -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="font-bold text-sm text-[#13294b] border-b pb-2"><i class="fa-solid fa-heart mr-1.5"></i> 2. Data Mempelai & Foto</h2>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <!-- Pria -->
+        <div class="space-y-3 bg-slate-50 p-4 rounded-xl">
+          <p class="text-xs font-bold text-[#13294b]">Mempelai Pria</p>
+          <input type="text" id="panggilan-pria" placeholder="Nama Panggilan (contoh: Habib)" required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="text" id="nama-pria" placeholder="Nama Lengkap & Gelar" required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="text" id="ortu-pria" placeholder="Putra ke-.. dari Bapak ... & Ibu ..." required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="url" id="ig-pria" placeholder="Link Instagram Pria (opsional)" class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
           <div>
-            <strong style="color:#eab308; font-size:0.9rem;">4. Upload Banyak Foto Galeri Prewedding</strong>
-            <p id="status_gallery" style="font-size:0.76rem; color:#94a3b8; margin-top:2px;">Bisa pilih banyak foto sekaligus dari galeri HP/PC.</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-sm" style="background:#334155; color:#f87171;" onclick="clearAllGallery()">🗑️ Kosongkan Galeri</button>
-            <label class="upload-label-btn" style="width:auto; margin:0; padding:10px 18px;">
-              📤 Pilih &amp; Upload Foto Galeri
-              <input type="file" accept="image/*" multiple style="display:none;" onchange="handleGalleryUpload(this)" />
-            </label>
+            <label class="block text-[11px] font-semibold mb-1">Upload Foto Pria</label>
+            <input type="file" id="file-pria" accept="image/*" class="text-xs w-full" />
           </div>
         </div>
-        <div class="gallery-thumbs" id="gallery-thumbs"></div>
-      </div>
-    </div>
 
-    <!-- 3. Pilih Musik Latar YouTube -->
-    <div class="card">
-      <h2>3. Pilih Musik Latar &amp; Video dari YouTube</h2>
-      <div class="preset-chips">
-        <button type="button" class="chip" onclick="selectYouTubeVideo('rtOvBOTyX00', 'Christina Perri - A Thousand Years')">🎵 A Thousand Years</button>
-        <button type="button" class="chip" onclick="selectYouTubeVideo('450p7goxZqg', 'John Legend - All of Me')">🎵 All of Me</button>
-        <button type="button" class="chip" onclick="selectYouTubeVideo('jfKfPfyJRdk', 'Lofi Relaxing Wedding')">🎵 Lofi Chill Instrumental</button>
-        <button type="button" class="chip" onclick="selectYouTubeVideo('0yW7w8F2TVA', 'James Arthur - Say You Wont Let Go')">🎵 Say You Won't Let Go</button>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Cari Judul Lagu di YouTube</label>
-          <div class="search-row">
-            <input type="text" id="yt-search-query" placeholder="Ketik judul lagu pernikahan..." />
-            <button type="button" class="btn btn-yt" onclick="searchYouTube()">🔍 Cari</button>
+        <!-- Wanita -->
+        <div class="space-y-3 bg-slate-50 p-4 rounded-xl">
+          <p class="text-xs font-bold text-[#13294b]">Mempelai Wanita</p>
+          <input type="text" id="panggilan-wanita" placeholder="Nama Panggilan (contoh: Adiba)" required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="text" id="nama-wanita" placeholder="Nama Lengkap & Gelar" required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="text" id="ortu-wanita" placeholder="Putri ke-.. dari Bapak ... & Ibu ..." required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="url" id="ig-wanita" placeholder="Link Instagram Wanita (opsional)" class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Upload Foto Wanita</label>
+            <input type="file" id="file-wanita" accept="image/*" class="text-xs w-full" />
           </div>
         </div>
-        <div class="field">
-          <label>Atau Tempel Link / ID Video YouTube Langsung</label>
-          <input type="text" id="yt-direct-url" value="rtOvBOTyX00" oninput="handleDirectYtInput()" />
-        </div>
       </div>
 
-      <div class="field">
-        <label>YouTube Data API v3 Key (Opsional untuk pencarian langsung di halaman)</label>
-        <input type="password" id="yt-api-key" placeholder="AIzaSy... (tersimpan otomatis)" />
-      </div>
-
-      <div id="yt-results" class="yt-results"></div>
-      <div id="yt-selected-box" class="output-box" style="display:none; border-color:#eab308;">
-        <strong>🎶 Lagu YouTube Terpilih:</strong> <span id="yt-selected-title"></span> (<code id="yt-selected-id"></code>)
-      </div>
-    </div>
-
-    <!-- 4. Data Mempelai -->
-    <div class="card">
-      <h2>4. Data Kedua Mempelai &amp; Ayat Suci</h2>
-      <div class="grid-2">
+      <div class="grid sm:grid-cols-2 gap-4 pt-2">
         <div>
-          <div class="field"><label>Nama Panggilan Pria</label><input type="text" id="groom_nick" value="Mamang" /></div>
-          <div class="field"><label>Nama Lengkap &amp; Gelar Pria</label><input type="text" id="groom_full" value="Mamang Suryana, S.Kom." /></div>
-          <div class="field"><label>Orang Tua Pria</label><input type="text" id="groom_parents" value="Putra pertama dari Bapak H. Sudirman & Ibu Hj. Aminah" /></div>
-          <div class="field"><label>Instagram Pria</label><input type="text" id="groom_ig" value="@mamangsuryana" /></div>
+          <label class="block text-xs font-semibold mb-1">Foto Sampul / Hero Couple</label>
+          <input type="file" id="file-cover" accept="image/*" class="text-xs w-full" />
         </div>
         <div>
-          <div class="field"><label>Nama Panggilan Wanita</label><input type="text" id="bride_nick" value="Yuni" /></div>
-          <div class="field"><label>Nama Lengkap &amp; Gelar Wanita</label><input type="text" id="bride_full" value="Yuni Kartika, S.Pd." /></div>
-          <div class="field"><label>Orang Tua Wanita</label><input type="text" id="bride_parents" value="Putri kedua dari Bapak Drs. Ahmad Fauzi & Ibu Nurhayati" /></div>
-          <div class="field"><label>Instagram Wanita</label><input type="text" id="bride_ig" value="@yunikartika" /></div>
-        </div>
-      </div>
-      <div class="field">
-        <label>Kutipan / Ayat Suci</label>
-        <textarea id="quote" rows="2">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. (QS. Ar-Rum: 21)</textarea>
-      </div>
-    </div>
-
-    <!-- 5. Kisah Cinta -->
-    <div class="card">
-      <h2>5. Kisah Cinta (Love Story Timeline)</h2>
-      <div class="grid-3">
-        <div class="field">
-          <label>Tahap 1 (Tahun | Judul | Cerita)</label>
-          <input type="text" id="story1_year" value="2022" style="margin-bottom:6px;" />
-          <input type="text" id="story1_title" value="Pertama Bertemu" style="margin-bottom:6px;" />
-          <textarea id="story1_desc" rows="2">Pertemuan pertama kami berawal dari kegiatan seminar kampus yang mempertemukan dua langkah.</textarea>
-        </div>
-        <div class="field">
-          <label>Tahap 2 (Tahun | Judul | Cerita)</label>
-          <input type="text" id="story2_year" value="2024" style="margin-bottom:6px;" />
-          <input type="text" id="story2_title" value="Menjalin Komitmen" style="margin-bottom:6px;" />
-          <textarea id="story2_desc" rows="2">Setelah saling mengenal keluarga masing-masing, kami memantapkan hati menuju jenjang serius.</textarea>
-        </div>
-        <div class="field">
-          <label>Tahap 3 (Tahun | Judul | Cerita)</label>
-          <input type="text" id="story3_year" value="2026" style="margin-bottom:6px;" />
-          <input type="text" id="story3_title" value="Lamaran & Menuju Halal" style="margin-bottom:6px;" />
-          <textarea id="story3_desc" rows="2">Atas restu kedua orang tua, kami melangsungkan khitbah dan menyempurnakan separuh agama.</textarea>
+          <label class="block text-xs font-semibold mb-1">Galeri Foto (Pilih Maks. 5 Foto)</label>
+          <input type="file" id="file-galeri" accept="image/*" multiple class="text-xs w-full" />
         </div>
       </div>
     </div>
 
-    <!-- 6. Waktu & Tempat Acara + Live Streaming + Turut Mengundang -->
-    <div class="card">
-      <h2>6. Jadwal Acara, Live Streaming &amp; Turut Mengundang</h2>
-      <div class="grid-2">
+    <!-- 3. WAKTU & LOKASI ACARA -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="font-bold text-sm text-[#13294b] border-b pb-2"><i class="fa-regular fa-calendar mr-1.5"></i> 3. Waktu & Lokasi Acara</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
         <div>
-          <div class="field"><label>Tanggal Hitung Mundur</label><input type="date" id="akad_date" value="2026-12-27" /></div>
-          <div class="field"><label>Hari &amp; Tanggal Akad</label><input type="text" id="akad_display" value="Minggu, 27 Desember 2026" /></div>
-          <div class="field"><label>Jam Akad</label><input type="text" id="akad_time" value="08.00 - 10.00 WIB" /></div>
-          <div class="field"><label>Tempat Akad</label><input type="text" id="akad_venue" value="Masjid Agung Al-Falah" /></div>
-          <div class="field"><label>Alamat Akad</label><input type="text" id="akad_addr" value="Jl. Merdeka No. 45, Kota Pusat" /></div>
+          <label class="block text-xs font-semibold mb-1">Tanggal & Jam Countdown *</label>
+          <input type="datetime-local" id="tanggal-iso" required class="w-full px-3 py-2 rounded-xl border text-xs" />
         </div>
         <div>
-          <div class="field"><label>Hari &amp; Tanggal Resepsi</label><input type="text" id="resepsi_display" value="Minggu, 27 Desember 2026" /></div>
-          <div class="field"><label>Jam Resepsi</label><input type="text" id="resepsi_time" value="11.00 - 15.00 WIB" /></div>
-          <div class="field"><label>Tempat Resepsi</label><input type="text" id="resepsi_venue" value="Grand Ballroom Hotel Nusantara" /></div>
-          <div class="field"><label>Alamat Resepsi</label><input type="text" id="resepsi_addr" value="Jl. Jenderal Sudirman Kav. 12" /></div>
-          <div class="field"><label>Link Google Maps</label><input type="text" id="maps_url" value="https://maps.google.com/?q=-6.200000,106.816666" /></div>
+          <label class="block text-xs font-semibold mb-1">Teks Tanggal Lengkap *</label>
+          <input type="text" id="tanggal-teks" placeholder="Senin, 28 Desember 2026" required class="w-full px-3 py-2 rounded-xl border text-xs" />
         </div>
       </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>Waktu Siaran Live Streaming</label>
-          <input type="text" id="livestream_time" value="Minggu, 27 Desember 2026 • Pukul 08.30 WIB" />
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="space-y-2 bg-slate-50 p-4 rounded-xl">
+          <p class="text-xs font-bold text-[#13294b]">Akad Nikah</p>
+          <input type="text" id="akad-jam" value="Pukul 08.00 WIB - Selesai" class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="text" id="akad-tempat" placeholder="Nama Gedung / Kediaman" required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="text" id="akad-alamat" placeholder="Alamat Lengkap" required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="url" id="akad-maps" placeholder="Link Google Maps" required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
         </div>
-        <div class="field">
-          <label>Link Live Streaming (YouTube / Instagram Live)</label>
-          <input type="text" id="livestream_url" value="https://www.youtube.com" />
+        <div class="space-y-2 bg-slate-50 p-4 rounded-xl">
+          <p class="text-xs font-bold text-[#13294b]">Resepsi</p>
+          <input type="text" id="resepsi-jam" value="Pukul 10.00 WIB - Selesai" class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="text" id="resepsi-tempat" placeholder="Nama Gedung / Kediaman" required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="text" id="resepsi-alamat" placeholder="Alamat Lengkap" required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
+          <input type="url" id="resepsi-maps" placeholder="Link Google Maps" required class="w-full px-3 py-2 rounded-lg border text-xs bg-white" />
         </div>
-      </div>
-      <div class="field">
-        <label>Daftar Turut Mengundang (1 baris per nama/keluarga):</label>
-        <textarea id="turut_input" rows="3">Keluarga Besar Bpk. H. Sulaiman
-Keluarga Besar Bpk. Drs. H. Rahmat Hidayat
-Rekan Guru &amp; Staf SMKN 1 Semparuk</textarea>
       </div>
     </div>
 
-    <!-- 7. Amplop Digital & Kirim Kado -->
-    <div class="card">
-      <h2>
-        <span>7. Amplop Digital &amp; Alamat Kirim Kado</span>
-        <button type="button" class="btn-sm" style="background:#eab308; color:#0f172a;" onclick="addGiftItem()">+ Tambah Rekening / E-Wallet</button>
-      </h2>
-      <div id="gifts-container"></div>
-      <div class="field" style="margin-top:8px;">
-        <label>Alamat Pengiriman Kado Fisik</label>
-        <input type="text" id="shipping_address" value="Jl. Melati Indah Blok C No. 8 (Penerima: Mamang / Yuni - 081234567890)" />
+    <!-- 4. AMPLOP DIGITAL, LOVE STORY & MUSIK -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <h2 class="font-bold text-sm text-[#13294b] border-b pb-2"><i class="fa-solid fa-gift mr-1.5"></i> 4. Amplop Digital & Musik Latar</h2>
+      <div class="grid sm:grid-cols-3 gap-3">
+        <input type="text" id="bank-1" placeholder="Nama Bank (BCA/BRI/DANA)" class="px-3 py-2 rounded-xl border text-xs" />
+        <input type="text" id="norek-1" placeholder="Nomor Rekening" class="px-3 py-2 rounded-xl border text-xs" />
+        <input type="text" id="an-1" placeholder="Atas Nama" class="px-3 py-2 rounded-xl border text-xs" />
       </div>
-
-      <div class="btn-group">
-        <button type="button" class="btn btn-primary" onclick="buatUndangan()">✨ Buat &amp; Publikasikan Undangan</button>
-        <button type="button" class="btn btn-success" onclick="openLiveInvite()">👁️ Buka Pratinjau</button>
-        <button type="button" class="btn btn-secondary" onclick="downloadClientJson()">⬇️ Download File JSON Klien</button>
-        <button type="button" class="btn btn-secondary" onclick="copyJsonCode()">📋 Salin Isi JSON</button>
+      <div class="grid sm:grid-cols-3 gap-3">
+        <input type="text" id="bank-2" placeholder="Bank ke-2 (Opsional)" class="px-3 py-2 rounded-xl border text-xs" />
+        <input type="text" id="norek-2" placeholder="Nomor Rekening ke-2" class="px-3 py-2 rounded-xl border text-xs" />
+        <input type="text" id="an-2" placeholder="Atas Nama ke-2" class="px-3 py-2 rounded-xl border text-xs" />
       </div>
-      <div id="buat-undangan-result" class="output-box" style="display:none;"></div>
+      <div>
+        <label class="block text-xs font-semibold mb-1">URL MP3 Musik Latar (Direct Link MP3)</label>
+        <input type="url" id="musik-url" value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" class="w-full px-3 py-2 rounded-xl border text-xs" />
+      </div>
     </div>
 
-    <!-- 8. Sebar Link Tamu WhatsApp -->
-    <div class="card">
-      <h2>8. Sebar Link Nama Tamu ke WhatsApp</h2>
-      <div class="field">
-        <label>Daftar Nama Tamu (1 nama per baris):</label>
-        <textarea id="guest-list-input" rows="4">Bapak H. Ahmad Fauzi
-Ibu Hj. Siti Aminah &amp; Keluarga
-Rekan Kerja Divisi IT</textarea>
+    <!-- TOMBOL SUBMIT -->
+    <button type="submit" id="btn-publish" class="w-full py-4 rounded-2xl bg-[#13294b] hover:bg-[#1e3a66] text-white font-bold text-sm shadow-xl transition flex items-center justify-center gap-2">
+      <i class="fa-solid fa-cloud-arrow-up"></i> Simpan & Publish Undangan ke GitHub
+    </button>
+
+    <!-- HASIL PUBLISH -->
+    <div id="publish-result" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-3">
+      <h3 class="font-bold text-emerald-800 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Undangan Berhasil Diterbitkan!</h3>
+      <p class="text-xs text-emerald-700">Tunggu ±30 detik untuk proses build GitHub Pages, lalu bagikan kedua link berikut ke klien:</p>
+      <div class="space-y-2 text-xs">
+        <div class="bg-white p-3 rounded-xl border flex justify-between items-center">
+          <span><b>Link Undangan:</b> <span id="out-inv-link" class="text-blue-600"></span></span>
+          <button type="button" onclick="copyVal('out-inv-link')" class="px-2.5 py-1 bg-slate-100 rounded font-bold">Salin</button>
+        </div>
+        <div class="bg-white p-3 rounded-xl border flex justify-between items-center">
+          <span><b>Portal Sebar Tamu:</b> <span id="out-cust-link" class="text-blue-600"></span></span>
+          <button type="button" onclick="copyVal('out-cust-link')" class="px-2.5 py-1 bg-slate-100 rounded font-bold">Salin</button>
+        </div>
       </div>
-      <button type="button" class="btn btn-success" onclick="generateGuestLinks()">🔗 Buat Semua Link Tamu</button>
-      <div id="guest-links-output" style="margin-top:14px;"></div>
     </div>
-  </div>
+
+  </form>
 
   <script>
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("tpl")) {
-      document.getElementById("template_id").value = urlParams.get("tpl");
-    }
-    if (urlParams.get("u")) {
-      document.getElementById("slug").value = urlParams.get("u");
-    }
+    // Simpan Token GitHub di localStorage browser admin agar tidak perlu ketik ulang
+    const tokenInput = document.getElementById("gh-token");
+    const imgbbInput = document.getElementById("imgbb-key");
+    if (localStorage.getItem("kawhen_gh_token")) tokenInput.value = localStorage.getItem("kawhen_gh_token");
+    if (localStorage.getItem("kawhen_imgbb_key")) imgbbInput.value = localStorage.getItem("kawhen_imgbb_key");
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    // Baca parameter ?tema= dari katalog.html
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tema")) {
+      document.getElementById("tema-id").value = params.get("tema");
     }
 
-    /* Populate Dropdowns Custom Studio */
-    function initCustomStudioOptions() {
-      if (!window.ThemeEngine) return;
-      const fill = (id, items) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.innerHTML = items.map((it) => {
-          const val = typeof it === "string" ? it : it.id;
-          const lbl = typeof it === "string" ? it : (it.label || it.id);
-          return `<option value="${escapeHtml(val)}">${escapeHtml(lbl)}</option>`;
-        }).join("");
-      };
-      fill("cust_pakem", ThemeEngine.PAKEM_LIBRARY);
-      fill("cust_cover_type", ThemeEngine.COVER_ARCHETYPES);
-      fill("cust_frame_shape", ThemeEngine.FRAME_SHAPES);
-      fill("cust_cover_exit", ThemeEngine.COVER_EXITS);
-      fill("cust_choreography", ThemeEngine.CHOREOGRAPHY_PROFILES);
-    }
-    initCustomStudioOptions();
+    // Kompres gambar di browser (lebar maks 800px) & upload ke ImgBB jika API Key tersedia
+    async function processImage(file, fallbackUrl) {
+      if (!file) return fallbackUrl;
 
-    function toggleCustomStudio() {
-      const checked = document.getElementById("enable_custom_theme").checked;
-      document.getElementById("custom-studio-fields").style.display = checked ? "block" : "none";
-    }
-
-    function syncCustomColorsFromPakem() {
-      const pid = document.getElementById("cust_pakem").value;
-      const p = ThemeEngine.PAKEM_LIBRARY.find((x) => x.id === pid);
-      if (p) {
-        document.getElementById("cust_primary").value = p.primary;
-        document.getElementById("cust_accent").value = p.accent;
-      }
-    }
-
-    function applyIncomingCustomParam() {
-      const raw = urlParams.get("custom");
-      if (!raw || !window.ThemeEngine) return;
-      const cfg = ThemeEngine.decodeCustomConfig(raw);
-      if (!cfg) return;
-      document.getElementById("enable_custom_theme").checked = true;
-      toggleCustomStudio();
-      if (cfg.pakem_id) document.getElementById("cust_pakem").value = cfg.pakem_id;
-      if (cfg.cover_type) document.getElementById("cust_cover_type").value = cfg.cover_type;
-      if (cfg.frame_shape) document.getElementById("cust_frame_shape").value = cfg.frame_shape;
-      if (cfg.cover_exit) document.getElementById("cust_cover_exit").value = cfg.cover_exit;
-      if (cfg.choreography_id) document.getElementById("cust_choreography").value = cfg.choreography_id;
-      if (cfg.primary) document.getElementById("cust_primary").value = cfg.primary;
-      if (cfg.accent) document.getElementById("cust_accent").value = cfg.accent;
-    }
-
-    function detectGitRepoDefaults() {
-      let owner = "webcode-collab";
-      let repo = "nikah";
-      const host = window.location.hostname || "";
-      const parts = window.location.pathname.split("/").filter(Boolean);
-      if (host.endsWith(".github.io")) {
-        owner = host.replace(".github.io", "") || owner;
-        if (parts.length > 0 && !parts[0].endsWith(".html")) {
-          repo = parts[0];
-        }
-      }
-      return { owner, repo };
-    }
-
-    const gitDefaults = detectGitRepoDefaults();
-    const ghOwnerInput = document.getElementById("gh-owner");
-    const ghRepoInput = document.getElementById("gh-repo");
-    const ghTokenInput = document.getElementById("gh-token");
-    const gitTargetLabel = document.getElementById("git-target-label");
-
-    function syncGitTargetLabel() {
-      const o = ghOwnerInput.value.trim() || "webcode-collab";
-      const r = ghRepoInput.value.trim() || "nikah";
-      gitTargetLabel.textContent = `${o}/${r}`;
-    }
-
-    ghOwnerInput.value = localStorage.getItem("gh_owner") || gitDefaults.owner;
-    ghRepoInput.value = localStorage.getItem("gh_repo") || gitDefaults.repo;
-    if (localStorage.getItem("gh_token")) ghTokenInput.value = localStorage.getItem("gh_token");
-    syncGitTargetLabel();
-    ghOwnerInput.addEventListener("input", syncGitTargetLabel);
-    ghRepoInput.addEventListener("input", syncGitTargetLabel);
-
-    function toSlugSafe(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "") || "klien";
-    }
-
-    function autoSlugFromNames() {
-      const g = document.getElementById("groom_nick").value.trim();
-      const b = document.getElementById("bride_nick").value.trim();
-      document.getElementById("slug").value = toSlugSafe(`${g}-${b}`);
-      syncKatalogHref();
-    }
-
-    function syncKatalogHref() {
-      const s = toSlugSafe(document.getElementById("slug").value.trim());
-      const a = document.getElementById("link-katalog");
-      const c = document.getElementById("link-customer-portal");
-      if (a) a.href = s ? `katalog.html?u=${encodeURIComponent(s)}` : "katalog.html";
-      if (c) c.href = s ? `customer.html?u=${encodeURIComponent(s)}` : "customer.html";
-    }
-    syncKatalogHref();
-
-    function updateDesignInfo(syncDropdowns = false) {
-      const val = document.getElementById("template_id").value.trim();
-      const infoEl = document.getElementById("design-dna-info");
-      if (window.ThemeEngine && infoEl) {
-        const t = ThemeEngine.getThemeById(val);
-        infoEl.textContent = `✨ ${t.name} — ${t.dnaSummary}`;
-        if (syncDropdowns && !document.getElementById("enable_custom_theme").checked) {
-          document.getElementById("cust_pakem").value = t.pakem.id;
-          document.getElementById("cust_cover_type").value = t.coverType;
-          document.getElementById("cust_frame_shape").value = t.frameShape;
-          document.getElementById("cust_cover_exit").value = t.coverExit;
-          document.getElementById("cust_choreography").value = t.choreography.id;
-          document.getElementById("cust_primary").value = t.colors.primary;
-          document.getElementById("cust_accent").value = t.colors.accent;
-        }
-      }
-    }
-
-    function pickRandomDesign() {
-      const rnd = Math.floor(Math.random() * 100) + 1;
-      document.getElementById("template_id").value = `design-${String(rnd).padStart(3, "0")}`;
-      updateDesignInfo(true);
-    }
-    updateDesignInfo(true);
-    applyIncomingCustomParam();
-
-    let selectedYoutubeId = "rtOvBOTyX00";
-    let galleryUrls = [
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80",
-      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80"
-    ];
-
-    let giftItems = [
-      { bank: "Bank BCA", number: "1234567890", holder: "Mamang Suryana" }
-    ];
-
-    function renderGiftInputs() {
-      const box = document.getElementById("gifts-container");
-      box.innerHTML = giftItems.map((g, idx) => `
-        <div class="gift-row-box">
-          <div class="grid-3">
-            <div class="field" style="margin-bottom:0;">
-              <label>Bank / E-Wallet #${idx + 1}</label>
-              <input type="text" value="${escapeHtml(g.bank)}" oninput="giftItems[${idx}].bank=this.value" placeholder="Bank BCA / DANA / Mandiri" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>Nomor Rekening / HP</label>
-              <input type="text" value="${escapeHtml(g.number)}" oninput="giftItems[${idx}].number=this.value" placeholder="1234567890" />
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>Atas Nama</label>
-              <div style="display:flex; gap:6px;">
-                <input type="text" value="${escapeHtml(g.holder)}" oninput="giftItems[${idx}].holder=this.value" placeholder="Nama Pemilik" />
-                ${giftItems.length > 1 ? `<button type="button" class="btn-sm" style="background:#dc2626; color:#fff;" onclick="removeGiftItem(${idx})" title="Hapus">×</button>` : ""}
-              </div>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function addGiftItem() {
-      giftItems.push({ bank: "", number: "", holder: "" });
-      renderGiftInputs();
-    }
-
-    function removeGiftItem(idx) {
-      giftItems.splice(idx, 1);
-      renderGiftInputs();
-    }
-    renderGiftInputs();
-
-    if (localStorage.getItem("yt_api_key")) document.getElementById("yt-api-key").value = localStorage.getItem("yt_api_key");
-    if (localStorage.getItem("imgbb_api_key")) document.getElementById("imgbb-api-key").value = localStorage.getItem("imgbb_api_key");
-
-    function getCleanSlug() {
-      const raw = document.getElementById("slug").value.trim()
-        || `${document.getElementById("groom_nick").value}-${document.getElementById("bride_nick").value}`;
-      const clean = toSlugSafe(raw);
-      document.getElementById("slug").value = clean;
-      syncKatalogHref();
-      return clean;
-    }
-
-    async function loadExistingClient() {
-      const slug = getCleanSlug();
-      const statusBox = document.getElementById("load-status-box");
-      statusBox.style.display = "block";
-      statusBox.style.color = "#eab308";
-      statusBox.textContent = `⏳ Mencari data klien "${slug}.json"...`;
-
-      let data = null;
-      try {
-        const resp = await fetch(`clients/${encodeURIComponent(slug)}.json?t=${Date.now()}`, { cache: "no-store" });
-        if (resp.ok) data = await resp.json();
-      } catch (e) {}
-
-      if (!data) {
-        const cached = localStorage.getItem(`nikah_client_${slug}`);
-        if (cached) {
-          try { data = JSON.parse(cached); } catch (e) {}
-        }
-      }
-
-      if (!data) {
-        statusBox.style.color = "#f87171";
-        statusBox.textContent = `❌ Data klien "${slug}.json" belum ditemukan di server maupun penyimpanan lokal.`;
-        return;
-      }
-
-      if (data.template_id) document.getElementById("template_id").value = data.template_id;
-      updateDesignInfo(true);
-
-      if (data.custom_theme) {
-        document.getElementById("enable_custom_theme").checked = true;
-        toggleCustomStudio();
-        const ct = data.custom_theme;
-        if (ct.pakem_id) document.getElementById("cust_pakem").value = ct.pakem_id;
-        if (ct.cover_type) document.getElementById("cust_cover_type").value = ct.cover_type;
-        if (ct.frame_shape) document.getElementById("cust_frame_shape").value = ct.frame_shape;
-        if (ct.cover_exit) document.getElementById("cust_cover_exit").value = ct.cover_exit;
-        if (ct.choreography_id) document.getElementById("cust_choreography").value = ct.choreography_id;
-        if (ct.primary) document.getElementById("cust_primary").value = ct.primary;
-        if (ct.accent) document.getElementById("cust_accent").value = ct.accent;
-      }
-
-      if (data.youtube_id) {
-        selectedYoutubeId = data.youtube_id;
-        document.getElementById("yt-direct-url").value = data.youtube_id;
-      }
-
-      if (data.groom) {
-        document.getElementById("groom_nick").value = data.groom.nickname || "";
-        document.getElementById("groom_full").value = data.groom.fullname || "";
-        document.getElementById("groom_parents").value = data.groom.parents || "";
-        document.getElementById("groom_ig").value = data.groom.instagram || "";
-      }
-      if (data.bride) {
-        document.getElementById("bride_nick").value = data.bride.nickname || "";
-        document.getElementById("bride_full").value = data.bride.fullname || "";
-        document.getElementById("bride_parents").value = data.bride.parents || "";
-        document.getElementById("bride_ig").value = data.bride.instagram || "";
-      }
-      if (data.quote) document.getElementById("quote").value = data.quote;
-
-      if (Array.isArray(data.love_story)) {
-        [1, 2, 3].forEach((n, idx) => {
-          const item = data.love_story[idx] || {};
-          document.getElementById(`story${n}_year`).value = item.year || "";
-          document.getElementById(`story${n}_title`).value = item.title || "";
-          document.getElementById(`story${n}_desc`).value = item.desc || "";
-        });
-      }
-
-      if (Array.isArray(data.events)) {
-        const ev1 = data.events[0] || {};
-        const ev2 = data.events[1] || {};
-        if (ev1.date) document.getElementById("akad_date").value = ev1.date;
-        document.getElementById("akad_display").value = ev1.date_display || "";
-        document.getElementById("akad_time").value = ev1.time || "";
-        document.getElementById("akad_venue").value = ev1.venue || "";
-        document.getElementById("akad_addr").value = ev1.address || "";
-        document.getElementById("resepsi_display").value = ev2.date_display || "";
-        document.getElementById("resepsi_time").value = ev2.time || "";
-        document.getElementById("resepsi_venue").value = ev2.venue || "";
-        document.getElementById("resepsi_addr").value = ev2.address || "";
-        document.getElementById("maps_url").value = ev1.maps_url || ev2.maps_url || "";
-      }
-
-      if (data.livestream) {
-        document.getElementById("livestream_time").value = data.livestream.time || "";
-        document.getElementById("livestream_url").value = data.livestream.url || "";
-      }
-
-      if (Array.isArray(data.turut_mengundang)) {
-        document.getElementById("turut_input").value = data.turut_mengundang.join("\n");
-      }
-
-      if (data.photos) {
-        if (data.photos.cover) {
-          document.getElementById("photo_cover").value = data.photos.cover;
-          document.getElementById("prev_cover").src = data.photos.cover;
-        }
-        if (data.photos.groom) {
-          document.getElementById("photo_groom").value = data.photos.groom;
-          document.getElementById("prev_groom").src = data.photos.groom;
-        }
-        if (data.photos.bride) {
-          document.getElementById("photo_bride").value = data.photos.bride;
-          document.getElementById("prev_bride").src = data.photos.bride;
-        }
-        if (Array.isArray(data.photos.gallery)) {
-          galleryUrls = [...data.photos.gallery];
-          renderGalleryThumbs();
-        }
-      }
-
-      if (Array.isArray(data.gifts) && data.gifts.length > 0) {
-        giftItems = data.gifts.map((g) => ({
-          bank: g.bank || "",
-          number: g.number || "",
-          holder: g.holder || ""
-        }));
-        renderGiftInputs();
-      }
-      if (data.shipping_address !== undefined) {
-        document.getElementById("shipping_address").value = data.shipping_address;
-      }
-
-      statusBox.style.color = "#4ade80";
-      statusBox.textContent = `✅ Berhasil memuat data klien "${slug}.json"! Silakan edit lalu klik Buat & Publikasikan.`;
-    }
-
-    function renderGalleryThumbs() {
-      const container = document.getElementById("gallery-thumbs");
-      container.innerHTML = galleryUrls.map((url, i) => `
-        <div class="gallery-thumb-item">
-          <img src="${escapeHtml(url)}" alt="Galeri ${i + 1}" />
-          <button type="button" onclick="removeGalleryItem(${i})" title="Hapus">×</button>
-        </div>
-      `).join("");
-    }
-
-    function removeGalleryItem(index) {
-      galleryUrls.splice(index, 1);
-      renderGalleryThumbs();
-    }
-
-    function clearAllGallery() {
-      galleryUrls = [];
-      renderGalleryThumbs();
-    }
-    renderGalleryThumbs();
-
-    function compressImageToDataUrl(file, maxWidth = 720, quality = 0.72) {
-      return new Promise((resolve) => {
+      const compressedBase64 = await new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
             const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
+            const maxW = 800;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
           };
           img.src = e.target.result;
         };
         reader.readAsDataURL(file);
       });
-    }
 
-    async function processImageFile(file) {
-      const imgbbKey = document.getElementById("imgbb-api-key").value.trim();
-      if (imgbbKey) {
-        localStorage.setItem("imgbb_api_key", imgbbKey);
-        const compressedDataUrl = await compressImageToDataUrl(file, 1080, 0.82);
-        const base64Only = compressedDataUrl.split(",")[1];
+      const imgbbKey = imgbbInput.value.trim();
+      if (!imgbbKey) return compressedBase64;
+
+      try {
         const formData = new FormData();
-        formData.append("image", base64Only);
-
-        const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(imgbbKey)}`, {
-          method: "POST",
-          body: formData
-        });
-        const json = await res.json();
-        if (json.success) return json.data.url;
-      }
-      return await compressImageToDataUrl(file, 640, 0.72);
-    }
-
-    async function handleSingleUpload(inputEl, targetInputId, previewImgId, statusId) {
-      const file = inputEl.files[0];
-      if (!file) return;
-      const statusEl = document.getElementById(statusId);
-      statusEl.textContent = "⏳ Mengunggah foto...";
-      statusEl.style.color = "#eab308";
-      try {
-        const finalUrl = await processImageFile(file);
-        document.getElementById(targetInputId).value = finalUrl;
-        document.getElementById(previewImgId).src = finalUrl;
-        statusEl.textContent = "✅ Foto berhasil di-upload!";
-        statusEl.style.color = "#4ade80";
-      } catch (err) {
-        statusEl.textContent = "❌ Gagal upload foto.";
-        statusEl.style.color = "#f87171";
+        formData.append("image", compressedBase64.split(",")[1]);
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${imgbbKey}`, { method: "POST", body: formData });
+        const data = await res.json();
+        return data.data.url || compressedBase64;
+      } catch {
+        return compressedBase64;
       }
     }
 
-    async function handleGalleryUpload(inputEl) {
-      const files = Array.from(inputEl.files);
-      if (!files.length) return;
-      const statusEl = document.getElementById("status_gallery");
-      statusEl.textContent = `⏳ Mengunggah ${files.length} foto galeri...`;
-      statusEl.style.color = "#eab308";
-      for (const file of files) {
-        const url = await processImageFile(file);
-        galleryUrls.push(url);
-      }
-      renderGalleryThumbs();
-      statusEl.textContent = `✅ ${files.length} foto berhasil ditambahkan ke galeri!`;
-      statusEl.style.color = "#4ade80";
-    }
+    document.getElementById("builder-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-publish");
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses Foto & Mengunggah ke GitHub...';
 
-    function getBaseUrl() {
-      return window.location.origin + window.location.pathname.replace(/[^/]*$/, "undangan.html");
-    }
+      const token = tokenInput.value.trim();
+      const repo = document.getElementById("gh-repo").value.trim();
+      const temaId = document.getElementById("tema-id").value.trim();
+      const slug = document.getElementById("client-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-");
 
-    function extractYoutubeId(input) {
-      const trimmed = input.trim();
-      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
-      const match = trimmed.match(/(?:v=|\/embed\/|\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
-      return match ? match[1] : "";
-    }
-
-    function handleDirectYtInput() {
-      const val = document.getElementById("yt-direct-url").value;
-      const id = extractYoutubeId(val);
-      if (id) selectYouTubeVideo(id, "Video YouTube Pilihan");
-    }
-
-    function selectYouTubeVideo(videoId, title) {
-      selectedYoutubeId = videoId;
-      document.getElementById("yt-direct-url").value = videoId;
-      document.getElementById("yt-selected-box").style.display = "block";
-      document.getElementById("yt-selected-title").textContent = title;
-      document.getElementById("yt-selected-id").textContent = videoId;
-    }
-
-    async function searchYouTube() {
-      const query = document.getElementById("yt-search-query").value.trim();
-      const apiKey = document.getElementById("yt-api-key").value.trim();
-      if (!query) return alert("Ketik judul lagu terlebih dahulu.");
-      if (!apiKey) {
-        window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, "_blank", "noopener");
-        return;
-      }
-
-      localStorage.setItem("yt_api_key", apiKey);
-      const resBox = document.getElementById("yt-results");
-      resBox.innerHTML = "<p style='color:#94a3b8;'>Mencari lagu di YouTube...</p>";
+      localStorage.setItem("kawhen_gh_token", token);
+      if (imgbbInput.value.trim()) localStorage.setItem("kawhen_imgbb_key", imgbbInput.value.trim());
 
       try {
-        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&q=${encodeURIComponent(query)}&key=${encodeURIComponent(apiKey)}`;
-        const resp = await fetch(url);
-        const data = await resp.json();
-        resBox.innerHTML = data.items.map((item) => {
-          const vid = item.id.videoId;
-          const title = item.snippet.title.replace(/['"]/g, "");
-          const thumb = item.snippet.thumbnails.medium.url;
-          return `
-            <div class="yt-item">
-              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(title)}" />
-              <div class="yt-info">
-                <div class="yt-title">${escapeHtml(title)}</div>
-                <button type="button" class="btn-sm" style="background:#eab308; color:#0f172a; width:100%;" onclick="selectYouTubeVideo('${escapeHtml(vid)}', '${escapeHtml(title)}')">✓ Pilih Lagu</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      } catch (err) {
-        resBox.innerHTML = "<p style='color:#f87171;'>Gagal menghubungi YouTube API.</p>";
-      }
-    }
+        // Ambil konfigurasi warna & aset dari data/<temaId>.json jika ada
+        let baseTheme = {};
+        try {
+          const tRes = await fetch(`data/${temaId}.json?v=${Date.now()}`);
+          if (tRes.ok) baseTheme = await tRes.json();
+        } catch {}
 
-    function getCustomThemeObject() {
-      if (!document.getElementById("enable_custom_theme").checked) return null;
-      const pid = document.getElementById("cust_pakem").value;
-      const pObj = ThemeEngine.PAKEM_LIBRARY.find((x) => x.id === pid);
-      return {
-        pakem_id: pid,
-        bg: pObj ? pObj.bg : undefined,
-        surface: pObj ? pObj.surface : undefined,
-        text: pObj ? pObj.text : undefined,
-        primary: document.getElementById("cust_primary").value,
-        accent: document.getElementById("cust_accent").value,
-        cover_type: document.getElementById("cust_cover_type").value,
-        frame_shape: document.getElementById("cust_frame_shape").value,
-        cover_exit: document.getElementById("cust_cover_exit").value,
-        choreography_id: document.getElementById("cust_choreography").value
-      };
-    }
+        // Proses foto-foto
+        const fotoPria = await processImage(document.getElementById("file-pria").files[0], "assets/dummy/foto-1.jpeg");
+        const fotoWanita = await processImage(document.getElementById("file-wanita").files[0], "assets/dummy/foto-2.jpeg");
+        const fotoCover = await processImage(document.getElementById("file-cover").files[0], "assets/dummy/foto-6.jpeg");
 
-    function buildJsonObject() {
-      const customTheme = getCustomThemeObject();
-      return {
-        updated_at: new Date().toISOString(),
-        template_id: document.getElementById("template_id").value.trim(),
-        ...(customTheme ? { custom_theme: customTheme } : {}),
-        youtube_id: selectedYoutubeId,
-        groom: {
-          nickname: document.getElementById("groom_nick").value.trim(),
-          fullname: document.getElementById("groom_full").value.trim(),
-          parents: document.getElementById("groom_parents").value.trim(),
-          instagram: document.getElementById("groom_ig").value.trim()
-        },
-        bride: {
-          nickname: document.getElementById("bride_nick").value.trim(),
-          fullname: document.getElementById("bride_full").value.trim(),
-          parents: document.getElementById("bride_parents").value.trim(),
-          instagram: document.getElementById("bride_ig").value.trim()
-        },
-        quote: document.getElementById("quote").value.trim(),
-        love_story: [
-          {
-            year: document.getElementById("story1_year").value.trim(),
-            title: document.getElementById("story1_title").value.trim(),
-            desc: document.getElementById("story1_desc").value.trim()
-          },
-          {
-            year: document.getElementById("story2_year").value.trim(),
-            title: document.getElementById("story2_title").value.trim(),
-            desc: document.getElementById("story2_desc").value.trim()
-          },
-          {
-            year: document.getElementById("story3_year").value.trim(),
-            title: document.getElementById("story3_title").value.trim(),
-            desc: document.getElementById("story3_desc").value.trim()
-          }
-        ].filter((s) => s.title || s.desc),
-        events: [
-          {
-            title: "Akad Nikah",
-            date: document.getElementById("akad_date").value,
-            date_display: document.getElementById("akad_display").value.trim(),
-            time: document.getElementById("akad_time").value.trim(),
-            venue: document.getElementById("akad_venue").value.trim(),
-            address: document.getElementById("akad_addr").value.trim(),
-            maps_url: document.getElementById("maps_url").value.trim()
-          },
-          {
-            title: "Resepsi Pernikahan",
-            date: document.getElementById("akad_date").value,
-            date_display: document.getElementById("resepsi_display").value.trim(),
-            time: document.getElementById("resepsi_time").value.trim(),
-            venue: document.getElementById("resepsi_venue").value.trim(),
-            address: document.getElementById("resepsi_addr").value.trim(),
-            maps_url: document.getElementById("maps_url").value.trim()
-          }
-        ],
-        livestream: {
-          enabled: true,
-          time: document.getElementById("livestream_time").value.trim(),
-          url: document.getElementById("livestream_url").value.trim()
-        },
-        turut_mengundang: document.getElementById("turut_input").value.split("\n").map((s) => s.trim()).filter(Boolean),
-        photos: {
-          cover: document.getElementById("photo_cover").value.trim(),
-          groom: document.getElementById("photo_groom").value.trim(),
-          bride: document.getElementById("photo_bride").value.trim(),
-          gallery: galleryUrls
-        },
-        gifts: giftItems.filter((g) => g.bank.trim() || g.number.trim()),
-        shipping_address: document.getElementById("shipping_address").value.trim()
-      };
-    }
+        const galeriFiles = Array.from(document.getElementById("file-galeri").files).slice(0, 5);
+        const galeriUrls = galeriFiles.length > 0
+          ? await Promise.all(galeriFiles.map(f => processImage(f, "")))
+          : ["assets/dummy/foto-3.jpeg", "assets/dummy/foto-4.jpeg", "assets/dummy/foto-5.jpeg", "assets/dummy/foto-6.jpeg", "assets/dummy/foto-7.jpeg"];
 
-    function encodeDataFragment(jsonObj) {
-      try {
-        const bytes = new TextEncoder().encode(JSON.stringify(jsonObj));
-        let bin = "";
-        bytes.forEach((b) => (bin += String.fromCharCode(b)));
-        return "#d=" + encodeURIComponent(btoa(bin));
-      } catch (e) {
-        return "";
-      }
-    }
-
-    function buildInviteUrl(guestName = "", jsonObj = null, includeHashFallback = false, isPreviewMode = false) {
-      const tpl = document.getElementById("template_id").value.trim() || "design-001";
-      const slug = getCleanSlug();
-      const customObj = getCustomThemeObject();
-      const customParam = (customObj && window.ThemeEngine) ? `&custom=${encodeURIComponent(ThemeEngine.encodeCustomConfig(customObj))}` : "";
-      const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
-      const toParam = guestName ? `&to=${encodeURIComponent(guestName)}` : "";
-      const prevParam = isPreviewMode ? "&preview=1" : "";
-      const hashPart = (includeHashFallback && jsonObj) ? encodeDataFragment(jsonObj) : "";
-      return `${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${customParam}${ytParam}${toParam}${prevParam}${hashPart}`;
-    }
-
-    function saveLocalClientDraft(slug, jsonText) {
-      try {
-        localStorage.setItem("nikah_preview_data", jsonText);
-        localStorage.setItem(`nikah_client_${slug}`, jsonText);
-      } catch (e) {}
-    }
-
-    function triggerJsonDownload(slug, jsonText) {
-      const blob = new Blob([jsonText], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${slug}.json`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-
-    async function pushToGitHubClients(slug, jsonText) {
-      const owner = ghOwnerInput.value.trim() || "webcode-collab";
-      const repo = ghRepoInput.value.trim() || "nikah";
-      const token = ghTokenInput.value.trim();
-
-      localStorage.setItem("gh_owner", owner);
-      localStorage.setItem("gh_repo", repo);
-      if (token) localStorage.setItem("gh_token", token);
-
-      if (!token) {
-        return { skipped: true };
-      }
-
-      const path = `clients/${slug}.json`;
-      const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(path)}`;
-      const headers = {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/vnd.github+json",
-        "Content-Type": "application/json"
-      };
-
-      let sha = undefined;
-      const checkResp = await fetch(`${apiBase}?t=${Date.now()}`, { headers, cache: "no-store" });
-      if (checkResp.ok) {
-        const existing = await checkResp.json();
-        sha = existing.sha;
-      }
-
-      const bytes = new TextEncoder().encode(jsonText);
-      let bin = "";
-      bytes.forEach((b) => (bin += String.fromCharCode(b)));
-      const contentBase64 = btoa(bin);
-
-      const putResp = await fetch(apiBase, {
-        method: "PUT",
-        headers,
-        body: JSON.stringify({
-          message: `feat(clients): simpan data undangan ${slug}.json`,
-          content: contentBase64,
-          ...(sha ? { sha } : {})
-        })
-      });
-
-      if (!putResp.ok) {
-        const errJson = await putResp.json().catch(() => ({}));
-        throw new Error(errJson.message || `HTTP ${putResp.status}`);
-      }
-      return { skipped: false, path: `${owner}/${repo}/${path}` };
-    }
-
-    async function copyTextSafe(text, btnEl, defaultLabel) {
-      try {
-        await navigator.clipboard.writeText(text);
-        btnEl.textContent = "✓ Tersalin";
-        setTimeout(() => (btnEl.textContent = defaultLabel), 1800);
-      } catch (e) {
-        alert("Gagal menyalin otomatis. Silakan salin manual dari kotak teks.");
-      }
-    }
-
-    async function buatUndangan() {
-      const slug = getCleanSlug();
-      const jsonObj = buildJsonObject();
-      const jsonText = JSON.stringify(jsonObj, null, 2);
-      const out = document.getElementById("buat-undangan-result");
-      out.style.display = "block";
-      out.innerHTML = `<div style="color:#eab308;">⏳ Menyimpan data undangan <code>${escapeHtml(slug)}.json</code>...</div>`;
-
-      saveLocalClientDraft(slug, jsonText);
-
-      let hasGitHub = false;
-      let ghStatusHtml = "";
-      try {
-        const gh = await pushToGitHubClients(slug, jsonText);
-        if (!gh.skipped) {
-          hasGitHub = true;
-          ghStatusHtml = `<div style="color:#4ade80;">✅ Tersimpan otomatis ke GitHub di <code>${escapeHtml(gh.path)}</code>! Link di bawah langsung aktif &amp; terupdate (tunggu ±30 detik untuk propagasi GitHub Pages/Cloudflare).</div>`;
-        } else {
-          triggerJsonDownload(slug, jsonText);
-          ghStatusHtml = `<div style="color:#fbbf24;">📁 File <code>${escapeHtml(slug)}.json</code> diunduh. Upload ke folder <code>clients/${escapeHtml(slug)}.json</code> di GitHub (atau isi GitHub Token di bagian 1 agar tersimpan otomatis).</div>`;
+        // Susun Amplop Digital
+        const amplop = [];
+        if (document.getElementById("bank-1").value.trim()) {
+          amplop.push({
+            bank: document.getElementById("bank-1").value.trim(),
+            norek: document.getElementById("norek-1").value.trim(),
+            atas_nama: document.getElementById("an-1").value.trim()
+          });
         }
-      } catch (err) {
-        triggerJsonDownload(slug, jsonText);
-        ghStatusHtml = `<div style="color:#f87171;">⚠️ Gagal auto-commit GitHub (${escapeHtml(err.message)}). File <code>${escapeHtml(slug)}.json</code> tetap diunduh &amp; tersimpan lokal.</div>`;
+        if (document.getElementById("bank-2").value.trim()) {
+          amplop.push({
+            bank: document.getElementById("bank-2").value.trim(),
+            norek: document.getElementById("norek-2").value.trim(),
+            atas_nama: document.getElementById("an-2").value.trim()
+          });
+        }
+
+        const payloadJson = {
+          ...baseTheme,
+          tema_id: temaId,
+          mempelai: {
+            panggilan_pria: document.getElementById("panggilan-pria").value.trim(),
+            panggilan_wanita: document.getElementById("panggilan-wanita").value.trim(),
+            nama_pria: document.getElementById("nama-pria").value.trim(),
+            ortu_pria: document.getElementById("ortu-pria").value.trim(),
+            ig_pria: document.getElementById("ig-pria").value.trim() || "#",
+            foto_pria: fotoPria,
+            nama_wanita: document.getElementById("nama-wanita").value.trim(),
+            ortu_wanita: document.getElementById("ortu-wanita").value.trim(),
+            ig_wanita: document.getElementById("ig-wanita").value.trim() || "#",
+            foto_wanita: fotoWanita,
+            foto_cover: fotoCover,
+            foto_closing: fotoCover
+          },
+          acara: {
+            tanggal_iso: document.getElementById("tanggal-iso").value + ":00+07:00",
+            tanggal_teks: document.getElementById("tanggal-teks").value.trim(),
+            akad_jam: document.getElementById("akad-jam").value.trim(),
+            akad_tempat: document.getElementById("akad-tempat").value.trim(),
+            akad_alamat: document.getElementById("akad-alamat").value.trim(),
+            akad_maps: document.getElementById("akad-maps").value.trim(),
+            resepsi_jam: document.getElementById("resepsi-jam").value.trim(),
+            resepsi_tempat: document.getElementById("resepsi-tempat").value.trim(),
+            resepsi_alamat: document.getElementById("resepsi-alamat").value.trim(),
+            resepsi_maps: document.getElementById("resepsi-maps").value.trim()
+          },
+          amplop,
+          galeri: galeriUrls,
+          musik_url: document.getElementById("musik-url").value.trim()
+        };
+
+        // Cek apakah file clients/<slug>.json sudah ada (untuk mendapatkan SHA jika update)
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/clients/${slug}.json`;
+        let existingSha = null;
+        const checkRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+        if (checkRes.ok) {
+          const checkData = await checkRes.json();
+          existingSha = checkData.sha;
+        }
+
+        // Encode UTF-8 ke Base64
+        const jsonString = JSON.stringify(payloadJson, null, 2);
+        const base64Content = btoa(unescape(encodeURIComponent(jsonString)));
+
+        const commitRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `feat(clients): simpan data undangan ${slug}.json`,
+            content: base64Content,
+            ...(existingSha ? { sha: existingSha } : {})
+          })
+        });
+
+        if (!commitRes.ok) {
+          const err = await commitRes.json();
+          throw new Error(err.message || "Gagal commit ke GitHub");
+        }
+
+        document.getElementById("out-inv-link").textContent = `https://kawhen.my.id/undangan.html?u=${slug}`;
+        document.getElementById("out-cust-link").textContent = `https://kawhen.my.id/customer.html?u=${slug}`;
+        document.getElementById("publish-result").classList.remove("hidden");
+      } catch (error) {
+        alert("Terjadi kesalahan: " + error.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Simpan & Publish Undangan ke GitHub';
       }
+    });
 
-      const inviteLink = buildInviteUrl("", jsonObj, !hasGitHub, false);
-      const portalLink = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, "customer.html")}?u=${encodeURIComponent(slug)}`;
-
-      out.innerHTML = `
-        ${ghStatusHtml}
-        <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-top:8px;">Link Undangan (Untuk Tamu):</label>
-        <input type="text" id="res-invite-link" readonly value="${escapeHtml(inviteLink)}" style="width:100%; padding:8px 10px; margin:6px 0 8px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#f8fafc;" />
-        <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-top:6px;">Link Portal Klien (Kirim ke Mempelai):</label>
-        <input type="text" id="res-portal-link" readonly value="${escapeHtml(portalLink)}" style="width:100%; padding:8px 10px; margin:6px 0 8px; border-radius:8px; border:1px solid #334155; background:#1e293b; color:#fde047;" />
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-sm" style="background:#334155; color:#fff;" onclick="copyTextSafe(document.getElementById('res-invite-link').value, this, '📋 Salin Link Undangan')">📋 Salin Link Undangan</button>
-          <button type="button" class="btn-sm" style="background:#334155; color:#fde047;" onclick="copyTextSafe(document.getElementById('res-portal-link').value, this, '💍 Salin Link Portal Klien')">💍 Salin Link Portal Klien</button>
-          <a class="btn-sm" style="background:#16a34a; color:#fff;" href="${escapeHtml(inviteLink)}" target="_blank" rel="noopener">👁️ Buka Undangan</a>
-        </div>
-      `;
-    }
-
-    function openLiveInvite() {
-      const slug = getCleanSlug();
-      const jsonObj = buildJsonObject();
-      saveLocalClientDraft(slug, JSON.stringify(jsonObj, null, 2));
-      const url = buildInviteUrl("", jsonObj, true, true);
-      window.open(url, "_blank", "noopener");
-    }
-
-    function downloadClientJson() {
-      const slug = getCleanSlug();
-      triggerJsonDownload(slug, JSON.stringify(buildJsonObject(), null, 2));
-    }
-
-    function copyJsonCode() {
-      navigator.clipboard.writeText(JSON.stringify(buildJsonObject(), null, 2));
-      alert("Isi JSON berhasil disalin!");
-    }
-
-    let generatedGuestLinksCache = [];
-
-    function copyGuestLinkByIndex(idx, btnEl) {
-      const url = generatedGuestLinksCache[idx];
-      if (url) copyTextSafe(url, btnEl, "Salin Link");
-    }
-
-    function generateGuestLinks() {
-      const groom = document.getElementById("groom_nick").value.trim();
-      const bride = document.getElementById("bride_nick").value.trim();
-      const slug = getCleanSlug();
-      const jsonObj = buildJsonObject();
-      saveLocalClientDraft(slug, JSON.stringify(jsonObj, null, 2));
-
-      const names = document.getElementById("guest-list-input").value.split("\n").map((n) => n.trim()).filter(Boolean);
-      generatedGuestLinksCache = [];
-
-      document.getElementById("guest-links-output").innerHTML = names.map((guest, idx) => {
-        const inviteUrl = buildInviteUrl(guest, jsonObj, false, false);
-        generatedGuestLinksCache.push(inviteUrl);
-        const waText = `Assalamu'alaikum Wr. Wb.\n\nKepada Yth. *${guest}*,\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami *${groom} & ${bride}*.\n\nBuka undangan digital:\n${inviteUrl}\n\nTerima kasih.`;
-        const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
-        return `
-          <div class="guest-row">
-            <div>
-              <strong>${escapeHtml(guest)}</strong><br/>
-              <small style="color:#94a3b8;">Link undangan siap kirim (${inviteUrl.length} karakter)</small>
-            </div>
-            <div class="guest-actions">
-              <button type="button" class="btn-sm" style="background:#334155; color:#fff;" onclick="copyGuestLinkByIndex(${idx}, this)">Salin Link</button>
-              <a class="btn-sm" style="background:#16a34a; color:#fff;" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener">Kirim WA</a>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    if (urlParams.get("u")) {
-      loadExistingClient();
-    }
+    window.copyVal = (id) => {
+      navigator.clipboard.writeText(document.getElementById(id).textContent);
+      alert("Link berhasil disalin!");
+    };
   </script>
 </body>
 </html>
