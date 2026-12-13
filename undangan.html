@@ -58,7 +58,7 @@
       color: #ffffff;
     }
 
-    /* Hilangkan latar putih aset bunga agar menyatu sempurna dengan kertas */
+    /* Hilangkan latar putih aset bunga agar menyatu sempurna dengan kertas cream */
     .blend-flower {
       mix-blend-mode: multiply;
       pointer-events: none;
@@ -99,30 +99,30 @@
       display: block;
     }
 
-    /* Animasi Bunga Sudut Atas Bergoyang Lembut */
+    /* Animasi Bunga Sudut & Oval Bergerak Halus */
     @keyframes cornerSwayLeft {
       0%, 100% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(2.2deg) translateY(3px); }
+      50% { transform: rotate(2deg) translateY(3px); }
     }
     @keyframes cornerSwayRight {
       0%, 100% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(-2.2deg) translateY(3px); }
+      50% { transform: rotate(-2deg) translateY(3px); }
     }
-    @keyframes flowerBreath {
+    @keyframes flowerFrontSway {
       0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.04) rotate(2deg); }
+      50% { transform: scale(1.04) rotate(2.5deg); }
     }
-    @keyframes flowerBreathBack {
-      0%, 100% { transform: rotate(-18deg) translateY(0px); }
-      50% { transform: rotate(-14deg) translateY(-4px); }
+    @keyframes flowerBackSway {
+      0%, 100% { transform: scaleX(-1) rotate(16deg) translateY(0px); }
+      50% { transform: scaleX(-1) rotate(20deg) translateY(-4px); }
     }
 
-    .sway-left { transform-origin: top left; animation: cornerSwayLeft 5.5s ease-in-out infinite; }
-    .sway-right { transform-origin: top right; animation: cornerSwayRight 5.5s ease-in-out infinite; }
-    .sway-oval-front { transform-origin: bottom right; animation: flowerBreath 4.5s ease-in-out infinite; }
-    .sway-oval-back { transform-origin: bottom right; animation: flowerBreathBack 5s ease-in-out infinite; }
+    .sway-left { transform-origin: top left; animation: cornerSwayLeft 5s ease-in-out infinite; }
+    .sway-right { transform-origin: top right; animation: cornerSwayRight 5s ease-in-out infinite; }
+    .sway-oval-front { transform-origin: bottom right; animation: flowerFrontSway 4.5s ease-in-out infinite; }
+    .sway-oval-back { transform-origin: bottom left; animation: flowerBackSway 5s ease-in-out infinite; }
 
-    /* Tombol Save The Date dengan border ganda persis screenshot */
+    /* Tombol Save The Date border ganda */
     .btn-save-double {
       border: 1.5px solid #142a4f;
       padding: 2px;
@@ -137,10 +137,6 @@
       border-radius: 9999px;
       font-size: 12px;
       font-weight: 600;
-      transition: background-color 0.2s;
-    }
-    .btn-save-double:hover span {
-      background-color: #1e3a66;
     }
 
     /* Tombol WhatsApp Pesan Tema Ini */
@@ -167,7 +163,6 @@
       padding-right: 14px;
     }
 
-    /* Ikon Piringan CD Musik Berputar */
     @keyframes spinDisc {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -193,19 +188,16 @@
   <!-- OVERLAY COVER PEMBUKA -->
   <div id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm transition-opacity duration-700">
     <div class="relative w-full max-w-[430px] h-full sm:h-[94vh] sm:rounded-3xl overflow-hidden flex flex-col items-center justify-between text-center px-6 py-10 bg-paper shadow-2xl">
-      <img id="cover-tl" src="" alt="" class="absolute top-0 left-0 w-48 blend-flower sway-left z-10" />
-      <img id="cover-tr" src="" alt="" class="absolute top-0 right-0 w-48 blend-flower sway-right z-10" />
+      <img id="cover-tl" src="" alt="" class="absolute top-0 left-0 w-44 blend-flower sway-left z-10" />
+      <img id="cover-tr" src="" alt="" class="absolute top-0 right-0 w-44 blend-flower sway-right z-10" />
 
       <div class="relative z-20 mt-10">
         <p class="text-xs tracking-[0.22em] uppercase font-semibold text-[#142a4f] mb-6">THE WEDDING OF</p>
 
         <div class="relative inline-block mx-auto">
-          <!-- Bunga di BELAKANG bingkai sisi kiri -->
-          <img id="cover-flower-back" src="" alt="" class="absolute top-6 -left-11 w-28 z-0 sway-oval-back pointer-events-none" />
-          <!-- Foto Oval di TENGAH -->
+          <img id="cover-flower-back" src="" alt="" class="absolute top-4 -left-12 w-32 z-0 blend-flower sway-oval-back" />
           <img id="cover-photo" src="" alt="" class="oval-portrait relative z-10" />
-          <!-- Bunga di DEPAN bingkai kanan bawah -->
-          <img id="cover-flower-front" src="" alt="" class="absolute -bottom-4 -right-9 w-28 z-20 sway-oval-front pointer-events-none" />
+          <img id="cover-flower-front" src="" alt="" class="absolute -bottom-5 -right-10 w-32 z-20 blend-flower sway-oval-front" />
         </div>
 
         <h1 id="cover-names" class="font-script text-[44px] leading-tight text-[#142a4f] mt-5">Habib &amp; Adiba</h1>
@@ -226,17 +218,17 @@
 
     <!-- ================= 1. HERO & COUNTDOWN ================= -->
     <section id="sec-hero" class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 bg-paper">
-      <img id="hero-tl" src="" alt="" class="absolute top-0 left-0 w-48 blend-flower sway-left z-10" />
-      <img id="hero-tr" src="" alt="" class="absolute top-0 right-0 w-48 blend-flower sway-right z-10" />
+      <img id="hero-tl" src="" alt="" class="absolute top-0 left-0 w-44 blend-flower sway-left z-10" />
+      <img id="hero-tr" src="" alt="" class="absolute top-0 right-0 w-44 blend-flower sway-right z-10" />
 
       <div class="relative z-20 w-full" data-aos="fade-up">
         <p class="text-xs tracking-[0.22em] uppercase font-semibold text-[#142a4f] mb-6">THE WEDDING OF</p>
 
-        <!-- Bingkai Oval + Bunga Belakang Kiri & Depan Kanan Bawah (Persis Screenshot) -->
+        <!-- Bingkai Oval + Ranting Kiri di BELAKANG (z-0) + Bunga Kanan Bawah di DEPAN (z-20) -->
         <div class="relative inline-block mx-auto mb-5">
-          <img id="hero-flower-back" src="" alt="" class="absolute top-6 -left-11 w-28 z-0 sway-oval-back pointer-events-none" />
+          <img id="hero-flower-back" src="" alt="" class="absolute top-4 -left-12 w-32 z-0 blend-flower sway-oval-back" />
           <img id="hero-photo" src="" alt="" class="oval-portrait relative z-10" />
-          <img id="hero-flower-front" src="" alt="" class="absolute -bottom-4 -right-9 w-28 z-20 sway-oval-front pointer-events-none" />
+          <img id="hero-flower-front" src="" alt="" class="absolute -bottom-5 -right-10 w-32 z-20 blend-flower sway-oval-front" />
         </div>
 
         <h1 id="hero-names" class="font-script text-[46px] leading-tight text-[#142a4f] mt-2">Habib &amp; Adiba</h1>
@@ -249,15 +241,15 @@
             <span class="text-[10px] opacity-90 mt-1 block">Hari</span>
           </div>
           <div class="bg-[#142a4f] text-white rounded-xl py-2.5 px-1 shadow-md">
-            <span id="cd-hours" class="block text-lg font-bold leading-none">19</span>
+            <span id="cd-hours" class="block text-lg font-bold leading-none">17</span>
             <span class="text-[10px] opacity-90 mt-1 block">Jam</span>
           </div>
           <div class="bg-[#142a4f] text-white rounded-xl py-2.5 px-1 shadow-md">
-            <span id="cd-minutes" class="block text-lg font-bold leading-none">33</span>
+            <span id="cd-minutes" class="block text-lg font-bold leading-none">24</span>
             <span class="text-[10px] opacity-90 mt-1 block">Menit</span>
           </div>
           <div class="bg-[#142a4f] text-white rounded-xl py-2.5 px-1 shadow-md">
-            <span id="cd-seconds" class="block text-lg font-bold leading-none">12</span>
+            <span id="cd-seconds" class="block text-lg font-bold leading-none">17</span>
             <span class="text-[10px] opacity-90 mt-1 block">Detik</span>
           </div>
         </div>
@@ -394,8 +386,8 @@
 
     <!-- ================= 7. GALERI FOTO ================= -->
     <section id="sec-gallery" class="relative px-5 pt-24 pb-10 text-center bg-paper">
-      <img id="gallery-tl" src="" alt="" class="absolute top-0 left-0 w-48 blend-flower sway-left" />
-      <img id="gallery-tr" src="" alt="" class="absolute top-0 right-0 w-48 blend-flower sway-right" />
+      <img id="gallery-tl" src="" alt="" class="absolute top-0 left-0 w-44 blend-flower sway-left" />
+      <img id="gallery-tr" src="" alt="" class="absolute top-0 right-0 w-44 blend-flower sway-right" />
 
       <h2 class="font-script text-[42px] text-[#142a4f] mb-5 relative z-10" data-aos="fade-up">Galeri Foto</h2>
       <div id="gallery-grid" class="relative z-10 space-y-3" data-aos="fade-up"></div>
@@ -475,9 +467,9 @@
     <section id="sec-closing" class="relative px-6 pt-10 pb-24 text-center bg-paper">
       <div class="relative z-20" data-aos="fade-up">
         <div class="relative inline-block mx-auto mb-6">
-          <img id="closing-flower-back" src="" alt="" class="absolute top-6 -left-11 w-28 z-0 sway-oval-back pointer-events-none" />
+          <img id="closing-flower-back" src="" alt="" class="absolute top-4 -left-12 w-32 z-0 blend-flower sway-oval-back" />
           <img id="closing-photo" src="" alt="" class="oval-portrait relative z-10" />
-          <img id="closing-flower-front" src="" alt="" class="absolute -bottom-4 -right-9 w-28 z-20 sway-oval-front pointer-events-none" />
+          <img id="closing-flower-front" src="" alt="" class="absolute -bottom-5 -right-10 w-32 z-20 blend-flower sway-oval-front" />
         </div>
 
         <p class="text-[11px] leading-relaxed text-slate-600 max-w-[310px] mx-auto mb-4">
@@ -522,10 +514,10 @@
 
     <!-- Kanan: Tombol Auto-Scroll + Tombol Piringan CD Musik -->
     <div class="pointer-events-auto ml-auto flex flex-col items-center gap-2.5">
-      <button id="floating-scroll-btn" title="Auto Scroll" class="w-9 h-9 rounded-full bg-white text-[#142a4f] shadow-md flex items-center justify-center border border-slate-200 hover:bg-slate-50 transition">
+      <button type="button" id="floating-scroll-btn" title="Auto Scroll" class="w-10 h-10 rounded-full bg-white text-[#142a4f] shadow-md flex items-center justify-center border border-slate-300 hover:bg-slate-50 active:scale-95 transition">
         <i id="scroll-icon" class="fa-solid fa-angles-down text-xs"></i>
       </button>
-      <button id="floating-music-btn" title="Musik Latar" class="w-11 h-11 rounded-full bg-white text-[#142a4f] shadow-lg flex items-center justify-center border-2 border-[#142a4f]">
+      <button type="button" id="floating-music-btn" title="Musik Latar" class="w-11 h-11 rounded-full bg-white text-[#142a4f] shadow-lg flex items-center justify-center border-2 border-[#142a4f]">
         <i id="music-icon" class="fa-solid fa-compact-disc disc-spin text-2xl"></i>
       </button>
     </div>
