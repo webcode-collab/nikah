@@ -5,449 +5,494 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Wedding Invitation | kawhen.my.id</title>
 
-  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS & AOS Animation & FontAwesome -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <style>
     :root {
-      --primary: #13294b;
+      --primary: #142a4f;
       --secondary: #1e3a66;
-      --accent: #d4af37;
-      --text-dark: #1f2937;
-      --bg-light: #fdfbf7;
+      --text-dark: #2c3545;
+      --bg-light: #faf7f2;
     }
 
+    * { box-sizing: border-box; }
+
     body {
+      margin: 0;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #e5e7eb;
+      background-color: #d8dde6;
       color: var(--text-dark);
       overflow-x: hidden;
     }
 
-    .font-script { font-family: 'Great Vibes', cursive; }
-    .font-serif-title { font-family: 'Cormorant Garamond', serif; }
+    .font-script { font-family: 'Great Vibes', cursive; font-weight: 400; }
+    .font-serif-elegant { font-family: 'Cormorant Garamond', serif; }
 
-    /* Container Mobile-First di Tengah Layar Desktop */
+    /* Wrapper Mobile-First (Persis 430px seperti layar HP di video) */
     .invitation-wrapper {
-      max-width: 480px;
+      width: 100%;
+      max-width: 430px;
       margin: 0 auto;
       background-color: var(--bg-light);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
       position: relative;
       overflow: hidden;
     }
 
-    /* Tekstur Background Kertas & Navy */
+    /* Tekstur Kertas & Biru Navy */
     .bg-paper {
-      background-size: cover;
-      background-position: center;
+      background-color: var(--bg-light);
+      background-size: 100% auto;
+      background-position: top center;
       background-repeat: repeat-y;
     }
-    .bg-navy-theme {
+
+    .bg-navy-section {
       background-color: var(--primary);
       background-size: cover;
       background-position: center;
       color: #ffffff;
     }
 
-    /* Bingkai Foto Oval & Arch */
-    .frame-oval {
+    /* Bingkai Foto Oval & Arch dengan Shadow Lembut */
+    .oval-portrait {
+      width: 205px;
+      height: 295px;
       border-radius: 9999px;
-      border: 4px solid #ffffff;
-      box-shadow: 0 12px 28px rgba(19, 41, 75, 0.18);
       object-fit: cover;
-    }
-    .frame-arch {
-      border-radius: 9999px 9999px 18px 18px;
       border: 4px solid #ffffff;
-      box-shadow: 0 12px 28px rgba(19, 41, 75, 0.18);
-      object-fit: cover;
+      box-shadow: 0 12px 30px rgba(20, 42, 79, 0.16);
+      background-color: #e5e7eb;
     }
 
-    /* Animasi Halus Bunga Melayang */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(1.5deg); }
+    .couple-portrait {
+      width: 190px;
+      height: 265px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 25px rgba(20, 42, 79, 0.14);
+      background-color: #e5e7eb;
     }
-    .ornamen-float {
-      animation: floatSlow 5s ease-in-out infinite;
+
+    .story-arch-portrait {
+      width: 240px;
+      height: 300px;
+      border-radius: 9999px 9999px 0 0;
+      object-fit: cover;
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 25px rgba(20, 42, 79, 0.12);
+    }
+
+    /* Animasi Bunga Sudut Lembut */
+    @keyframes swayCorner {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.02) rotate(1.2deg); }
+    }
+    .flower-sway {
+      animation: swayCorner 6s ease-in-out infinite;
       pointer-events: none;
+      user-select: none;
     }
 
-    /* Animasi Tombol Pesan Tema Ini (Expand/Collapse seperti di video) */
-    @keyframes pulsePill {
-      0%, 100% { max-width: 46px; }
-      35%, 75% { max-width: 210px; }
+    /* Tombol WhatsApp Pesan Tema Ini (Animasi Expand/Collapse persis video) */
+    @keyframes waPillCycle {
+      0%, 15%, 100% { width: 42px; padding-right: 0; }
+      25%, 75% { width: 175px; padding-right: 14px; }
     }
-    .wa-order-pill {
+    .wa-floating-pill {
+      height: 42px;
+      width: 42px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      color: #1f2937;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
       overflow: hidden;
       white-space: nowrap;
-      animation: pulsePill 6s ease-in-out infinite;
+      animation: waPillCycle 7s ease-in-out infinite;
     }
-    .wa-order-pill:hover {
+    .wa-floating-pill:hover {
       animation: none;
-      max-width: 220px;
+      width: 180px;
+      padding-right: 14px;
     }
 
-    /* Wave Divider */
-    .wave-divider {
-      line-height: 0;
+    /* Wave Divider Berlapis 2 Transparan (Persis Video) */
+    .wave-box {
       width: 100%;
+      line-height: 0;
+      overflow: hidden;
     }
-    .wave-divider svg {
+    .wave-box svg {
       display: block;
       width: 100%;
-      height: 36px;
+      height: 48px;
     }
   </style>
 </head>
 <body>
 
-  <!-- OVERLAY COVER PEMBUKA (SAMPUL) -->
-  <div id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm transition-opacity duration-700">
-    <div id="cover-card" class="relative w-full max-w-[480px] h-full sm:h-[92vh] sm:rounded-3xl overflow-hidden flex flex-col items-center justify-between text-center px-6 py-12 bg-paper shadow-2xl">
-      <img id="cover-tl" src="" alt="" class="absolute top-0 left-0 w-40 ornamen-float" />
-      <img id="cover-tr" src="" alt="" class="absolute top-0 right-0 w-40 ornamen-float" />
+  <!-- OVERLAY COVER PEMBUKA -->
+  <div id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm transition-opacity duration-700">
+    <div class="relative w-full max-w-[430px] h-full sm:h-[94vh] sm:rounded-3xl overflow-hidden flex flex-col items-center justify-between text-center px-6 py-10 bg-paper shadow-2xl">
+      <img id="cover-tl" src="" alt="" class="absolute top-0 left-0 w-44 flower-sway z-10" />
+      <img id="cover-tr" src="" alt="" class="absolute top-0 right-0 w-44 flower-sway z-10" />
 
-      <div class="relative z-10 mt-6">
-        <p class="text-xs tracking-[0.25em] uppercase font-semibold text-slate-600 mb-3">The Wedding Of</p>
-        <div class="relative inline-block my-2">
-          <img id="cover-photo" src="" alt="Mempelai" class="w-48 h-64 frame-oval mx-auto" />
-          <img id="cover-frame-flower" src="" alt="" class="absolute -bottom-5 -left-6 w-28 pointer-events-none" />
+      <div class="relative z-20 mt-8">
+        <p class="text-[11px] tracking-[0.25em] uppercase font-semibold text-slate-600 mb-5">THE WEDDING OF</p>
+
+        <!-- Bingkai Oval + 2 Bunga (Kiri Atas & Kanan Bawah) -->
+        <div class="relative inline-block mx-auto">
+          <img id="cover-flower-tl" src="" alt="" class="absolute -top-4 -left-9 w-24 z-20 pointer-events-none" />
+          <img id="cover-photo" src="" alt="Mempelai" class="oval-portrait relative z-10" />
+          <img id="cover-flower-br" src="" alt="" class="absolute -bottom-4 -right-9 w-24 z-20 pointer-events-none" />
         </div>
-        <h1 id="cover-names" class="font-script text-5xl mt-6 text-[#13294b]">Mempelai</h1>
+
+        <h1 id="cover-names" class="font-script text-[44px] leading-tight text-[#142a4f] mt-5">Habib &amp; Adiba</h1>
       </div>
 
-      <div class="relative z-10 w-full bg-white/85 backdrop-blur-md rounded-2xl p-5 shadow-md border border-slate-100">
-        <p class="text-xs text-slate-500">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-        <h2 id="guest-name" class="text-lg font-bold text-[#13294b] mt-1 mb-4">Tamu Undangan</h2>
-        <button id="btn-open-invitation" class="w-full py-3 px-6 rounded-full bg-[#13294b] hover:bg-[#1e3a66] text-white font-semibold text-sm shadow-lg transition transform active:scale-95 flex items-center justify-center gap-2">
-          <i class="fa-solid fa-envelope-open-text"></i> Buka Undangan
+      <div class="relative z-20 w-full bg-white/85 backdrop-blur-md rounded-2xl p-4 shadow-md border border-white">
+        <p class="text-[11px] text-slate-500">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+        <h2 id="guest-name" class="text-base font-bold text-[#142a4f] mt-0.5 mb-3">Tamu Undangan</h2>
+        <button id="btn-open-invitation" class="w-full py-2.5 px-5 rounded-full bg-[#142a4f] hover:bg-[#1e3a66] text-white font-semibold text-xs shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-envelope-open"></i> Buka Undangan
         </button>
       </div>
     </div>
   </div>
 
-  <!-- KONTEN UTAMA UNDANGAN (11 SEKSI) -->
-  <main id="main-invitation" class="invitation-wrapper">
+  <!-- KONTEN UTAMA UNDANGAN -->
+  <main class="invitation-wrapper">
 
-    <!-- SEKSI 1: HERO & COUNTDOWN -->
-    <section id="sec-hero" class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-16 pb-12 bg-paper">
-      <img id="hero-tl" src="" alt="" class="absolute top-0 left-0 w-44 ornamen-float" />
-      <img id="hero-tr" src="" alt="" class="absolute top-0 right-0 w-44 ornamen-float" />
+    <!-- ================= 1. HERO & COUNTDOWN ================= -->
+    <section id="sec-hero" class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-12 bg-paper">
+      <img id="hero-tl" src="" alt="" class="absolute top-0 left-0 w-44 flower-sway z-10" />
+      <img id="hero-tr" src="" alt="" class="absolute top-0 right-0 w-44 flower-sway z-10" />
 
-      <div class="relative z-10 w-full" data-aos="fade-up">
-        <p class="text-xs tracking-[0.28em] uppercase font-semibold text-slate-600 mb-4">The Wedding Of</p>
+      <div class="relative z-20 w-full" data-aos="fade-up">
+        <p class="text-[11px] tracking-[0.26em] uppercase font-semibold text-slate-600 mb-6">THE WEDDING OF</p>
 
-        <div class="relative inline-block mb-5">
-          <img id="hero-photo" src="" alt="Pasangan" class="w-52 h-72 frame-oval mx-auto" />
-          <img id="hero-frame-flower" src="" alt="" class="absolute -bottom-6 -right-6 w-32 pointer-events-none" />
+        <!-- Bingkai Oval + 2 Bunga Tempel -->
+        <div class="relative inline-block mx-auto mb-5">
+          <img id="hero-flower-tl" src="" alt="" class="absolute -top-4 -left-9 w-24 z-20 pointer-events-none" />
+          <img id="hero-photo" src="" alt="Pasangan" class="oval-portrait relative z-10" />
+          <img id="hero-flower-br" src="" alt="" class="absolute -bottom-4 -right-9 w-24 z-20 pointer-events-none" />
         </div>
 
-        <h1 id="hero-names" class="font-script text-5xl sm:text-6xl text-[#13294b] my-3">Habib & Adiba</h1>
+        <h1 id="hero-names" class="font-script text-[46px] leading-tight text-[#142a4f] mt-2">Habib &amp; Adiba</h1>
+        <p class="text-[11px] text-slate-600 mt-1 mb-5">Kami berharap Anda menjadi bagian dari hari istimewa kami.</p>
 
-        <!-- Countdown Box -->
-        <div class="grid grid-cols-4 gap-2 max-w-xs mx-auto my-5">
-          <div class="bg-[#13294b] text-white rounded-xl py-2.5 px-1 shadow">
-            <span id="cd-days" class="block text-xl font-bold">00</span>
-            <span class="text-[10px] uppercase tracking-wider opacity-80">Hari</span>
+        <!-- 4 Kotak Countdown Biru Tua -->
+        <div class="grid grid-cols-4 gap-2.5 max-w-[310px] mx-auto mb-5">
+          <div class="bg-[#142a4f] text-white rounded-xl py-2.5 px-1 shadow-md">
+            <span id="cd-days" class="block text-lg font-bold leading-none">14</span>
+            <span class="text-[10px] opacity-90 mt-1 block">Hari</span>
           </div>
-          <div class="bg-[#13294b] text-white rounded-xl py-2.5 px-1 shadow">
-            <span id="cd-hours" class="block text-xl font-bold">00</span>
-            <span class="text-[10px] uppercase tracking-wider opacity-80">Jam</span>
+          <div class="bg-[#142a4f] text-white rounded-xl py-2.5 px-1 shadow-md">
+            <span id="cd-hours" class="block text-lg font-bold leading-none">20</span>
+            <span class="text-[10px] opacity-90 mt-1 block">Jam</span>
           </div>
-          <div class="bg-[#13294b] text-white rounded-xl py-2.5 px-1 shadow">
-            <span id="cd-minutes" class="block text-xl font-bold">00</span>
-            <span class="text-[10px] uppercase tracking-wider opacity-80">Menit</span>
+          <div class="bg-[#142a4f] text-white rounded-xl py-2.5 px-1 shadow-md">
+            <span id="cd-minutes" class="block text-lg font-bold leading-none">29</span>
+            <span class="text-[10px] opacity-90 mt-1 block">Menit</span>
           </div>
-          <div class="bg-[#13294b] text-white rounded-xl py-2.5 px-1 shadow">
-            <span id="cd-seconds" class="block text-xl font-bold">00</span>
-            <span class="text-[10px] uppercase tracking-wider opacity-80">Detik</span>
+          <div class="bg-[#142a4f] text-white rounded-xl py-2.5 px-1 shadow-md">
+            <span id="cd-seconds" class="block text-lg font-bold leading-none">28</span>
+            <span class="text-[10px] opacity-90 mt-1 block">Detik</span>
           </div>
         </div>
 
-        <p id="hero-date-text" class="text-sm font-semibold text-slate-700 mb-4">Senin, 28 Desember 2026</p>
+        <p id="hero-date-text" class="text-xs font-bold text-[#142a4f] mb-4">Senin, 28 Desember 2026</p>
 
-        <a id="btn-save-date" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#13294b] hover:bg-[#1e3a66] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow transition">
-          <i class="fa-regular fa-calendar-check"></i> Save The Date
+        <a id="btn-save-date" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-[#142a4f] hover:bg-[#1e3a66] text-white text-xs font-semibold px-7 py-2.5 rounded-full shadow-md transition">
+          Save The Date
         </a>
       </div>
     </section>
 
-    <!-- SEKSI 2: PEMBUKA & PROFIL MEMPELAI -->
+    <!-- ================= 2. PEMBUKA & MEMPELAI ================= -->
     <section id="sec-couple" class="relative px-6 py-14 text-center bg-paper">
-      <img id="couple-ornamen" src="" alt="" class="absolute top-0 left-0 w-36 opacity-90 pointer-events-none" />
+      <img id="couple-ornamen-tr" src="" alt="" class="absolute top-6 right-0 w-24 pointer-events-none opacity-90" />
+      <img id="couple-ornamen-bl" src="" alt="" class="absolute bottom-14 left-0 w-24 pointer-events-none opacity-90" />
 
       <div class="relative z-10" data-aos="fade-up">
-        <img id="img-bismillah" src="" alt="Bismillah" class="h-12 mx-auto mb-4" />
-        <h2 class="font-serif-title italic text-2xl font-bold text-[#13294b] mb-2">Assalamu'alaikum Wr. Wb.</h2>
-        <p class="text-xs leading-relaxed text-slate-600 mb-10">
-          Tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/i pada acara pernikahan putra-putri kami:
+        <img id="img-bismillah" src="" alt="Bismillah" class="h-11 mx-auto mb-3" />
+        <p class="font-serif-elegant italic text-lg font-semibold text-[#142a4f] mb-2">Assalamu'alaikum Wr. Wb.</p>
+        <p class="text-[11px] leading-relaxed text-slate-600 max-w-[320px] mx-auto mb-10">
+          Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara pernikahan kami:
         </p>
 
         <!-- Mempelai Pria -->
-        <div class="mb-6" data-aos="zoom-in">
-          <div class="relative inline-block mb-4">
-            <img id="groom-photo" src="" alt="Mempelai Pria" class="w-44 h-56 frame-arch mx-auto" />
-          </div>
-          <h3 id="groom-fullname" class="font-script text-4xl text-[#13294b]">Habib Yulianto</h3>
-          <p id="groom-parents" class="text-xs text-slate-600 mt-1 leading-relaxed">Putra Kedua dari Bapak M. Dawam & Ibu Dewi Sudarwati</p>
-          <a id="groom-ig" href="#" target="_blank" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#13294b] text-white text-xs mt-3 hover:opacity-90">
+        <div data-aos="zoom-in">
+          <img id="groom-photo" src="" alt="Mempelai Pria" class="couple-portrait mx-auto mb-4" />
+          <h2 id="groom-fullname" class="font-script text-[38px] text-[#142a4f] leading-tight">Habib Yulianto</h2>
+          <p id="groom-parents" class="text-[11px] text-slate-600 mt-1 leading-relaxed max-w-[270px] mx-auto">
+            Putra Kedua dari Bapak M. Dawam &amp; (Almh) Ibu Dewi Sudarwati
+          </p>
+          <a id="groom-ig" href="#" target="_blank" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#142a4f] text-white text-xs mt-3 shadow hover:opacity-90">
             <i class="fa-brands fa-instagram"></i>
           </a>
         </div>
 
-        <div class="font-script text-5xl text-[#13294b] my-4">&amp;</div>
+        <div class="font-script text-4xl text-[#142a4f] my-5">&amp;</div>
 
         <!-- Mempelai Wanita -->
-        <div class="mt-6" data-aos="zoom-in">
-          <div class="relative inline-block mb-4">
-            <img id="bride-photo" src="" alt="Mempelai Wanita" class="w-44 h-56 frame-arch mx-auto" />
-          </div>
-          <h3 id="bride-fullname" class="font-script text-4xl text-[#13294b]">Adiba Putri Syakila</h3>
-          <p id="bride-parents" class="text-xs text-slate-600 mt-1 leading-relaxed">Putri Pertama dari Bapak Anas Rifai & Ibu Kholifah</p>
-          <a id="bride-ig" href="#" target="_blank" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#13294b] text-white text-xs mt-3 hover:opacity-90">
+        <div data-aos="zoom-in">
+          <img id="bride-photo" src="" alt="Mempelai Wanita" class="couple-portrait mx-auto mb-4" />
+          <h2 id="bride-fullname" class="font-script text-[38px] text-[#142a4f] leading-tight">Adiba Putri Syakila</h2>
+          <p id="bride-parents" class="text-[11px] text-slate-600 mt-1 leading-relaxed max-w-[270px] mx-auto">
+            Putri Pertama dari Bapak Anas Rifai &amp; Ibu Kholifah
+          </p>
+          <a id="bride-ig" href="#" target="_blank" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#142a4f] text-white text-xs mt-3 shadow hover:opacity-90">
             <i class="fa-brands fa-instagram"></i>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- WAVE TOP -->
-    <div class="wave-divider bg-paper">
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path fill="var(--primary)" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+    <!-- WAVE TRANSITION 1 (Paper -> Navy) -->
+    <div class="wave-box bg-paper">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path fill="#142a4f" fill-opacity="0.28" d="M0,40 C360,130 1080,-20 1440,70 L1440,160 L0,160 Z"></path>
+        <path fill="#142a4f" d="M0,75 C420,150 1020,10 1440,95 L1440,160 L0,160 Z"></path>
       </svg>
     </div>
 
-    <!-- SEKSI 3: KUTIPAN AYAT SUCI (QS. AR-RUM: 21) -->
-    <section id="sec-verse" class="px-6 py-12 text-center bg-navy-theme">
+    <!-- ================= 3. SAVE THE DATE & QS. AR-RUM : 21 ================= -->
+    <section id="sec-verse" class="px-6 py-10 text-center bg-navy-section">
       <div data-aos="fade-up">
-        <h2 class="font-script text-4xl mb-4">Save The Date</h2>
-        <p id="verse-text" class="text-xs leading-relaxed text-slate-100 italic">
+        <h2 class="font-script text-[40px] mb-4">Save The Date</h2>
+        <p id="verse-text" class="text-[11px] leading-[1.75] text-slate-100 max-w-[340px] mx-auto">
           "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."
         </p>
-        <p id="verse-source" class="text-xs font-bold tracking-wider uppercase mt-4 text-amber-300">(QS. Ar-Rum : 21)</p>
+        <p id="verse-source" class="text-xs font-bold mt-4 text-white">(Qs. Ar-Rum : 21)</p>
       </div>
     </section>
 
-    <!-- WAVE BOTTOM -->
-    <div class="wave-divider bg-paper">
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path fill="var(--primary)" d="M0,32L80,42.7C160,53,320,75,480,74.7C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"></path>
+    <!-- WAVE TRANSITION 2 (Navy -> Paper) -->
+    <div class="wave-box bg-paper">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path fill="#142a4f" fill-opacity="0.28" d="M0,120 C360,30 1080,180 1440,90 L1440,0 L0,0 Z"></path>
+        <path fill="#142a4f" d="M0,85 C420,10 1020,150 1440,65 L1440,0 L0,0 Z"></path>
       </svg>
     </div>
 
-    <!-- SEKSI 4: DETAIL ACARA (AKAD & RESEPSI) -->
-    <section id="sec-events" class="relative px-6 py-14 text-center bg-paper">
-      <img id="event-ornamen" src="" alt="" class="absolute top-2 right-0 w-32 pointer-events-none" />
-
-      <div class="space-y-6 relative z-10">
+    <!-- ================= 4. AKAD NIKAH & RESEPSI ================= -->
+    <section id="sec-events" class="relative px-6 pt-8 pb-24 text-center bg-paper">
+      <div class="space-y-6 relative z-20">
         <!-- Kartu Akad Nikah -->
-        <div class="bg-white/95 rounded-3xl p-7 shadow-xl border border-slate-100" data-aos="fade-up">
-          <h3 class="font-script text-4xl text-[#13294b] mb-3">Akad Nikah</h3>
-          <p id="akad-date" class="text-sm font-bold text-slate-800">Senin, 28 Desember 2026</p>
-          <p id="akad-time" class="text-xs font-semibold text-[#13294b] mt-1 mb-4">Pukul 08.00 WIB - Selesai</p>
-          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Bertempat Di:</p>
-          <p id="akad-venue" class="text-xs font-bold text-slate-700 mt-1">Kediaman Mempelai Wanita</p>
-          <p id="akad-address" class="text-xs text-slate-500 mt-1 mb-5">Ds. Pagu, Kec. Wates, Kab. Kediri, Jawa Timur</p>
-          <a id="akad-maps" href="#" target="_blank" class="inline-flex items-center gap-2 bg-[#13294b] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow hover:opacity-90">
+        <div class="bg-paper rounded-2xl p-7 shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-white/80" data-aos="fade-up">
+          <h3 class="font-script text-[40px] text-[#142a4f] mb-3">Akad Nikah</h3>
+          <p id="akad-date" class="text-xs font-bold text-slate-800">Senin, 28 Desember 2026</p>
+          <p id="akad-time" class="text-[11px] font-semibold text-slate-600 mt-1.5 mb-4">Pukul : 08.00 WIB</p>
+          <p class="text-[11px] text-slate-600">Tempat : <span id="akad-venue" class="font-bold uppercase">KEDIAMAN MEMPELAI WANITA</span></p>
+          <p id="akad-address" class="text-[11px] text-slate-500 mt-1 mb-5 leading-relaxed">Ds Pagu, Wates, Kediri,<br />Jawa Timur</p>
+          <a id="akad-maps" href="#" target="_blank" class="inline-flex items-center gap-1.5 bg-[#142a4f] text-white text-xs font-semibold px-6 py-2.5 rounded-full shadow hover:opacity-90">
             <i class="fa-solid fa-location-dot"></i> Lihat Lokasi
           </a>
         </div>
 
         <!-- Kartu Resepsi -->
-        <div class="bg-white/95 rounded-3xl p-7 shadow-xl border border-slate-100" data-aos="fade-up" data-aos-delay="100">
-          <h3 class="font-script text-4xl text-[#13294b] mb-3">Resepsi</h3>
-          <p id="resepsi-date" class="text-sm font-bold text-slate-800">Senin, 28 Desember 2026</p>
-          <p id="resepsi-time" class="text-xs font-semibold text-[#13294b] mt-1 mb-4">Pukul 10.00 WIB - Selesai</p>
-          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Bertempat Di:</p>
-          <p id="resepsi-venue" class="text-xs font-bold text-slate-700 mt-1">Kediaman Mempelai Wanita</p>
-          <p id="resepsi-address" class="text-xs text-slate-500 mt-1 mb-5">Ds. Pagu, Kec. Wates, Kab. Kediri, Jawa Timur</p>
-          <a id="resepsi-maps" href="#" target="_blank" class="inline-flex items-center gap-2 bg-[#13294b] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow hover:opacity-90">
+        <div class="bg-paper rounded-2xl p-7 shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-white/80" data-aos="fade-up">
+          <h3 class="font-script text-[40px] text-[#142a4f] mb-3">Resepsi</h3>
+          <p id="resepsi-date" class="text-xs font-bold text-slate-800">Senin, 28 Desember 2026</p>
+          <p id="resepsi-time" class="text-[11px] font-semibold text-slate-600 mt-1.5 mb-4">Pukul : 10.00 WIB - Selesai</p>
+          <p class="text-[11px] text-slate-600">Tempat : <span id="resepsi-venue" class="font-bold uppercase">KEDIAMAN MEMPELAI WANITA</span></p>
+          <p id="resepsi-address" class="text-[11px] text-slate-500 mt-1 mb-5 leading-relaxed">Ds Pagu, Wates, Kediri,<br />Jawa Timur</p>
+          <a id="resepsi-maps" href="#" target="_blank" class="inline-flex items-center gap-1.5 bg-[#142a4f] text-white text-xs font-semibold px-6 py-2.5 rounded-full shadow hover:opacity-90">
             <i class="fa-solid fa-location-dot"></i> Lihat Lokasi
           </a>
         </div>
       </div>
+
+      <!-- Bunga Sudut Kiri Bawah & Kanan Bawah di atas perbatasan Navy -->
+      <img id="event-flower-bl" src="" alt="" class="absolute bottom-0 left-0 w-36 pointer-events-none z-10" />
+      <img id="event-flower-br" src="" alt="" class="absolute bottom-0 right-0 w-36 pointer-events-none z-10" />
     </section>
 
-    <!-- WAVE TOP -->
-    <div class="wave-divider bg-paper">
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path fill="var(--primary)" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L0,120Z"></path>
-      </svg>
-    </div>
-
-    <!-- SEKSI 5 & 6: LIVE STREAMING & AMPLOP DIGITAL -->
-    <section id="sec-gift-live" class="px-6 py-12 text-center bg-navy-theme space-y-12">
+    <!-- ================= 5 & 6. LIVE STREAMING & AMPLOP DIGITAL ================= -->
+    <section id="sec-gift-live" class="relative px-6 pt-14 pb-20 text-center bg-navy-section space-y-12">
       <!-- Live Streaming -->
       <div id="live-box" data-aos="fade-up">
-        <h3 class="font-script text-4xl mb-2">Live Streaming</h3>
-        <p class="text-xs text-slate-200 mb-4">Saksikan momen bahagia kami secara virtual melalui siaran langsung:</p>
-        <a id="btn-live-link" href="#" target="_blank" class="inline-flex items-center gap-2 bg-white text-[#13294b] text-xs font-bold px-6 py-2.5 rounded-full shadow-lg hover:bg-slate-100">
+        <h3 class="font-script text-[40px] mb-2">Live Streaming</h3>
+        <p class="text-[11px] text-slate-200 leading-relaxed max-w-[310px] mx-auto mb-4">
+          Kami mengundang Bapak/Ibu/Saudara/i untuk menyaksikan pernikahan kami secara virtual yang disiarkan langsung melalui media sosial di bawah ini
+        </p>
+        <p id="live-date" class="text-xs font-bold mb-1">Senin, 28 Desember 2026</p>
+        <p id="live-time" class="text-[11px] text-slate-200 mb-4">Pukul : 08.00 WIB</p>
+        <a id="btn-live-link" href="#" target="_blank" class="inline-flex items-center gap-2 border border-white/80 text-white hover:bg-white hover:text-[#142a4f] text-xs font-semibold px-7 py-2 rounded-full transition">
           <i class="fa-brands fa-instagram"></i> <span id="live-label">@Habib</span>
         </a>
       </div>
 
-      <hr class="border-white/15 max-w-xs mx-auto" />
-
       <!-- Amplop Digital -->
       <div id="gift-box" data-aos="fade-up">
-        <h3 class="font-script text-4xl mb-2">Amplop Digital</h3>
-        <p class="text-xs text-slate-200 leading-relaxed mb-5">
-          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless:
+        <h3 class="font-script text-[40px] mb-2">Amplop Digital</h3>
+        <p class="text-[11px] text-slate-200 leading-relaxed max-w-[320px] mx-auto mb-5">
+          Doa restu Anda merupakan karunia yang sangat berarti bagi kami, dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
         </p>
-        <button id="btn-toggle-gift" class="inline-flex items-center gap-2 bg-white text-[#13294b] text-xs font-bold px-6 py-3 rounded-full shadow-lg hover:bg-slate-100 transition">
+        <button id="btn-toggle-gift" class="inline-flex items-center gap-2 bg-white text-[#142a4f] text-xs font-bold px-7 py-2.5 rounded-full shadow-lg hover:bg-slate-100 transition">
           <i class="fa-solid fa-gift"></i> Klik Di Sini
         </button>
 
-        <!-- Daftar Rekening (Tersembunyi sampai tombol diklik) -->
-        <div id="gift-accounts" class="hidden mt-6 space-y-3 text-left"></div>
+        <div id="gift-accounts" class="hidden mt-5 space-y-3 text-left max-w-[330px] mx-auto"></div>
       </div>
     </section>
 
-    <!-- WAVE BOTTOM -->
-    <div class="wave-divider bg-paper">
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path fill="var(--primary)" d="M0,32L80,42.7C160,53,320,75,480,74.7C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,0L0,0Z"></path>
-      </svg>
-    </div>
+    <!-- ================= 7. GALERI FOTO ================= -->
+    <section id="sec-gallery" class="relative px-5 pt-20 pb-10 text-center bg-paper">
+      <img id="gallery-tl" src="" alt="" class="absolute top-0 left-0 w-44 pointer-events-none" />
+      <img id="gallery-tr" src="" alt="" class="absolute top-0 right-0 w-44 pointer-events-none" />
 
-    <!-- SEKSI 7: GALERI FOTO -->
-    <section id="sec-gallery" class="relative px-6 py-14 text-center bg-paper">
-      <img id="gallery-ornamen" src="" alt="" class="absolute top-0 left-0 w-36 pointer-events-none" />
-      <h2 class="font-script text-4xl text-[#13294b] mb-6 relative z-10" data-aos="fade-up">Galeri Foto</h2>
+      <h2 class="font-script text-[42px] text-[#142a4f] mb-5 relative z-10" data-aos="fade-up">Galeri Foto</h2>
 
-      <div id="gallery-grid" class="relative z-10 space-y-3" data-aos="fade-up">
-        <!-- Diisi otomatis oleh theme-engine.js (1 foto lebar di atas + grid 2 kolom di bawah) -->
-      </div>
+      <div id="gallery-grid" class="relative z-10 space-y-3" data-aos="fade-up"></div>
     </section>
 
-    <!-- SEKSI 8: LOVE STORY -->
-    <section id="sec-story" class="relative px-6 py-12 text-center bg-paper">
-      <h2 class="font-script text-4xl text-[#13294b] mb-6" data-aos="fade-up">Love Story</h2>
+    <!-- ================= 8. LOVE STORY ================= -->
+    <section id="sec-story" class="relative px-5 py-10 text-center bg-paper">
+      <img id="story-ornamen-r" src="" alt="" class="absolute top-28 right-0 w-20 pointer-events-none" />
+      <img id="story-ornamen-l" src="" alt="" class="absolute bottom-16 left-0 w-20 pointer-events-none" />
 
-      <div class="bg-white/95 rounded-3xl p-6 shadow-xl border border-slate-100" data-aos="fade-up">
-        <img id="story-photo" src="" alt="Love Story" class="w-48 h-60 frame-arch mx-auto mb-6" />
-        <div id="story-list" class="space-y-5 text-left">
-          <!-- Diisi otomatis dari data JSON -->
+      <h2 class="font-script text-[42px] text-[#142a4f] mb-5 relative z-10" data-aos="fade-up">Love Story</h2>
+
+      <div class="relative z-10 max-w-[340px] mx-auto" data-aos="fade-up">
+        <img id="story-photo" src="" alt="Love Story" class="story-arch-portrait mx-auto relative z-10" />
+        <div id="story-list" class="bg-paper rounded-2xl p-6 pt-7 -mt-3 shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-white space-y-5 text-center">
+          <!-- Diisi otomatis oleh theme-engine.js -->
         </div>
       </div>
     </section>
 
-    <!-- WAVE TOP -->
-    <div class="wave-divider bg-paper">
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path fill="var(--primary)" d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L0,120Z"></path>
+    <!-- WAVE TRANSITION 3 (Paper -> Navy) -->
+    <div class="wave-box bg-paper">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path fill="#142a4f" fill-opacity="0.28" d="M0,40 C360,130 1080,-20 1440,70 L1440,160 L0,160 Z"></path>
+        <path fill="#142a4f" d="M0,75 C420,150 1020,10 1440,95 L1440,160 L0,160 Z"></path>
       </svg>
     </div>
 
-    <!-- SEKSI 9: UCAPAN & RSVP -->
-    <section id="sec-rsvp" class="px-6 py-12 bg-navy-theme">
-      <div class="text-center mb-6" data-aos="fade-up">
-        <h2 class="font-script text-4xl mb-1">Ucapkan Sesuatu</h2>
-        <p class="text-xs text-slate-200">Berikan ucapan terbaik & konfirmasi kehadiran Anda</p>
+    <!-- ================= 9. UCAPKAN SESUATU & RSVP ================= -->
+    <section id="sec-rsvp" class="px-5 py-10 bg-navy-section">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="font-script text-[42px] mb-1">Ucapkan Sesuatu</h2>
+        <p class="text-xs font-semibold text-slate-100">Berikan Ucapan &amp; Doa Restu</p>
       </div>
 
-      <form id="rsvp-form" class="bg-white/10 backdrop-blur-md rounded-2xl p-5 space-y-3 border border-white/15" data-aos="fade-up">
-        <div>
-          <input type="text" id="rsvp-name" placeholder="Nama Kamu" required class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-800 text-xs focus:outline-none" />
-          <p id="rsvp-warning" class="hidden text-[11px] text-amber-300 mt-1">
-            <i class="fa-solid fa-circle-exclamation"></i> Khusus tamu undangan yang tercantum di link undangan.
-          </p>
+      <form id="rsvp-form" class="space-y-3 max-w-[350px] mx-auto" data-aos="fade-up">
+        <input type="text" id="rsvp-name" placeholder="Nama Kamu" required class="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-800 text-xs focus:outline-none" />
+
+        <!-- Kotak Putih Transparan Peringatan Tamu (Persis Video) -->
+        <div id="rsvp-notice-box" class="w-full px-3.5 py-2 rounded-lg bg-white/85 text-rose-600 text-[11px] font-medium">
+          Mohon maaf! Khusus untuk tamu undangan.
         </div>
 
-        <textarea id="rsvp-message" rows="3" placeholder="Berikan Ucapan & Do'a..." required class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-800 text-xs focus:outline-none"></textarea>
+        <textarea id="rsvp-message" rows="3" placeholder="Berikan Ucapan &amp; Do'a" required class="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-800 text-xs focus:outline-none"></textarea>
 
-        <div class="grid grid-cols-2 gap-2">
+        <p class="text-[11px] font-semibold text-white pt-1">Konfirmasi Kehadiran ?</p>
+        <div class="grid grid-cols-2 gap-2.5">
           <label class="cursor-pointer">
             <input type="radio" name="attendance" value="Hadir" checked class="peer hidden" />
-            <div class="text-center py-2 rounded-xl text-xs font-semibold bg-white/15 peer-checked:bg-emerald-500 peer-checked:text-white transition">
-              <i class="fa-solid fa-check mr-1"></i> Hadir
+            <div class="py-2 rounded-lg bg-white text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 border-2 border-transparent peer-checked:border-emerald-400">
+              <span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span> Hadir
             </div>
           </label>
           <label class="cursor-pointer">
             <input type="radio" name="attendance" value="Tidak Hadir" class="peer hidden" />
-            <div class="text-center py-2 rounded-xl text-xs font-semibold bg-white/15 peer-checked:bg-rose-500 peer-checked:text-white transition">
-              <i class="fa-solid fa-xmark mr-1"></i> Tidak Hadir
+            <div class="py-2 rounded-lg bg-white text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 border-2 border-transparent peer-checked:border-rose-400">
+              <span class="w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></span> Tidak Hadir
             </div>
           </label>
         </div>
 
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs shadow transition">
-          Kirim Ucapan
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-[#d4af37] hover:bg-[#c5a028] text-white font-bold text-xs shadow transition">
+          Kirim
         </button>
       </form>
 
-      <!-- Daftar Ucapan + Paginasi -->
-      <div id="wishes-container" class="mt-6 space-y-3 max-h-80 overflow-y-auto pr-1"></div>
-      <div id="wishes-pagination" class="flex items-center justify-center gap-3 mt-4 text-xs"></div>
+      <!-- Daftar Ucapan Masuk -->
+      <div id="wishes-container" class="mt-6 space-y-3.5 max-w-[350px] mx-auto"></div>
+      <div id="wishes-pagination" class="flex items-center justify-center gap-5 mt-5 text-xs font-bold"></div>
     </section>
 
-    <!-- WAVE BOTTOM -->
-    <div class="wave-divider bg-paper">
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path fill="var(--primary)" d="M0,32L80,42.7C160,53,320,75,480,74.7C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,0L0,0Z"></path>
+    <!-- WAVE TRANSITION 4 (Navy -> Paper) -->
+    <div class="wave-box bg-paper">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path fill="#142a4f" fill-opacity="0.28" d="M0,120 C360,30 1080,180 1440,90 L1440,0 L0,0 Z"></path>
+        <path fill="#142a4f" d="M0,85 C420,10 1020,150 1440,65 L1440,0 L0,0 Z"></path>
       </svg>
     </div>
 
-    <!-- SEKSI 10: PENUTUP -->
-    <section id="sec-closing" class="relative px-6 pt-14 pb-20 text-center bg-paper">
-      <div class="relative z-10" data-aos="fade-up">
-        <div class="relative inline-block mb-6">
-          <img id="closing-photo" src="" alt="Penutup" class="w-48 h-64 frame-oval mx-auto" />
-          <img id="closing-frame-flower" src="" alt="" class="absolute -bottom-5 -left-6 w-28 pointer-events-none" />
+    <!-- ================= 10. PENUTUP ================= -->
+    <section id="sec-closing" class="relative px-6 pt-10 pb-24 text-center bg-paper">
+      <div class="relative z-20" data-aos="fade-up">
+        <!-- Bingkai Oval + 2 Bunga (Kiri Atas & Kanan Bawah) -->
+        <div class="relative inline-block mx-auto mb-6">
+          <img id="closing-flower-tl" src="" alt="" class="absolute -top-4 -left-9 w-24 z-20 pointer-events-none" />
+          <img id="closing-photo" src="" alt="Penutup" class="oval-portrait relative z-10" />
+          <img id="closing-flower-br" src="" alt="" class="absolute -bottom-4 -right-9 w-24 z-20 pointer-events-none" />
         </div>
 
-        <p class="text-xs leading-relaxed text-slate-600 mb-4">
-          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.
+        <p class="text-[11px] leading-relaxed text-slate-600 max-w-[310px] mx-auto mb-4">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.
         </p>
-        <p class="font-serif-title italic text-xl font-bold text-[#13294b] mb-2">Wassalamu'alaikum Wr. Wb.</p>
-        <h2 id="closing-names" class="font-script text-5xl text-[#13294b] mt-4">Habib & Adiba</h2>
+        <p class="font-serif-elegant italic text-lg font-semibold text-[#142a4f] mb-2">Wassalamu'alaikum Wr. Wb.</p>
+        <h2 id="closing-names" class="font-script text-[44px] text-[#142a4f] mt-2">Habib &amp; Adiba</h2>
       </div>
 
-      <img id="footer-ornamen-l" src="" alt="" class="absolute bottom-0 left-0 w-44 pointer-events-none" />
-      <img id="footer-ornamen-r" src="" alt="" class="absolute bottom-0 right-0 w-44 pointer-events-none" />
+      <img id="footer-ornamen-l" src="" alt="" class="absolute bottom-0 left-0 w-36 pointer-events-none z-10" />
+      <img id="footer-ornamen-r" src="" alt="" class="absolute bottom-0 right-0 w-36 pointer-events-none z-10" />
     </section>
 
-    <!-- SEKSI 11: FOOTER BRANDING KAWHEN.MY.ID -->
-    <footer class="bg-[#13294b] text-white text-center py-6 px-4 text-xs">
-      <p class="opacity-90">Made with <span class="text-rose-400">❤️</span> by <a href="https://kawhen.my.id" class="font-bold underline">kawhen.my.id</a></p>
-      <div class="flex justify-center gap-4 mt-3 text-sm">
-        <a href="https://kawhen.my.id/katalog-customer.html" class="hover:text-amber-300"><i class="fa-solid fa-globe"></i></a>
-        <a id="footer-wa" href="https://wa.me/6281234567890" target="_blank" class="hover:text-emerald-400"><i class="fa-brands fa-whatsapp"></i></a>
+    <!-- ================= 11. FOOTER ================= -->
+    <footer class="bg-[#142a4f] text-white text-center py-6 px-4 text-xs">
+      <p class="opacity-95 mb-3">Made with <span class="text-rose-500">❤️</span> by <a href="https://kawhen.my.id" class="font-bold">kawhen.my.id</a></p>
+      <div class="flex justify-center gap-3 text-lg">
+        <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-lg border border-white/50 flex items-center justify-center hover:bg-white hover:text-[#142a4f] transition">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a id="footer-wa" href="https://wa.me/6281234567890" target="_blank" class="w-8 h-8 rounded-lg border border-white/50 flex items-center justify-center hover:bg-white hover:text-[#142a4f] transition">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
       </div>
     </footer>
 
   </main>
 
-  <!-- AUDIO PLAYER TERSEMBUNYI -->
+  <!-- AUDIO PLAYER -->
   <audio id="bg-music" loop></audio>
 
-  <!-- FLOATING BUTTON KIRI BAWAH: PESAN TEMA INI (Hanya tampil di mode ?tema=...) -->
-  <a id="floating-order-btn" href="#" target="_blank" class="hidden fixed bottom-5 left-5 z-40 wa-order-pill flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white px-3.5 py-3 rounded-full shadow-xl text-xs font-bold">
-    <i class="fa-brands fa-whatsapp text-lg"></i>
-    <span>Pesan Tema Ini</span>
-  </a>
+  <!-- FLOATING BAR BAWAH (Sejajar Kiri & Kanan seperti di video) -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-4 z-40 flex items-center justify-between pointer-events-none">
+    <!-- Kiri: Tombol Pesan Tema Ini (Hanya muncul di mode ?tema=...) -->
+    <a id="floating-order-btn" href="#" target="_blank" class="hidden pointer-events-auto wa-floating-pill">
+      <span class="w-[42px] h-[42px] shrink-0 flex items-center justify-center">
+        <span class="w-7 h-7 rounded-full bg-[#25D366] text-white flex items-center justify-center text-sm">
+          <i class="fa-brands fa-whatsapp"></i>
+        </span>
+      </span>
+      <span class="text-[11px] font-bold text-slate-700">Pesan Tema Ini</span>
+    </a>
 
-  <!-- FLOATING BUTTON KANAN BAWAH: MUSIK PLAY/PAUSE -->
-  <button id="floating-music-btn" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-[#13294b] text-white shadow-xl flex items-center justify-center border-2 border-white/40 hover:scale-105 transition">
-    <i id="music-icon" class="fa-solid fa-compact-disc fa-spin text-lg"></i>
-  </button>
+    <!-- Kanan: Tombol Pause/Play Musik -->
+    <button id="floating-music-btn" class="pointer-events-auto ml-auto w-11 h-11 rounded-full bg-[#142a4f] text-white shadow-lg flex items-center justify-center border-2 border-white">
+      <i id="music-icon" class="fa-solid fa-pause text-sm"></i>
+    </button>
+  </div>
 
-  <!-- LIGHTBOX MODAL GALERI -->
+  <!-- LIGHTBOX GALERI -->
   <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
     <img id="lightbox-img" src="" alt="Preview" class="max-h-[85vh] max-w-full rounded-xl shadow-2xl" />
   </div>
 
-  <!-- Scripts -->
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="js/theme-engine.js"></script>
 </body>
