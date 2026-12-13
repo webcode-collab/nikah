@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Builder Undangan Lengkap &amp; Upload Foto</title>
+  <title>Builder Undangan Lengkap &amp; Custom Desain</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <script src="js/theme-engine.js"></script>
   <style>
@@ -15,7 +15,7 @@
       padding: 24px 16px 80px;
     }
 
-    .container { max-width: 960px; margin: 0 auto; }
+    .container { max-width: 980px; margin: 0 auto; }
 
     .top-bar {
       display: flex;
@@ -63,7 +63,7 @@
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; }
@@ -71,6 +71,7 @@
     .field input[type="text"],
     .field input[type="date"],
     .field input[type="password"],
+    .field select,
     .field textarea {
       width: 100%;
       background: #0f172a;
@@ -81,7 +82,24 @@
       font-size: 0.86rem;
       font-family: inherit;
     }
-    .field input:focus, .field textarea:focus { outline: none; border-color: #eab308; }
+    .field input[type="color"] {
+      width: 100%;
+      height: 40px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 3px;
+      cursor: pointer;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: #eab308; }
+
+    .custom-studio-box {
+      margin-top: 12px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+    }
 
     .upload-card {
       background: #0f172a;
@@ -211,7 +229,6 @@
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 10px;
-      position: relative;
     }
 
     .guest-row {
@@ -242,7 +259,7 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <h1>🛠️ Builder Undangan Lengkap &amp; Upload Foto</h1>
+      <h1>🛠️ Builder Undangan &amp; Studio Kustom</h1>
       <div class="nav-actions">
         <a href="index.html" class="btn-back">🏠 Beranda</a>
         <a href="katalog.html" class="btn-back" id="link-katalog">🎨 Katalog</a>
@@ -250,10 +267,10 @@
       </div>
     </div>
 
-    <!-- 1. Pengaturan URL & Template -->
+    <!-- 1. Pengaturan URL, 100 Desain & Custom Studio -->
     <div class="card">
       <h2>
-        <span>1. Pengaturan Link &amp; Pilihan Desain (1 – 5.000)</span>
+        <span>1. Pengaturan Link &amp; Pilihan Desain (1 – 100)</span>
         <button type="button" class="btn-sm" style="background:#334155; color:#fde047;" onclick="loadExistingClient()">📂 Muat Data Klien Lama</button>
       </h2>
       <div class="grid-2">
@@ -265,18 +282,62 @@
           </div>
         </div>
         <div class="field">
-          <label>ID Desain Pilihan (ketik angka 1 - 5000 atau design-0001)</label>
+          <label>ID Desain Dasar (ketik angka 1 - 100 atau design-001)</label>
           <div style="display:flex; gap:8px;">
-            <input type="text" id="template_id" value="design-0001" oninput="updateDesignInfo()" />
+            <input type="text" id="template_id" value="design-001" oninput="updateDesignInfo(true)" />
             <button type="button" class="btn btn-secondary" style="padding:8px 12px; white-space:nowrap;" onclick="pickRandomDesign()">🎲 Acak</button>
           </div>
           <small id="design-dna-info" style="display:block; margin-top:6px; color:#eab308; font-size:0.76rem;"></small>
         </div>
       </div>
 
-      <div id="load-status-box" style="display:none; margin-bottom:12px; padding:10px 12px; border-radius:10px; background:#0f172a; border:1px solid #334155; font-size:0.8rem;"></div>
+      <!-- Studio Kustomisasi Pelanggan -->
+      <div class="custom-studio-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <strong style="font-size:0.84rem; color:#fde047;">🎨 Kustomisasi Visual &amp; Lukisan Ornamen (Opsional)</strong>
+          <label style="font-size:0.78rem; color:#cbd5e1; display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="enable_custom_theme" onchange="toggleCustomStudio()" />
+            Aktifkan Override Kustom
+          </label>
+        </div>
+        <div id="custom-studio-fields" style="display:none;">
+          <div class="grid-3">
+            <div class="field">
+              <label>Pakem Lukisan &amp; Budaya</label>
+              <select id="cust_pakem" onchange="syncCustomColorsFromPakem()"></select>
+            </div>
+            <div class="field">
+              <label>Bentuk Rangka Cover</label>
+              <select id="cust_cover_type"></select>
+            </div>
+            <div class="field">
+              <label>Bentuk Bingkai Foto</label>
+              <select id="cust_frame_shape"></select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Efek Buka Cover</label>
+              <select id="cust_cover_exit"></select>
+            </div>
+            <div class="field">
+              <label>Koreografi Animasi Masuk</label>
+              <select id="cust_choreography"></select>
+            </div>
+            <div class="field">
+              <label>Warna Utama &amp; Aksen</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <input type="color" id="cust_primary" value="#1E3A6E" title="Warna Utama" />
+                <input type="color" id="cust_accent" value="#6C92C4" title="Warna Aksen" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-      <div style="margin-top:10px; background:#0f172a; border:1px solid #334155; border-radius:12px; padding:12px;">
+      <div id="load-status-box" style="display:none; margin-top:12px; padding:10px 12px; border-radius:10px; background:#0f172a; border:1px solid #334155; font-size:0.8rem;"></div>
+
+      <div style="margin-top:12px; background:#0f172a; border:1px solid #334155; border-radius:12px; padding:12px;">
         <div style="font-size:0.82rem; font-weight:700; color:#eab308; margin-bottom:10px;">
           ⚙️ Repositori GitHub Otomatis: <code id="git-target-label">webcode-collab/nikah</code>
         </div>
@@ -305,7 +366,7 @@
       <h2>2. Upload Foto Utama &amp; Galeri (Langsung dari HP / Laptop)</h2>
 
       <div class="field">
-        <label>ImgBB API Key Gratis (Opsional — isi jika ingin foto di-upload ke server ImgBB agar file JSON ringan. Jika kosong, foto otomatis dikompresi browser)</label>
+        <label>ImgBB API Key Gratis (Opsional — jika kosong, foto otomatis dikompresi browser)</label>
         <input type="password" id="imgbb-api-key" placeholder="Dapatkan gratis di api.imgbb.com (tersimpan otomatis)" />
       </div>
 
@@ -445,9 +506,9 @@
       </div>
     </div>
 
-    <!-- 6. Waktu & Tempat Acara + Turut Mengundang -->
+    <!-- 6. Waktu & Tempat Acara + Live Streaming + Turut Mengundang -->
     <div class="card">
-      <h2>6. Jadwal Acara &amp; Turut Mengundang</h2>
+      <h2>6. Jadwal Acara, Live Streaming &amp; Turut Mengundang</h2>
       <div class="grid-2">
         <div>
           <div class="field"><label>Tanggal Hitung Mundur</label><input type="date" id="akad_date" value="2026-12-27" /></div>
@@ -462,6 +523,16 @@
           <div class="field"><label>Tempat Resepsi</label><input type="text" id="resepsi_venue" value="Grand Ballroom Hotel Nusantara" /></div>
           <div class="field"><label>Alamat Resepsi</label><input type="text" id="resepsi_addr" value="Jl. Jenderal Sudirman Kav. 12" /></div>
           <div class="field"><label>Link Google Maps</label><input type="text" id="maps_url" value="https://maps.google.com/?q=-6.200000,106.816666" /></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Waktu Siaran Live Streaming</label>
+          <input type="text" id="livestream_time" value="Minggu, 27 Desember 2026 • Pukul 08.30 WIB" />
+        </div>
+        <div class="field">
+          <label>Link Live Streaming (YouTube / Instagram Live)</label>
+          <input type="text" id="livestream_url" value="https://www.youtube.com" />
         </div>
       </div>
       <div class="field">
@@ -525,6 +596,56 @@ Rekan Kerja Divisi IT</textarea>
         .replace(/'/g, "&#39;");
     }
 
+    /* Populate Dropdowns Custom Studio */
+    function initCustomStudioOptions() {
+      if (!window.ThemeEngine) return;
+      const fill = (id, items) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = items.map((it) => {
+          const val = typeof it === "string" ? it : it.id;
+          const lbl = typeof it === "string" ? it : (it.label || it.id);
+          return `<option value="${escapeHtml(val)}">${escapeHtml(lbl)}</option>`;
+        }).join("");
+      };
+      fill("cust_pakem", ThemeEngine.PAKEM_LIBRARY);
+      fill("cust_cover_type", ThemeEngine.COVER_ARCHETYPES);
+      fill("cust_frame_shape", ThemeEngine.FRAME_SHAPES);
+      fill("cust_cover_exit", ThemeEngine.COVER_EXITS);
+      fill("cust_choreography", ThemeEngine.CHOREOGRAPHY_PROFILES);
+    }
+    initCustomStudioOptions();
+
+    function toggleCustomStudio() {
+      const checked = document.getElementById("enable_custom_theme").checked;
+      document.getElementById("custom-studio-fields").style.display = checked ? "block" : "none";
+    }
+
+    function syncCustomColorsFromPakem() {
+      const pid = document.getElementById("cust_pakem").value;
+      const p = ThemeEngine.PAKEM_LIBRARY.find((x) => x.id === pid);
+      if (p) {
+        document.getElementById("cust_primary").value = p.primary;
+        document.getElementById("cust_accent").value = p.accent;
+      }
+    }
+
+    function applyIncomingCustomParam() {
+      const raw = urlParams.get("custom");
+      if (!raw || !window.ThemeEngine) return;
+      const cfg = ThemeEngine.decodeCustomConfig(raw);
+      if (!cfg) return;
+      document.getElementById("enable_custom_theme").checked = true;
+      toggleCustomStudio();
+      if (cfg.pakem_id) document.getElementById("cust_pakem").value = cfg.pakem_id;
+      if (cfg.cover_type) document.getElementById("cust_cover_type").value = cfg.cover_type;
+      if (cfg.frame_shape) document.getElementById("cust_frame_shape").value = cfg.frame_shape;
+      if (cfg.cover_exit) document.getElementById("cust_cover_exit").value = cfg.cover_exit;
+      if (cfg.choreography_id) document.getElementById("cust_choreography").value = cfg.choreography_id;
+      if (cfg.primary) document.getElementById("cust_primary").value = cfg.primary;
+      if (cfg.accent) document.getElementById("cust_accent").value = cfg.accent;
+    }
+
     function detectGitRepoDefaults() {
       let owner = "webcode-collab";
       let repo = "nikah";
@@ -581,21 +702,31 @@ Rekan Kerja Divisi IT</textarea>
     }
     syncKatalogHref();
 
-    function updateDesignInfo() {
+    function updateDesignInfo(syncDropdowns = false) {
       const val = document.getElementById("template_id").value.trim();
       const infoEl = document.getElementById("design-dna-info");
       if (window.ThemeEngine && infoEl) {
         const t = ThemeEngine.getThemeById(val);
-        infoEl.textContent = `✨ ${t.name} — ${t.dnaSummary} (Efek: ${t.cover.exit})`;
+        infoEl.textContent = `✨ ${t.name} — ${t.dnaSummary}`;
+        if (syncDropdowns && !document.getElementById("enable_custom_theme").checked) {
+          document.getElementById("cust_pakem").value = t.pakem.id;
+          document.getElementById("cust_cover_type").value = t.coverType;
+          document.getElementById("cust_frame_shape").value = t.frameShape;
+          document.getElementById("cust_cover_exit").value = t.coverExit;
+          document.getElementById("cust_choreography").value = t.choreography.id;
+          document.getElementById("cust_primary").value = t.colors.primary;
+          document.getElementById("cust_accent").value = t.colors.accent;
+        }
       }
     }
 
     function pickRandomDesign() {
-      const rnd = Math.floor(Math.random() * 5000) + 1;
-      document.getElementById("template_id").value = `design-${String(rnd).padStart(4, "0")}`;
-      updateDesignInfo();
+      const rnd = Math.floor(Math.random() * 100) + 1;
+      document.getElementById("template_id").value = `design-${String(rnd).padStart(3, "0")}`;
+      updateDesignInfo(true);
     }
-    updateDesignInfo();
+    updateDesignInfo(true);
+    applyIncomingCustomParam();
 
     let selectedYoutubeId = "rtOvBOTyX00";
     let galleryUrls = [
@@ -657,7 +788,6 @@ Rekan Kerja Divisi IT</textarea>
       return clean;
     }
 
-    /* MUAT DATA KLIEN LAMA UNTUK REVISI */
     async function loadExistingClient() {
       const slug = getCleanSlug();
       const statusBox = document.getElementById("load-status-box");
@@ -685,7 +815,20 @@ Rekan Kerja Divisi IT</textarea>
       }
 
       if (data.template_id) document.getElementById("template_id").value = data.template_id;
-      updateDesignInfo();
+      updateDesignInfo(true);
+
+      if (data.custom_theme) {
+        document.getElementById("enable_custom_theme").checked = true;
+        toggleCustomStudio();
+        const ct = data.custom_theme;
+        if (ct.pakem_id) document.getElementById("cust_pakem").value = ct.pakem_id;
+        if (ct.cover_type) document.getElementById("cust_cover_type").value = ct.cover_type;
+        if (ct.frame_shape) document.getElementById("cust_frame_shape").value = ct.frame_shape;
+        if (ct.cover_exit) document.getElementById("cust_cover_exit").value = ct.cover_exit;
+        if (ct.choreography_id) document.getElementById("cust_choreography").value = ct.choreography_id;
+        if (ct.primary) document.getElementById("cust_primary").value = ct.primary;
+        if (ct.accent) document.getElementById("cust_accent").value = ct.accent;
+      }
 
       if (data.youtube_id) {
         selectedYoutubeId = data.youtube_id;
@@ -730,6 +873,11 @@ Rekan Kerja Divisi IT</textarea>
         document.getElementById("maps_url").value = ev1.maps_url || ev2.maps_url || "";
       }
 
+      if (data.livestream) {
+        document.getElementById("livestream_time").value = data.livestream.time || "";
+        document.getElementById("livestream_url").value = data.livestream.url || "";
+      }
+
       if (Array.isArray(data.turut_mengundang)) {
         document.getElementById("turut_input").value = data.turut_mengundang.join("\n");
       }
@@ -766,7 +914,7 @@ Rekan Kerja Divisi IT</textarea>
       }
 
       statusBox.style.color = "#4ade80";
-      statusBox.textContent = `✅ Berhasil memuat data klien "${slug}.json"! Silakan edit bagian yang diperlukan lalu klik Buat & Publikasikan.`;
+      statusBox.textContent = `✅ Berhasil memuat data klien "${slug}.json"! Silakan edit lalu klik Buat & Publikasikan.`;
     }
 
     function renderGalleryThumbs() {
@@ -923,10 +1071,30 @@ Rekan Kerja Divisi IT</textarea>
       }
     }
 
+    function getCustomThemeObject() {
+      if (!document.getElementById("enable_custom_theme").checked) return null;
+      const pid = document.getElementById("cust_pakem").value;
+      const pObj = ThemeEngine.PAKEM_LIBRARY.find((x) => x.id === pid);
+      return {
+        pakem_id: pid,
+        bg: pObj ? pObj.bg : undefined,
+        surface: pObj ? pObj.surface : undefined,
+        text: pObj ? pObj.text : undefined,
+        primary: document.getElementById("cust_primary").value,
+        accent: document.getElementById("cust_accent").value,
+        cover_type: document.getElementById("cust_cover_type").value,
+        frame_shape: document.getElementById("cust_frame_shape").value,
+        cover_exit: document.getElementById("cust_cover_exit").value,
+        choreography_id: document.getElementById("cust_choreography").value
+      };
+    }
+
     function buildJsonObject() {
+      const customTheme = getCustomThemeObject();
       return {
         updated_at: new Date().toISOString(),
         template_id: document.getElementById("template_id").value.trim(),
+        ...(customTheme ? { custom_theme: customTheme } : {}),
         youtube_id: selectedYoutubeId,
         groom: {
           nickname: document.getElementById("groom_nick").value.trim(),
@@ -978,6 +1146,11 @@ Rekan Kerja Divisi IT</textarea>
             maps_url: document.getElementById("maps_url").value.trim()
           }
         ],
+        livestream: {
+          enabled: true,
+          time: document.getElementById("livestream_time").value.trim(),
+          url: document.getElementById("livestream_url").value.trim()
+        },
         turut_mengundang: document.getElementById("turut_input").value.split("\n").map((s) => s.trim()).filter(Boolean),
         photos: {
           cover: document.getElementById("photo_cover").value.trim(),
@@ -1002,13 +1175,15 @@ Rekan Kerja Divisi IT</textarea>
     }
 
     function buildInviteUrl(guestName = "", jsonObj = null, includeHashFallback = false, isPreviewMode = false) {
-      const tpl = document.getElementById("template_id").value.trim() || "design-0001";
+      const tpl = document.getElementById("template_id").value.trim() || "design-001";
       const slug = getCleanSlug();
+      const customObj = getCustomThemeObject();
+      const customParam = (customObj && window.ThemeEngine) ? `&custom=${encodeURIComponent(ThemeEngine.encodeCustomConfig(customObj))}` : "";
       const ytParam = selectedYoutubeId ? `&yt=${encodeURIComponent(selectedYoutubeId)}` : "";
       const toParam = guestName ? `&to=${encodeURIComponent(guestName)}` : "";
       const prevParam = isPreviewMode ? "&preview=1" : "";
       const hashPart = (includeHashFallback && jsonObj) ? encodeDataFragment(jsonObj) : "";
-      return `${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${ytParam}${toParam}${prevParam}${hashPart}`;
+      return `${getBaseUrl()}?u=${encodeURIComponent(slug)}&tpl=${encodeURIComponent(tpl)}${customParam}${ytParam}${toParam}${prevParam}${hashPart}`;
     }
 
     function saveLocalClientDraft(slug, jsonText) {
@@ -1106,7 +1281,7 @@ Rekan Kerja Divisi IT</textarea>
           ghStatusHtml = `<div style="color:#4ade80;">✅ Tersimpan otomatis ke GitHub di <code>${escapeHtml(gh.path)}</code>! Link di bawah langsung aktif &amp; terupdate (tunggu ±30 detik untuk propagasi GitHub Pages/Cloudflare).</div>`;
         } else {
           triggerJsonDownload(slug, jsonText);
-          ghStatusHtml = `<div style="color:#fbbf24;">📁 File <code>${escapeHtml(slug)}.json</code> diunduh. Upload ke folder <code>clients/${escapeHtml(slug)}.json</code> di GitHub (atau isi GitHub Token di bagian 1 agar tersimpan otomatis tanpa download manual).</div>`;
+          ghStatusHtml = `<div style="color:#fbbf24;">📁 File <code>${escapeHtml(slug)}.json</code> diunduh. Upload ke folder <code>clients/${escapeHtml(slug)}.json</code> di GitHub (atau isi GitHub Token di bagian 1 agar tersimpan otomatis).</div>`;
         }
       } catch (err) {
         triggerJsonDownload(slug, jsonText);
