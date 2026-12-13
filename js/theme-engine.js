@@ -1,6 +1,6 @@
 /**
- * ThemeEngine v3.0 — 100 Desain Undangan Unik
- * - 100 Kombinasi Nyata: Pakem Lukisan (Tanpa Etnis Tionghoa) + Bentuk Kerangka Cover + Struktur Panggung + Bingkai Foto + Efek Buka Cover + Koreografi Animasi
+ * ThemeEngine v3.1 — 100 Desain Undangan Unik
+ * - 100 Kombinasi Nyata: 14 Pakem Lukisan (Termasuk Etnis Tionghoa Peranakan & Nusantara) + 10 Kerangka Cover + 5 Struktur Panggung + 5 Bingkai Foto + 5 Efek Buka Cover + 4 Koreografi Animasi
  * - Menyuntikkan CSS dinamis nyata ke DOM sehingga kerangka & animasi benar-benar berubah drastis antar desain
  */
 (function (global) {
@@ -30,6 +30,18 @@
       primary: "#0F5132",
       accent: "#EAB308",
       fonts: { heading: "Cinzel", script: "Alex Brush", body: "Plus Jakarta Sans" }
+    },
+    {
+      id: "tionghoa-peranakan",
+      label: "Tionghoa Peranakan Sangjit & Shuangxi (囍)",
+      cat: "Adat & Nusantara",
+      bg: "#3B060A",
+      surface: "#FFFDF7",
+      stage: "#FCE7E4",
+      text: "#2B090C",
+      primary: "#B91C1C",
+      accent: "#D97706",
+      fonts: { heading: "Cinzel Decorative", script: "Great Vibes", body: "Plus Jakarta Sans" }
     },
     {
       id: "minang-gadang",
@@ -266,7 +278,7 @@
     }
   }
 
-  /* Pelukis Ornamen SVG Berlapis (Nusantara & Watercolor — 100 Variasi Sudut & Motif) */
+  /* Pelukis Ornamen SVG Berlapis (Nusantara, Tionghoa Peranakan & Watercolor — 100 Variasi Sudut & Motif) */
   function paintLivingOrnamentURI(pakemId, layer = "mid-blooms", seed = 1) {
     const pakem = PAKEM_LIBRARY.find((p) => p.id === pakemId) || PAKEM_LIBRARY[0];
     const pCol = pakem.primary;
@@ -275,7 +287,21 @@
     const scaleFactor = 0.92 + ((seed % 5) * 0.04);
 
     let motifSvg = "";
-    if (pakem.id === "jawa-keraton" || pakem.id === "sunda-siger") {
+    if (pakem.id === "tionghoa-peranakan") {
+      // Kipas Lipat Peranakan, Awan Keberuntungan Ruyi, Lampion & Medali Shuangxi (囍)
+      motifSvg = `
+        <path d="M12,12 L138,12 A126,126 0 0,1 12,138 Z" fill="${pCol}" fill-opacity="0.24" stroke="${aCol}" stroke-width="2.5"/>
+        <path d="M12,12 L106,12 A94,94 0 0,1 12,106 Z" fill="none" stroke="${aCol}" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <line x1="12" y1="12" x2="122" y2="54" stroke="${aCol}" stroke-width="1.4" stroke-opacity="0.75"/>
+        <line x1="12" y1="12" x2="94" y2="94" stroke="${aCol}" stroke-width="1.4" stroke-opacity="0.75"/>
+        <line x1="12" y1="12" x2="54" y2="122" stroke="${aCol}" stroke-width="1.4" stroke-opacity="0.75"/>
+        <circle cx="52" cy="52" r="22" fill="${pCol}" fill-opacity="0.88" stroke="${aCol}" stroke-width="2.5"/>
+        <text x="52" y="60" text-anchor="middle" font-size="22" font-weight="bold" fill="#FDE047" font-family="serif">囍</text>
+        <path d="M98,28 Q112,16 124,28 T148,26" fill="none" stroke="${aCol}" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="28" cy="112" rx="11" ry="15" fill="${pCol}" stroke="${aCol}" stroke-width="2"/>
+        <line x1="28" y1="127" x2="28" y2="144" stroke="${aCol}" stroke-width="2"/>
+      `;
+    } else if (pakem.id === "jawa-keraton" || pakem.id === "sunda-siger") {
       // Gunungan & Ukiran Lung-lungan Emas
       motifSvg = `
         <path d="M10,180 C10,95 55,35 125,12 C110,75 88,132 10,180 Z" fill="${pCol}" fill-opacity="0.24" stroke="${aCol}" stroke-width="2.5"/>
