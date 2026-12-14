@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theme Manager (Ornamen, Kerangka &amp; Background) | kawhen.my.id</title>
+  <title>Theme Manager (Mobile Canvas 390px) | kawhen.my.id</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -116,23 +116,68 @@
       background-color: rgba(20, 42, 79, 0.08) !important;
     }
 
-    .mobile-stage-box {
+    /* UKURAN MOBILE PRESISI 390px UNTUK EDITOR CANVAS & LIVE PREVIEW */
+    .mobile-viewport-wrap {
       width: 100%;
-      max-width: 390px;
-      margin: 0 auto;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      padding: 4px 0;
     }
 
-    .phone-frame {
-      width: 100%;
+    .mobile-device-shell {
+      width: 390px;
+      min-width: 390px;
       max-width: 390px;
-      height: 680px;
-      margin: 0 auto;
-      border-radius: 30px;
+      border-radius: 32px;
       border: 8px solid #1e293b;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+      background-color: #faf7f2;
+      position: relative;
+    }
+
+    .mobile-notch {
+      width: 120px;
+      height: 16px;
+      background: #1e293b;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 30;
+    }
+
+    .phone-scroll-area {
+      width: 100%;
+      height: 660px;
       overflow-y: auto;
       overflow-x: hidden;
-      background-color: #faf7f2;
+    }
+
+    .canvas-mobile-section {
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .canvas-h-full {
+      min-height: 660px;
+    }
+
+    .canvas-h-std {
+      min-height: 440px;
+    }
+
+    .canvas-h-compact {
+      min-height: 260px;
     }
   </style>
 </head>
@@ -141,10 +186,10 @@
   <!-- TOP HEADER -->
   <header class="bg-[#142a4f] text-white px-5 py-3 shadow flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
     <div class="flex items-center gap-3">
-      <i class="fa-solid fa-layer-group text-amber-300 text-lg"></i>
+      <i class="fa-solid fa-mobile-screen text-amber-300 text-lg"></i>
       <div>
-        <h1 class="font-bold text-sm leading-tight">Theme Manager — Ornamen, Kerangka &amp; Background</h1>
-        <p class="text-[11px] text-slate-300">14 Kerangka Canvas • Drag &amp; Drop Ornamen • Layer &amp; Ukuran • Background per Canvas</p>
+        <h1 class="font-bold text-sm leading-tight">Theme Manager — Editor Mobile 390px</h1>
+        <p class="text-[11px] text-slate-300">Editor Canvas &amp; Preview Identik 390px • Ornamen, Kerangka &amp; Background</p>
       </div>
     </div>
 
@@ -156,102 +201,101 @@
     </div>
   </header>
 
-  <div class="max-w-[1680px] mx-auto p-4 grid grid-cols-1 xl:grid-cols-12 gap-4">
+  <div class="max-w-[1760px] mx-auto p-4 grid grid-cols-1 xl:grid-cols-12 gap-4">
 
-    <!-- KOLOM 1 (3 KOL): GITHUB, TEMA, UPLOAD ORNAMEN & KOLEKSI ORNAMEN -->
-    <aside class="xl:col-span-3 space-y-4">
+    <!-- KOLOM 1 (2 KOL): GITHUB, TEMA, UPLOAD & KOLEKSI ORNAMEN -->
+    <aside class="xl:col-span-2 space-y-4">
 
       <!-- 1. GitHub -->
-      <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
+      <section class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">1. Koneksi GitHub</h2>
-          <span id="gh-status" class="text-[11px] font-semibold text-amber-600">Siap dipindai</span>
+          <h2 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">1. GitHub</h2>
+          <span id="gh-status" class="text-[10px] font-semibold text-amber-600">Siap</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-1.5">
           <div>
-            <label class="block text-[10px] font-semibold text-slate-600 mb-1">Owner</label>
-            <input id="gh-owner" type="text" value="webcode-collab" class="w-full px-2 py-1 text-xs border rounded-lg" />
+            <label class="block text-[9px] font-semibold text-slate-600 mb-0.5">Owner</label>
+            <input id="gh-owner" type="text" value="webcode-collab" class="w-full px-1.5 py-1 text-[11px] border rounded-lg" />
           </div>
           <div>
-            <label class="block text-[10px] font-semibold text-slate-600 mb-1">Repository</label>
-            <input id="gh-repo" type="text" value="nikah" class="w-full px-2 py-1 text-xs border rounded-lg" />
+            <label class="block text-[9px] font-semibold text-slate-600 mb-0.5">Repo</label>
+            <input id="gh-repo" type="text" value="nikah" class="w-full px-1.5 py-1 text-[11px] border rounded-lg" />
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-3 gap-1.5">
           <div>
-            <label class="block text-[10px] font-semibold text-slate-600 mb-1">Branch</label>
-            <input id="gh-branch" type="text" value="main" class="w-full px-2 py-1 text-xs border rounded-lg" />
+            <label class="block text-[9px] font-semibold text-slate-600 mb-0.5">Branch</label>
+            <input id="gh-branch" type="text" value="main" class="w-full px-1.5 py-1 text-[11px] border rounded-lg" />
           </div>
           <div class="col-span-2">
-            <label class="block text-[10px] font-semibold text-slate-600 mb-1">GitHub Token (PAT)</label>
-            <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxx" class="w-full px-2 py-1 text-xs border rounded-lg" />
+            <label class="block text-[9px] font-semibold text-slate-600 mb-0.5">Token (PAT)</label>
+            <input id="gh-token" type="password" placeholder="ghp_xxx" class="w-full px-1.5 py-1 text-[11px] border rounded-lg" />
           </div>
         </div>
 
-        <button type="button" id="btn-scan-repo" class="w-full py-2 rounded-lg bg-[#142a4f] hover:bg-[#1e3a66] text-white text-xs font-bold flex items-center justify-center gap-2">
-          <i class="fa-solid fa-rotate"></i> Scan Folder <code>assets/</code>
+        <button type="button" id="btn-scan-repo" class="w-full py-1.5 rounded-lg bg-[#142a4f] hover:bg-[#1e3a66] text-white text-[11px] font-bold flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-rotate"></i> Scan <code>assets/</code>
         </button>
       </section>
 
       <!-- 2. Tema -->
-      <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
-        <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">2. Pilih / Buat Tema</h2>
+      <section class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-2">
+        <h2 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">2. Tema</h2>
 
-        <div class="grid grid-cols-2 gap-2">
+        <div class="space-y-1.5">
           <div>
-            <label class="block text-[10px] font-semibold text-slate-600 mb-1">Folder Tema</label>
-            <select id="select-theme" class="w-full px-2 py-1.5 text-xs border rounded-lg bg-slate-50 font-semibold"></select>
+            <label class="block text-[9px] font-semibold text-slate-600 mb-0.5">Folder Tema</label>
+            <select id="select-theme" class="w-full px-2 py-1 text-[11px] border rounded-lg bg-slate-50 font-semibold"></select>
           </div>
           <div>
-            <label class="block text-[10px] font-semibold text-slate-600 mb-1">Nama Tema</label>
-            <input id="input-theme-name" type="text" placeholder="Tema 01" class="w-full px-2 py-1.5 text-xs border rounded-lg" />
+            <label class="block text-[9px] font-semibold text-slate-600 mb-0.5">Nama Tema</label>
+            <input id="input-theme-name" type="text" placeholder="Tema 01" class="w-full px-2 py-1 text-[11px] border rounded-lg" />
           </div>
         </div>
 
-        <div class="flex gap-2">
-          <input id="new-theme-slug" type="text" placeholder="Tema baru, misal: tema-03" class="flex-1 px-2 py-1 text-xs border rounded-lg" />
-          <button type="button" id="btn-create-theme" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
+        <div class="flex gap-1.5">
+          <input id="new-theme-slug" type="text" placeholder="tema-03" class="flex-1 min-w-0 px-2 py-1 text-[11px] border rounded-lg" />
+          <button type="button" id="btn-create-theme" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold">
             + Buat
           </button>
         </div>
       </section>
 
       <!-- 3. Upload Ornamen / Background ke GitHub -->
-      <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
+      <section class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-1.5">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">3. Upload Ornamen / BG</h2>
-          <span class="text-[10px] font-semibold text-slate-500"><code>assets/<span id="upload-theme-label">tema-01</span>/</code></span>
+          <h2 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">3. Upload</h2>
+          <span class="text-[9px] font-semibold text-slate-500"><code>assets/<span id="upload-theme-label">tema-01</span>/</code></span>
         </div>
 
-        <div id="asset-dropzone" class="border-2 border-dashed border-slate-300 hover:border-[#142a4f] rounded-xl p-3 text-center cursor-pointer transition bg-slate-50">
-          <i class="fa-solid fa-cloud-arrow-up text-lg text-[#142a4f] mb-1"></i>
-          <p class="text-[11px] font-semibold text-slate-700">Klik atau tarik gambar PNG/JPG/WEBP ke sini</p>
+        <div id="asset-dropzone" class="border-2 border-dashed border-slate-300 hover:border-[#142a4f] rounded-xl p-2.5 text-center cursor-pointer transition bg-slate-50">
+          <i class="fa-solid fa-cloud-arrow-up text-base text-[#142a4f] mb-0.5"></i>
+          <p class="text-[10px] font-semibold text-slate-700">Klik / tarik gambar</p>
           <input id="asset-file-input" type="file" accept="image/*" multiple class="hidden" />
         </div>
 
-        <div id="upload-status-log" class="text-[10px] text-slate-600 space-y-1 max-h-14 overflow-y-auto"></div>
+        <div id="upload-status-log" class="text-[9px] text-slate-600 space-y-0.5 max-h-12 overflow-y-auto"></div>
       </section>
 
       <!-- 4. Koleksi Ornamen -->
-      <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
+      <section class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-1.5">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">4. Koleksi Ornamen</h2>
-          <span id="asset-count-label" class="text-[11px] font-bold text-slate-500">0 file</span>
+          <h2 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">4. Ornamen</h2>
+          <span id="asset-count-label" class="text-[10px] font-bold text-slate-500">0</span>
         </div>
-        <p class="text-[10px] text-slate-500">Tarik ornamen ke kerangka canvas atau ke kotak background.</p>
-        <div id="asset-list-grid" class="grid grid-cols-3 gap-2 max-h-56 overflow-y-auto p-1"></div>
+        <div id="asset-list-grid" class="grid grid-cols-2 gap-1.5 max-h-60 overflow-y-auto p-0.5"></div>
       </section>
     </aside>
 
-    <!-- KOLOM 2 (4 KOL): 14 KERANGKA CANVAS + EDITOR LETAK ORNAMEN + BACKGROUND PER CANVAS -->
-    <section class="xl:col-span-4 space-y-4">
+    <!-- KOLOM 2 (4 KOL): EDITOR CANVAS UKURAN MOBILE (390px) + BACKGROUND PER CANVAS -->
+    <section class="xl:col-span-4 space-y-3">
 
       <!-- Navigasi 14 Kerangka Canvas -->
-      <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">5. 14 Kerangka Canvas</h2>
+          <h2 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">5. Kerangka Canvas (Mobile 390px)</h2>
           <span id="canvas-step-counter" class="text-[11px] font-bold text-[#142a4f]">1 / 14</span>
         </div>
 
@@ -268,66 +312,69 @@
         </div>
       </div>
 
-      <!-- Editor Kerangka & Letak Ornamen (Identik 390px) -->
-      <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
+      <!-- Editor Canvas Mobile Frame (390px Exact) -->
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h3 id="free-canvas-heading" class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">Kerangka: Cover Depan</h3>
-          <span class="text-[10px] font-semibold text-emerald-700">Geser Ornamen Bebas</span>
+          <h3 id="free-canvas-heading" class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">Editor Mobile: Cover Depan</h3>
+          <span id="canvas-dim-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-[#142a4f]">390 × 660 px</span>
         </div>
 
-        <div class="mobile-stage-box">
-          <div id="free-canvas-board" class="relative w-full rounded-2xl border-2 border-slate-300 overflow-hidden select-none shadow-inner"></div>
+        <div class="mobile-viewport-wrap">
+          <div class="mobile-device-shell">
+            <div class="mobile-notch"></div>
+            <div id="free-canvas-board" class="canvas-mobile-section canvas-h-full select-none"></div>
+          </div>
         </div>
       </div>
 
       <!-- Background Khusus Canvas Aktif -->
-      <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h3 id="canvas-bg-heading" class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">6. Background Canvas Ini</h3>
+          <h3 id="canvas-bg-heading" class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">6. Background Canvas Ini</h3>
           <button type="button" id="btn-clear-canvas-bg" class="text-[10px] font-semibold text-rose-600 hover:underline">
             Reset Default
           </button>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-2">
           <div id="bg-drop-light" data-bg-mode="light" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#faf7f2]">
             <p class="text-[10px] font-bold uppercase text-[#142a4f] mb-1">BG Terang</p>
-            <img id="bg-preview-light" src="" alt="" class="w-full h-14 object-cover rounded mb-1 hidden" />
+            <img id="bg-preview-light" src="" alt="" class="w-full h-12 object-cover rounded mb-1 hidden" />
             <p id="bg-label-light" class="text-[10px] text-slate-600 truncate">Drop / klik aset</p>
           </div>
 
           <div id="bg-drop-dark" data-bg-mode="dark" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#142a4f] text-white">
             <p class="text-[10px] font-bold uppercase text-amber-200 mb-1">BG Gelap</p>
-            <img id="bg-preview-dark" src="" alt="" class="w-full h-14 object-cover rounded mb-1 hidden" />
+            <img id="bg-preview-dark" src="" alt="" class="w-full h-12 object-cover rounded mb-1 hidden" />
             <p id="bg-label-dark" class="text-[10px] text-slate-200 truncate">Drop / klik aset</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- KOLOM 3 (2 KOL): INSPECTOR ORNAMEN (LETAK, UKURAN, LAYER & ANIMASI) + LOG -->
-    <aside class="xl:col-span-2 space-y-4">
-      <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
+    <!-- KOLOM 3 (2 KOL): INSPECTOR ORNAMEN & LOG -->
+    <aside class="xl:col-span-2 space-y-3">
+      <section class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">7. Detail Ornamen</h2>
+          <h2 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">7. Detail Ornamen</h2>
           <button type="button" id="btn-toggle-loop-all" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">
             <i class="fa-solid fa-pause"></i> Loop ON
           </button>
         </div>
-        <div id="free-items-inspector" class="space-y-2 max-h-[540px] overflow-y-auto pr-0.5"></div>
+        <div id="free-items-inspector" class="space-y-2 max-h-[640px] overflow-y-auto pr-0.5"></div>
       </section>
 
-      <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
-        <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">Tema di assets/</h2>
+      <section class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-1.5">
+        <h2 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">Tema di assets/</h2>
         <div id="catalog-themes-chips" class="flex flex-wrap gap-1"></div>
-        <div id="manager-log" class="text-[10px] font-mono bg-slate-900 text-emerald-300 rounded-lg p-2 h-24 overflow-y-auto"></div>
+        <div id="manager-log" class="text-[9px] font-mono bg-slate-900 text-emerald-300 rounded-lg p-2 h-24 overflow-y-auto"></div>
       </section>
     </aside>
 
-    <!-- KOLOM 4 (3 KOL): LIVE PREVIEW KERANGKA & BACKGROUND -->
-    <section class="xl:col-span-3 bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 flex flex-col">
+    <!-- KOLOM 4 (4 KOL): LIVE PREVIEW MOBILE (390px EXACT) -->
+    <section class="xl:col-span-4 bg-white rounded-xl p-3 shadow-sm border border-slate-200 flex flex-col">
       <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
-        <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">
-          <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i> Live Preview
+        <h2 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">
+          <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i> Live Preview (390px)
         </h2>
         <div class="flex items-center gap-1">
           <button type="button" id="btn-replay-anim" class="px-2 py-1 rounded-lg border text-[10px] font-semibold hover:bg-slate-50">
@@ -342,28 +389,33 @@
         </div>
       </div>
 
-      <div id="live-preview-phone" class="phone-frame">
-        <div id="live-preview-content" class="min-h-full"></div>
+      <div class="mobile-viewport-wrap">
+        <div class="mobile-device-shell">
+          <div class="mobile-notch"></div>
+          <div id="live-preview-phone" class="phone-scroll-area">
+            <div id="live-preview-content" class="min-h-full"></div>
+          </div>
+        </div>
       </div>
     </section>
   </div>
 
   <script>
     const CANVASES = [
-      { id: "cover", title: "Cover Depan", darkDefault: false, kind: "hero" },
-      { id: "hero", title: "Hero & Countdown", darkDefault: false, kind: "hero" },
-      { id: "opening", title: "Pembuka & Bismillah", darkDefault: false, kind: "couple" },
-      { id: "couple", title: "Mempelai Pria & Wanita", darkDefault: false, kind: "couple" },
-      { id: "verse", title: "Ayat / Kutipan", darkDefault: true, kind: "events" },
-      { id: "akad", title: "Akad Nikah", darkDefault: true, kind: "events" },
-      { id: "resepsi", title: "Resepsi", darkDefault: true, kind: "events" },
-      { id: "livestream", title: "Live Streaming", darkDefault: true, kind: "livestream" },
-      { id: "gift", title: "Amplop Digital", darkDefault: false, kind: "story" },
-      { id: "gallery", title: "Galeri Foto", darkDefault: false, kind: "story" },
-      { id: "story", title: "Love Story", darkDefault: false, kind: "story" },
-      { id: "rsvp", title: "Ucapan & RSVP", darkDefault: false, kind: "story" },
-      { id: "closing", title: "Penutup", darkDefault: false, kind: "closing" },
-      { id: "footer", title: "Footer", darkDefault: false, kind: "closing" }
+      { id: "cover", title: "Cover Depan", darkDefault: false, kind: "hero", heightClass: "canvas-h-full", heightLabel: "390 × 660 px" },
+      { id: "hero", title: "Hero & Countdown", darkDefault: false, kind: "hero", heightClass: "canvas-h-full", heightLabel: "390 × 660 px" },
+      { id: "opening", title: "Pembuka & Bismillah", darkDefault: false, kind: "couple", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "couple", title: "Mempelai Pria & Wanita", darkDefault: false, kind: "couple", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "verse", title: "Ayat / Kutipan", darkDefault: true, kind: "events", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "akad", title: "Akad Nikah", darkDefault: true, kind: "events", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "resepsi", title: "Resepsi", darkDefault: true, kind: "events", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "livestream", title: "Live Streaming", darkDefault: true, kind: "livestream", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "gift", title: "Amplop Digital", darkDefault: false, kind: "story", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "gallery", title: "Galeri Foto", darkDefault: false, kind: "story", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "story", title: "Love Story", darkDefault: false, kind: "story", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "rsvp", title: "Ucapan & RSVP", darkDefault: false, kind: "story", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "closing", title: "Penutup", darkDefault: false, kind: "closing", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "footer", title: "Footer", darkDefault: false, kind: "closing", heightClass: "canvas-h-compact", heightLabel: "390 × 260 px" }
     ];
 
     const ENTER_ANIMS = [
@@ -476,7 +528,7 @@
     }
 
     async function scanGitHub() {
-      $("gh-status").textContent = "Memindai...";
+      $("gh-status").textContent = "Scan...";
       try {
         const root = await ghApi("assets", "GET");
         const folders = root.filter(x => x.type === "dir").map(x => x.name);
@@ -496,7 +548,7 @@
         }
 
         $("gh-status").textContent = `Aktif (${state.themes.length})`;
-        $("gh-status").className = "text-[11px] font-bold text-emerald-600";
+        $("gh-status").className = "text-[10px] font-bold text-emerald-600";
         addLog(`Scan assets/ selesai: ${state.themes.length} tema.`);
 
         renderThemeSelect();
@@ -504,7 +556,7 @@
         await loadTheme(state.currentTheme);
       } catch (err) {
         $("gh-status").textContent = "Cek Token";
-        $("gh-status").className = "text-[11px] font-bold text-rose-600";
+        $("gh-status").className = "text-[10px] font-bold text-rose-600";
         addLog(`Gagal scan: ${err.message}`);
         renderThemeSelect();
         renderCatalogChips();
@@ -522,7 +574,7 @@
 
     function renderCatalogChips() {
       $("catalog-themes-chips").innerHTML = state.themes
-        .map(t => `<span class="px-2 py-0.5 rounded-full bg-[#142a4f] text-white text-[10px] font-semibold">${t}</span>`)
+        .map(t => `<span class="px-2 py-0.5 rounded-full bg-[#142a4f] text-white text-[9px] font-semibold">${t}</span>`)
         .join("");
     }
 
@@ -570,47 +622,46 @@
         : "background-color:#faf7f2; color:#142a4f;";
     }
 
-    // Kerangka placeholder saja agar fokus menata tata letak kerangka, ornamen & background
     function renderCanvasBodyMarkup(canvasObj) {
       const label = canvasObj.title.toUpperCase();
       if (canvasObj.kind === "hero") {
         return `
-          <p style="font-family:'Plus Jakarta Sans',sans-serif" class="text-[9px] tracking-[0.2em] uppercase font-bold opacity-75 mb-2">${label}</p>
-          <div class="w-32 h-44 mx-auto rounded-full border-2 border-dashed border-current/40 flex items-center justify-center">
-            <span class="text-[10px] font-semibold opacity-70">Kerangka Utama</span>
+          <p style="font-family:'Plus Jakarta Sans',sans-serif" class="text-[10px] tracking-[0.2em] uppercase font-bold opacity-75 mb-3">${label}</p>
+          <div class="w-40 h-56 mx-auto rounded-full border-2 border-dashed border-current/40 flex items-center justify-center">
+            <span class="text-[11px] font-semibold opacity-70">Kerangka Foto Utama</span>
           </div>
-          <div class="w-28 h-2.5 mx-auto rounded-full bg-current/15 mt-3"></div>
-          <div class="w-20 h-2 mx-auto rounded-full bg-current/10 mt-1.5"></div>
+          <div class="w-36 h-3 mx-auto rounded-full bg-current/15 mt-4"></div>
+          <div class="w-24 h-2.5 mx-auto rounded-full bg-current/10 mt-2"></div>
         `;
       }
       if (canvasObj.kind === "couple") {
         return `
-          <p style="font-family:'Cormorant Garamond',serif" class="italic text-xs font-semibold opacity-80">${canvasObj.title}</p>
-          <div class="grid grid-cols-2 gap-2 max-w-[220px] mx-auto mt-2">
-            <div class="h-16 rounded-xl border border-dashed border-current/35 flex items-center justify-center text-[9px] opacity-70">Blok 1</div>
-            <div class="h-16 rounded-xl border border-dashed border-current/35 flex items-center justify-center text-[9px] opacity-70">Blok 2</div>
+          <p style="font-family:'Cormorant Garamond',serif" class="italic text-sm font-semibold opacity-80">${canvasObj.title}</p>
+          <div class="grid grid-cols-2 gap-3 w-full max-w-[280px] mx-auto mt-3">
+            <div class="h-32 rounded-2xl border border-dashed border-current/35 flex items-center justify-center text-[10px] opacity-70">Blok 1</div>
+            <div class="h-32 rounded-2xl border border-dashed border-current/35 flex items-center justify-center text-[10px] opacity-70">Blok 2</div>
           </div>
         `;
       }
       if (canvasObj.kind === "events") {
         return `
-          <p style="font-family:'Cormorant Garamond',serif" class="text-sm font-semibold opacity-85">${canvasObj.title}</p>
-          <div class="h-20 max-w-[230px] mx-auto mt-2 rounded-xl border border-dashed border-current/35 flex items-center justify-center text-[9px] opacity-70">
-            Kerangka Konten
+          <p style="font-family:'Cormorant Garamond',serif" class="text-base font-semibold opacity-85">${canvasObj.title}</p>
+          <div class="h-36 w-full max-w-[290px] mx-auto mt-3 rounded-2xl border border-dashed border-current/35 flex items-center justify-center text-[10px] opacity-70">
+            Kerangka Konten Acara
           </div>
         `;
       }
       if (canvasObj.kind === "closing") {
         return `
-          <p style="font-family:'Cormorant Garamond',serif" class="italic text-xs opacity-80">${canvasObj.title}</p>
-          <div class="h-12 max-w-[200px] mx-auto mt-2 rounded-xl border border-dashed border-current/35 flex items-center justify-center text-[9px] opacity-70">
+          <p style="font-family:'Cormorant Garamond',serif" class="italic text-sm opacity-80">${canvasObj.title}</p>
+          <div class="h-20 w-full max-w-[260px] mx-auto mt-3 rounded-2xl border border-dashed border-current/35 flex items-center justify-center text-[10px] opacity-70">
             Kerangka Penutup
           </div>
         `;
       }
       return `
-        <p style="font-family:'Cormorant Garamond',serif" class="text-sm font-semibold opacity-85">${canvasObj.title}</p>
-        <div class="h-20 max-w-[230px] mx-auto mt-2 rounded-xl border border-dashed border-current/35 flex items-center justify-center text-[9px] opacity-70">
+        <p style="font-family:'Cormorant Garamond',serif" class="text-base font-semibold opacity-85">${canvasObj.title}</p>
+        <div class="h-36 w-full max-w-[290px] mx-auto mt-3 rounded-2xl border border-dashed border-current/35 flex items-center justify-center text-[10px] opacity-70">
           Kerangka Bagian
         </div>
       `;
@@ -696,11 +747,11 @@
 
     function renderAssetGrid() {
       const files = state.assetsByTheme[state.currentTheme] || [];
-      $("asset-count-label").textContent = `${files.length} file`;
+      $("asset-count-label").textContent = `${files.length}`;
       const grid = $("asset-list-grid");
 
       if (files.length === 0) {
-        grid.innerHTML = `<p class="col-span-3 text-center text-[10px] text-slate-400 py-4">Belum ada aset di <code>assets/${state.currentTheme}/</code>.</p>`;
+        grid.innerHTML = `<p class="col-span-2 text-center text-[10px] text-slate-400 py-4">Belum ada aset di <code>assets/${state.currentTheme}/</code>.</p>`;
         return;
       }
 
@@ -729,14 +780,15 @@
 
     function renderFreeCanvasBoard() {
       const canvas = CANVASES[state.currentCanvasIndex];
-      $("free-canvas-heading").textContent = `Kerangka: ${canvas.title}`;
-      const board = $("free-canvas-board");
+      $("free-canvas-heading").textContent = `Editor Mobile: ${canvas.title}`;
+      $("canvas-dim-badge").textContent = canvas.heightLabel;
 
-      board.className = "relative w-full px-4 py-9 text-center rounded-2xl border-2 border-slate-300 overflow-hidden select-none shadow-inner";
+      const board = $("free-canvas-board");
+      board.className = `canvas-mobile-section ${canvas.heightClass} select-none`;
       board.setAttribute("style", getCanvasBgStyle(canvas));
 
       board.innerHTML = `
-        <div class="relative z-10 pointer-events-none">
+        <div class="relative z-10 pointer-events-none w-full">
           ${renderCanvasBodyMarkup(canvas)}
         </div>
         ${renderCanvasNodesMarkup(canvas.id, true)}
@@ -754,8 +806,8 @@
         if (!src) return;
 
         const rect = board.getBoundingClientRect();
-        const xPct = Math.min(95, Math.max(5, ((e.clientX - rect.left) / rect.width) * 100));
-        const yPct = Math.min(95, Math.max(5, ((e.clientY - rect.top) / rect.height) * 100));
+        const xPct = Math.min(96, Math.max(4, ((e.clientX - rect.left) / rect.width) * 100));
+        const yPct = Math.min(96, Math.max(4, ((e.clientY - rect.top) / rect.height) * 100));
 
         const items = getCurrentCanvasItems();
         items.push({
@@ -809,7 +861,7 @@
       const insp = $("free-items-inspector");
 
       if (items.length === 0) {
-        insp.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-6">Belum ada ornamen di <strong>${canvas.title}</strong>. Tarik ornamen ke kerangka.</p>`;
+        insp.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-6">Belum ada ornamen di <strong>${canvas.title}</strong>. Tarik ornamen ke layar mobile.</p>`;
         return;
       }
 
@@ -830,7 +882,7 @@
 
             <div class="space-y-0.5">
               <div class="flex items-center justify-between text-[9px] text-slate-600">
-                <span>Ukuran (Kecil / Besar)</span>
+                <span>Ukuran</span>
                 <span class="font-bold text-[#142a4f]">${curW}px</span>
               </div>
               <input type="range" min="32" max="260" step="2" value="${curW}" data-num-prop="widthPx" data-idx="${idx}" class="node-range w-full accent-[#142a4f] cursor-pointer" />
@@ -854,7 +906,7 @@
             <div class="grid grid-cols-2 gap-1 text-[9px] text-slate-600">
               <label>X: <input type="number" min="0" max="100" value="${it.x ?? 50}" data-num-prop="x" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" />%</label>
               <label>Y: <input type="number" min="0" max="100" value="${it.y ?? 50}" data-num-prop="y" data-idx="${idx}" class="node-num w-11 px-1 py-0.5 border rounded bg-white text-[10px]" />%</label>
-              <label class="col-span-2">Angka Layer Z: <input type="number" min="1" max="99" value="${curZ}" data-num-prop="zIndex" data-idx="${idx}" class="node-num w-12 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
+              <label class="col-span-2">Angka Z: <input type="number" min="1" max="99" value="${curZ}" data-num-prop="zIndex" data-idx="${idx}" class="node-num w-12 px-1 py-0.5 border rounded bg-white text-[10px]" /></label>
             </div>
 
             <div>
@@ -866,7 +918,7 @@
 
             <div class="grid grid-cols-2 gap-1">
               <div>
-                <label class="block text-[9px] text-slate-500">Zoom In</label>
+                <label class="block text-[9px] text-slate-500">Zoom</label>
                 <select data-prop="zoom" data-idx="${idx}" class="node-sel w-full px-1 py-1 text-[10px] border rounded bg-white">
                   ${ZOOM_LEVELS.map(z => `<option value="${z.value}" ${(it.zoom || "1") === z.value ? "selected" : ""}>${z.label}</option>`).join("")}
                 </select>
@@ -936,8 +988,8 @@
         return `
           <section id="pv-canvas-${c.id}"
                    style="${getCanvasBgStyle(c)}"
-                   class="relative px-4 py-9 text-center overflow-hidden ${isSelected ? "ring-2 ring-inset ring-amber-400" : ""}">
-            <div class="relative z-10 pointer-events-none">
+                   class="canvas-mobile-section ${c.heightClass} ${isSelected ? "ring-2 ring-inset ring-amber-400" : ""}">
+            <div class="relative z-10 pointer-events-none w-full">
               ${renderCanvasBodyMarkup(c)}
             </div>
             ${renderCanvasNodesMarkup(c.id, false)}
@@ -945,11 +997,7 @@
         `;
       }).join("");
 
-      $("live-preview-content").innerHTML = `
-        <div class="rounded-[22px] overflow-hidden">
-          ${sectionsHtml}
-        </div>
-      `;
+      $("live-preview-content").innerHTML = sectionsHtml;
 
       const targetEl = document.getElementById(`pv-canvas-${activeCanvas.id}`);
       if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
