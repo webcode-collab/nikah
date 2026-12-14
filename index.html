@@ -3,178 +3,316 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kawhen.my.id | Undangan Pernikahan Digital Elegan & Praktis</title>
+  <title>kawhen.my.id — Sebar Undangan Pernikahan Lebih Elegan &amp; Praktis</title>
+  <meta name="description" content="Kirim undangan digital dengan nama tamu otomatis tanpa batas, navigasi Google Maps akurat, hitung mundur acara, amplop digital, hingga buku ucapan tamu dalam satu tautan." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; color: #1e293b; }
-    .font-serif-display { font-family: 'Cormorant Garamond', serif; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf7f2;
+      color: #142a4f;
+    }
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    /* Bingkai Ponsel Mockup Hero */
+    .hero-phone-frame {
+      width: 310px;
+      height: 600px;
+      border-radius: 40px;
+      border: 10px solid #142a4f;
+      background-color: #142a4f;
+      box-shadow: 0 28px 65px rgba(20, 42, 79, 0.22);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-phone-bar {
+      background-color: #142a4f;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 12px 10px;
+      letter-spacing: 0.02em;
+      shrink: 0;
+    }
+    .hero-phone-screen {
+      flex: 1;
+      width: 100%;
+      background-color: #faf7f2;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-phone-screen iframe {
+      width: 390px;
+      height: 705px;
+      border: 0;
+      transform: scale(0.7435);
+      transform-origin: top left;
+    }
   </style>
 </head>
-<body class="bg-[#fdfbf7]">
+<body class="antialiased selection:bg-[#142a4f] selection:text-white">
 
   <!-- NAVBAR -->
-  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/70">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2">
-        <span class="w-9 h-9 rounded-xl bg-[#13294b] text-white flex items-center justify-center font-bold text-base shadow">K</span>
-        <span class="font-extrabold text-lg tracking-tight text-[#13294b]">kawhen<span class="text-amber-500">.my.id</span></span>
+  <header class="sticky top-0 z-40 bg-[#faf7f2]/90 backdrop-blur-md border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-[#142a4f] text-white font-bold text-sm flex items-center justify-center shadow-sm">K</span>
+        <span class="font-extrabold text-lg tracking-tight text-[#142a4f]">kawhen<span class="text-amber-500">.my.id</span></span>
       </a>
-      <div class="hidden md:flex items-center gap-7 text-xs font-semibold text-slate-600">
-        <a href="#fitur" class="hover:text-[#13294b]">Fitur Lengkap</a>
-        <a href="#cara-pesan" class="hover:text-[#13294b]">Cara Pesan</a>
-        <a href="#harga" class="hover:text-[#13294b]">Paket Harga</a>
-        <a href="katalog-customer.html" class="hover:text-[#13294b]">Katalog Tema</a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold text-slate-600">
+        <a href="#fitur" class="hover:text-[#142a4f] transition">Fitur Lengkap</a>
+        <a href="#cara-pesan" class="hover:text-[#142a4f] transition">Cara Pesan</a>
+        <a href="#paket" class="hover:text-[#142a4f] transition">Paket Harga</a>
+        <a href="#katalog" class="hover:text-[#142a4f] transition">Katalog Tema</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="katalog%20customer.html" class="px-5 py-2.5 rounded-full bg-[#142a4f] hover:bg-[#1e3a66] text-white text-xs font-bold shadow-md transition inline-flex items-center gap-2">
+          Pilih Tema <i class="fa-solid fa-arrow-right text-[11px]"></i>
+        </a>
       </div>
-      <a href="katalog-customer.html" class="px-4 py-2.5 rounded-full bg-[#13294b] hover:bg-[#1e3a66] text-white text-xs font-bold shadow transition">
-        Pilih Tema <i class="fa-solid fa-arrow-right ml-1"></i>
-      </a>
     </div>
-  </nav>
+  </header>
 
   <!-- HERO SECTION -->
-  <section class="relative overflow-hidden pt-14 pb-20 px-4">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-      <div class="space-y-5 text-center md:text-left">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold tracking-wide">
-          ✨ Ratusan Pilihan Tema Siap Pakai
-        </span>
-        <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#13294b] leading-tight">
-          Sebar Undangan Pernikahan Lebih <span class="italic text-amber-600">Elegan & Praktis</span>
+  <section class="max-w-6xl mx-auto px-5 pt-10 pb-20 md:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+      <!-- Kolom Kiri: Headline & CTA -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 border border-amber-200 text-amber-800 text-xs font-bold">
+          <span>✨</span>
+          <span id="hero-theme-badge">Pilihan Tema Siap Pakai</span>
+        </div>
+
+        <h1 class="font-display text-5xl sm:text-6xl font-bold leading-[1.08] text-[#142a4f]">
+          Sebar Undangan Pernikahan Lebih
+          <span class="block italic text-amber-600 mt-1">Elegan &amp; Praktis</span>
         </h1>
-        <p class="text-sm text-slate-600 leading-relaxed max-w-lg mx-auto md:mx-0">
+
+        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
           Kirim undangan digital dengan nama tamu otomatis tanpa batas, navigasi Google Maps akurat, hitung mundur acara, amplop digital, hingga buku ucapan tamu dalam satu tautan.
         </p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-2">
-          <a href="katalog-customer.html" class="px-7 py-3.5 rounded-full bg-[#13294b] hover:bg-[#1e3a66] text-white text-sm font-bold shadow-lg transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-swatchbook"></i> Lihat Katalog Tema
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
+          <a href="#katalog" class="px-6 py-3.5 rounded-full bg-[#142a4f] hover:bg-[#1e3a66] text-white text-xs font-bold shadow-lg transition inline-flex items-center gap-2">
+            <i class="fa-solid fa-layer-group"></i> Lihat Katalog Tema
           </a>
-          <a href="undangan.html?tema=tema-01" target="_blank" class="px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#13294b] border border-slate-300 text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+          <a id="btn-hero-demo" href="undangan.html?tema=tema-01" target="_blank" class="px-6 py-3.5 rounded-full bg-white hover:bg-slate-50 text-[#142a4f] border border-slate-300 text-xs font-bold shadow-sm transition inline-flex items-center gap-2">
             <i class="fa-solid fa-mobile-screen-button"></i> Demo Langsung
           </a>
         </div>
       </div>
 
-      <!-- Mockup HP Preview -->
-      <div class="flex justify-center">
-        <div class="relative w-[290px] sm:w-[320px] rounded-[2.5rem] border-[8px] border-[#13294b] bg-white shadow-2xl overflow-hidden">
-          <div class="bg-[#13294b] text-white text-[10px] py-1.5 text-center font-semibold tracking-wider">
-            kawhen.my.id/undangan
+      <!-- Kolom Kanan: Mockup Ponsel Live Preview -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="hero-phone-frame">
+          <div class="hero-phone-bar">kawhen.my.id/undangan</div>
+          <div class="hero-phone-screen">
+            <iframe id="hero-preview-iframe" src="undangan.html?tema=tema-01" title="Live Preview Undangan Digital" loading="lazy"></iframe>
           </div>
-          <iframe src="undangan.html?tema=tema-01" title="Live Preview" class="w-full h-[520px] border-0"></iframe>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FITUR LENGKAP -->
+  <section id="fitur" class="bg-white py-16 px-5 border-y border-slate-200/70">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 mb-2">FITUR UNGGULAN</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#142a4f]">Semua Kebutuhan Undangan dalam Satu Tautan</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl bg-[#faf7f2] border border-slate-200/70 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-[#142a4f] text-white flex items-center justify-center text-sm">
+            <i class="fa-solid fa-user-tag"></i>
+          </div>
+          <h3 class="font-bold text-sm text-[#142a4f]">Nama Tamu Unlimited</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Generate ribuan nama tamu undangan secara otomatis dengan pesan pengantar WhatsApp siap kirim.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#faf7f2] border border-slate-200/70 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-[#142a4f] text-white flex items-center justify-center text-sm">
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <h3 class="font-bold text-sm text-[#142a4f]">Musik Latar Bebas Pilih</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Mendukung lagu romantis dari tautan YouTube maupun file audio MP3 pilihan mempelai.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#faf7f2] border border-slate-200/70 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-[#142a4f] text-white flex items-center justify-center text-sm">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+          <h3 class="font-bold text-sm text-[#142a4f]">Amplop Digital &amp; Kado</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Tampilkan nomor rekening bank maupun e-wallet lengkap dengan tombol salin sekali klik.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#faf7f2] border border-slate-200/70 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-[#142a4f] text-white flex items-center justify-center text-sm">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3 class="font-bold text-sm text-[#142a4f]">Navigasi Google Maps</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Penunjuk arah lokasi Akad Nikah dan Resepsi akurat serta tombol simpan jadwal ke Google Calendar.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#faf7f2] border border-slate-200/70 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-[#142a4f] text-white flex items-center justify-center text-sm">
+            <i class="fa-solid fa-images"></i>
+          </div>
+          <h3 class="font-bold text-sm text-[#142a4f]">Galeri Foto &amp; Love Story</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Abadikan momen prewedding dalam galeri foto beresolusi jernih serta kisah perjalanan cinta.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-[#faf7f2] border border-slate-200/70 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-[#142a4f] text-white flex items-center justify-center text-sm">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <h3 class="font-bold text-sm text-[#142a4f]">RSVP &amp; Ucapan Tamu</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Tamu dapat mengonfirmasi kehadiran dan menuliskan doa restu secara langsung di halaman undangan.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FITUR UNGGULAN -->
-  <section id="fitur" class="py-16 px-4 bg-white border-y border-slate-200/70">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-xl mx-auto mb-12">
-        <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#13294b]">Fitur Lengkap dalam Satu Undangan</h2>
-        <p class="text-xs text-slate-500 mt-2">Semua kebutuhan informasi tamu undangan sudah tersedia dan responsif dibuka di semua HP.</p>
+  <!-- KATALOG TEMA AKTIF (TERSINKRON OTOMATIS DENGAN CATALOG-MANIFEST.JSON) -->
+  <section id="katalog" class="py-16 px-5">
+    <div class="max-w-6xl mx-auto space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 mb-1">KOLEKSI DESAIN</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#142a4f]">Katalog Tema Undangan</h2>
+          <p id="catalog-count" class="text-xs text-slate-500 mt-1">Memuat daftar tema aktif...</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="bg-white px-3.5 py-2 rounded-full border border-slate-200 flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs"></i>
+            <input id="catalog-search" type="text" placeholder="Cari tema..." class="text-xs focus:outline-none w-40" />
+          </div>
+          <a href="katalog%20customer.html" class="px-4 py-2 rounded-full bg-[#142a4f] text-white text-xs font-bold hover:bg-[#1e3a66] transition">
+            Buka Katalog Penuh
+          </a>
+        </div>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
-          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-users"></i></div>
-          <h3 class="font-bold text-sm text-[#13294b] mb-1">Unlimited Nama Tamu</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Dapatkan portal khusus pengantin untuk generate link dan teks pengantar WhatsApp tiap tamu secara otomatis.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
-          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-location-dot"></i></div>
-          <h3 class="font-bold text-sm text-[#13294b] mb-1">Navigasi Peta & Kalender</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Tombol petunjuk arah langsung ke Google Maps lokasi Akad & Resepsi serta pengingat Google Calendar.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
-          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-gift"></i></div>
-          <h3 class="font-bold text-sm text-[#13294b] mb-1">Amplop Digital (Cashless)</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Tampilkan nomor rekening bank atau e-wallet dengan fitur sekali klik salin nomor rekening.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
-          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-images"></i></div>
-          <h3 class="font-bold text-sm text-[#13294b] mb-1">Galeri Foto & Love Story</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Bagikan momen prewedding terbaik dengan tampilan lightbox serta kisah perjalanan cinta kedua mempelai.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
-          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-comments"></i></div>
-          <h3 class="font-bold text-sm text-[#13294b] mb-1">Buku Tamu & Konfirmasi RSVP</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Tamu dapat mengirimkan doa restu sekaligus mengonfirmasi kehadiran langsung dari halaman undangan.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-[#fdfbf7] border border-slate-200/80">
-          <div class="w-10 h-10 rounded-xl bg-[#13294b] text-white flex items-center justify-center mb-4"><i class="fa-solid fa-music"></i></div>
-          <h3 class="font-bold text-sm text-[#13294b] mb-1">Backsound Musik Romantis</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Dilengkapi pemutar musik latar otomatis saat sampul dibuka dan tombol kontrol di sudut layar.</p>
-        </div>
-      </div>
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
   <!-- CARA PESAN -->
-  <section id="cara-pesan" class="py-16 px-4">
-    <div class="max-w-5xl mx-auto text-center">
-      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#13294b] mb-10">4 Langkah Mudah Pemesanan</h2>
-      <div class="grid sm:grid-cols-4 gap-5 text-left">
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-          <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center mb-3">1</span>
-          <h3 class="font-bold text-xs text-[#13294b] mb-1">Pilih Desain Tema</h3>
-          <p class="text-xs text-slate-500">Buka katalog tema dan klik tombol preview untuk mencoba tampilan aslinya.</p>
+  <section id="cara-pesan" class="bg-white py-16 px-5 border-y border-slate-200/70">
+    <div class="max-w-5xl mx-auto text-center space-y-10">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 mb-1">MUDAH &amp; CEPAT</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#142a4f]">3 Langkah Pemesanan</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+        <div class="p-6 rounded-2xl bg-[#faf7f2] border border-slate-200/70">
+          <span class="inline-flex w-8 h-8 rounded-full bg-[#142a4f] text-white text-xs font-bold items-center justify-center mb-3">1</span>
+          <h3 class="font-bold text-sm text-[#142a4f] mb-1">Pilih Tema Favorit</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Lihat live preview tema pada katalog di atas, lalu klik tombol Pesan untuk terhubung ke WhatsApp admin.</p>
         </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-          <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center mb-3">2</span>
-          <h3 class="font-bold text-xs text-[#13294b] mb-1">Kirim Data Acara</h3>
-          <p class="text-xs text-slate-500">Isi formulir data mempelai, jadwal akad & resepsi, lokasi maps, dan foto.</p>
+
+        <div class="p-6 rounded-2xl bg-[#faf7f2] border border-slate-200/70">
+          <span class="inline-flex w-8 h-8 rounded-full bg-[#142a4f] text-white text-xs font-bold items-center justify-center mb-3">2</span>
+          <h3 class="font-bold text-sm text-[#142a4f] mb-1">Kirim Data &amp; Foto</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Lengkapi data kedua mempelai, jadwal akad &amp; resepsi, foto galeri, rekening amplop digital, dan lagu pilihan.</p>
         </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-          <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center mb-3">3</span>
-          <h3 class="font-bold text-xs text-[#13294b] mb-1">Proses Pengerjaan</h3>
-          <p class="text-xs text-slate-500">Undangan diproses cepat dan link siap dicek serta direvisi bila ada penyesuaian.</p>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-          <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center mb-3">4</span>
-          <h3 class="font-bold text-xs text-[#13294b] mb-1">Siap Disebar</h3>
-          <p class="text-xs text-slate-500">Gunakan portal khusus klien untuk menyebar undangan ke seluruh tamu via WhatsApp.</p>
+
+        <div class="p-6 rounded-2xl bg-[#faf7f2] border border-slate-200/70">
+          <span class="inline-flex w-8 h-8 rounded-full bg-[#142a4f] text-white text-xs font-bold items-center justify-center mb-3">3</span>
+          <h3 class="font-bold text-sm text-[#142a4f] mb-1">Undangan Siap Disebar</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Tautan undangan aktif dan siap dibagikan ke seluruh tamu undangan melalui WhatsApp &amp; media sosial.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- PAKET HARGA -->
-  <section id="harga" class="py-16 px-4 bg-[#13294b] text-white">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="font-serif-display text-3xl sm:text-4xl font-bold mb-2">Paket Undangan Digital</h2>
-      <p class="text-xs text-slate-300 mb-10">Sekali bayar, aktif selamanya tanpa biaya langganan bulanan.</p>
+  <section id="paket" class="py-16 px-5">
+    <div class="max-w-4xl mx-auto text-center space-y-8">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600 mb-1">PENAWARAN SPESIAL</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#142a4f]">Paket Undangan Digital</h2>
+      </div>
 
-      <div class="max-w-md mx-auto bg-white text-slate-800 rounded-3xl p-8 shadow-2xl">
-        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase mb-3">Paket All-In Lengkap</span>
-        <div class="flex items-baseline justify-center gap-1 my-2">
-          <span class="text-sm font-semibold text-slate-400 line-through">Rp 150.000</span>
-          <span class="text-4xl font-extrabold text-[#13294b]">Rp 75.000</span>
+      <div class="max-w-md mx-auto bg-white rounded-3xl p-8 shadow-lg border border-slate-200 text-left space-y-5">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">ALL-IN-ONE</span>
+          <span class="text-xs font-semibold text-slate-400 line-through">Rp 150.000</span>
         </div>
-        <p class="text-xs text-slate-500 mb-6">Bebas pilih semua tema di katalog kawhen.my.id</p>
-
-        <ul class="text-left text-xs space-y-2.5 mb-7 text-slate-600">
-          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Sub-link nama mempelai (kawhen.my.id/undangan.html?u=...)</li>
-          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Portal Generator Nama Tamu & Teks WA Otomatis</li>
-          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Galeri Foto, Love Story, & Backsound Musik</li>
-          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Amplop Digital (Rekening Bank / E-Wallet)</li>
-          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Buku Ucapan Tamu & Konfirmasi Kehadiran</li>
-          <li><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i> Gratis Revisi Teks & Jadwal</li>
+        <div>
+          <h3 class="font-bold text-lg text-[#142a4f]">Paket Lengkap Kawhen</h3>
+          <p class="text-3xl font-extrabold text-[#142a4f] mt-1">Rp 79.000 <span class="text-xs font-normal text-slate-500">/ aktif selamanya</span></p>
+        </div>
+        <ul class="space-y-2.5 text-xs text-slate-600">
+          <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Bebas pilih semua tema aktif di katalog</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Generator nama tamu tanpa batas</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Musik latar YouTube / MP3 &amp; Galeri Foto</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Amplop Digital, Google Maps &amp; Buku Ucapan</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Gratis revisi data acara &amp; foto</li>
         </ul>
-
-        <a href="katalog-customer.html" class="block w-full py-3.5 rounded-full bg-[#13294b] hover:bg-[#1e3a66] text-white font-bold text-sm shadow-lg transition">
-          Pilih Tema Sekarang
+        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20kawhen.my.id,%20saya%20ingin%20memesan%20Paket%20Lengkap%20Undangan%20Digital" target="_blank" class="w-full py-3.5 rounded-full bg-[#142a4f] hover:bg-[#1e3a66] text-white text-xs font-bold shadow-md transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-sm"></i> Pesan Sekarang via WhatsApp
         </a>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-slate-900 text-slate-400 text-center py-8 px-4 text-xs">
-    <p class="font-bold text-white text-sm mb-1">kawhen.my.id</p>
-    <p>Platform Undangan Pernikahan Digital Modern &bull; &copy; 2026</p>
+  <footer class="bg-[#142a4f] text-white py-10 px-5 text-center text-xs">
+    <p class="font-bold text-sm mb-1">kawhen<span class="text-amber-400">.my.id</span></p>
+    <p class="text-slate-300 mb-4">Platform Undangan Pernikahan Digital Elegan &amp; Praktis</p>
+    <p class="text-slate-400 text-[11px]">&copy; 2026 kawhen.my.id. All rights reserved.</p>
   </footer>
 
+  <script src="js/catalog-sync.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // 1. Render katalog tema di bagian #katalog sesuai data/catalog-manifest.json
+      if (window.KawhenCatalog) {
+        window.KawhenCatalog.renderCatalogGrid({
+          gridId: "catalog-grid",
+          countId: "catalog-count",
+          searchInputId: "catalog-search",
+          mode: "customer"
+        });
+
+        // 2. Sinkronkan jumlah tema aktif & preview ponsel utama di Hero
+        try {
+          const themes = await window.KawhenCatalog.fetchActiveThemes();
+          const badge = document.getElementById("hero-theme-badge");
+          if (badge && themes.length > 0) {
+            badge.textContent = `${themes.length} Pilihan Tema Siap Pakai`;
+          }
+          if (themes.length > 0) {
+            const firstSlug = encodeURIComponent(themes[0].tema_id);
+            const demoUrl = `undangan.html?tema=${firstSlug}`;
+            const demoBtn = document.getElementById("btn-hero-demo");
+            const iframe = document.getElementById("hero-preview-iframe");
+            if (demoBtn) demoBtn.href = demoUrl;
+            if (iframe) iframe.src = demoUrl;
+          }
+        } catch (e) {}
+      }
+    });
+  </script>
 </body>
 </html>
