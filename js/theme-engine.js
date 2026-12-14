@@ -3,7 +3,7 @@
  * Terintegrasi 100% dengan Theme Manager (14 Canvas, Ornamen Bebas, Layer Z, Breeze/Float) & Builder
  */
 
-const ADMIN_WHATSAPP = "6281234567890";
+const ADMIN_WHATSAPP = "6282151809816";
 
 // Cadangan aset bawaan khusus jika tema belum dikonfigurasi di Theme Manager
 const LEGACY_TEMA01_ASSETS = {
