@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theme Manager (Synced + YouTube + Loop Control) | kawhen.my.id</title>
+  <title>Theme Manager (Ornamen, Kerangka &amp; Background) | kawhen.my.id</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Lora:wght@400;500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
@@ -141,10 +141,10 @@
   <!-- TOP HEADER -->
   <header class="bg-[#142a4f] text-white px-5 py-3 shadow flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
     <div class="flex items-center gap-3">
-      <i class="fa-solid fa-sliders text-amber-300 text-lg"></i>
+      <i class="fa-solid fa-layer-group text-amber-300 text-lg"></i>
       <div>
-        <h1 class="font-bold text-sm leading-tight">Theme Manager — Sinkronisasi Canvas &amp; Preview</h1>
-        <p class="text-[11px] text-slate-300">14 Canvas • Free Drag &amp; Drop • BG per Canvas • Layer &amp; Ukuran • Lagu YouTube/MP3 • Play Loop</p>
+        <h1 class="font-bold text-sm leading-tight">Theme Manager — Ornamen, Kerangka &amp; Background</h1>
+        <p class="text-[11px] text-slate-300">14 Kerangka Canvas • Drag &amp; Drop Ornamen • Layer &amp; Ukuran • Background per Canvas</p>
       </div>
     </div>
 
@@ -158,7 +158,7 @@
 
   <div class="max-w-[1680px] mx-auto p-4 grid grid-cols-1 xl:grid-cols-12 gap-4">
 
-    <!-- KOLOM 1 (3 KOL): GITHUB, TEMA, UPLOAD, ASET, FONT & LAGU (MP3 / YOUTUBE) -->
+    <!-- KOLOM 1 (3 KOL): GITHUB, TEMA, UPLOAD ORNAMEN & KOLEKSI ORNAMEN -->
     <aside class="xl:col-span-3 space-y-4">
 
       <!-- 1. GitHub -->
@@ -191,13 +191,13 @@
         </div>
 
         <button type="button" id="btn-scan-repo" class="w-full py-2 rounded-lg bg-[#142a4f] hover:bg-[#1e3a66] text-white text-xs font-bold flex items-center justify-center gap-2">
-          <i class="fa-solid fa-rotate"></i> Scan Folder <code>assets/</code> &amp; Lagu
+          <i class="fa-solid fa-rotate"></i> Scan Folder <code>assets/</code>
         </button>
       </section>
 
-      <!-- 2. Tema & Opsi Live Streaming -->
+      <!-- 2. Tema -->
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
-        <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">2. Tema &amp; Opsi</h2>
+        <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">2. Pilih / Buat Tema</h2>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
@@ -211,125 +211,47 @@
         </div>
 
         <div class="flex gap-2">
-          <input id="new-theme-slug" type="text" placeholder="Tema baru, misal: tema-02" class="flex-1 px-2 py-1 text-xs border rounded-lg" />
+          <input id="new-theme-slug" type="text" placeholder="Tema baru, misal: tema-03" class="flex-1 px-2 py-1 text-xs border rounded-lg" />
           <button type="button" id="btn-create-theme" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
             + Buat
           </button>
         </div>
-
-        <div class="pt-2 border-t flex items-center justify-between">
-          <div>
-            <p class="text-xs font-bold text-[#142a4f]">Opsi Live Streaming</p>
-            <p class="text-[10px] text-slate-500">Aktifkan atau sembunyikan</p>
-          </div>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input id="toggle-livestream" type="checkbox" checked class="w-4 h-4 accent-[#142a4f]" />
-            <span id="livestream-status-text" class="text-xs font-bold text-emerald-700">ON</span>
-          </label>
-        </div>
       </section>
 
-      <!-- 3. Upload Asset ke GitHub -->
+      <!-- 3. Upload Ornamen / Background ke GitHub -->
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">3. Upload Asset</h2>
+          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">3. Upload Ornamen / BG</h2>
           <span class="text-[10px] font-semibold text-slate-500"><code>assets/<span id="upload-theme-label">tema-01</span>/</code></span>
         </div>
 
         <div id="asset-dropzone" class="border-2 border-dashed border-slate-300 hover:border-[#142a4f] rounded-xl p-3 text-center cursor-pointer transition bg-slate-50">
           <i class="fa-solid fa-cloud-arrow-up text-lg text-[#142a4f] mb-1"></i>
-          <p class="text-[11px] font-semibold text-slate-700">Klik atau tarik gambar ke sini</p>
+          <p class="text-[11px] font-semibold text-slate-700">Klik atau tarik gambar PNG/JPG/WEBP ke sini</p>
           <input id="asset-file-input" type="file" accept="image/*" multiple class="hidden" />
         </div>
 
         <div id="upload-status-log" class="text-[10px] text-slate-600 space-y-1 max-h-14 overflow-y-auto"></div>
       </section>
 
-      <!-- 4. Koleksi Aset -->
+      <!-- 4. Koleksi Ornamen -->
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">4. Aset (Tarik Bebas)</h2>
+          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">4. Koleksi Ornamen</h2>
           <span id="asset-count-label" class="text-[11px] font-bold text-slate-500">0 file</span>
         </div>
-        <div id="asset-list-grid" class="grid grid-cols-3 gap-2 max-h-44 overflow-y-auto p-1"></div>
-      </section>
-
-      <!-- 5. Font & Lagu (MP3 / URL / YouTube) -->
-      <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
-        <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">5. Font &amp; Lagu (MP3 / YouTube)</h2>
-
-        <div class="grid grid-cols-3 gap-1.5">
-          <div>
-            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Judul</label>
-            <select id="font-script" class="w-full px-1.5 py-1 text-[11px] border rounded-lg">
-              <option value="'Great Vibes', cursive">Great Vibes</option>
-              <option value="'Alex Brush', cursive">Alex Brush</option>
-              <option value="'Pinyon Script', cursive">Pinyon Script</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Serif</label>
-            <select id="font-serif" class="w-full px-1.5 py-1 text-[11px] border rounded-lg">
-              <option value="'Cormorant Garamond', serif">Cormorant</option>
-              <option value="'Playfair Display', serif">Playfair</option>
-              <option value="'Lora', serif">Lora</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Teks</label>
-            <select id="font-body" class="w-full px-1.5 py-1 text-[11px] border rounded-lg">
-              <option value="'Plus Jakarta Sans', sans-serif">Jakarta Sans</option>
-              <option value="'Poppins', sans-serif">Poppins</option>
-              <option value="'Lora', serif">Lora</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="pt-2 border-t space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="text-[11px] font-bold text-[#142a4f]">Sumber Lagu</label>
-            <label class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-semibold cursor-pointer">
-              <i class="fa-solid fa-music"></i> Upload MP3
-              <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
-            </label>
-          </div>
-
-          <select id="select-music-preset" class="w-full px-2 py-1 text-xs border rounded-lg bg-slate-50">
-            <option value="">-- Pilih Preset / Masukkan Link YouTube / MP3 --</option>
-            <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">MP3 Default 1 (Instrumental Soft)</option>
-            <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">MP3 Default 2 (Acoustic Piano)</option>
-            <option value="https://www.youtube.com/watch?v=jfKfPfyJRdk">YouTube Sample (Lofi Chill)</option>
-          </select>
-
-          <input id="input-music-url" type="text" placeholder="Link YouTube (youtu.be/... / watch?v=...) atau URL MP3" class="w-full px-2 py-1.5 text-xs border rounded-lg" />
-
-          <div class="flex items-center justify-between">
-            <label class="inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-700 cursor-pointer">
-              <input id="toggle-music-autoplay" type="checkbox" checked class="accent-[#142a4f]" />
-              Autoplay saat Buka
-            </label>
-            <button type="button" id="btn-test-music" class="px-2.5 py-1 rounded-lg bg-[#142a4f] text-white text-[10px] font-semibold">
-              <i class="fa-solid fa-play"></i> Putar / Tes
-            </button>
-          </div>
-
-          <div id="music-player-container" class="rounded-lg bg-slate-50 border p-1.5">
-            <audio id="manager-audio-preview" controls class="w-full h-8"></audio>
-            <div id="youtube-player-box" class="hidden mt-1">
-              <iframe id="youtube-iframe" class="w-full h-24 rounded-lg border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            </div>
-          </div>
-        </div>
+        <p class="text-[10px] text-slate-500">Tarik ornamen ke kerangka canvas atau ke kotak background.</p>
+        <div id="asset-list-grid" class="grid grid-cols-3 gap-2 max-h-56 overflow-y-auto p-1"></div>
       </section>
     </aside>
 
-    <!-- KOLOM 2 (4 KOL): 14 CANVAS + CANVAS BEBAS TERSINKRONISASI + BACKGROUND PER CANVAS -->
+    <!-- KOLOM 2 (4 KOL): 14 KERANGKA CANVAS + EDITOR LETAK ORNAMEN + BACKGROUND PER CANVAS -->
     <section class="xl:col-span-4 space-y-4">
 
-      <!-- Navigasi 14 Canvas -->
+      <!-- Navigasi 14 Kerangka Canvas -->
       <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">6. 14 Canvas Bagian</h2>
+          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">5. 14 Kerangka Canvas</h2>
           <span id="canvas-step-counter" class="text-[11px] font-bold text-[#142a4f]">1 / 14</span>
         </div>
 
@@ -346,11 +268,11 @@
         </div>
       </div>
 
-      <!-- Canvas Bebas (Identik 390px dengan Section Preview) -->
+      <!-- Editor Kerangka & Letak Ornamen (Identik 390px) -->
       <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h3 id="free-canvas-heading" class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">Canvas Bebas: Cover Depan</h3>
-          <span id="canvas-coord-hint" class="text-[10px] font-semibold text-emerald-700">Sinkron 1:1 dengan Preview</span>
+          <h3 id="free-canvas-heading" class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">Kerangka: Cover Depan</h3>
+          <span class="text-[10px] font-semibold text-emerald-700">Geser Ornamen Bebas</span>
         </div>
 
         <div class="mobile-stage-box">
@@ -361,9 +283,9 @@
       <!-- Background Khusus Canvas Aktif -->
       <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <h3 id="canvas-bg-heading" class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">7. Background Canvas Ini</h3>
+          <h3 id="canvas-bg-heading" class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">6. Background Canvas Ini</h3>
           <button type="button" id="btn-clear-canvas-bg" class="text-[10px] font-semibold text-rose-600 hover:underline">
-            Reset ke Default Tema
+            Reset Default
           </button>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
@@ -382,13 +304,13 @@
       </div>
     </section>
 
-    <!-- KOLOM 3 (2 KOL): INSPECTOR ITEM + PLAY/PAUSE LOOP + LOG -->
+    <!-- KOLOM 3 (2 KOL): INSPECTOR ORNAMEN (LETAK, UKURAN, LAYER & ANIMASI) + LOG -->
     <aside class="xl:col-span-2 space-y-4">
       <section class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">8. Item &amp; Loop</h2>
+          <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">7. Detail Ornamen</h2>
           <button type="button" id="btn-toggle-loop-all" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">
-            <i class="fa-solid fa-play"></i> Loop ON
+            <i class="fa-solid fa-pause"></i> Loop ON
           </button>
         </div>
         <div id="free-items-inspector" class="space-y-2 max-h-[540px] overflow-y-auto pr-0.5"></div>
@@ -401,7 +323,7 @@
       </section>
     </aside>
 
-    <!-- KOLOM 4 (3 KOL): LIVE PREVIEW TERSINKRONISASI -->
+    <!-- KOLOM 4 (3 KOL): LIVE PREVIEW KERANGKA & BACKGROUND -->
     <section class="xl:col-span-3 bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 flex flex-col">
       <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
         <h2 class="font-bold text-xs uppercase tracking-wider text-[#142a4f]">
@@ -412,7 +334,7 @@
             <i class="fa-solid fa-rotate-left"></i> Replay
           </button>
           <button type="button" id="btn-preview-loop-btn" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-semibold">
-            <i class="fa-solid fa-play"></i> Play Loop
+            <i class="fa-solid fa-pause"></i> Pause Loop
           </button>
           <button type="button" id="btn-preview-autoscroll" class="px-2 py-1 rounded-lg bg-[#142a4f] text-white text-[10px] font-semibold hover:bg-[#1e3a66]">
             <i class="fa-solid fa-angles-down"></i> Scroll
@@ -435,7 +357,7 @@
       { id: "verse", title: "Ayat / Kutipan", darkDefault: true, kind: "events" },
       { id: "akad", title: "Akad Nikah", darkDefault: true, kind: "events" },
       { id: "resepsi", title: "Resepsi", darkDefault: true, kind: "events" },
-      { id: "livestream", title: "Live Streaming", darkDefault: true, kind: "livestream", optional: true },
+      { id: "livestream", title: "Live Streaming", darkDefault: true, kind: "livestream" },
       { id: "gift", title: "Amplop Digital", darkDefault: false, kind: "story" },
       { id: "gallery", title: "Galeri Foto", darkDefault: false, kind: "story" },
       { id: "story", title: "Love Story", darkDefault: false, kind: "story" },
@@ -481,15 +403,8 @@
       config: {
         tema_id: "tema-01",
         nama_tema: "Tema 01",
-        options: { live_streaming: true, music_autoplay: true },
-        fonts: {
-          script: "'Great Vibes', cursive",
-          serif: "'Cormorant Garamond', serif",
-          body: "'Plus Jakarta Sans', sans-serif"
-        },
         backgrounds: { bg_light: "", bg_dark: "" },
         canvas_backgrounds: {},
-        music_url: "",
         canvas_items: {}
       }
     };
@@ -502,30 +417,13 @@
       box.innerHTML = `<div>[${t}] ${msg}</div>` + box.innerHTML;
     }
 
-    function extractYouTubeId(url) {
-      if (!url) return "";
-      const match = String(url).match(
-        /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
-      );
-      return match ? match[1] : "";
-    }
-
-    function updateMusicPlayerPreview(url, autoplay = false) {
-      const ytId = extractYouTubeId(url);
-      if (ytId) {
-        $("manager-audio-preview").pause();
-        $("manager-audio-preview").classList.add("hidden");
-        $("youtube-player-box").classList.remove("hidden");
-        $("youtube-iframe").src = `https://www.youtube.com/embed/${ytId}?autoplay=${autoplay ? 1 : 0}&loop=1&playlist=${ytId}`;
-      } else {
-        $("youtube-player-box").classList.add("hidden");
-        $("youtube-iframe").src = "";
-        $("manager-audio-preview").classList.remove("hidden");
-        $("manager-audio-preview").src = url || "";
-        if (autoplay && url) {
-          $("manager-audio-preview").play().catch(() => {});
-        }
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
       }
+      return btoa(bin);
     }
 
     function getRepo() {
@@ -570,7 +468,7 @@
 
       const payload = {
         message,
-        content: isBase64 ? content : btoa(unescape(encodeURIComponent(content))),
+        content: isBase64 ? content : utf8ToBase64(content),
         branch
       };
       if (sha) payload.sha = sha;
@@ -592,22 +490,6 @@
             .map(f => `assets/${folder}/${f.name}`);
         }
         state.assetsByTheme = map;
-
-        try {
-          const audioFiles = await ghApi("audio", "GET");
-          const sel = $("select-music-preset");
-          audioFiles
-            .filter(f => f.type === "file" && /\.(mp3|wav|ogg|m4a)$/i.test(f.name))
-            .forEach(a => {
-              const path = `audio/${a.name}`;
-              if (![...sel.options].some(o => o.value === path)) {
-                const opt = document.createElement("option");
-                opt.value = path;
-                opt.textContent = `Repo Audio: ${a.name}`;
-                sel.appendChild(opt);
-              }
-            });
-        } catch (e) {}
 
         if (!state.themes.includes(state.currentTheme)) {
           state.currentTheme = state.themes[0];
@@ -651,15 +533,8 @@
       state.config = {
         tema_id: slug,
         nama_tema: slug.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()),
-        options: { live_streaming: true, music_autoplay: true },
-        fonts: {
-          script: "'Great Vibes', cursive",
-          serif: "'Cormorant Garamond', serif",
-          body: "'Plus Jakarta Sans', sans-serif"
-        },
         backgrounds: { bg_light: "", bg_dark: "" },
         canvas_backgrounds: {},
-        music_url: "",
         canvas_items: {}
       };
 
@@ -668,11 +543,8 @@
         if (res.ok) {
           const loaded = await res.json();
           state.config.nama_tema = loaded.nama_tema || state.config.nama_tema;
-          state.config.options = { ...state.config.options, ...(loaded.options || {}) };
-          state.config.fonts = { ...state.config.fonts, ...(loaded.fonts || {}) };
           state.config.backgrounds = { ...state.config.backgrounds, ...(loaded.backgrounds || {}) };
           state.config.canvas_backgrounds = loaded.canvas_backgrounds || {};
-          state.config.music_url = loaded.music_url || "";
           state.config.canvas_items = loaded.canvas_items || {};
         }
       } catch (e) {}
@@ -698,47 +570,49 @@
         : "background-color:#faf7f2; color:#142a4f;";
     }
 
+    // Kerangka placeholder saja agar fokus menata tata letak kerangka, ornamen & background
     function renderCanvasBodyMarkup(canvasObj) {
-      const cfg = state.config;
+      const label = canvasObj.title.toUpperCase();
       if (canvasObj.kind === "hero") {
         return `
-          <p style="font-family:${cfg.fonts.body}" class="text-[9px] tracking-[0.2em] uppercase font-bold opacity-80 mb-3">THE WEDDING OF</p>
-          <div class="w-36 h-48 mx-auto rounded-full border-4 border-white/90 bg-white/40 shadow flex items-center justify-center">
-            <span class="text-[10px] font-semibold opacity-75">Foto Oval</span>
+          <p style="font-family:'Plus Jakarta Sans',sans-serif" class="text-[9px] tracking-[0.2em] uppercase font-bold opacity-75 mb-2">${label}</p>
+          <div class="w-32 h-44 mx-auto rounded-full border-2 border-dashed border-current/40 flex items-center justify-center">
+            <span class="text-[10px] font-semibold opacity-70">Kerangka Utama</span>
           </div>
-          <h1 style="font-family:${cfg.fonts.script}" class="text-3xl mt-3">Habib &amp; Adiba</h1>
-          <p style="font-family:${cfg.fonts.serif}" class="italic text-xs opacity-80">Senin, 28 Desember 2026</p>
+          <div class="w-28 h-2.5 mx-auto rounded-full bg-current/15 mt-3"></div>
+          <div class="w-20 h-2 mx-auto rounded-full bg-current/10 mt-1.5"></div>
         `;
       }
       if (canvasObj.kind === "couple") {
         return `
-          <p style="font-family:${cfg.fonts.serif}" class="italic text-sm font-semibold">Assalamu'alaikum Wr. Wb.</p>
-          <h2 style="font-family:${cfg.fonts.script}" class="text-2xl mt-2">Habib Yulianto</h2>
-          <p style="font-family:${cfg.fonts.body}" class="text-[10px] opacity-75">&amp;</p>
-          <h2 style="font-family:${cfg.fonts.script}" class="text-2xl">Adiba Putri Syakila</h2>
+          <p style="font-family:'Cormorant Garamond',serif" class="italic text-xs font-semibold opacity-80">${canvasObj.title}</p>
+          <div class="grid grid-cols-2 gap-2 max-w-[220px] mx-auto mt-2">
+            <div class="h-16 rounded-xl border border-dashed border-current/35 flex items-center justify-center text-[9px] opacity-70">Blok 1</div>
+            <div class="h-16 rounded-xl border border-dashed border-current/35 flex items-center justify-center text-[9px] opacity-70">Blok 2</div>
+          </div>
         `;
       }
       if (canvasObj.kind === "events") {
         return `
-          <h3 style="font-family:${cfg.fonts.script}" class="text-2xl mb-1">${canvasObj.title}</h3>
-          <p style="font-family:${cfg.fonts.body}" class="text-[10px] opacity-85">Senin, 28 Desember 2026</p>
-        `;
-      }
-      if (canvasObj.kind === "livestream") {
-        return `
-          <h3 style="font-family:${cfg.fonts.script}" class="text-2xl mb-1">Live Streaming</h3>
-          <p style="font-family:${cfg.fonts.body}" class="text-[10px] opacity-85">Siaran langsung pernikahan</p>
+          <p style="font-family:'Cormorant Garamond',serif" class="text-sm font-semibold opacity-85">${canvasObj.title}</p>
+          <div class="h-20 max-w-[230px] mx-auto mt-2 rounded-xl border border-dashed border-current/35 flex items-center justify-center text-[9px] opacity-70">
+            Kerangka Konten
+          </div>
         `;
       }
       if (canvasObj.kind === "closing") {
         return `
-          <p style="font-family:${cfg.fonts.serif}" class="italic text-xs">Wassalamu'alaikum Wr. Wb.</p>
-          <h2 style="font-family:${cfg.fonts.script}" class="text-2xl mt-1">Habib &amp; Adiba</h2>
+          <p style="font-family:'Cormorant Garamond',serif" class="italic text-xs opacity-80">${canvasObj.title}</p>
+          <div class="h-12 max-w-[200px] mx-auto mt-2 rounded-xl border border-dashed border-current/35 flex items-center justify-center text-[9px] opacity-70">
+            Kerangka Penutup
+          </div>
         `;
       }
       return `
-        <h3 style="font-family:${cfg.fonts.script}" class="text-2xl mb-1">${canvasObj.title}</h3>
-        <p style="font-family:${cfg.fonts.body}" class="text-[10px] opacity-80">Bagian ${canvasObj.title} undangan</p>
+        <p style="font-family:'Cormorant Garamond',serif" class="text-sm font-semibold opacity-85">${canvasObj.title}</p>
+        <div class="h-20 max-w-[230px] mx-auto mt-2 rounded-xl border border-dashed border-current/35 flex items-center justify-center text-[9px] opacity-70">
+          Kerangka Bagian
+        </div>
       `;
     }
 
@@ -766,20 +640,6 @@
 
     function syncControlsFromConfig() {
       $("input-theme-name").value = state.config.nama_tema;
-      $("toggle-livestream").checked = Boolean(state.config.options.live_streaming);
-      $("livestream-status-text").textContent = state.config.options.live_streaming ? "ON" : "OFF";
-      $("livestream-status-text").className = state.config.options.live_streaming
-        ? "text-xs font-bold text-emerald-700"
-        : "text-xs font-bold text-rose-600";
-
-      $("font-script").value = state.config.fonts.script;
-      $("font-serif").value = state.config.fonts.serif;
-      $("font-body").value = state.config.fonts.body;
-
-      $("input-music-url").value = state.config.music_url || "";
-      $("toggle-music-autoplay").checked = Boolean(state.config.options.music_autoplay);
-      updateMusicPlayerPreview(state.config.music_url || "", false);
-
       renderCanvasBackgroundBox();
       syncLoopButtons();
     }
@@ -815,13 +675,10 @@
 
       $("canvas-tabs").innerHTML = CANVASES.map((c, idx) => {
         const isCurrent = idx === state.currentCanvasIndex;
-        const isDisabledOpt = c.optional && !state.config.options.live_streaming;
         return `
           <button type="button" data-canvas-idx="${idx}" class="canvas-tab-btn px-2 py-1 rounded text-[10px] font-bold transition ${
             isCurrent
               ? "bg-[#142a4f] text-white"
-              : isDisabledOpt
-              ? "bg-rose-50 text-rose-400 line-through"
               : "bg-slate-100 text-slate-700 hover:bg-slate-200"
           }">
             ${idx + 1}. ${c.title}
@@ -872,19 +729,8 @@
 
     function renderFreeCanvasBoard() {
       const canvas = CANVASES[state.currentCanvasIndex];
-      $("free-canvas-heading").textContent = `Canvas Bebas: ${canvas.title}`;
+      $("free-canvas-heading").textContent = `Kerangka: ${canvas.title}`;
       const board = $("free-canvas-board");
-
-      if (canvas.optional && !state.config.options.live_streaming) {
-        board.style.backgroundImage = "";
-        board.className = "relative w-full min-h-[260px] rounded-2xl border-2 border-dashed border-rose-200 bg-rose-50/50 flex flex-col items-center justify-center text-center p-6";
-        board.innerHTML = `
-          <i class="fa-solid fa-eye-slash text-2xl text-rose-400 mb-2"></i>
-          <p class="text-xs font-bold text-rose-700">Bagian Live Streaming Sedang OFF</p>
-          <p class="text-[11px] text-slate-500 mt-1">Aktifkan toggle Live Streaming untuk mengedit canvas ini.</p>
-        `;
-        return;
-      }
 
       board.className = "relative w-full px-4 py-9 text-center rounded-2xl border-2 border-slate-300 overflow-hidden select-none shadow-inner";
       board.setAttribute("style", getCanvasBgStyle(canvas));
@@ -923,7 +769,7 @@
           zoom: "1"
         });
 
-        addLog(`Drop <b>${src.split("/").pop()}</b> di (${Math.round(xPct)}%, ${Math.round(yPct)}%).`);
+        addLog(`Ornamen <b>${src.split("/").pop()}</b> diletakkan di (${Math.round(xPct)}%, ${Math.round(yPct)}%).`);
         renderAll();
       };
 
@@ -963,7 +809,7 @@
       const insp = $("free-items-inspector");
 
       if (items.length === 0) {
-        insp.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-6">Belum ada aset di <strong>${canvas.title}</strong>. Tarik aset ke canvas.</p>`;
+        insp.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-6">Belum ada ornamen di <strong>${canvas.title}</strong>. Tarik ornamen ke kerangka.</p>`;
         return;
       }
 
@@ -982,7 +828,6 @@
               </button>
             </div>
 
-            <!-- Kecil - Besarkan -->
             <div class="space-y-0.5">
               <div class="flex items-center justify-between text-[9px] text-slate-600">
                 <span>Ukuran (Kecil / Besar)</span>
@@ -991,9 +836,8 @@
               <input type="range" min="32" max="260" step="2" value="${curW}" data-num-prop="widthPx" data-idx="${idx}" class="node-range w-full accent-[#142a4f] cursor-pointer" />
             </div>
 
-            <!-- Posisi Layer: Belakang / Tengah / Depan -->
             <div>
-              <label class="block text-[9px] text-slate-500 mb-0.5">Posisi Layer (Timpa / Tertimpa)</label>
+              <label class="block text-[9px] text-slate-500 mb-0.5">Posisi Layer</label>
               <div class="grid grid-cols-3 gap-1">
                 <button type="button" data-layer-preset="back" data-idx="${idx}" class="btn-layer-preset py-1 rounded text-[9px] font-bold border ${layerPreset === "back" ? "bg-[#142a4f] text-white border-[#142a4f]" : "bg-white text-slate-700"}">
                   Belakang
@@ -1088,7 +932,6 @@
     function renderLivePreview() {
       const activeCanvas = CANVASES[state.currentCanvasIndex];
       const sectionsHtml = CANVASES.map((c, idx) => {
-        if (c.optional && !state.config.options.live_streaming) return "";
         const isSelected = idx === state.currentCanvasIndex;
         return `
           <section id="pv-canvas-${c.id}"
@@ -1114,7 +957,7 @@
 
     function renderCanvasBackgroundBox() {
       const canvas = CANVASES[state.currentCanvasIndex];
-      $("canvas-bg-heading").textContent = `7. BG: ${canvas.title}`;
+      $("canvas-bg-heading").textContent = `6. BG: ${canvas.title}`;
       const custom = state.config.canvas_backgrounds[canvas.id];
 
       const lightImg = custom && custom.mode === "light" ? custom.image : state.config.backgrounds.bg_light;
@@ -1199,38 +1042,8 @@
       }
     }
 
-    async function handleAudioUpload(file) {
-      if (!file) return;
-      const cleanName = file.name.replace(/\s+/g, "-");
-      const targetPath = `audio/${cleanName}`;
-      addLog(`Upload lagu <code>${targetPath}</code>...`);
-
-      const base64 = await new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(String(r.result).split(",")[1]);
-        r.onerror = reject;
-        r.readAsDataURL(file);
-      });
-
-      try {
-        await ghPut(targetPath, base64, `upload audio ${targetPath}`, true);
-        state.config.music_url = targetPath;
-        $("input-music-url").value = targetPath;
-        updateMusicPlayerPreview(targetPath, true);
-        addLog(`Lagu tersimpan: <code>${targetPath}</code>`);
-      } catch (err) {
-        addLog(`Gagal upload lagu: ${err.message}`);
-      }
-    }
-
     async function saveThemeAndSyncCatalog() {
       state.config.nama_tema = $("input-theme-name").value.trim() || state.config.nama_tema;
-      state.config.options.live_streaming = $("toggle-livestream").checked;
-      state.config.options.music_autoplay = $("toggle-music-autoplay").checked;
-      state.config.fonts.script = $("font-script").value;
-      state.config.fonts.serif = $("font-serif").value;
-      state.config.fonts.body = $("font-body").value;
-      state.config.music_url = $("input-music-url").value.trim();
 
       const themeJsonPath = `data/${state.currentTheme}.json`;
       const manifestPath = "data/catalog-manifest.json";
@@ -1285,44 +1098,6 @@
         addLog(`Tema baru <b>${slug}</b> siap diatur.`);
       });
 
-      $("toggle-livestream").addEventListener("change", (e) => {
-        state.config.options.live_streaming = e.target.checked;
-        syncControlsFromConfig();
-        renderAll();
-      });
-
-      $("toggle-music-autoplay").addEventListener("change", (e) => {
-        state.config.options.music_autoplay = e.target.checked;
-      });
-
-      $("select-music-preset").addEventListener("change", (e) => {
-        if (!e.target.value) return;
-        state.config.music_url = e.target.value;
-        $("input-music-url").value = e.target.value;
-        updateMusicPlayerPreview(e.target.value, false);
-      });
-
-      $("input-music-url").addEventListener("change", (e) => {
-        state.config.music_url = e.target.value.trim();
-        updateMusicPlayerPreview(state.config.music_url, false);
-      });
-
-      $("btn-test-music").addEventListener("click", () => {
-        const src = $("input-music-url").value.trim();
-        state.config.music_url = src;
-        updateMusicPlayerPreview(src, true);
-      });
-
-      ["font-script", "font-serif", "font-body"].forEach(id => {
-        $(id).addEventListener("change", () => {
-          state.config.fonts.script = $("font-script").value;
-          state.config.fonts.serif = $("font-serif").value;
-          state.config.fonts.body = $("font-body").value;
-          renderFreeCanvasBoard();
-          renderLivePreview();
-        });
-      });
-
       const dropzone = $("asset-dropzone");
       const fileInput = $("asset-file-input");
       dropzone.addEventListener("click", () => fileInput.click());
@@ -1334,10 +1109,6 @@
         handleAssetUpload(e.dataTransfer.files);
       });
       fileInput.addEventListener("change", (e) => handleAssetUpload(e.target.files));
-
-      $("audio-file-input").addEventListener("change", (e) => {
-        if (e.target.files && e.target.files[0]) handleAudioUpload(e.target.files[0]);
-      });
 
       $("btn-prev-canvas").addEventListener("click", () => {
         state.currentCanvasIndex = (state.currentCanvasIndex - 1 + CANVASES.length) % CANVASES.length;
