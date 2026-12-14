@@ -1,15 +1,6 @@
 {
   "tema_id": "tema-02",
   "nama_tema": "Tema 02",
-  "options": {
-    "live_streaming": false,
-    "music_autoplay": true
-  },
-  "fonts": {
-    "script": "'Great Vibes', cursive",
-    "serif": "'Cormorant Garamond', serif",
-    "body": "'Plus Jakarta Sans', sans-serif"
-  },
   "backgrounds": {
     "bg_light": "",
     "bg_dark": ""
@@ -28,33 +19,32 @@
       "mode": "light"
     }
   },
-  "music_url": "",
   "canvas_items": {
     "cover": [
       {
         "src": "assets/tema-02/TEMA-01-BUNGA-01-e1721804047720-1-2.webp",
-        "x": 16.9,
-        "y": 17.9,
+        "x": 17.8,
+        "y": 10.5,
         "widthPx": 142,
-        "zIndex": 20,
+        "zIndex": 5,
         "enterAnim": "enter-none",
-        "loopAnim": "loop-float",
+        "loopAnim": "loop-pulse",
         "zoom": "1"
       },
       {
         "src": "assets/tema-02/TEMA-01-BUNGA-03-e1721804270463-1-2.webp",
-        "x": 11.9,
-        "y": 10.4,
+        "x": 12,
+        "y": 9.5,
         "widthPx": 72,
         "zIndex": 31,
         "enterAnim": "enter-none",
-        "loopAnim": "loop-breeze-right",
+        "loopAnim": "loop-sway-left",
         "zoom": "1"
       },
       {
         "src": "assets/tema-02/TEMA-01-BUNGA-04-e1721804205400-1-2.webp",
-        "x": 6.8,
-        "y": 17.7,
+        "x": 12,
+        "y": 12.9,
         "widthPx": 96,
         "zIndex": 22,
         "enterAnim": "enter-none",
