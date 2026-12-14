@@ -608,7 +608,7 @@
       renderAll();
     }
 
-    function getCanvasBgStyle(canvasObj) {
+   function getCanvasBgStyle(canvasObj) {
       const custom = state.config.canvas_backgrounds[canvasObj.id];
       const isDark = custom ? custom.mode === "dark" : Boolean(canvasObj.darkDefault);
       const img = custom && custom.image
@@ -617,14 +617,13 @@
 
       if (img) {
         return isDark
-          ? `background-image:linear-gradient(rgba(20,42,79,0.86), rgba(20,42,79,0.9)), url('${img}'); background-size:cover; background-position:center; color:#ffffff;`
-          : `background-image:url('${img}'); background-size:100% auto; background-repeat:repeat-y; background-position:top center; color:#142a4f;`;
+          ? `background-image:linear-gradient(rgba(20,42,79,0.86), rgba(20,42,79,0.9)), url('${img}'); background-size:cover; background-repeat:no-repeat; background-position:center; color:#ffffff;`
+          : `background-image:url('${img}'); background-size:cover; background-repeat:no-repeat; background-position:center; color:#142a4f;`;
       }
       return isDark
         ? "background-color:#142a4f; color:#ffffff;"
         : "background-color:#faf7f2; color:#142a4f;";
     }
-
     function renderCanvasBodyMarkup(canvasObj) {
       const label = canvasObj.title.toUpperCase();
       if (canvasObj.kind === "hero") {
