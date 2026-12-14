@@ -1,7 +1,8 @@
 /**
  * KAWHEN.MY.ID - Integrated Theme & Invitation Engine
  * Sinkron 100% dengan undangan.html, theme-manager.html, dan builder.html
- * Animasi pemicu tepat di tengah layar (center-screen IntersectionObserver + AOS offset)
+ * Animasi individual per-objek (ornamen, teks, foto, kotak countdown, kartu, & tombol)
+ * dipicu tepat saat objek masuk ke tengah layar.
  */
 (function () {
   const ADMIN_WA = "6282151809816";
@@ -119,6 +120,53 @@
     if (el && val) el.src = val;
   }
 
+  function injectPerObjectKeyframes() {
+    if (document.getElementById("kawhen-per-object-anim-css")) return;
+    const style = document.createElement("style");
+    style.id = "kawhen-per-object-anim-css";
+    style.textContent = `
+      @keyframes objFadeUp {
+        0% { opacity: 0; transform: translateY(26px) scale(0.97); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes objFadeDown {
+        0% { opacity: 0; transform: translateY(-22px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes objZoomIn {
+        0% { opacity: 0; transform: scale(0.84); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+      @keyframes objSlideLeft {
+        0% { opacity: 0; transform: translateX(-28px); }
+        100% { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes objSlideRight {
+        0% { opacity: 0; transform: translateX(28px); }
+        100% { opacity: 1; transform: translateX(0); }
+      }
+      .obj-anim-pending {
+        opacity: 0 !important;
+      }
+      .obj-anim-fade-up {
+        animation: objFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--obj-delay, 0ms) both;
+      }
+      .obj-anim-fade-down {
+        animation: objFadeDown 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--obj-delay, 0ms) both;
+      }
+      .obj-anim-zoom-in {
+        animation: objZoomIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--obj-delay, 0ms) both;
+      }
+      .obj-anim-slide-left {
+        animation: objSlideLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--obj-delay, 0ms) both;
+      }
+      .obj-anim-slide-right {
+        animation: objSlideRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--obj-delay, 0ms) both;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
   function applyLegacyOrnaments(map) {
     Object.entries(map).forEach(([id, src]) => {
       const el = $(id);
@@ -192,7 +240,8 @@
         const w = it.widthPx || 96;
         const z = typeof it.zIndex === "number" ? it.zIndex : 20 + idx;
 
-        node.className = `tm-placed-node ${it.enterAnim || "enter-none"} ${it.loopAnim || "loop-none"}`;
+        node.className = `tm-placed-node ${it.enterAnim || "enter-fade-up"} ${it.loopAnim || "loop-none"}`;
+        node.dataset.ornamentOrder = String(idx);
         node.style.left = `${x}%`;
         node.style.top = `${y}%`;
         node.style.width = `${w}px`;
@@ -211,7 +260,19 @@
     });
   }
 
-  function prepareCenterAnimations() {
+  /**
+   * Menyiapkan animasi individual untuk SETIAP objek (teks, judul, foto, kartu, tombol,
+   * kotak countdown, galeri, maupun setiap ornamen) sebelum undangan dibuka.
+   */
+  function prepareIndividualObjectAnimations() {
+    injectPerObjectKeyframes();
+
+    // Matikan animasi blok besar AOS agar tidak memunculkan satu section sekaligus
+    document.querySelectorAll("[data-aos]").forEach((el) => {
+      el.removeAttribute("data-aos");
+      el.classList.remove("aos-init", "aos-animate");
+    });
+
     const enterClasses = [
       "enter-fade-up",
       "enter-zoom-in",
@@ -219,44 +280,108 @@
       "enter-slide-right"
     ];
 
-    document.querySelectorAll(".tm-placed-node").forEach((node) => {
-      if (node.closest("#cover-overlay")) return;
-      const foundEnter = enterClasses.find((cls) => node.classList.contains(cls));
-      if (foundEnter) {
-        node.dataset.pendingEnter = foundEnter;
-        node.classList.remove(foundEnter);
-        node.style.opacity = "0";
-      }
+    // 1. Setiap ornamen bebas di dalam main invitation-wrapper menunggu masuk tengah layar
+    document.querySelectorAll("main .tm-placed-node").forEach((node) => {
+      const foundEnter = enterClasses.find((cls) => node.classList.contains(cls)) || "enter-fade-up";
+      node.dataset.pendingOrnamentEnter = foundEnter;
+      node.classList.remove(...enterClasses);
+      node.style.opacity = "0";
+    });
+
+    // 2. Setiap elemen teks, gambar, kartu, kotak countdown, form, dan tombol diberi tipe animasi sendiri
+    document.querySelectorAll("main [data-canvas-id]").forEach((sec) => {
+      let stepIndex = 0;
+
+      const assignAnim = (el, animType, customDelayMs = null) => {
+        if (!el || el.dataset.objAnimType || el.classList.contains("hidden")) return;
+        const delay = customDelayMs !== null ? customDelayMs : stepIndex * 110;
+        el.dataset.objAnimType = animType;
+        el.dataset.objAnimDelay = String(delay);
+        el.classList.add("obj-anim-pending");
+        stepIndex += 1;
+      };
+
+      // Foto profil / oval / arch -> Zoom In lembut
+      sec.querySelectorAll(".oval-portrait, .couple-portrait, .story-arch-portrait").forEach((el) => {
+        assignAnim(el, "obj-anim-zoom-in");
+      });
+
+      // Judul script (nama mempelai, judul section) -> Fade Up
+      sec.querySelectorAll("h1, h2, h3, h4").forEach((el) => {
+        assignAnim(el, "obj-anim-fade-up");
+      });
+
+      // Paragraf & kutipan -> Fade Up halus
+      sec.querySelectorAll("p").forEach((el) => {
+        if (el.closest(".grid.grid-cols-4")) return; // kotak countdown ditangani terpisah
+        assignAnim(el, "obj-anim-fade-up");
+      });
+
+      // 4 Kotak Countdown -> Muncul bergantian satu per satu (Hari, Jam, Menit, Detik)
+      sec.querySelectorAll(".grid.grid-cols-4 > div").forEach((box, i) => {
+        assignAnim(box, "obj-anim-zoom-in", i * 130);
+      });
+
+      // Kartu Akad, Kartu Resepsi, Kartu Love Story, Item Galeri, Item Ucapan -> Zoom / Fade Up per item
+      sec.querySelectorAll("#gallery-grid > div, #story-list > div, #wishes-container > div").forEach((card, i) => {
+        assignAnim(card, i % 2 === 0 ? "obj-anim-slide-left" : "obj-anim-slide-right", i * 120);
+      });
+
+      // Form input & tombol -> Fade Up berurutan
+      sec.querySelectorAll("a, button, input:not([type='radio']):not([type='hidden']), textarea, label.cursor-pointer").forEach((ctrl) => {
+        if (ctrl.closest("#gift-accounts")) return;
+        assignAnim(ctrl, "obj-anim-fade-up");
+      });
     });
   }
 
-  function observeCenterAnimations() {
-    const nodes = Array.from(document.querySelectorAll(".tm-placed-node[data-pending-enter]"));
-    if (!nodes.length) return;
+  /**
+   * Memicu animasi setiap objek tepat ketika objek tersebut masuk ke area tengah layar.
+   */
+  function startIndividualObjectObserver() {
+    const targets = Array.from(
+      document.querySelectorAll("main .tm-placed-node[data-pending-ornament-enter], main [data-obj-anim-type]")
+    );
+    if (!targets.length) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            const cls = el.dataset.pendingEnter;
-            if (cls) {
-              el.style.opacity = "";
-              el.style.animationDuration = "1.05s";
-              el.classList.add(cls);
-              delete el.dataset.pendingEnter;
-            }
-            observer.unobserve(el);
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+
+          // Kasus A: Ornamen dari Theme Manager
+          if (el.dataset.pendingOrnamentEnter) {
+            const cls = el.dataset.pendingOrnamentEnter;
+            const order = Number(el.dataset.ornamentOrder || 0);
+            el.style.opacity = "";
+            el.style.animationDuration = "1.05s";
+            el.style.animationDelay = `${Math.min(order * 130, 520)}ms`;
+            el.classList.add(cls);
+            delete el.dataset.pendingOrnamentEnter;
           }
+
+          // Kasus B: Objek teks, foto, kartu, tombol, kotak countdown
+          if (el.dataset.objAnimType) {
+            const animClass = el.dataset.objAnimType;
+            const delay = Number(el.dataset.objAnimDelay || 0);
+            el.style.setProperty("--obj-delay", `${Math.min(delay, 650)}ms`);
+            el.classList.remove("obj-anim-pending");
+            el.classList.add(animClass);
+            delete el.dataset.objAnimType;
+          }
+
+          observer.unobserve(el);
         });
       },
       {
-        rootMargin: "-28% 0px -28% 0px",
-        threshold: 0.1
+        // Memicu saat objek benar-benar melewati area tengah layar
+        rootMargin: "-18% 0px -18% 0px",
+        threshold: 0.08
       }
     );
 
-    nodes.forEach((node) => observer.observe(node));
+    targets.forEach((el) => observer.observe(el));
   }
 
   function applyClientContent(client, guestName, isDemoMode) {
@@ -593,25 +718,12 @@
     } catch (e) {}
 
     applyThemeManagerDesign(themeConfig, activeTemaId);
-    prepareCenterAnimations();
     applyClientContent(clientData, guestName, isDemoMode);
+    prepareIndividualObjectAnimations();
     startCountdown(clientData.acara?.tanggal_iso);
     setupWishes(clientSlug || activeTemaId);
 
     const playMusicOnOpen = setupMusic(clientData.music_url || clientData.musik_url || "");
-
-    const startCenterScrollAnimations = () => {
-      observeCenterAnimations();
-      if (window.AOS) {
-        window.AOS.init({
-          duration: 1000,
-          easing: "ease-out-cubic",
-          offset: Math.round(window.innerHeight * 0.35),
-          once: true
-        });
-        window.AOS.refreshHard();
-      }
-    };
 
     $("btn-open-invitation")?.addEventListener("click", () => {
       const overlay = $("cover-overlay");
@@ -620,7 +732,7 @@
         setTimeout(() => overlay.classList.add("hidden"), 700);
       }
       playMusicOnOpen();
-      startCenterScrollAnimations();
+      startIndividualObjectObserver();
     });
 
     $("btn-toggle-gift")?.addEventListener("click", () => {
