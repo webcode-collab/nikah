@@ -2,12 +2,24 @@
   "tema_id": "tema-01",
   "nama_tema": "Vintage Navy Floral 01",
   "backgrounds": {
-    "bg_light": "",
-    "bg_dark": ""
+    "bg_light": "assets/tema-01/BG-Profile-TEMA-01-3-e1719568792785-2.webp",
+    "bg_dark": "assets/tema-01/foto-4.jpeg"
   },
   "canvas_backgrounds": {
     "cover": {
       "image": "assets/tema-01/BG-Profile-TEMA-01-2-1-2.webp",
+      "mode": "light"
+    },
+    "hero": {
+      "image": "assets/tema-01/BG-Profile-TEMA-01-2-1-2.webp",
+      "mode": "light"
+    },
+    "story": {
+      "image": "assets/tema-01/BG-Profile-TEMA-01-3-e1719568792785-2.webp",
+      "mode": "dark"
+    },
+    "closing": {
+      "image": "assets/tema-01/TEMA-01-BUNGA-01-bawah-e1721804781634-1-2.webp",
       "mode": "light"
     }
   },
@@ -94,13 +106,49 @@
         "zoom": "1"
       }
     ],
-    "hero": [],
-    "opening": [],
+    "hero": [
+      {
+        "src": "assets/tema-01/bunga-akhir-tema-01-new-1-1-2.webp",
+        "x": 91.8,
+        "y": 96,
+        "widthPx": 96,
+        "zIndex": 20,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      },
+      {
+        "src": "assets/tema-01/TEMA-01-BUNGA-03-e1721804270463-1-2.webp",
+        "x": 17.3,
+        "y": 9,
+        "widthPx": 180,
+        "zIndex": 21,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      }
+    ],
+    "opening": [
+      {
+        "src": "assets/tema-01/TEMA-01-BUNGA-01-bawah-e1721804781634-1-2.webp",
+        "x": 90.6,
+        "y": 94.5,
+        "widthPx": 242,
+        "zIndex": 20,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      }
+    ],
     "couple": [],
     "verse": [],
     "akad": [],
     "resepsi": [],
     "livestream": [],
-    "gift": []
+    "gift": [],
+    "gallery": [],
+    "story": [],
+    "rsvp": [],
+    "closing": []
   }
 }
