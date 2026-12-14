@@ -1,6 +1,7 @@
 /**
  * KAWHEN.MY.ID - Integrated Theme & Invitation Engine
  * Sinkron 100% dengan undangan.html, theme-manager.html, dan builder.html
+ * Animasi pemicu tepat di tengah layar (center-screen IntersectionObserver + AOS offset)
  */
 (function () {
   const ADMIN_WA = "6282151809816";
@@ -140,7 +141,6 @@
       return;
     }
 
-    // Sembunyikan 100% ornamen statis lama agar tidak muncul menumpuk
     LEGACY_ORNAMENT_IDS.forEach((id) => {
       const el = $(id);
       if (el) {
@@ -211,6 +211,54 @@
     });
   }
 
+  function prepareCenterAnimations() {
+    const enterClasses = [
+      "enter-fade-up",
+      "enter-zoom-in",
+      "enter-slide-left",
+      "enter-slide-right"
+    ];
+
+    document.querySelectorAll(".tm-placed-node").forEach((node) => {
+      if (node.closest("#cover-overlay")) return;
+      const foundEnter = enterClasses.find((cls) => node.classList.contains(cls));
+      if (foundEnter) {
+        node.dataset.pendingEnter = foundEnter;
+        node.classList.remove(foundEnter);
+        node.style.opacity = "0";
+      }
+    });
+  }
+
+  function observeCenterAnimations() {
+    const nodes = Array.from(document.querySelectorAll(".tm-placed-node[data-pending-enter]"));
+    if (!nodes.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const cls = el.dataset.pendingEnter;
+            if (cls) {
+              el.style.opacity = "";
+              el.style.animationDuration = "1.05s";
+              el.classList.add(cls);
+              delete el.dataset.pendingEnter;
+            }
+            observer.unobserve(el);
+          }
+        });
+      },
+      {
+        rootMargin: "-28% 0px -28% 0px",
+        threshold: 0.1
+      }
+    );
+
+    nodes.forEach((node) => observer.observe(node));
+  }
+
   function applyClientContent(client, guestName, isDemoMode) {
     if (client.fonts) {
       const root = document.documentElement.style;
@@ -260,7 +308,6 @@
     setText("resepsi-address", a.resepsi_alamat);
     setHref("resepsi-maps", a.resepsi_maps);
 
-    // Google Calendar Save The Date
     const calTitle = encodeURIComponent(`The Wedding of ${pairTitle}`);
     const calLoc = encodeURIComponent(`${a.akad_tempat || ""} - ${a.akad_alamat || ""}`);
     setHref(
@@ -268,7 +315,6 @@
       `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&location=${calLoc}`
     );
 
-    // Live Streaming
     const live = client.live_streaming || DEFAULT_CLIENT.live_streaming;
     const secLive = $("sec-livestream");
     if (secLive) {
@@ -283,7 +329,6 @@
       }
     }
 
-    // Amplop Digital
     const giftList = Array.isArray(client.amplop) ? client.amplop : DEFAULT_CLIENT.amplop;
     const giftContainer = $("gift-accounts");
     if (giftContainer) {
@@ -313,7 +358,6 @@
       });
     }
 
-    // Galeri Foto
     const photos = Array.isArray(client.galeri) && client.galeri.length ? client.galeri : DEFAULT_CLIENT.galeri;
     const grid = $("gallery-grid");
     if (grid) {
@@ -328,7 +372,6 @@
         .join("");
     }
 
-    // Love Story
     const stories = Array.isArray(client.love_story) && client.love_story.length ? client.love_story : DEFAULT_CLIENT.love_story;
     const storyList = $("story-list");
     if (storyList) {
@@ -345,7 +388,6 @@
         .join("");
     }
 
-    // Tombol Pesan Tema Ini (tampil saat mode demo/katalog ?tema=...)
     const orderBtn = $("floating-order-btn");
     if (orderBtn) {
       if (isDemoMode) {
@@ -380,7 +422,6 @@
     setInterval(tick, 1000);
   }
 
-  // Sistem Musik (YouTube IFrame API atau Audio MP3)
   let ytPlayer = null;
   let isMusicPlaying = false;
   let musicType = "none";
@@ -457,7 +498,6 @@
     };
   }
 
-  // Ucapan & RSVP (tersimpan di localStorage per slug undangan)
   function setupWishes(slug) {
     const storageKey = `kawhen_wishes_${slug}`;
     const form = $("rsvp-form");
@@ -513,7 +553,6 @@
     });
   }
 
-  // Lightbox Galeri
   window.openLightbox = function (url) {
     const modal = $("lightbox-modal");
     const img = $("lightbox-img");
@@ -554,13 +593,26 @@
     } catch (e) {}
 
     applyThemeManagerDesign(themeConfig, activeTemaId);
+    prepareCenterAnimations();
     applyClientContent(clientData, guestName, isDemoMode);
     startCountdown(clientData.acara?.tanggal_iso);
     setupWishes(clientSlug || activeTemaId);
 
     const playMusicOnOpen = setupMusic(clientData.music_url || clientData.musik_url || "");
 
-    // Buka Cover Undangan
+    const startCenterScrollAnimations = () => {
+      observeCenterAnimations();
+      if (window.AOS) {
+        window.AOS.init({
+          duration: 1000,
+          easing: "ease-out-cubic",
+          offset: Math.round(window.innerHeight * 0.35),
+          once: true
+        });
+        window.AOS.refreshHard();
+      }
+    };
+
     $("btn-open-invitation")?.addEventListener("click", () => {
       const overlay = $("cover-overlay");
       if (overlay) {
@@ -568,15 +620,13 @@
         setTimeout(() => overlay.classList.add("hidden"), 700);
       }
       playMusicOnOpen();
-      if (window.AOS) window.AOS.refresh();
+      startCenterScrollAnimations();
     });
 
-    // Toggle Rekening Amplop Digital
     $("btn-toggle-gift")?.addEventListener("click", () => {
       $("gift-accounts")?.classList.toggle("hidden");
     });
 
-    // Auto-Scroll Halus
     let autoScrolling = false;
     let scrollTimer = null;
     $("floating-scroll-btn")?.addEventListener("click", () => {
@@ -599,9 +649,5 @@
         window.scrollBy(0, 1);
       }, 16);
     });
-
-    if (window.AOS) {
-      window.AOS.init({ duration: 750, once: true });
-    }
   });
 })();
