@@ -22,20 +22,12 @@
       50% { transform: translate(-50%, -50%) rotate(-3deg) scale(calc(var(--item-zoom, 1) * 1.02)); }
     }
     @keyframes animBreezeLeft {
-      0%, 100% {
-        transform: translate(-50%, -50%) rotate(0deg) translate(0px, 0px) scale(var(--item-zoom, 1));
-      }
-      50% {
-        transform: translate(-50%, -50%) rotate(3.2deg) translate(2px, 3px) scale(calc(var(--item-zoom, 1) * 1.015));
-      }
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg) translate(0px, 0px) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) rotate(3.2deg) translate(2px, 3px) scale(calc(var(--item-zoom, 1) * 1.015)); }
     }
     @keyframes animBreezeRight {
-      0%, 100% {
-        transform: translate(-50%, -50%) rotate(0deg) translate(0px, 0px) scale(var(--item-zoom, 1));
-      }
-      50% {
-        transform: translate(-50%, -50%) rotate(-3.2deg) translate(-2px, 3px) scale(calc(var(--item-zoom, 1) * 1.015));
-      }
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg) translate(0px, 0px) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) rotate(-3.2deg) translate(-2px, 3px) scale(calc(var(--item-zoom, 1) * 1.015)); }
     }
     @keyframes animFloat {
       0%, 100% { transform: translate(-50%, -50%) translateY(0px) scale(var(--item-zoom, 1)); }
@@ -86,14 +78,8 @@
     .loop-none { animation: none !important; }
     .loop-sway-left { animation: animSwayLeft 4.5s ease-in-out infinite; }
     .loop-sway-right { animation: animSwayRight 4.5s ease-in-out infinite; }
-    .loop-breeze-left {
-      transform-origin: 20% 20%;
-      animation: animBreezeLeft 5s ease-in-out infinite;
-    }
-    .loop-breeze-right {
-      transform-origin: 80% 20%;
-      animation: animBreezeRight 5s ease-in-out infinite;
-    }
+    .loop-breeze-left { transform-origin: 20% 20%; animation: animBreezeLeft 5s ease-in-out infinite; }
+    .loop-breeze-right { transform-origin: 80% 20%; animation: animBreezeRight 5s ease-in-out infinite; }
     .loop-float { animation: animFloat 3.8s ease-in-out infinite; }
     .loop-pulse { animation: animPulseScale 3.5s ease-in-out infinite; }
     .loop-spin { animation: animSpinSlow 14s linear infinite; }
@@ -116,7 +102,6 @@
       background-color: rgba(20, 42, 79, 0.08) !important;
     }
 
-    /* UKURAN MOBILE PRESISI 390px UNTUK EDITOR CANVAS & LIVE PREVIEW */
     .mobile-viewport-wrap {
       width: 100%;
       overflow-x: auto;
@@ -168,17 +153,9 @@
       padding: 36px 20px;
     }
 
-    .canvas-h-full {
-      min-height: 660px;
-    }
-
-    .canvas-h-std {
-      min-height: 440px;
-    }
-
-    .canvas-h-compact {
-      min-height: 260px;
-    }
+    .canvas-h-full { min-height: 660px; }
+    .canvas-h-std { min-height: 440px; }
+    .canvas-h-compact { min-height: 260px; }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
@@ -189,11 +166,14 @@
       <i class="fa-solid fa-mobile-screen text-amber-300 text-lg"></i>
       <div>
         <h1 class="font-bold text-sm leading-tight">Theme Manager — Editor Mobile 390px</h1>
-        <p class="text-[11px] text-slate-300">Editor Canvas &amp; Preview Identik 390px • Ornamen, Kerangka &amp; Background</p>
+        <p class="text-[11px] text-slate-300">Editor Canvas &amp; Preview Identik 390px • Hanya Folder <code>tema-*</code></p>
       </div>
     </div>
 
     <div class="flex items-center gap-2">
+      <a id="btn-test-undangan" href="undangan.html?tema=tema-01" target="_blank" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> Uji di undangan.html
+      </a>
       <span id="badge-theme" class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold">Tema: tema-01</span>
       <button type="button" id="btn-save-all" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow flex items-center gap-1.5">
         <i class="fa-solid fa-cloud-arrow-up"></i> Simpan Tema &amp; Sync Katalog
@@ -204,7 +184,7 @@
   <div class="max-w-[1760px] mx-auto p-4 grid grid-cols-1 xl:grid-cols-12 gap-4">
 
     <!-- KOLOM 1 (2 KOL): GITHUB, TEMA, UPLOAD & KOLEKSI ORNAMEN -->
-    <aside class="xl:col-span-2 space-y-4">
+    <aside class="xl:col-span-2 space-y-3">
 
       <!-- 1. GitHub -->
       <section class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-2">
@@ -236,7 +216,7 @@
         </div>
 
         <button type="button" id="btn-scan-repo" class="w-full py-1.5 rounded-lg bg-[#142a4f] hover:bg-[#1e3a66] text-white text-[11px] font-bold flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-rotate"></i> Scan <code>assets/</code>
+          <i class="fa-solid fa-rotate"></i> Scan <code>assets/tema-*</code>
         </button>
       </section>
 
@@ -289,7 +269,7 @@
       </section>
     </aside>
 
-    <!-- KOLOM 2 (4 KOL): EDITOR CANVAS UKURAN MOBILE (390px) + BACKGROUND PER CANVAS -->
+    <!-- KOLOM 2 (4 KOL): EDITOR CANVAS UKURAN MOBILE (390px) + BACKGROUND UTAMA & PER CANVAS -->
     <section class="xl:col-span-4 space-y-3">
 
       <!-- Navigasi 14 Kerangka Canvas -->
@@ -327,25 +307,46 @@
         </div>
       </div>
 
-      <!-- Background Khusus Canvas Aktif -->
-      <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-2">
-        <div class="flex items-center justify-between">
-          <h3 id="canvas-bg-heading" class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">6. Background Canvas Ini</h3>
-          <button type="button" id="btn-clear-canvas-bg" class="text-[10px] font-semibold text-rose-600 hover:underline">
-            Reset Default
-          </button>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div id="bg-drop-light" data-bg-mode="light" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#faf7f2]">
-            <p class="text-[10px] font-bold uppercase text-[#142a4f] mb-1">BG Terang</p>
-            <img id="bg-preview-light" src="" alt="" class="w-full h-12 object-cover rounded mb-1 hidden" />
-            <p id="bg-label-light" class="text-[10px] text-slate-600 truncate">Drop / klik aset</p>
+      <!-- Background Utama Tema (Semua 14 Canvas) & Background Khusus Canvas Aktif -->
+      <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-3">
+        <!-- Global Background untuk Seluruh Tema -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">6A. Background Utama Tema (Semua Canvas)</h3>
+            <button type="button" id="btn-clear-global-bg" class="text-[10px] font-semibold text-rose-600 hover:underline">Hapus</button>
           </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div data-global-bg="bg_light" class="global-bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#faf7f2]">
+              <p class="text-[10px] font-bold uppercase text-[#142a4f] mb-1">Utama Terang</p>
+              <img id="global-preview-light" src="" alt="" class="w-full h-11 object-cover rounded mb-1 hidden" />
+              <p id="global-label-light" class="text-[10px] text-slate-600 truncate">Drop / klik aset</p>
+            </div>
+            <div data-global-bg="bg_dark" class="global-bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#142a4f] text-white">
+              <p class="text-[10px] font-bold uppercase text-amber-200 mb-1">Utama Gelap</p>
+              <img id="global-preview-dark" src="" alt="" class="w-full h-11 object-cover rounded mb-1 hidden" />
+              <p id="global-label-dark" class="text-[10px] text-slate-200 truncate">Drop / klik aset</p>
+            </div>
+          </div>
+        </div>
 
-          <div id="bg-drop-dark" data-bg-mode="dark" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#142a4f] text-white">
-            <p class="text-[10px] font-bold uppercase text-amber-200 mb-1">BG Gelap</p>
-            <img id="bg-preview-dark" src="" alt="" class="w-full h-12 object-cover rounded mb-1 hidden" />
-            <p id="bg-label-dark" class="text-[10px] text-slate-200 truncate">Drop / klik aset</p>
+        <!-- Override Khusus Canvas Aktif -->
+        <div class="space-y-1.5 pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <h3 id="canvas-bg-heading" class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">6B. Khusus Canvas Ini (Opsional)</h3>
+            <button type="button" id="btn-clear-canvas-bg" class="text-[10px] font-semibold text-rose-600 hover:underline">Ikut Utama</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div id="bg-drop-light" data-bg-mode="light" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#faf7f2]">
+              <p class="text-[10px] font-bold uppercase text-[#142a4f] mb-1">Canvas Terang</p>
+              <img id="bg-preview-light" src="" alt="" class="w-full h-10 object-cover rounded mb-1 hidden" />
+              <p id="bg-label-light" class="text-[10px] text-slate-600 truncate">Ikut BG Utama</p>
+            </div>
+
+            <div id="bg-drop-dark" data-bg-mode="dark" class="bg-dropzone border-2 border-dashed border-slate-300 rounded-xl p-2 text-center cursor-pointer bg-[#142a4f] text-white">
+              <p class="text-[10px] font-bold uppercase text-amber-200 mb-1">Canvas Gelap</p>
+              <img id="bg-preview-dark" src="" alt="" class="w-full h-10 object-cover rounded mb-1 hidden" />
+              <p id="bg-label-dark" class="text-[10px] text-slate-200 truncate">Ikut BG Utama</p>
+            </div>
           </div>
         </div>
       </div>
@@ -364,7 +365,7 @@
       </section>
 
       <section class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-1.5">
-        <h2 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">Tema di assets/</h2>
+        <h2 class="font-bold text-[11px] uppercase tracking-wider text-[#142a4f]">Tema Aktif (tema-*)</h2>
         <div id="catalog-themes-chips" class="flex flex-wrap gap-1"></div>
         <div id="manager-log" class="text-[9px] font-mono bg-slate-900 text-emerald-300 rounded-lg p-2 h-24 overflow-y-auto"></div>
       </section>
@@ -407,15 +408,15 @@
       { id: "opening", title: "Pembuka & Bismillah", darkDefault: false, kind: "couple", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
       { id: "couple", title: "Mempelai Pria & Wanita", darkDefault: false, kind: "couple", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
       { id: "verse", title: "Ayat / Kutipan", darkDefault: true, kind: "events", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
-      { id: "akad", title: "Akad Nikah", darkDefault: true, kind: "events", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
-      { id: "resepsi", title: "Resepsi", darkDefault: true, kind: "events", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "akad", title: "Akad Nikah", darkDefault: false, kind: "events", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "resepsi", title: "Resepsi", darkDefault: false, kind: "events", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
       { id: "livestream", title: "Live Streaming", darkDefault: true, kind: "livestream", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
-      { id: "gift", title: "Amplop Digital", darkDefault: false, kind: "story", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "gift", title: "Amplop Digital", darkDefault: true, kind: "story", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
       { id: "gallery", title: "Galeri Foto", darkDefault: false, kind: "story", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
       { id: "story", title: "Love Story", darkDefault: false, kind: "story", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
-      { id: "rsvp", title: "Ucapan & RSVP", darkDefault: false, kind: "story", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
+      { id: "rsvp", title: "Ucapan & RSVP", darkDefault: true, kind: "story", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
       { id: "closing", title: "Penutup", darkDefault: false, kind: "closing", heightClass: "canvas-h-std", heightLabel: "390 × 440 px" },
-      { id: "footer", title: "Footer", darkDefault: false, kind: "closing", heightClass: "canvas-h-compact", heightLabel: "390 × 260 px" }
+      { id: "footer", title: "Footer", darkDefault: true, kind: "closing", heightClass: "canvas-h-compact", heightLabel: "390 × 260 px" }
     ];
 
     const ENTER_ANIMS = [
@@ -472,9 +473,7 @@
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
       let bin = "";
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i]);
-      }
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
       return btoa(bin);
     }
 
@@ -531,7 +530,10 @@
       $("gh-status").textContent = "Scan...";
       try {
         const root = await ghApi("assets", "GET");
-        const folders = root.filter(x => x.type === "dir").map(x => x.name);
+        // Filter HANYA folder berawalan "tema-" agar folder bg/dummy/png tidak dianggap tema
+        const folders = root
+          .filter(x => x.type === "dir" && /^tema-[a-z0-9-]+$/i.test(x.name))
+          .map(x => x.name);
         state.themes = folders.length > 0 ? folders : ["tema-01"];
 
         const map = {};
@@ -549,7 +551,7 @@
 
         $("gh-status").textContent = `Aktif (${state.themes.length})`;
         $("gh-status").className = "text-[10px] font-bold text-emerald-600";
-        addLog(`Scan assets/ selesai: ${state.themes.length} tema.`);
+        addLog(`Scan selesai: ${state.themes.length} tema aktif (${state.themes.join(", ")}).`);
 
         renderThemeSelect();
         renderCatalogChips();
@@ -570,6 +572,7 @@
         .join("");
       $("upload-theme-label").textContent = state.currentTheme;
       $("badge-theme").textContent = `Tema: ${state.currentTheme}`;
+      $("btn-test-undangan").href = `undangan.html?tema=${encodeURIComponent(state.currentTheme)}`;
     }
 
     function renderCatalogChips() {
@@ -726,13 +729,14 @@
 
       $("canvas-tabs").innerHTML = CANVASES.map((c, idx) => {
         const isCurrent = idx === state.currentCanvasIndex;
+        const count = (state.config.canvas_items[c.id] || []).length;
         return `
           <button type="button" data-canvas-idx="${idx}" class="canvas-tab-btn px-2 py-1 rounded text-[10px] font-bold transition ${
             isCurrent
               ? "bg-[#142a4f] text-white"
               : "bg-slate-100 text-slate-700 hover:bg-slate-200"
           }">
-            ${idx + 1}. ${c.title}
+            ${idx + 1}. ${c.title}${count ? ` (${count})` : ""}
           </button>
         `;
       }).join("");
@@ -891,15 +895,9 @@
             <div>
               <label class="block text-[9px] text-slate-500 mb-0.5">Posisi Layer</label>
               <div class="grid grid-cols-3 gap-1">
-                <button type="button" data-layer-preset="back" data-idx="${idx}" class="btn-layer-preset py-1 rounded text-[9px] font-bold border ${layerPreset === "back" ? "bg-[#142a4f] text-white border-[#142a4f]" : "bg-white text-slate-700"}">
-                  Belakang
-                </button>
-                <button type="button" data-layer-preset="mid" data-idx="${idx}" class="btn-layer-preset py-1 rounded text-[9px] font-bold border ${layerPreset === "mid" ? "bg-[#142a4f] text-white border-[#142a4f]" : "bg-white text-slate-700"}">
-                  Tengah
-                </button>
-                <button type="button" data-layer-preset="front" data-idx="${idx}" class="btn-layer-preset py-1 rounded text-[9px] font-bold border ${layerPreset === "front" ? "bg-[#142a4f] text-white border-[#142a4f]" : "bg-white text-slate-700"}">
-                  Depan
-                </button>
+                <button type="button" data-layer-preset="back" data-idx="${idx}" class="btn-layer-preset py-1 rounded text-[9px] font-bold border ${layerPreset === "back" ? "bg-[#142a4f] text-white border-[#142a4f]" : "bg-white text-slate-700"}">Belakang</button>
+                <button type="button" data-layer-preset="mid" data-idx="${idx}" class="btn-layer-preset py-1 rounded text-[9px] font-bold border ${layerPreset === "mid" ? "bg-[#142a4f] text-white border-[#142a4f]" : "bg-white text-slate-700"}">Tengah</button>
+                <button type="button" data-layer-preset="front" data-idx="${idx}" class="btn-layer-preset py-1 rounded text-[9px] font-bold border ${layerPreset === "front" ? "bg-[#142a4f] text-white border-[#142a4f]" : "bg-white text-slate-700"}">Depan</button>
               </div>
             </div>
 
@@ -1004,12 +1002,35 @@
     }
 
     function renderCanvasBackgroundBox() {
+      // 1. Global Theme Backgrounds (6A)
+      const gLight = state.config.backgrounds.bg_light || "";
+      const gDark = state.config.backgrounds.bg_dark || "";
+
+      if (gLight) {
+        $("global-preview-light").src = gLight;
+        $("global-preview-light").classList.remove("hidden");
+        $("global-label-light").textContent = gLight.split("/").pop();
+      } else {
+        $("global-preview-light").classList.add("hidden");
+        $("global-label-light").textContent = "Drop / klik aset";
+      }
+
+      if (gDark) {
+        $("global-preview-dark").src = gDark;
+        $("global-preview-dark").classList.remove("hidden");
+        $("global-label-dark").textContent = gDark.split("/").pop();
+      } else {
+        $("global-preview-dark").classList.add("hidden");
+        $("global-label-dark").textContent = "Drop / klik aset";
+      }
+
+      // 2. Per-Canvas Override (6B)
       const canvas = CANVASES[state.currentCanvasIndex];
-      $("canvas-bg-heading").textContent = `6. BG: ${canvas.title}`;
+      $("canvas-bg-heading").textContent = `6B. Khusus Canvas: ${canvas.title}`;
       const custom = state.config.canvas_backgrounds[canvas.id];
 
-      const lightImg = custom && custom.mode === "light" ? custom.image : state.config.backgrounds.bg_light;
-      const darkImg = custom && custom.mode === "dark" ? custom.image : state.config.backgrounds.bg_dark;
+      const lightImg = custom && custom.mode === "light" ? custom.image : "";
+      const darkImg = custom && custom.mode === "dark" ? custom.image : "";
 
       if (lightImg) {
         $("bg-preview-light").src = lightImg;
@@ -1017,7 +1038,7 @@
         $("bg-label-light").textContent = lightImg.split("/").pop();
       } else {
         $("bg-preview-light").classList.add("hidden");
-        $("bg-label-light").textContent = "Drop / klik aset";
+        $("bg-label-light").textContent = "Ikut BG Utama";
       }
 
       if (darkImg) {
@@ -1026,11 +1047,40 @@
         $("bg-label-dark").textContent = darkImg.split("/").pop();
       } else {
         $("bg-preview-dark").classList.add("hidden");
-        $("bg-label-dark").textContent = "Drop / klik aset";
+        $("bg-label-dark").textContent = "Ikut BG Utama";
       }
     }
 
     function setupBackgroundDrops() {
+      // 6A. Global Background Drop/Click
+      document.querySelectorAll(".global-bg-dropzone").forEach(zone => {
+        const key = zone.dataset.globalBg;
+        zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("drop-active"); });
+        zone.addEventListener("dragleave", () => zone.classList.remove("drop-active"));
+        zone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          zone.classList.remove("drop-active");
+          const src = e.dataTransfer.getData("text/plain");
+          if (!src) return;
+          state.config.backgrounds[key] = src;
+          addLog(`BG Utama (${key}) diset ke ${src.split("/").pop()}.`);
+          renderAll();
+        });
+        zone.addEventListener("click", () => {
+          const files = state.assetsByTheme[state.currentTheme] || [];
+          if (!files.length) return;
+          const cur = state.config.backgrounds[key] || "";
+          state.config.backgrounds[key] = files[(files.indexOf(cur) + 1) % files.length];
+          renderAll();
+        });
+      });
+
+      $("btn-clear-global-bg").addEventListener("click", () => {
+        state.config.backgrounds = { bg_light: "", bg_dark: "" };
+        renderAll();
+      });
+
+      // 6B. Per-Canvas Background Drop/Click
       document.querySelectorAll(".bg-dropzone").forEach(zone => {
         const mode = zone.dataset.bgMode;
         zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("drop-active"); });
@@ -1042,7 +1092,7 @@
           if (!src) return;
           const cid = CANVASES[state.currentCanvasIndex].id;
           state.config.canvas_backgrounds[cid] = { image: src, mode };
-          addLog(`BG canvas <b>${cid}</b> (${mode}) diset ke ${src.split("/").pop()}.`);
+          addLog(`BG khusus canvas <b>${cid}</b> (${mode}) diset ke ${src.split("/").pop()}.`);
           renderAll();
         });
         zone.addEventListener("click", () => {
@@ -1096,12 +1146,17 @@
       const themeJsonPath = `data/${state.currentTheme}.json`;
       const manifestPath = "data/catalog-manifest.json";
 
-      const activeThemes = state.themes.map(slug => ({
+      // Hanya tema berawalan "tema-" yang masuk katalog
+      const validThemes = state.themes.filter(s => /^tema-[a-z0-9-]+$/i.test(s));
+
+      const activeThemes = validThemes.map(slug => ({
         tema_id: slug,
         nama_tema: slug === state.currentTheme
           ? state.config.nama_tema
           : slug.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()),
-        thumbnail: (state.assetsByTheme[slug] && state.assetsByTheme[slug][0]) || "",
+        thumbnail: slug === state.currentTheme
+          ? (state.config.canvas_items?.cover?.[0]?.src || state.config.backgrounds?.bg_light || (state.assetsByTheme[slug] && state.assetsByTheme[slug][0]) || "")
+          : ((state.assetsByTheme[slug] && state.assetsByTheme[slug][0]) || ""),
         asset_folder: `assets/${slug}`
       }));
 
@@ -1134,8 +1189,9 @@
       $("select-theme").addEventListener("change", (e) => loadTheme(e.target.value));
 
       $("btn-create-theme").addEventListener("click", () => {
-        const slug = $("new-theme-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "");
+        let slug = $("new-theme-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "");
         if (!slug) return;
+        if (!slug.startsWith("tema-")) slug = `tema-${slug}`;
         if (!state.themes.includes(slug)) {
           state.themes.push(slug);
           state.assetsByTheme[slug] = [];
