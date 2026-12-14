@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Lora:wght@400;500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
@@ -19,24 +19,28 @@
       --secondary: #1e3a66;
       --text-dark: #2c3545;
       --bg-light: #faf7f2;
+      --font-script: 'Great Vibes', cursive;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: var(--font-body);
       background-color: #d8dde6;
       color: var(--text-dark);
       overflow-x: hidden;
     }
 
-    .font-script { font-family: 'Great Vibes', cursive; font-weight: 400; }
-    .font-serif-elegant { font-family: 'Cormorant Garamond', serif; }
+    .font-script { font-family: var(--font-script); font-weight: 400; }
+    .font-serif-elegant { font-family: var(--font-serif); }
 
+    /* Lebar 390px identik 1:1 dengan Editor Canvas Mobile di Theme Manager */
     .invitation-wrapper {
       width: 100%;
-      max-width: 430px;
+      max-width: 390px;
       margin: 0 auto;
       background-color: var(--bg-light);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
@@ -49,6 +53,7 @@
       background-size: 100% auto;
       background-position: top center;
       background-repeat: repeat-y;
+      color: var(--primary);
     }
 
     .bg-navy-section {
@@ -63,6 +68,7 @@
       mix-blend-mode: multiply;
       pointer-events: none;
       user-select: none;
+      display: block;
     }
 
     /* Bingkai Foto Oval & Arch */
@@ -99,7 +105,7 @@
       display: block;
     }
 
-    /* Animasi Bunga Sudut & Oval Bergerak Halus */
+    /* Animasi Bawaan Bunga Sudut & Oval */
     @keyframes cornerSwayLeft {
       0%, 100% { transform: rotate(0deg) translateY(0px); }
       50% { transform: rotate(2deg) translateY(3px); }
@@ -121,6 +127,74 @@
     .sway-right { transform-origin: top right; animation: cornerSwayRight 5s ease-in-out infinite; }
     .sway-oval-front { transform-origin: bottom right; animation: flowerFrontSway 4.5s ease-in-out infinite; }
     .sway-oval-back { transform-origin: bottom left; animation: flowerBackSway 5s ease-in-out infinite; }
+
+    /* Animasi Ornamen Bebas dari Theme Manager (100% Sinkron) */
+    @keyframes animSwayLeft {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) rotate(3deg) scale(calc(var(--item-zoom, 1) * 1.02)); }
+    }
+    @keyframes animSwayRight {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) rotate(-3deg) scale(calc(var(--item-zoom, 1) * 1.02)); }
+    }
+    @keyframes animBreezeLeft {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg) translate(0px, 0px) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) rotate(3.2deg) translate(2px, 3px) scale(calc(var(--item-zoom, 1) * 1.015)); }
+    }
+    @keyframes animBreezeRight {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg) translate(0px, 0px) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) rotate(-3.2deg) translate(-2px, 3px) scale(calc(var(--item-zoom, 1) * 1.015)); }
+    }
+    @keyframes animFloat {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) translateY(-6px) scale(calc(var(--item-zoom, 1) * 1.02)); }
+    }
+    @keyframes animPulseScale {
+      0%, 100% { transform: translate(-50%, -50%) scale(var(--item-zoom, 1)); }
+      50% { transform: translate(-50%, -50%) scale(calc(var(--item-zoom, 1) * 1.08)); }
+    }
+    @keyframes animSpinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg) scale(var(--item-zoom, 1)); }
+      to { transform: translate(-50%, -50%) rotate(360deg) scale(var(--item-zoom, 1)); }
+    }
+    @keyframes animEnterFadeUp {
+      0% { opacity: 0; transform: translate(-50%, -35%) scale(0.9); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(var(--item-zoom, 1)); }
+    }
+    @keyframes animEnterZoomIn {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(var(--item-zoom, 1)); }
+    }
+    @keyframes animEnterSlideLeft {
+      0% { opacity: 0; transform: translate(-75%, -50%) scale(0.95); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(var(--item-zoom, 1)); }
+    }
+    @keyframes animEnterSlideRight {
+      0% { opacity: 0; transform: translate(-25%, -50%) scale(0.95); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(var(--item-zoom, 1)); }
+    }
+
+    .tm-placed-node {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(var(--item-zoom, 1));
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .loop-none { animation: none !important; }
+    .loop-sway-left { animation: animSwayLeft 4.5s ease-in-out infinite; }
+    .loop-sway-right { animation: animSwayRight 4.5s ease-in-out infinite; }
+    .loop-breeze-left { transform-origin: 20% 20%; animation: animBreezeLeft 5s ease-in-out infinite; }
+    .loop-breeze-right { transform-origin: 80% 20%; animation: animBreezeRight 5s ease-in-out infinite; }
+    .loop-float { animation: animFloat 3.8s ease-in-out infinite; }
+    .loop-pulse { animation: animPulseScale 3.5s ease-in-out infinite; }
+    .loop-spin { animation: animSpinSlow 14s linear infinite; }
+
+    .enter-none { animation: none; }
+    .enter-fade-up { animation: animEnterFadeUp 0.75s ease-out both; }
+    .enter-zoom-in { animation: animEnterZoomIn 0.75s ease-out both; }
+    .enter-slide-left { animation: animEnterSlideLeft 0.75s ease-out both; }
+    .enter-slide-right { animation: animEnterSlideRight 0.75s ease-out both; }
 
     /* Tombol Save The Date border ganda */
     .btn-save-double {
@@ -185,22 +259,22 @@
 </head>
 <body>
 
-  <!-- OVERLAY COVER PEMBUKA -->
+  <!-- OVERLAY COVER PEMBUKA (CANVAS 1: cover) -->
   <div id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm transition-opacity duration-700">
-    <div class="relative w-full max-w-[430px] h-full sm:h-[94vh] sm:rounded-3xl overflow-hidden flex flex-col items-center justify-between text-center px-6 py-10 bg-paper shadow-2xl">
-      <img id="cover-tl" src="" alt="" class="absolute top-0 left-0 w-44 blend-flower sway-left z-10" />
-      <img id="cover-tr" src="" alt="" class="absolute top-0 right-0 w-44 blend-flower sway-right z-10" />
+    <div id="canvas-cover" data-canvas-id="cover" data-default-dark="false" class="relative w-full max-w-[390px] h-full sm:h-[660px] sm:rounded-3xl overflow-hidden flex flex-col items-center justify-between text-center px-6 py-10 bg-paper shadow-2xl">
+      <img id="cover-tl" src="" alt="" class="absolute top-0 left-0 w-44 blend-flower sway-left z-10 hidden" />
+      <img id="cover-tr" src="" alt="" class="absolute top-0 right-0 w-44 blend-flower sway-right z-10 hidden" />
 
-      <div class="relative z-20 mt-10">
-        <p class="text-xs tracking-[0.22em] uppercase font-semibold text-[#142a4f] mb-6">THE WEDDING OF</p>
+      <div class="relative z-10 mt-6">
+        <p class="text-xs tracking-[0.22em] uppercase font-semibold mb-6">THE WEDDING OF</p>
 
         <div class="relative inline-block mx-auto">
-          <img id="cover-flower-back" src="" alt="" class="absolute top-4 -left-12 w-32 z-0 blend-flower sway-oval-back" />
-          <img id="cover-photo" src="" alt="" class="oval-portrait relative z-10" />
-          <img id="cover-flower-front" src="" alt="" class="absolute -bottom-5 -right-10 w-32 z-20 blend-flower sway-oval-front" />
+          <img id="cover-flower-back" src="" alt="" class="absolute top-4 -left-12 w-32 z-0 blend-flower sway-oval-back hidden" />
+          <img id="cover-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" alt="" class="oval-portrait relative z-10" />
+          <img id="cover-flower-front" src="" alt="" class="absolute -bottom-5 -right-10 w-32 z-20 blend-flower sway-oval-front hidden" />
         </div>
 
-        <h1 id="cover-names" class="font-script text-[44px] leading-tight text-[#142a4f] mt-5">Habib &amp; Adiba</h1>
+        <h1 id="cover-names" class="font-script text-[44px] leading-tight mt-5">Habib &amp; Adiba</h1>
       </div>
 
       <div class="relative z-20 w-full bg-white/85 backdrop-blur-md rounded-2xl p-4 shadow-md border border-white">
@@ -216,23 +290,22 @@
   <!-- KONTEN UTAMA UNDANGAN -->
   <main class="invitation-wrapper">
 
-    <!-- ================= 1. HERO & COUNTDOWN ================= -->
-    <section id="sec-hero" class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 bg-paper">
-      <img id="hero-tl" src="" alt="" class="absolute top-0 left-0 w-44 blend-flower sway-left z-10" />
-      <img id="hero-tr" src="" alt="" class="absolute top-0 right-0 w-44 blend-flower sway-right z-10" />
+    <!-- ================= CANVAS 2: HERO & COUNTDOWN ================= -->
+    <section id="sec-hero" data-canvas-id="hero" data-default-dark="false" class="relative min-h-[660px] flex flex-col items-center justify-center text-center px-6 pt-20 pb-14 bg-paper overflow-hidden">
+      <img id="hero-tl" src="" alt="" class="absolute top-0 left-0 w-44 blend-flower sway-left z-10 hidden" />
+      <img id="hero-tr" src="" alt="" class="absolute top-0 right-0 w-44 blend-flower sway-right z-10 hidden" />
 
-      <div class="relative z-20 w-full" data-aos="fade-up">
-        <p class="text-xs tracking-[0.22em] uppercase font-semibold text-[#142a4f] mb-6">THE WEDDING OF</p>
+      <div class="relative z-10 w-full" data-aos="fade-up">
+        <p class="text-xs tracking-[0.22em] uppercase font-semibold mb-6">THE WEDDING OF</p>
 
-        <!-- Bingkai Oval + Ranting Kiri di BELAKANG (z-0) + Bunga Kanan Bawah di DEPAN (z-20) -->
         <div class="relative inline-block mx-auto mb-5">
-          <img id="hero-flower-back" src="" alt="" class="absolute top-4 -left-12 w-32 z-0 blend-flower sway-oval-back" />
-          <img id="hero-photo" src="" alt="" class="oval-portrait relative z-10" />
-          <img id="hero-flower-front" src="" alt="" class="absolute -bottom-5 -right-10 w-32 z-20 blend-flower sway-oval-front" />
+          <img id="hero-flower-back" src="" alt="" class="absolute top-4 -left-12 w-32 z-0 blend-flower sway-oval-back hidden" />
+          <img id="hero-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" alt="" class="oval-portrait relative z-10" />
+          <img id="hero-flower-front" src="" alt="" class="absolute -bottom-5 -right-10 w-32 z-20 blend-flower sway-oval-front hidden" />
         </div>
 
-        <h1 id="hero-names" class="font-script text-[46px] leading-tight text-[#142a4f] mt-2">Habib &amp; Adiba</h1>
-        <p class="text-[11px] text-slate-600 mt-1 mb-5">Kami berharap Anda menjadi bagian dari hari istimewa kami.</p>
+        <h1 id="hero-names" class="font-script text-[46px] leading-tight mt-2">Habib &amp; Adiba</h1>
+        <p class="text-[11px] opacity-80 mt-1 mb-5">Kami berharap Anda menjadi bagian dari hari istimewa kami.</p>
 
         <!-- 4 Kotak Countdown Biru Tua -->
         <div class="grid grid-cols-4 gap-2.5 max-w-[310px] mx-auto mb-5">
@@ -254,7 +327,7 @@
           </div>
         </div>
 
-        <p id="hero-date-text" class="text-xs font-bold text-[#142a4f] mb-4">Senin, 28 Desember 2026</p>
+        <p id="hero-date-text" class="text-xs font-bold mb-4">Senin, 28 Desember 2026</p>
 
         <a id="btn-save-date" href="#" target="_blank" rel="noopener" class="btn-save-double shadow-md">
           <span>Save The Date</span>
@@ -262,22 +335,29 @@
       </div>
     </section>
 
-    <!-- ================= 2. PEMBUKA & MEMPELAI ================= -->
-    <section id="sec-couple" class="relative px-6 py-14 text-center bg-paper">
-      <img id="couple-ornamen-tr" src="" alt="" class="absolute top-6 right-0 w-28 blend-flower sway-right opacity-90" />
-      <img id="couple-ornamen-bl" src="" alt="" class="absolute bottom-14 left-0 w-28 blend-flower sway-left opacity-90" />
+    <!-- ================= CANVAS 3: PEMBUKA & BISMILLAH ================= -->
+    <section id="sec-opening" data-canvas-id="opening" data-default-dark="false" class="relative min-h-[260px] px-6 pt-12 pb-6 text-center bg-paper overflow-hidden">
+      <img id="couple-ornamen-tr" src="" alt="" class="absolute top-6 right-0 w-28 blend-flower sway-right opacity-90 hidden" />
 
       <div class="relative z-10" data-aos="fade-up">
-        <img id="img-bismillah" src="" alt="Bismillah" class="h-11 mx-auto mb-3" />
-        <p class="font-serif-elegant italic text-lg font-semibold text-[#142a4f] mb-2">Assalamu'alaikum Wr. Wb.</p>
-        <p class="text-[11px] leading-relaxed text-slate-600 max-w-[320px] mx-auto mb-10">
+        <img id="img-bismillah" src="" alt="Bismillah" class="h-11 mx-auto mb-3 hidden" />
+        <p class="font-serif-elegant text-xl font-bold mb-1">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        <p class="font-serif-elegant italic text-lg font-semibold mb-2">Assalamu'alaikum Wr. Wb.</p>
+        <p class="text-[11px] leading-relaxed opacity-85 max-w-[320px] mx-auto">
           Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara pernikahan kami:
         </p>
+      </div>
+    </section>
 
+    <!-- ================= CANVAS 4: MEMPELAI PRIA & WANITA ================= -->
+    <section id="sec-couple" data-canvas-id="couple" data-default-dark="false" class="relative min-h-[440px] px-6 pt-4 pb-14 text-center bg-paper overflow-hidden">
+      <img id="couple-ornamen-bl" src="" alt="" class="absolute bottom-14 left-0 w-28 blend-flower sway-left opacity-90 hidden" />
+
+      <div class="relative z-10">
         <div data-aos="zoom-in">
-          <img id="groom-photo" src="" alt="" class="couple-portrait mx-auto mb-4" />
-          <h2 id="groom-fullname" class="font-script text-[38px] text-[#142a4f] leading-tight">Habib Yulianto</h2>
-          <p id="groom-parents" class="text-[11px] text-slate-600 mt-1 leading-relaxed max-w-[270px] mx-auto">
+          <img id="groom-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="" class="couple-portrait mx-auto mb-4" />
+          <h2 id="groom-fullname" class="font-script text-[38px] leading-tight">Habib Yulianto</h2>
+          <p id="groom-parents" class="text-[11px] opacity-80 mt-1 leading-relaxed max-w-[270px] mx-auto">
             Putra Kedua dari Bapak M. Dawam &amp; (Almh) Ibu Dewi Sudarwati
           </p>
           <a id="groom-ig" href="#" target="_blank" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#142a4f] text-white text-xs mt-3 shadow hover:opacity-90">
@@ -285,12 +365,12 @@
           </a>
         </div>
 
-        <div class="font-script text-4xl text-[#142a4f] my-5">&amp;</div>
+        <div class="font-script text-4xl my-5">&amp;</div>
 
         <div data-aos="zoom-in">
-          <img id="bride-photo" src="" alt="" class="couple-portrait mx-auto mb-4" />
-          <h2 id="bride-fullname" class="font-script text-[38px] text-[#142a4f] leading-tight">Adiba Putri Syakila</h2>
-          <p id="bride-parents" class="text-[11px] text-slate-600 mt-1 leading-relaxed max-w-[270px] mx-auto">
+          <img id="bride-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="" class="couple-portrait mx-auto mb-4" />
+          <h2 id="bride-fullname" class="font-script text-[38px] leading-tight">Adiba Putri Syakila</h2>
+          <p id="bride-parents" class="text-[11px] opacity-80 mt-1 leading-relaxed max-w-[270px] mx-auto">
             Putri Pertama dari Bapak Anas Rifai &amp; Ibu Kholifah
           </p>
           <a id="bride-ig" href="#" target="_blank" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#142a4f] text-white text-xs mt-3 shadow hover:opacity-90">
@@ -308,14 +388,14 @@
       </svg>
     </div>
 
-    <!-- ================= 3. SAVE THE DATE & QS. AR-RUM : 21 ================= -->
-    <section id="sec-verse" class="px-6 py-10 text-center bg-navy-section">
-      <div data-aos="fade-up">
+    <!-- ================= CANVAS 5: AYAT / KUTIPAN ================= -->
+    <section id="sec-verse" data-canvas-id="verse" data-default-dark="true" class="relative min-h-[340px] px-6 py-10 text-center bg-navy-section overflow-hidden">
+      <div class="relative z-10" data-aos="fade-up">
         <h2 class="font-script text-[40px] mb-4">Save The Date</h2>
-        <p id="verse-text" class="text-[11px] leading-[1.75] text-slate-100 max-w-[340px] mx-auto">
+        <p id="verse-text" class="text-[11px] leading-[1.75] opacity-95 max-w-[340px] mx-auto">
           "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir."
         </p>
-        <p id="verse-source" class="text-xs font-bold mt-4 text-white">(Qs. Ar-Rum : 21)</p>
+        <p id="verse-source" class="text-xs font-bold mt-4">(Qs. Ar-Rum : 21)</p>
       </div>
     </section>
 
@@ -327,53 +407,57 @@
       </svg>
     </div>
 
-    <!-- ================= 4. AKAD NIKAH & RESEPSI ================= -->
-    <section id="sec-events" class="relative px-6 pt-8 pb-24 text-center bg-paper">
-      <div class="space-y-6 relative z-20">
-        <div class="bg-paper rounded-2xl p-7 shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-white/80" data-aos="fade-up">
-          <h3 class="font-script text-[40px] text-[#142a4f] mb-3">Akad Nikah</h3>
-          <p id="akad-date" class="text-xs font-bold text-slate-800">Senin, 28 Desember 2026</p>
-          <p id="akad-time" class="text-[11px] font-semibold text-slate-600 mt-1.5 mb-4">Pukul : 08.00 WIB</p>
-          <p class="text-[11px] text-slate-600">Tempat : <span id="akad-venue" class="font-bold uppercase">KEDIAMAN MEMPELAI WANITA</span></p>
-          <p id="akad-address" class="text-[11px] text-slate-500 mt-1 mb-5 leading-relaxed">Ds Pagu, Wates, Kediri, Jawa Timur</p>
-          <a id="akad-maps" href="#" target="_blank" class="inline-flex items-center gap-1.5 bg-[#142a4f] text-white text-xs font-semibold px-6 py-2.5 rounded-full shadow hover:opacity-90">
-            <i class="fa-solid fa-location-dot"></i> Lihat Lokasi
-          </a>
-        </div>
-
-        <div class="bg-paper rounded-2xl p-7 shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-white/80" data-aos="fade-up">
-          <h3 class="font-script text-[40px] text-[#142a4f] mb-3">Resepsi</h3>
-          <p id="resepsi-date" class="text-xs font-bold text-slate-800">Senin, 28 Desember 2026</p>
-          <p id="resepsi-time" class="text-[11px] font-semibold text-slate-600 mt-1.5 mb-4">Pukul : 10.00 WIB - Selesai</p>
-          <p class="text-[11px] text-slate-600">Tempat : <span id="resepsi-venue" class="font-bold uppercase">KEDIAMAN MEMPELAI WANITA</span></p>
-          <p id="resepsi-address" class="text-[11px] text-slate-500 mt-1 mb-5 leading-relaxed">Ds Pagu, Wates, Kediri, Jawa Timur</p>
-          <a id="resepsi-maps" href="#" target="_blank" class="inline-flex items-center gap-1.5 bg-[#142a4f] text-white text-xs font-semibold px-6 py-2.5 rounded-full shadow hover:opacity-90">
-            <i class="fa-solid fa-location-dot"></i> Lihat Lokasi
-          </a>
-        </div>
+    <!-- ================= CANVAS 6: AKAD NIKAH ================= -->
+    <section id="sec-akad" data-canvas-id="akad" data-default-dark="false" class="relative min-h-[360px] px-6 pt-8 pb-4 text-center bg-paper overflow-hidden">
+      <div class="relative z-10 bg-white/90 text-[#142a4f] rounded-2xl p-7 shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-white/80" data-aos="fade-up">
+        <h3 class="font-script text-[40px] text-[#142a4f] mb-3">Akad Nikah</h3>
+        <p id="akad-date" class="text-xs font-bold text-slate-800">Senin, 28 Desember 2026</p>
+        <p id="akad-time" class="text-[11px] font-semibold text-slate-600 mt-1.5 mb-4">Pukul : 08.00 WIB</p>
+        <p class="text-[11px] text-slate-600">Tempat : <span id="akad-venue" class="font-bold uppercase">KEDIAMAN MEMPELAI WANITA</span></p>
+        <p id="akad-address" class="text-[11px] text-slate-500 mt-1 mb-5 leading-relaxed">Ds Pagu, Wates, Kediri, Jawa Timur</p>
+        <a id="akad-maps" href="#" target="_blank" class="inline-flex items-center gap-1.5 bg-[#142a4f] text-white text-xs font-semibold px-6 py-2.5 rounded-full shadow hover:opacity-90">
+          <i class="fa-solid fa-location-dot"></i> Lihat Lokasi
+        </a>
       </div>
-
-      <img id="event-flower-bl" src="" alt="" class="absolute bottom-0 left-0 w-40 blend-flower sway-left z-10" />
-      <img id="event-flower-br" src="" alt="" class="absolute bottom-0 right-0 w-40 blend-flower sway-right z-10" />
     </section>
 
-    <!-- ================= 5 & 6. LIVE STREAMING & AMPLOP DIGITAL ================= -->
-    <section id="sec-gift-live" class="relative px-6 pt-14 pb-20 text-center bg-navy-section space-y-12">
-      <div id="live-box" data-aos="fade-up">
-        <h3 class="font-script text-[40px] mb-2">Live Streaming</h3>
-        <p class="text-[11px] text-slate-200 leading-relaxed max-w-[310px] mx-auto mb-4">
-          Kami mengundang Bapak/Ibu/Saudara/i untuk menyaksikan pernikahan kami secara virtual yang disiarkan langsung melalui media sosial di bawah ini
-        </p>
-        <p id="live-date" class="text-xs font-bold mb-1">Senin, 28 Desember 2026</p>
-        <p id="live-time" class="text-[11px] text-slate-200 mb-4">Pukul : 08.00 WIB</p>
-        <a id="btn-live-link" href="#" target="_blank" class="inline-flex items-center gap-2 border border-white/80 text-white hover:bg-white hover:text-[#142a4f] text-xs font-semibold px-7 py-2 rounded-full transition">
-          <i class="fa-brands fa-instagram"></i> <span id="live-label">@Habib</span>
+    <!-- ================= CANVAS 7: RESEPSI ================= -->
+    <section id="sec-resepsi" data-canvas-id="resepsi" data-default-dark="false" class="relative min-h-[380px] px-6 pt-4 pb-20 text-center bg-paper overflow-hidden">
+      <div class="relative z-10 bg-white/90 text-[#142a4f] rounded-2xl p-7 shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-white/80" data-aos="fade-up">
+        <h3 class="font-script text-[40px] text-[#142a4f] mb-3">Resepsi</h3>
+        <p id="resepsi-date" class="text-xs font-bold text-slate-800">Senin, 28 Desember 2026</p>
+        <p id="resepsi-time" class="text-[11px] font-semibold text-slate-600 mt-1.5 mb-4">Pukul : 10.00 WIB - Selesai</p>
+        <p class="text-[11px] text-slate-600">Tempat : <span id="resepsi-venue" class="font-bold uppercase">KEDIAMAN MEMPELAI WANITA</span></p>
+        <p id="resepsi-address" class="text-[11px] text-slate-500 mt-1 mb-5 leading-relaxed">Ds Pagu, Wates, Kediri, Jawa Timur</p>
+        <a id="resepsi-maps" href="#" target="_blank" class="inline-flex items-center gap-1.5 bg-[#142a4f] text-white text-xs font-semibold px-6 py-2.5 rounded-full shadow hover:opacity-90">
+          <i class="fa-solid fa-location-dot"></i> Lihat Lokasi
         </a>
       </div>
 
-      <div id="gift-box" data-aos="fade-up">
+      <img id="event-flower-bl" src="" alt="" class="absolute bottom-0 left-0 w-40 blend-flower sway-left z-10 hidden" />
+      <img id="event-flower-br" src="" alt="" class="absolute bottom-0 right-0 w-40 blend-flower sway-right z-10 hidden" />
+    </section>
+
+    <!-- ================= CANVAS 8: LIVE STREAMING ================= -->
+    <section id="sec-livestream" data-canvas-id="livestream" data-default-dark="true" class="relative min-h-[320px] px-6 pt-12 pb-6 text-center bg-navy-section overflow-hidden">
+      <div id="live-box" class="relative z-10" data-aos="fade-up">
+        <h3 class="font-script text-[40px] mb-2">Live Streaming</h3>
+        <p class="text-[11px] opacity-90 leading-relaxed max-w-[310px] mx-auto mb-4">
+          Kami mengundang Bapak/Ibu/Saudara/i untuk menyaksikan pernikahan kami secara virtual yang disiarkan langsung melalui media sosial di bawah ini
+        </p>
+        <p id="live-date" class="text-xs font-bold mb-1">Senin, 28 Desember 2026</p>
+        <p id="live-time" class="text-[11px] opacity-85 mb-4">Pukul : 08.00 WIB</p>
+        <a id="btn-live-link" href="#" target="_blank" class="inline-flex items-center gap-2 border border-white/80 hover:bg-white hover:text-[#142a4f] text-xs font-semibold px-7 py-2 rounded-full transition">
+          <i class="fa-brands fa-instagram"></i> <span id="live-label">@Habib</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= CANVAS 9: AMPLOP DIGITAL ================= -->
+    <section id="sec-gift" data-canvas-id="gift" data-default-dark="true" class="relative min-h-[340px] px-6 pt-6 pb-16 text-center bg-navy-section overflow-hidden">
+      <div id="gift-box" class="relative z-10" data-aos="fade-up">
         <h3 class="font-script text-[40px] mb-2">Amplop Digital</h3>
-        <p class="text-[11px] text-slate-200 leading-relaxed max-w-[320px] mx-auto mb-5">
+        <p class="text-[11px] opacity-90 leading-relaxed max-w-[320px] mx-auto mb-5">
           Doa restu Anda merupakan karunia yang sangat berarti bagi kami, dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
         </p>
         <button id="btn-toggle-gift" class="inline-flex items-center gap-2 bg-white text-[#142a4f] text-xs font-bold px-7 py-2.5 rounded-full shadow-lg hover:bg-slate-100 transition">
@@ -384,25 +468,25 @@
       </div>
     </section>
 
-    <!-- ================= 7. GALERI FOTO ================= -->
-    <section id="sec-gallery" class="relative px-5 pt-24 pb-10 text-center bg-paper">
-      <img id="gallery-tl" src="" alt="" class="absolute top-0 left-0 w-44 blend-flower sway-left" />
-      <img id="gallery-tr" src="" alt="" class="absolute top-0 right-0 w-44 blend-flower sway-right" />
+    <!-- ================= CANVAS 10: GALERI FOTO ================= -->
+    <section id="sec-gallery" data-canvas-id="gallery" data-default-dark="false" class="relative min-h-[440px] px-5 pt-16 pb-10 text-center bg-paper overflow-hidden">
+      <img id="gallery-tl" src="" alt="" class="absolute top-0 left-0 w-44 blend-flower sway-left hidden" />
+      <img id="gallery-tr" src="" alt="" class="absolute top-0 right-0 w-44 blend-flower sway-right hidden" />
 
-      <h2 class="font-script text-[42px] text-[#142a4f] mb-5 relative z-10" data-aos="fade-up">Galeri Foto</h2>
+      <h2 class="font-script text-[42px] mb-5 relative z-10" data-aos="fade-up">Galeri Foto</h2>
       <div id="gallery-grid" class="relative z-10 space-y-3" data-aos="fade-up"></div>
     </section>
 
-    <!-- ================= 8. LOVE STORY ================= -->
-    <section id="sec-story" class="relative px-5 py-10 text-center bg-paper">
-      <img id="story-ornamen-r" src="" alt="" class="absolute top-28 right-0 w-24 blend-flower sway-right" />
-      <img id="story-ornamen-l" src="" alt="" class="absolute bottom-16 left-0 w-24 blend-flower sway-left" />
+    <!-- ================= CANVAS 11: LOVE STORY ================= -->
+    <section id="sec-story" data-canvas-id="story" data-default-dark="false" class="relative min-h-[440px] px-5 py-10 text-center bg-paper overflow-hidden">
+      <img id="story-ornamen-r" src="" alt="" class="absolute top-28 right-0 w-24 blend-flower sway-right hidden" />
+      <img id="story-ornamen-l" src="" alt="" class="absolute bottom-16 left-0 w-24 blend-flower sway-left hidden" />
 
-      <h2 class="font-script text-[42px] text-[#142a4f] mb-5 relative z-10" data-aos="fade-up">Love Story</h2>
+      <h2 class="font-script text-[42px] mb-5 relative z-10" data-aos="fade-up">Love Story</h2>
 
       <div class="relative z-10 max-w-[340px] mx-auto" data-aos="fade-up">
-        <img id="story-photo" src="" alt="" class="story-arch-portrait mx-auto relative z-10" />
-        <div id="story-list" class="bg-paper rounded-2xl p-6 pt-7 -mt-3 shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-white space-y-5 text-center"></div>
+        <img id="story-photo" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="" class="story-arch-portrait mx-auto relative z-10" />
+        <div id="story-list" class="bg-white/95 text-[#142a4f] rounded-2xl p-6 pt-7 -mt-3 shadow-[0_10px_35px_rgba(0,0,0,0.08)] border border-white space-y-5 text-center"></div>
       </div>
     </section>
 
@@ -414,45 +498,47 @@
       </svg>
     </div>
 
-    <!-- ================= 9. UCAPKAN SESUATU & RSVP ================= -->
-    <section id="sec-rsvp" class="px-5 py-10 bg-navy-section">
-      <div class="text-center mb-5" data-aos="fade-up">
-        <h2 class="font-script text-[42px] mb-1">Ucapkan Sesuatu</h2>
-        <p class="text-xs font-semibold text-slate-100">Berikan Ucapan &amp; Doa Restu</p>
+    <!-- ================= CANVAS 12: UCAPKAN SESUATU & RSVP ================= -->
+    <section id="sec-rsvp" data-canvas-id="rsvp" data-default-dark="true" class="relative min-h-[440px] px-5 py-10 bg-navy-section overflow-hidden">
+      <div class="relative z-10">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="font-script text-[42px] mb-1">Ucapkan Sesuatu</h2>
+          <p class="text-xs font-semibold opacity-95">Berikan Ucapan &amp; Doa Restu</p>
+        </div>
+
+        <form id="rsvp-form" class="space-y-3 max-w-[350px] mx-auto" data-aos="fade-up">
+          <input type="text" id="rsvp-name" placeholder="Nama Kamu" required class="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-800 text-xs focus:outline-none" />
+
+          <div id="rsvp-notice-box" class="w-full px-3.5 py-2 rounded-lg bg-white/85 text-rose-600 text-[11px] font-medium">
+            Mohon maaf! Khusus untuk tamu undangan.
+          </div>
+
+          <textarea id="rsvp-message" rows="3" placeholder="Berikan Ucapan &amp; Do'a" required class="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-800 text-xs focus:outline-none"></textarea>
+
+          <p class="text-[11px] font-semibold pt-1">Konfirmasi Kehadiran ?</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="attendance" value="Hadir" checked class="peer hidden" />
+              <div class="py-2 rounded-lg bg-white text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 border-2 border-transparent peer-checked:border-emerald-400">
+                <span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span> Hadir
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="attendance" value="Tidak Hadir" class="peer hidden" />
+              <div class="py-2 rounded-lg bg-white text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 border-2 border-transparent peer-checked:border-rose-400">
+                <span class="w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></span> Tidak Hadir
+              </div>
+            </label>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-[#d4af37] hover:bg-[#c5a028] text-white font-bold text-xs shadow transition">
+            Kirim
+          </button>
+        </form>
+
+        <div id="wishes-container" class="mt-6 space-y-3.5 max-w-[350px] mx-auto"></div>
+        <div id="wishes-pagination" class="flex items-center justify-center gap-5 mt-5 text-xs font-bold"></div>
       </div>
-
-      <form id="rsvp-form" class="space-y-3 max-w-[350px] mx-auto" data-aos="fade-up">
-        <input type="text" id="rsvp-name" placeholder="Nama Kamu" required class="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-800 text-xs focus:outline-none" />
-
-        <div id="rsvp-notice-box" class="w-full px-3.5 py-2 rounded-lg bg-white/85 text-rose-600 text-[11px] font-medium">
-          Mohon maaf! Khusus untuk tamu undangan.
-        </div>
-
-        <textarea id="rsvp-message" rows="3" placeholder="Berikan Ucapan &amp; Do'a" required class="w-full px-3.5 py-2.5 rounded-lg bg-white text-slate-800 text-xs focus:outline-none"></textarea>
-
-        <p class="text-[11px] font-semibold text-white pt-1">Konfirmasi Kehadiran ?</p>
-        <div class="grid grid-cols-2 gap-2.5">
-          <label class="cursor-pointer">
-            <input type="radio" name="attendance" value="Hadir" checked class="peer hidden" />
-            <div class="py-2 rounded-lg bg-white text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 border-2 border-transparent peer-checked:border-emerald-400">
-              <span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center"><i class="fa-solid fa-check"></i></span> Hadir
-            </div>
-          </label>
-          <label class="cursor-pointer">
-            <input type="radio" name="attendance" value="Tidak Hadir" class="peer hidden" />
-            <div class="py-2 rounded-lg bg-white text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 border-2 border-transparent peer-checked:border-rose-400">
-              <span class="w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></span> Tidak Hadir
-            </div>
-          </label>
-        </div>
-
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-[#d4af37] hover:bg-[#c5a028] text-white font-bold text-xs shadow transition">
-          Kirim
-        </button>
-      </form>
-
-      <div id="wishes-container" class="mt-6 space-y-3.5 max-w-[350px] mx-auto"></div>
-      <div id="wishes-pagination" class="flex items-center justify-center gap-5 mt-5 text-xs font-bold"></div>
     </section>
 
     <!-- WAVE TRANSITION 4 -->
@@ -463,45 +549,48 @@
       </svg>
     </div>
 
-    <!-- ================= 10. PENUTUP ================= -->
-    <section id="sec-closing" class="relative px-6 pt-10 pb-24 text-center bg-paper">
-      <div class="relative z-20" data-aos="fade-up">
+    <!-- ================= CANVAS 13: PENUTUP ================= -->
+    <section id="sec-closing" data-canvas-id="closing" data-default-dark="false" class="relative min-h-[440px] px-6 pt-10 pb-24 text-center bg-paper overflow-hidden">
+      <div class="relative z-10" data-aos="fade-up">
         <div class="relative inline-block mx-auto mb-6">
-          <img id="closing-flower-back" src="" alt="" class="absolute top-4 -left-12 w-32 z-0 blend-flower sway-oval-back" />
-          <img id="closing-photo" src="" alt="" class="oval-portrait relative z-10" />
-          <img id="closing-flower-front" src="" alt="" class="absolute -bottom-5 -right-10 w-32 z-20 blend-flower sway-oval-front" />
+          <img id="closing-flower-back" src="" alt="" class="absolute top-4 -left-12 w-32 z-0 blend-flower sway-oval-back hidden" />
+          <img id="closing-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" alt="" class="oval-portrait relative z-10" />
+          <img id="closing-flower-front" src="" alt="" class="absolute -bottom-5 -right-10 w-32 z-20 blend-flower sway-oval-front hidden" />
         </div>
 
-        <p class="text-[11px] leading-relaxed text-slate-600 max-w-[310px] mx-auto mb-4">
+        <p class="text-[11px] leading-relaxed opacity-85 max-w-[310px] mx-auto mb-4">
           Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.
         </p>
-        <p class="font-serif-elegant italic text-lg font-semibold text-[#142a4f] mb-2">Wassalamu'alaikum Wr. Wb.</p>
-        <h2 id="closing-names" class="font-script text-[44px] text-[#142a4f] mt-2">Habib &amp; Adiba</h2>
+        <p class="font-serif-elegant italic text-lg font-semibold mb-2">Wassalamu'alaikum Wr. Wb.</p>
+        <h2 id="closing-names" class="font-script text-[44px] mt-2">Habib &amp; Adiba</h2>
       </div>
 
-      <img id="footer-ornamen-l" src="" alt="" class="absolute bottom-0 left-0 w-40 blend-flower sway-left z-10" />
-      <img id="footer-ornamen-r" src="" alt="" class="absolute bottom-0 right-0 w-40 blend-flower sway-right z-10" />
+      <img id="footer-ornamen-l" src="" alt="" class="absolute bottom-0 left-0 w-40 blend-flower sway-left z-10 hidden" />
+      <img id="footer-ornamen-r" src="" alt="" class="absolute bottom-0 right-0 w-40 blend-flower sway-right z-10 hidden" />
     </section>
 
-    <!-- ================= 11. FOOTER ================= -->
-    <footer class="bg-[#142a4f] text-white text-center py-6 px-4 text-xs">
-      <p class="opacity-95 mb-3">Made with <span class="text-rose-500">❤️</span> by <a href="https://kawhen.my.id" class="font-bold">kawhen.my.id</a></p>
-      <div class="flex justify-center gap-3 text-lg">
-        <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-lg border border-white/50 flex items-center justify-center hover:bg-white hover:text-[#142a4f] transition">
-          <i class="fa-brands fa-instagram"></i>
-        </a>
-        <a id="footer-wa" href="https://wa.me/6281234567890" target="_blank" class="w-8 h-8 rounded-lg border border-white/50 flex items-center justify-center hover:bg-white hover:text-[#142a4f] transition">
-          <i class="fa-brands fa-whatsapp"></i>
-        </a>
+    <!-- ================= CANVAS 14: FOOTER ================= -->
+    <footer data-canvas-id="footer" data-default-dark="true" class="relative min-h-[160px] bg-[#142a4f] text-white text-center py-6 px-4 text-xs overflow-hidden">
+      <div class="relative z-10">
+        <p class="opacity-95 mb-3">Made with <span class="text-rose-500">❤️</span> by <a href="https://kawhen.my.id" class="font-bold">kawhen.my.id</a></p>
+        <div class="flex justify-center gap-3 text-lg">
+          <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-lg border border-white/50 flex items-center justify-center hover:bg-white hover:text-[#142a4f] transition">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a id="footer-wa" href="https://wa.me/6281234567890" target="_blank" class="w-8 h-8 rounded-lg border border-white/50 flex items-center justify-center hover:bg-white hover:text-[#142a4f] transition">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
       </div>
     </footer>
 
   </main>
 
   <audio id="bg-music" loop></audio>
+  <div id="yt-music-player" class="fixed -left-[9999px] w-1 h-1 opacity-0 pointer-events-none"></div>
 
   <!-- FLOATING BAR BAWAH -->
-  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[430px] px-4 z-40 flex items-center justify-between pointer-events-none">
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[390px] px-4 z-40 flex items-center justify-between pointer-events-none">
     <!-- Kiri: Tombol Pesan Tema Ini -->
     <a id="floating-order-btn" href="#" target="_blank" class="hidden pointer-events-auto wa-floating-pill">
       <span class="w-[42px] h-[42px] shrink-0 flex items-center justify-center">
@@ -530,5 +619,152 @@
 
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="js/theme-engine.js"></script>
+
+  <!-- BRIDGE SINKRONISASI THEME MANAGER (data/<tema>.json + YouTube/MP3) -->
+  <script>
+    (function () {
+      function extractYouTubeId(url) {
+        if (!url) return "";
+        const m = String(url).match(
+          /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+        );
+        return m ? m[1] : "";
+      }
+
+      function applyCanvasThemeConfig(themeCfg) {
+        if (!themeCfg) return;
+
+        // 1. Terapkan font jika disimpan di tema / klien
+        if (themeCfg.fonts) {
+          const r = document.documentElement.style;
+          if (themeCfg.fonts.script) r.setProperty("--font-script", themeCfg.fonts.script);
+          if (themeCfg.fonts.serif) r.setProperty("--font-serif", themeCfg.fonts.serif);
+          if (themeCfg.fonts.body) r.setProperty("--font-body", themeCfg.fonts.body);
+        }
+
+        // 2. Terapkan Background per Canvas & Ornamen Bebas pada ke-14 section
+        document.querySelectorAll("[data-canvas-id]").forEach((sec) => {
+          const cid = sec.dataset.canvasId;
+          const defaultDark = sec.dataset.defaultDark === "true";
+          const customBg = themeCfg.canvas_backgrounds && themeCfg.canvas_backgrounds[cid];
+          const isDark = customBg ? customBg.mode === "dark" : defaultDark;
+          const bgImg = customBg && customBg.image
+            ? customBg.image
+            : (isDark ? themeCfg.backgrounds?.bg_dark : themeCfg.backgrounds?.bg_light);
+
+          if (bgImg) {
+            sec.style.backgroundImage = isDark
+              ? `linear-gradient(rgba(20,42,79,0.86), rgba(20,42,79,0.9)), url('${bgImg}')`
+              : `url('${bgImg}')`;
+            sec.style.backgroundSize = isDark ? "cover" : "100% auto";
+            sec.style.backgroundRepeat = isDark ? "no-repeat" : "repeat-y";
+            sec.style.backgroundPosition = isDark ? "center" : "top center";
+            sec.style.color = isDark ? "#ffffff" : "#142a4f";
+          } else if (customBg) {
+            sec.style.backgroundImage = "none";
+            sec.style.backgroundColor = isDark ? "#142a4f" : "#faf7f2";
+            sec.style.color = isDark ? "#ffffff" : "#142a4f";
+          }
+
+          // Render item ornamen bebas (ukuran, posisi X/Y, layer Z, animasi In & Loop Breeze/Float)
+          sec.querySelectorAll(".tm-placed-node").forEach((el) => el.remove());
+          const items = (themeCfg.canvas_items && themeCfg.canvas_items[cid]) || [];
+          items.forEach((it, idx) => {
+            const node = document.createElement("div");
+            const x = typeof it.x === "number" ? it.x : 50;
+            const y = typeof it.y === "number" ? it.y : 50;
+            const w = it.widthPx || 96;
+            const z = typeof it.zIndex === "number" ? it.zIndex : 20 + idx;
+
+            node.className = `tm-placed-node ${it.enterAnim || "enter-none"} ${it.loopAnim || "loop-none"}`;
+            node.style.left = `${x}%`;
+            node.style.top = `${y}%`;
+            node.style.width = `${w}px`;
+            node.style.zIndex = String(z);
+            node.style.setProperty("--item-zoom", String(it.zoom || 1));
+
+            const img = document.createElement("img");
+            img.src = it.src;
+            img.alt = "";
+            img.style.width = `${w}px`;
+            img.className = "blend-flower h-auto object-contain";
+
+            node.appendChild(img);
+            sec.appendChild(node);
+          });
+        });
+      }
+
+      function setupUnifiedMusic(musicUrl) {
+        const ytId = extractYouTubeId(musicUrl);
+        if (!ytId) return; // Jika MP3 biasa, biarkan theme-engine.js menanganinya lewat #bg-music
+
+        const audioEl = document.getElementById("bg-music");
+        if (audioEl) {
+          audioEl.pause();
+          audioEl.removeAttribute("src");
+        }
+
+        const ytWrap = document.getElementById("yt-music-player");
+        ytWrap.innerHTML = `<iframe id="yt-bg-iframe" src="https://www.youtube.com/embed/${ytId}?enablejsapi=1&autoplay=0&loop=1&playlist=${ytId}" allow="autoplay; encrypted-media"></iframe>`;
+
+        let ytPlaying = false;
+        const musicBtn = document.getElementById("floating-music-btn");
+        const musicIcon = document.getElementById("music-icon");
+        const openBtn = document.getElementById("btn-open-invitation");
+
+        const sendYtCmd = (func) => {
+          const frame = document.getElementById("yt-bg-iframe");
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+          }
+        };
+
+        if (openBtn) {
+          openBtn.addEventListener("click", () => {
+            sendYtCmd("playVideo");
+            ytPlaying = true;
+            if (musicIcon) musicIcon.classList.add("disc-spin");
+          });
+        }
+
+        if (musicBtn) {
+          musicBtn.addEventListener("click", (e) => {
+            e.stopImmediatePropagation();
+            ytPlaying = !ytPlaying;
+            sendYtCmd(ytPlaying ? "playVideo" : "pauseVideo");
+            if (musicIcon) {
+              if (ytPlaying) musicIcon.classList.add("disc-spin");
+              else musicIcon.classList.remove("disc-spin");
+            }
+          }, true);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        const params = new URLSearchParams(window.location.search);
+        const clientSlug = params.get("u") || params.get("client") || "";
+        let clientJson = null;
+
+        if (clientSlug) {
+          try {
+            const cRes = await fetch(`clients/${clientSlug}.json?v=${Date.now()}`);
+            if (cRes.ok) clientJson = await cRes.json();
+          } catch (e) {}
+        }
+
+        const temaId = (clientJson && (clientJson.tema_id || clientJson.theme)) || params.get("tema") || "tema-01";
+        try {
+          const tRes = await fetch(`data/${temaId}.json?v=${Date.now()}`);
+          if (tRes.ok) {
+            const themeCfg = await tRes.json();
+            applyCanvasThemeConfig(themeCfg);
+            const musicSource = (clientJson && clientJson.music_url) || themeCfg.music_url || "";
+            if (musicSource) setupUnifiedMusic(musicSource);
+          }
+        } catch (e) {}
+      });
+    })();
+  </script>
 </body>
 </html>
