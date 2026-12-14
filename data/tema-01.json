@@ -1,30 +1,106 @@
 {
   "tema_id": "tema-01",
   "nama_tema": "Vintage Navy Floral 01",
-  "kategori": "Vintage Floral",
-  "colors": {
-    "primary": "#13294b",
-    "secondary": "#1e3a66",
-    "bg_light": "#fdfbf7"
+  "backgrounds": {
+    "bg_light": "",
+    "bg_dark": ""
   },
-  "mempelai": {
-    "panggilan_pria": "Uray",
-    "panggilan_wanita": "Iin",
-    "nama_pria": "Uray Pratama, S.Kom",
-    "ortu_pria": "Putra dari Bapak H. Ahmad & Ibu Hj. Fatimah",
-    "nama_wanita": "Iin Oktaviani, S.Pd",
-    "ortu_wanita": "Putri dari Bapak Surya & Ibu Marlina"
+  "canvas_backgrounds": {
+    "cover": {
+      "image": "assets/tema-01/BG-Profile-TEMA-01-2-1-2.webp",
+      "mode": "light"
+    }
   },
-  "acara": {
-    "tanggal_iso": "2026-12-28T08:00:00+07:00",
-    "tanggal_teks": "Senin, 28 Desember 2026",
-    "akad_jam": "Pukul 08.00 WIB - Selesai",
-    "akad_tempat": "Gedung Serbaguna Sambas",
-    "akad_alamat": "Jl. Pembangunan, Kec. Sambas, Kalimantan Barat",
-    "akad_maps": "https://maps.google.com",
-    "resepsi_jam": "Pukul 10.30 WIB - Selesai",
-    "resepsi_tempat": "Gedung Serbaguna Sambas",
-    "resepsi_alamat": "Jl. Pembangunan, Kec. Sambas, Kalimantan Barat",
-    "resepsi_maps": "https://maps.google.com"
+  "canvas_items": {
+    "cover": [
+      {
+        "src": "assets/tema-01/TEMA-01-BUNGA-01-e1721804047720-1-2.webp",
+        "x": 12.5,
+        "y": 8.8,
+        "widthPx": 96,
+        "zIndex": 20,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      },
+      {
+        "src": "assets/tema-01/TEMA-01-BUNGA-02-CO-e1721803686726-1-2.webp",
+        "x": 12.7,
+        "y": 6.8,
+        "widthPx": 164,
+        "zIndex": 21,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      },
+      {
+        "src": "assets/tema-01/TEMA-01-BUNGA-03-CO-e1721803728780-1-2.webp",
+        "x": 7.6,
+        "y": 10.9,
+        "widthPx": 96,
+        "zIndex": 22,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      },
+      {
+        "src": "assets/tema-01/TEMA-01-BUNGA-02bawah-e1721804937768-1-2.webp",
+        "x": 89.5,
+        "y": 89.6,
+        "widthPx": 96,
+        "zIndex": 23,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      },
+      {
+        "src": "assets/tema-01/TEMA-01-BUNGA-04-e1721804205400-1-2.webp",
+        "x": 11,
+        "y": 11.8,
+        "widthPx": 96,
+        "zIndex": 24,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      },
+      {
+        "src": "assets/tema-01/bunga-akhir-tema-01-new-1-1-2.webp",
+        "x": 22.1,
+        "y": 44.2,
+        "widthPx": 96,
+        "zIndex": 5,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      },
+      {
+        "src": "assets/tema-01/bunga-akhir-tema-01-new-1-1-1-1-1-2.webp",
+        "x": 68.5,
+        "y": 56.9,
+        "widthPx": 96,
+        "zIndex": 26,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      },
+      {
+        "src": "assets/tema-01/TEMA-01-BUNGA-03-e1721804270463-1-2.webp",
+        "x": 72.2,
+        "y": 66,
+        "widthPx": 96,
+        "zIndex": 5,
+        "enterAnim": "enter-fade-up",
+        "loopAnim": "loop-float",
+        "zoom": "1"
+      }
+    ],
+    "hero": [],
+    "opening": [],
+    "couple": [],
+    "verse": [],
+    "akad": [],
+    "resepsi": [],
+    "livestream": [],
+    "gift": []
   }
 }
