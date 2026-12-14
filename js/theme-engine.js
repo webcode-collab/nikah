@@ -1,18 +1,17 @@
 /**
- * KAWHEN.MY.ID - Theme Engine (Aset Bunga Rangkaian Penuh & Auto-Scroll)
+ * KAWHEN.MY.ID - Unified Theme Engine
+ * Terintegrasi 100% dengan Theme Manager (14 Canvas, Ornamen Bebas, Layer Z, Breeze/Float) & Builder
  */
 
 const ADMIN_WHATSAPP = "6281234567890";
 
-// Kunci mapping aset sesuai file asli di folder assets/tema-01/
-const FIXED_ASSETS = {
+// Cadangan aset bawaan khusus jika tema belum dikonfigurasi di Theme Manager
+const LEGACY_TEMA01_ASSETS = {
   bg_light: "assets/tema-01/BAHAN-TEMA-1-1-2.webp",
   bg_dark: "assets/tema-01/TEMA-01-NEW-live-atas-1-2.jpg",
   bismillah: "assets/tema-01/bismillah-4-1-2-1.svg",
-  // Rangkaian daun & bunga menjuntai penuh di sudut kiri atas & kanan atas
   hero_tl: "assets/tema-01/TEMA-01-BUNGA-02-CO-e1721803686726-1-2.webp",
   hero_tr: "assets/tema-01/TEMA-01-BUNGA-03-CO-e1721803728780-1-2.webp",
-  // Ranting daun di belakang kiri bingkai oval & buket bunga di depan kanan bawah bingkai oval
   oval_flower_back: "assets/tema-01/TEMA-01-BUNGA-04-e1721804205400-1-2.webp",
   oval_flower_front: "assets/tema-01/bunga-akhir-tema-01-new-1-1-2.webp",
   couple_tr: "assets/tema-01/TEMA-01-BUNGA-02-e1721804129842-1-2.webp",
@@ -25,9 +24,19 @@ const FIXED_ASSETS = {
   footer_r: "assets/tema-01/TEMA-01-BUNGA-02bawah-e1721804937768-1-2.webp"
 };
 
+const LEGACY_ORNAMENT_IDS = [
+  "cover-tl", "cover-tr", "cover-flower-back", "cover-flower-front",
+  "hero-tl", "hero-tr", "hero-flower-back", "hero-flower-front",
+  "couple-ornamen-tr", "couple-ornamen-bl",
+  "event-flower-bl", "event-flower-br",
+  "gallery-tl", "gallery-tr",
+  "story-ornamen-r", "story-ornamen-l",
+  "closing-flower-back", "closing-flower-front",
+  "footer-ornamen-l", "footer-ornamen-r"
+];
+
 const DEFAULT_DATA = {
   tema_id: "tema-01",
-  assets: FIXED_ASSETS,
   mempelai: {
     panggilan_pria: "Habib",
     panggilan_wanita: "Adiba",
@@ -94,52 +103,170 @@ let currentPage = 1;
 const PER_PAGE = 5;
 
 document.addEventListener("DOMContentLoaded", async () => {
-  AOS.init({ duration: 800, once: true, offset: 50 });
+  if (typeof AOS !== "undefined") {
+    AOS.init({ duration: 800, once: true, offset: 50 });
+  }
 
   const params = new URLSearchParams(window.location.search);
-  const clientSlug = params.get("u");
-  const temaId = params.get("tema") || "tema-01";
+  const clientSlug = params.get("u") || params.get("client") || "";
+  const urlTemaId = params.get("tema") || "";
   const guestTo = params.get("to");
 
   const noticeBox = document.getElementById("rsvp-notice-box");
   if (guestTo) {
     const cleanGuest = decodeURIComponent(guestTo.replace(/\+/g, " "));
-    document.getElementById("guest-name").textContent = cleanGuest;
-    document.getElementById("rsvp-name").value = cleanGuest;
+    const guestNameEl = document.getElementById("guest-name");
+    const rsvpNameEl = document.getElementById("rsvp-name");
+    if (guestNameEl) guestNameEl.textContent = cleanGuest;
+    if (rsvpNameEl) rsvpNameEl.value = cleanGuest;
     if (noticeBox) noticeBox.classList.add("hidden");
   }
 
-  let data = structuredClone(DEFAULT_DATA);
+  // 1. Muat data klien jika ada (?u=slug-klien)
+  let clientLoaded = null;
+  if (clientSlug) {
+    try {
+      const cRes = await fetch(`clients/${clientSlug}.json?v=${Date.now()}`);
+      if (cRes.ok) {
+        clientLoaded = await cRes.json();
+      }
+    } catch (e) {}
+  }
+
+  // Tentukan tema aktif (prioritas: parameter ?tema= -> tema pilihan klien -> tema-01)
+  const activeTemaId = urlTemaId || (clientLoaded && (clientLoaded.tema_id || clientLoaded.theme)) || "tema-01";
+
+  // 2. Muat konfigurasi desain dari Theme Manager (data/<activeTemaId>.json)
+  let themeConfig = null;
   try {
-    const path = clientSlug ? `clients/${clientSlug}.json` : `data/${temaId}.json`;
-    const res = await fetch(`${path}?v=${Date.now()}`);
-    if (res.ok) {
-      const loaded = await res.json();
-      // Jangan timpa FIXED_ASSETS dengan path lama dari JSON
-      delete loaded.assets;
-      data = deepMerge(data, loaded);
+    const tRes = await fetch(`data/${activeTemaId}.json?v=${Date.now()}`);
+    if (tRes.ok) {
+      themeConfig = await tRes.json();
     }
   } catch (e) {}
 
-  data.assets = FIXED_ASSETS;
+  // Gabungkan data default + data klien
+  let data = structuredClone(DEFAULT_DATA);
+  data.tema_id = activeTemaId;
+  if (clientLoaded) {
+    delete clientLoaded.assets;
+    data = deepMerge(data, clientLoaded);
+  }
 
+  // Tombol WA Pesan Tema Ini (muncul jika dibuka sebagai demo katalog tanpa ?to=)
   const orderBtn = document.getElementById("floating-order-btn");
   if (!guestTo && orderBtn) {
-    const activeTema = data.tema_id || temaId;
-    const msg = encodeURIComponent(`Halo Admin kawhen.my.id, saya tertarik memesan undangan kode tema: *${activeTema}*`);
+    const msg = encodeURIComponent(`Halo Admin kawhen.my.id, saya tertarik memesan undangan kode tema: *${activeTemaId}*`);
     orderBtn.href = `https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`;
     orderBtn.classList.remove("hidden");
   }
 
+  // Render konten mempelai & acara
   renderInvitation(data);
+
+  // Terapkan desain visual tema dari Theme Manager (14 canvas, ornamen bebas, background per canvas)
+  applyThemeManagerDesign(themeConfig, activeTemaId);
+
+  // Jalankan countdown, musik (MP3 / YouTube), auto-scroll, dan RSVP
+  const finalMusicUrl = (clientLoaded && (clientLoaded.music_url || clientLoaded.musik_url))
+    || (themeConfig && themeConfig.music_url)
+    || data.musik_url;
+
   startCountdown(data.acara.tanggal_iso);
-  setupAudioCoverAndAutoScroll(data.musik_url);
-  setupRSVP(clientSlug || temaId);
+  setupAudioCoverAndAutoScroll(finalMusicUrl);
+  setupRSVP(clientSlug || activeTemaId);
 });
 
-function renderInvitation(data) {
-  const a = data.assets;
+/**
+ * Menerapkan desain dari Theme Manager (data/<tema>.json) ke 14 canvas di undangan.html
+ * Jika tema belum pernah disimpan di Theme Manager, fallback ke aset klasik tema-01.
+ */
+function applyThemeManagerDesign(themeConfig, activeTemaId) {
+  const hasThemeManagerItems = themeConfig && themeConfig.canvas_items &&
+    Object.values(themeConfig.canvas_items).some(arr => Array.isArray(arr) && arr.length > 0);
+  const hasThemeManagerBgs = themeConfig && themeConfig.canvas_backgrounds &&
+    Object.keys(themeConfig.canvas_backgrounds).length > 0;
 
+  const isCustomThemeConfigured = Boolean(hasThemeManagerItems || hasThemeManagerBgs);
+
+  if (!isCustomThemeConfigured) {
+    // Gunakan layout klasik bawaan tema-01 jika belum ada konfigurasi dari Theme Manager
+    applyLegacyOrnaments(LEGACY_TEMA01_ASSETS);
+    return;
+  }
+
+  // Sembunyikan seluruh elemen ornamen statis lama agar tidak menumpuk di atas ornamen baru
+  LEGACY_ORNAMENT_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.src = "";
+      el.classList.add("hidden");
+      el.style.display = "none";
+    }
+  });
+
+  // Terapkan font kustom jika tersedia
+  if (themeConfig.fonts) {
+    const root = document.documentElement.style;
+    if (themeConfig.fonts.script) root.setProperty("--font-script", themeConfig.fonts.script);
+    if (themeConfig.fonts.serif) root.setProperty("--font-serif", themeConfig.fonts.serif);
+    if (themeConfig.fonts.body) root.setProperty("--font-body", themeConfig.fonts.body);
+  }
+
+  // Render ke-14 section sesuai koordinat X%, Y%, widthPx, zIndex, dan animasi dari Theme Manager
+  document.querySelectorAll("[data-canvas-id]").forEach(sec => {
+    const cid = sec.dataset.canvasId;
+    const defaultDark = sec.dataset.defaultDark === "true";
+    const customBg = themeConfig.canvas_backgrounds && themeConfig.canvas_backgrounds[cid];
+    const isDark = customBg ? customBg.mode === "dark" : defaultDark;
+    const bgImg = customBg && customBg.image
+      ? customBg.image
+      : (isDark ? themeConfig.backgrounds?.bg_dark : themeConfig.backgrounds?.bg_light);
+
+    if (bgImg) {
+      sec.style.backgroundImage = isDark
+        ? `linear-gradient(rgba(20,42,79,0.86), rgba(20,42,79,0.9)), url('${bgImg}')`
+        : `url('${bgImg}')`;
+      sec.style.backgroundSize = isDark ? "cover" : "100% auto";
+      sec.style.backgroundRepeat = isDark ? "no-repeat" : "repeat-y";
+      sec.style.backgroundPosition = isDark ? "center" : "top center";
+      sec.style.color = isDark ? "#ffffff" : "#142a4f";
+    } else {
+      sec.style.backgroundImage = "none";
+      sec.style.backgroundColor = isDark ? "#142a4f" : "#faf7f2";
+      sec.style.color = isDark ? "#ffffff" : "#142a4f";
+    }
+
+    // Hapus node lama lalu render ulang ornamen bebas milik canvas ini
+    sec.querySelectorAll(".tm-placed-node").forEach(el => el.remove());
+    const items = (themeConfig.canvas_items && themeConfig.canvas_items[cid]) || [];
+    items.forEach((it, idx) => {
+      const node = document.createElement("div");
+      const x = typeof it.x === "number" ? it.x : 50;
+      const y = typeof it.y === "number" ? it.y : 50;
+      const w = it.widthPx || 96;
+      const z = typeof it.zIndex === "number" ? it.zIndex : 20 + idx;
+
+      node.className = `tm-placed-node ${it.enterAnim || "enter-none"} ${it.loopAnim || "loop-none"}`;
+      node.style.left = `${x}%`;
+      node.style.top = `${y}%`;
+      node.style.width = `${w}px`;
+      node.style.zIndex = String(z);
+      node.style.setProperty("--item-zoom", String(it.zoom || 1));
+
+      const img = document.createElement("img");
+      img.src = it.src;
+      img.alt = "";
+      img.style.width = `${w}px`;
+      img.className = "blend-flower h-auto object-contain";
+
+      node.appendChild(img);
+      sec.appendChild(node);
+    });
+  });
+}
+
+function applyLegacyOrnaments(a) {
   document.querySelectorAll(".bg-paper").forEach(el => {
     el.style.backgroundImage = `url('${a.bg_light}')`;
   });
@@ -147,7 +274,11 @@ function renderInvitation(data) {
     el.style.backgroundImage = `linear-gradient(rgba(20,42,79,0.88), rgba(20,42,79,0.92)), url('${a.bg_dark}')`;
   });
 
-  // Ornamen bunga sudut atas & bingkai oval
+  LEGACY_ORNAMENT_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("hidden");
+  });
+
   setImg("cover-tl", a.hero_tl);
   setImg("cover-tr", a.hero_tr, a.hero_tl, true);
   setImg("cover-flower-back", a.oval_flower_back, a.oval_flower_front);
@@ -158,7 +289,10 @@ function renderInvitation(data) {
   setImg("hero-flower-back", a.oval_flower_back, a.oval_flower_front);
   setImg("hero-flower-front", a.oval_flower_front);
 
+  const bismillahEl = document.getElementById("img-bismillah");
+  if (bismillahEl) bismillahEl.classList.remove("hidden");
   setImg("img-bismillah", a.bismillah);
+
   setImg("couple-ornamen-tr", a.couple_tr);
   setImg("couple-ornamen-bl", a.couple_bl);
 
@@ -175,8 +309,9 @@ function renderInvitation(data) {
   setImg("closing-flower-front", a.oval_flower_front);
   setImg("footer-ornamen-l", a.footer_l);
   setImg("footer-ornamen-r", a.footer_r, a.footer_l, true);
+}
 
-  // Mempelai
+function renderInvitation(data) {
   const m = data.mempelai;
   const pairTitle = `${m.panggilan_pria} & ${m.panggilan_wanita}`;
   document.title = `The Wedding of ${pairTitle} | kawhen.my.id`;
@@ -198,7 +333,6 @@ function renderInvitation(data) {
   document.getElementById("bride-parents").textContent = m.ortu_wanita;
   document.getElementById("bride-ig").href = m.ig_wanita || "#";
 
-  // Acara
   const ac = data.acara;
   document.getElementById("hero-date-text").textContent = ac.tanggal_teks;
   document.getElementById("akad-date").textContent = ac.tanggal_teks;
@@ -217,17 +351,16 @@ function renderInvitation(data) {
   const calLoc = encodeURIComponent(`${ac.akad_tempat}, ${ac.akad_alamat}`);
   document.getElementById("btn-save-date").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&location=${calLoc}`;
 
-  // Live Streaming
+  const liveSec = document.getElementById("sec-livestream") || document.getElementById("live-box");
   if (data.live_streaming && data.live_streaming.aktif) {
     document.getElementById("live-date").textContent = data.live_streaming.tanggal || ac.tanggal_teks;
     document.getElementById("live-time").textContent = data.live_streaming.jam || ac.akad_jam;
     document.getElementById("live-label").textContent = data.live_streaming.label;
     document.getElementById("btn-live-link").href = data.live_streaming.url;
-  } else {
-    document.getElementById("live-box").classList.add("hidden");
+  } else if (liveSec) {
+    liveSec.classList.add("hidden");
   }
 
-  // Amplop Digital
   const giftContainer = document.getElementById("gift-accounts");
   giftContainer.innerHTML = (data.amplop || []).map(item => `
     <div class="bg-white text-slate-800 rounded-xl p-3.5 shadow flex items-center justify-between">
@@ -246,14 +379,12 @@ function renderInvitation(data) {
     giftContainer.classList.toggle("hidden");
   });
 
-  // Galeri Foto
   const gal = (data.galeri && data.galeri.length > 0) ? data.galeri : DEFAULT_DATA.galeri;
   const galGrid = document.getElementById("gallery-grid");
   const topImg = `<img src="${gal[0]}" onerror="this.src='${DEFAULT_DATA.galeri[0]}'" onclick="openLightbox(this.src)" class="w-full h-52 object-cover rounded-xl shadow cursor-pointer" />`;
   const subImgs = gal.slice(1).map((src, idx) => `<img src="${src}" onerror="this.src='${DEFAULT_DATA.galeri[(idx + 1) % DEFAULT_DATA.galeri.length]}'" onclick="openLightbox(this.src)" class="w-full h-44 object-cover rounded-xl shadow cursor-pointer" />`).join("");
   galGrid.innerHTML = `${topImg}<div class="grid grid-cols-2 gap-3">${subImgs}</div>`;
 
-  // Love Story
   if (data.love_story) {
     setImg("story-photo", data.love_story.foto, DEFAULT_DATA.love_story.foto);
     document.getElementById("story-list").innerHTML = (data.love_story.cerita || []).map(st => `
@@ -278,11 +409,20 @@ function startCountdown(targetIso) {
   setInterval(update, 1000);
 }
 
+function extractYouTubeId(url) {
+  if (!url) return "";
+  const m = String(url).match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+  );
+  return m ? m[1] : "";
+}
+
 // ==========================================
-// AUDIO, COVER & AUTO-SCROLL ENGINE (ANTI-MACET)
+// AUDIO (MP3 + YOUTUBE), COVER & AUTO-SCROLL ENGINE
 // ==========================================
 function setupAudioCoverAndAutoScroll(musicUrl) {
   const audio = document.getElementById("bg-music");
+  const ytWrap = document.getElementById("yt-music-player");
   const musicBtn = document.getElementById("floating-music-btn");
   const musicIcon = document.getElementById("music-icon");
   const scrollBtn = document.getElementById("floating-scroll-btn");
@@ -290,7 +430,21 @@ function setupAudioCoverAndAutoScroll(musicUrl) {
   const coverOverlay = document.getElementById("cover-overlay");
   const openBtn = document.getElementById("btn-open-invitation");
 
-  if (musicUrl) audio.src = musicUrl;
+  const ytId = extractYouTubeId(musicUrl);
+  let ytPlaying = false;
+
+  if (ytId && ytWrap) {
+    ytWrap.innerHTML = `<iframe id="yt-bg-iframe" src="https://www.youtube.com/embed/${ytId}?enablejsapi=1&autoplay=0&loop=1&playlist=${ytId}" allow="autoplay; encrypted-media"></iframe>`;
+  } else if (musicUrl && audio) {
+    audio.src = musicUrl;
+  }
+
+  const sendYtCmd = (func) => {
+    const frame = document.getElementById("yt-bg-iframe");
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+    }
+  };
 
   let scrolling = false;
   let scrollTimer = null;
@@ -314,7 +468,7 @@ function setupAudioCoverAndAutoScroll(musicUrl) {
         return;
       }
 
-      currentY += 1.2; // Kecepatan gulir halus 60fps
+      currentY += 1.2;
       window.scrollTo(0, Math.floor(currentY));
     }, 16);
   };
@@ -331,7 +485,13 @@ function setupAudioCoverAndAutoScroll(musicUrl) {
   openBtn.addEventListener("click", () => {
     coverOverlay.classList.add("opacity-0", "pointer-events-none");
     setTimeout(() => coverOverlay.remove(), 700);
-    audio.play().catch(() => {});
+    if (ytId) {
+      sendYtCmd("playVideo");
+      ytPlaying = true;
+    } else if (audio) {
+      audio.play().catch(() => {});
+    }
+    musicIcon.classList.add("disc-spin");
     setTimeout(startAutoScroll, 800);
   });
 
@@ -341,17 +501,23 @@ function setupAudioCoverAndAutoScroll(musicUrl) {
     else startAutoScroll();
   });
 
-  // Berhenti otomatis jika tamu menggulir manual dengan roda mouse / sentuhan jari
   window.addEventListener("wheel", () => { if (scrolling) stopAutoScroll(); }, { passive: true });
   window.addEventListener("touchmove", () => { if (scrolling) stopAutoScroll(); }, { passive: true });
 
   musicBtn.addEventListener("click", () => {
-    if (audio.paused) {
-      audio.play();
-      musicIcon.classList.add("disc-spin");
-    } else {
-      audio.pause();
-      musicIcon.classList.remove("disc-spin");
+    if (ytId) {
+      ytPlaying = !ytPlaying;
+      sendYtCmd(ytPlaying ? "playVideo" : "pauseVideo");
+      if (ytPlaying) musicIcon.classList.add("disc-spin");
+      else musicIcon.classList.remove("disc-spin");
+    } else if (audio) {
+      if (audio.paused) {
+        audio.play();
+        musicIcon.classList.add("disc-spin");
+      } else {
+        audio.pause();
+        musicIcon.classList.remove("disc-spin");
+      }
     }
   });
 }
