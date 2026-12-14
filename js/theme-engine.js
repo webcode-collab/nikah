@@ -173,9 +173,9 @@
         sec.style.backgroundImage = isDark
           ? `linear-gradient(rgba(20,42,79,0.86), rgba(20,42,79,0.9)), url('${bgImg}')`
           : `url('${bgImg}')`;
-        sec.style.backgroundSize = isDark ? "cover" : "100% auto";
-        sec.style.backgroundRepeat = isDark ? "no-repeat" : "repeat-y";
-        sec.style.backgroundPosition = isDark ? "center" : "top center";
+        sec.style.backgroundSize = "cover";
+        sec.style.backgroundRepeat = "no-repeat";
+        sec.style.backgroundPosition = "center";
         sec.style.color = isDark ? "#ffffff" : "#142a4f";
       } else {
         sec.style.backgroundImage = "none";
