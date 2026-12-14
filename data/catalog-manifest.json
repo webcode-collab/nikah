@@ -1,28 +1,10 @@
 {
-  "updated_at": "2026-12-14T05:23:08.887Z",
+  "updated_at": "2026-12-14T07:05:46.540Z",
   "themes": [
-    {
-      "tema_id": "bg",
-      "nama_tema": "Bg",
-      "thumbnail": "assets/bg/adat-keraton.jpg",
-      "asset_folder": "assets/bg"
-    },
-    {
-      "tema_id": "dummy",
-      "nama_tema": "Dummy",
-      "thumbnail": "assets/dummy/foto-1.jpeg",
-      "asset_folder": "assets/dummy"
-    },
-    {
-      "tema_id": "png",
-      "nama_tema": "Png",
-      "thumbnail": "assets/png/burgundy-peony-corner.png",
-      "asset_folder": "assets/png"
-    },
     {
       "tema_id": "tema-01",
       "nama_tema": "Vintage Navy Floral 01",
-      "thumbnail": "assets/tema-01/BAHAN-TEMA-1-1-2.webp",
+      "thumbnail": "assets/tema-01/TEMA-01-BUNGA-01-e1721804047720-1-2.webp",
       "asset_folder": "assets/tema-01"
     },
     {
